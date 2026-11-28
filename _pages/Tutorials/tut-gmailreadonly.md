@@ -20,10 +20,16 @@ Let's ask an agent to find an email we wrote for this exercise. Use a separate p
 **Choose one path.** All three end with the agent reporting how many test messages match, and each puts a different piece of software between the agent and your mailbox.
 
 - [Path A: CLI](#path-a-cli). The agent composes a `gws` command line in its shell, and Google's Workspace CLI talks to Gmail. You can run the same command yourself first, but the CLI offers far more commands than this exercise needs.
-- [Path B: Self-hosted MCP](#path-b-self-hosted-mcp). You run your own small MCP server: a Python process on your computer that holds the Gmail grant and offers the agent one named tool. The agent connects to it over streamable HTTP at `http://127.0.0.1:8795/mcp` and never runs a Gmail command itself. It has a fixture mode that works with no Google account at all.
+- [Path B: Self-hosted MCP](#path-b-self-hosted-mcp). You run your own small MCP server: a Python process on your computer that holds the Gmail grant and offers the agent one named tool. The agent connects to it over streamable HTTP at `http://127.0.0.1:8795/mcp`, or starts it itself and talks to it over standard input and output (stdio), and never runs a Gmail command itself. It has a fixture mode that works with no Google account at all.
 - [Path C: Hosted MCP](#path-c-hosted-mcp). The agent connects straight to Google's own Gmail MCP server at `https://gmailmcp.googleapis.com/mcp/v1`. There is nothing to install, but the service is a [Google Workspace Developer Preview](https://developers.google.com/workspace/preview), and Google's server offers write tools as well as reads.
 
 Use the CLI if you want fewer moving parts, the self-hosted server if you want to see how a server can limit both the operation and the data the agent receives, and the hosted server if your project has preview access and you want to see what a vendor-run MCP server looks like.
+
+**Run the agent and its tools in the same environment.** Every path assumes that the agent and the program it talks to run in the same place: both in Windows, both on your Mac, or both inside the same WSL distribution or container. On Windows, WSL behaves like a separate Linux computer with its own `127.0.0.1`. If the OpenCode desktop app runs in Windows and the Path B server runs in WSL, the agent can look for the server at `127.0.0.1:8795` and find nothing there. Pick one side and use it for every step: run the server in PowerShell if you use the desktop app, or run the `opencode` or `omp` command inside WSL if your server runs there. Path B's stdio option removes this concern, because the agent starts the server itself, in its own environment. Environment variables follow the same rule. An agent you open from the Start menu, the Dock, or a desktop shortcut does not see variables you set in a terminal, such as `GOOGLE_WORKSPACE_CLI_CONFIG_DIR` in Path A or `CS357_GMAIL_ACCESS_TOKEN` in Path C, so start the agent from that terminal for those paths.
+{: .tb-note data-title="Same environment"}
+
+**OpenCode 1 and OpenCode 2 spell the configuration differently.** Run `opencode --version` to see which one you have. The standard installer gives OpenCode 1, and OpenCode 2 is a separate install. Wherever this page shows an `opencode.json`, it gives both forms: OpenCode 2 puts each server under `mcp.servers`, and OpenCode 1 puts it directly under `mcp`. OpenCode 2 also keeps a background service running, so after you change `opencode.json`, run `opencode reload` before you check the server. In either version, `opencode mcp list` in a terminal opened in the project directory shows whether each server connected.
+{: .tb-note data-title="Which OpenCode?"}
 
 Paths A and B use the Google **Desktop app** OAuth client from the shared setup below; Path C uses a **Web application** client, which its own steps create. Every live path asks for a fresh grant with only `https://www.googleapis.com/auth/gmail.readonly`. This scope permits reads across the mailbox, not just the messages your search returns. It does not allow sending mail or changing labels. Do not reuse credentials from a broader grant.
 
@@ -167,7 +173,16 @@ This simulation replays the shared setup, then follows the CLI path. It does not
 
 ## Path B: Self-hosted MCP
 
-1. **Save the server.** In a new local directory, copy the whole box into `gmail_readonly.py`. The server has one tool, `count_demo_messages`. In live mode it asks Gmail for up to three IDs matching the exercise subject and returns a count, not the IDs or message bodies.
+On this path we run our own MCP server: a short Python script that holds the Gmail grant and offers the agent one tool, `count_demo_messages`. In live mode the tool asks Gmail for up to three IDs matching the exercise subject and returns only a count, never the IDs or message bodies. In fixture mode, which needs no Google account, it returns a fixed answer, so you can connect an agent before you sign in to anything.
+
+The agent can reach the server in one of two ways, and each step below covers both:
+
+- **HTTP.** You start the server in a terminal, and it listens at `http://127.0.0.1:8795/mcp`. The agent connects to that address. You can watch the server's output and you run the sign-in yourself, so this option is the easier one to troubleshoot.
+- **stdio.** The agent starts its own copy of the server with `--stdio` and talks to it through standard input and output. There is no port and no second terminal, and the server always runs in the agent's environment. The agent also starts the Google sign-in each time it launches.
+
+If you are not sure which to choose, start with HTTP.
+
+1. **Save the server.** In a new local directory, copy the whole box into `gmail_readonly.py`.
 
    This version is written for the [MCP Python SDK](https://py.sdk.modelcontextprotocol.io/) 2.x. If you have an older copy of this script that starts with `from mcp.server.fastmcp import FastMCP`, a fresh install of `mcp` now stops it with `ModuleNotFoundError: No module named 'mcp.server.fastmcp'`, because 2.x renamed `FastMCP` to `MCPServer` and moved the HTTP settings (host, port, and the two transport options) from the constructor to `run()`. The [migration guide](https://py.sdk.modelcontextprotocol.io/v2/migration/#fastmcp-renamed-to-mcpserver) lists the changes. The tool, its checks, and what it returns are the same as before.
 
@@ -176,8 +191,11 @@ This simulation replays the shared setup, then follows the CLI path. It does not
    # In 2.x, FastMCP became MCPServer, and the HTTP settings moved to run():
    # https://py.sdk.modelcontextprotocol.io/v2/migration/#fastmcp-renamed-to-mcpserver
    import argparse
+   import contextlib
    import getpass
    import logging
+   import os
+   import sys
    from pathlib import Path
 
    import httpx
@@ -188,6 +206,29 @@ This simulation replays the shared setup, then follows the CLI path. It does not
    URL = "https://gmail.googleapis.com/gmail/v1/users/me/messages"
    QUERY = 'subject:"CS357 MCP DEMO"'
    PASTE_REDIRECT = "http://127.0.0.1:8796/"
+   LOG = logging.getLogger("cs357_gmail_demo")
+
+
+   def setup_logging(log_file: Path | None) -> None:
+       """Write diagnostics to log_file, if one is given. Never to stdout, and never the token."""
+       LOG.propagate = False
+       if log_file is None:
+           LOG.addHandler(logging.NullHandler())
+           return
+       handler = logging.FileHandler(log_file, encoding="utf-8")
+       handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+       LOG.addHandler(handler)
+       LOG.setLevel(logging.INFO)
+
+
+   def google_reason(response: httpx.Response) -> str:
+       """Summarize Google's error reply, such as a disabled API or an expired token."""
+       try:
+           error = response.json()["error"]
+           reasons = ", ".join(e.get("reason", "?") for e in error.get("errors", []))
+           return f"{error.get('status', '')} {reasons}: {error.get('message', '')}".strip()
+       except (ValueError, KeyError, TypeError, AttributeError):
+           return "no details in the reply"
 
 
    def authorize(client_json: Path, paste: bool = False) -> str:
@@ -232,6 +273,7 @@ This simulation replays the shared setup, then follows the CLI path. It does not
        def count_demo_messages() -> dict[str, int | str]:
            """Count up to three matches for the fixed CS357 demo subject."""
            if token is None:
+               LOG.info("count_demo_messages called in fixture mode")
                return {"mode": "fixture", "matches_on_page": 1}
            try:
                with httpx.Client(timeout=10, trust_env=False) as client:
@@ -244,11 +286,31 @@ This simulation replays the shared setup, then follows the CLI path. It does not
                    messages = response.json().get("messages", [])
                    if not isinstance(messages, list) or len(messages) > 3:
                        raise ValueError("Unexpected Gmail response.")
-           except (httpx.HTTPError, ValueError, AttributeError):
+           except httpx.HTTPStatusError as e:
+               LOG.error("Gmail answered HTTP %s: %s", e.response.status_code, google_reason(e.response))
                raise RuntimeError("Gmail read failed. Check the test grant or restart.") from None
+           except (httpx.HTTPError, ValueError, AttributeError) as e:
+               LOG.error("Gmail read failed before a usable reply: %s: %s", type(e).__name__, e)
+               raise RuntimeError("Gmail read failed. Check the test grant or restart.") from None
+           LOG.info("count_demo_messages called in Gmail mode: %d match(es) on the first page", len(messages))
            return {"mode": "gmail", "matches_on_page": len(messages)}
 
        return server
+
+
+   @contextlib.contextmanager
+   def stdout_to_stderr():
+       """Send everything written to stdout, by this process or a program it starts, to stderr."""
+       # Over stdio, stdout carries the MCP messages, so nothing else may write there.
+       sys.stdout.flush()
+       saved = os.dup(1)
+       os.dup2(2, 1)
+       try:
+           yield
+       finally:
+           sys.stdout.flush()
+           os.dup2(saved, 1)
+           os.close(saved)
 
 
    if __name__ == "__main__":
@@ -256,17 +318,33 @@ This simulation replays the shared setup, then follows the CLI path. It does not
        parser.add_argument("--client-json", type=Path)
        parser.add_argument("--paste", action="store_true",
                            help="sign in from another device and paste the redirect address")
+       parser.add_argument("--stdio", action="store_true",
+                           help="let the agent start this server and talk to it over stdin and stdout")
+       parser.add_argument("--log-file", type=Path,
+                           help="write diagnostics (never the token or any message) to this file")
        args = parser.parse_args()
+       if args.stdio and args.paste:
+           parser.error("--paste needs a terminal to type into; use it without --stdio")
+       setup_logging(args.log_file)
+       LOG.info("starting: mode=%s transport=%s", "gmail" if args.client_json else "fixture",
+                "stdio" if args.stdio else "http://127.0.0.1:8795/mcp")
        token = None
        if args.client_json:
            try:
-               token = authorize(args.client_json, args.paste)
-           except Exception:
+               with stdout_to_stderr() if args.stdio else contextlib.nullcontext():
+                   token = authorize(args.client_json, args.paste)
+           except Exception as e:
+               LOG.error("sign-in failed: %s: %s", type(e).__name__, e)
                raise SystemExit("Google sign-in failed or the grant was not Gmail read-only.") from None
-       make_server(token).run(
-           transport="streamable-http", host="127.0.0.1", port=8795,
-           stateless_http=True, json_response=True,
-       )
+           LOG.info("signed in; Google granted only %s", SCOPE)
+       server = make_server(token)
+       if args.stdio:
+           server.run(transport="stdio")
+       else:
+           server.run(
+               transport="streamable-http", host="127.0.0.1", port=8795,
+               stateless_http=True, json_response=True,
+           )
    ```
 
    Save these three lines next to it as `requirements.txt`. Each pin allows bug fixes but stops at the next major version, so a future 3.x release cannot break the script the way 2.x broke the old one.
@@ -277,9 +355,9 @@ This simulation replays the shared setup, then follows the CLI path. It does not
    httpx>=0.28,<1
    ```
 
-2. **Install the dependencies and start the server.** Use Python 3.11 or later. Run these commands from the directory containing the script.
+2. **Install the dependencies and check the fixture.** Use Python 3.11 or later, and run these commands from the directory containing the script. They create a virtual environment in `.venv`, install the three packages into it, and start the server in fixture mode, which never contacts Gmail.
 
-   **macOS/Linux:**
+   **macOS, Linux, or WSL:**
 
    ```bash
    python3 -m venv .venv
@@ -295,9 +373,9 @@ This simulation replays the shared setup, then follows the CLI path. It does not
    .\.venv\Scripts\python.exe gmail_readonly.py
    ```
 
-   Leave this terminal open. With no arguments, the server runs in fixture mode and never contacts Gmail. The agent connects to it at `http://127.0.0.1:8795/mcp`: use the whole address, including `/mcp`. The server does not authenticate local callers, so use it only on a trusted computer. Do not publish, forward, or tunnel the port. The server and coding agent must run in the same environment, including the same side of WSL if you use it.
+   Leave this terminal open, and wait for the line `Uvicorn running on http://127.0.0.1:8795`. The server does not authenticate local callers, so use it only on a trusted computer, and do not publish, forward, or tunnel the port. Run the check below even if you plan to use stdio, because it shows that the script works before an agent is involved.
 
-   **Check the fixture before you add an agent.** Let's talk to the server ourselves first, so that if something goes wrong later, we know whether the problem is the server or the agent. In a second terminal on macOS, Linux, or WSL, send the two requests an agent would send first: `initialize`, then a call to the tool.
+   **Check the fixture.** Let's talk to the server ourselves first, so that if something goes wrong later, we know whether the problem is the server or the agent. In a second terminal on macOS, Linux, or WSL, send the two requests an agent would send first: `initialize`, then a call to the tool.
 
    ```bash
    H='-H Content-Type:application/json -H Accept:application/json,text/event-stream'
@@ -307,9 +385,14 @@ This simulation replays the shared setup, then follows the CLI path. It does not
 
    The first reply should include `"serverInfo":{"name":"CS357 Gmail demo"`. The second should end with `"isError":false,"structuredContent":{"mode":"fixture","matches_on_page":1}`. Neither request sends a session header: `stateless_http=True` lets each request stand on its own, and `json_response=True` sends a plain JSON reply instead of an event stream. If you are on Windows without WSL, you can skip this check and use the agent check in Step 4 instead.
 
-3. **Connect your coding agent.** Open a second terminal in the same directory. Use the matching configuration below and start the agent there. What the client calls a `remote` server is an HTTP connection, even when the address is your own computer.
+   **Optional: keep a log.** Add `--log-file` and a file name to any `gmail_readonly.py` command on this page, for example `--log-file gmail_demo.log`. The server then records when it started and in which mode, whether sign-in succeeded and why it failed if it did not, each tool call, and, when Gmail refuses a request, the HTTP status and the reason Google gives. It never records the token or anything from your mailbox, and it writes only to that file, so the log is safe with stdio as well. With stdio, add `"--log-file", "/full/path/to/project/gmail_demo.log"` to the server's command in Step 3, with an absolute path, because the agent decides which directory the server starts in. Read the log whenever the agent reports an error from the tool, and delete it when you finish.
 
-   **[OpenCode v2](https://opencode.ai/docs/mcp-servers/)** (`opencode.json`):
+3. **Connect your coding agent.** Find your agent and version below, and save its configuration in the project directory. Check the OpenCode version with `opencode --version`, as the **Which OpenCode?** note near the top describes.
+
+   - **HTTP:** keep the server from Step 2 running, and start the agent in a second terminal in the same directory. What the client calls a `remote` or `http` server is an HTTP connection, even when the address is your own computer.
+   - **stdio:** stop the server from Step 2 with Ctrl+C, because the agent starts its own copy. In the configuration, replace `/full/path/to/project` with the absolute path to the directory that holds `gmail_readonly.py` and its `.venv`. The paths must exist where the agent runs: Windows paths for the desktop app on Windows, and WSL paths for an agent inside WSL.
+
+   **[OpenCode 2](https://opencode.ai/docs/mcp-servers/)** (`opencode.json`). For HTTP:
 
    ```json
    {
@@ -326,7 +409,55 @@ This simulation replays the shared setup, then follows the CLI path. It does not
    }
    ```
 
-   **[Oh My Pi](https://omp.sh/docs/mcp)** (`.omp/mcp.json`):
+   For stdio:
+
+   ```json
+   {
+     "mcp": {
+       "servers": {
+         "gmail-demo": {
+           "type": "local",
+           "command": ["/full/path/to/project/.venv/bin/python",
+                       "/full/path/to/project/gmail_readonly.py", "--stdio"],
+           "codemode": false,
+           "protocol": "legacy"
+         }
+       }
+     }
+   }
+   ```
+
+   `"protocol": "legacy"` tells OpenCode 2 to open the connection with the MCP handshake that the Python SDK speaks. Without it, OpenCode 2 tries a newer handshake first, and a server that is still waiting for your Google sign-in in Step 5 can be marked as failed.
+
+   **OpenCode 1** (`opencode.json`). The server sits directly under `mcp`, and there is no `codemode` or `protocol` setting. For HTTP:
+
+   ```json
+   {
+     "mcp": {
+       "gmail-demo": {
+         "type": "remote",
+         "url": "http://127.0.0.1:8795/mcp",
+         "oauth": false
+       }
+     }
+   }
+   ```
+
+   For stdio:
+
+   ```json
+   {
+     "mcp": {
+       "gmail-demo": {
+         "type": "local",
+         "command": ["/full/path/to/project/.venv/bin/python",
+                     "/full/path/to/project/gmail_readonly.py", "--stdio"]
+       }
+     }
+   }
+   ```
+
+   **[Oh My Pi](https://omp.sh/docs/mcp)** (`.omp/mcp.json`). For HTTP:
 
    ```json
    {
@@ -336,32 +467,70 @@ This simulation replays the shared setup, then follows the CLI path. It does not
    }
    ```
 
-4. **Try the fixture.** Check `/mcps` in OpenCode or `/mcp test gmail-demo` and `/tools` in Oh My Pi. Ask the agent to call `count_demo_messages` once. Check the tool trace for `mode: fixture` and `matches_on_page: 1`, not a result from your mailbox.
+   For stdio, which is Oh My Pi's default transport:
 
-5. **Authorize your test mailbox.** Close the agent and stop the fixture server with Ctrl+C. If you skipped [Shared Setup](#shared-setup-google-cloud-and-gmail-oauth), do it now. Use the Desktop OAuth client JSON from that setup; you do not need to install `gws` or run `gws auth login`. Put the downloaded JSON in a private local directory outside your project and outside synced folders. On Windows, check **Properties > Security**; on macOS/Linux, use a directory with mode `700` and a file with mode `600`.
+   ```json
+   {
+     "mcpServers": {
+       "gmail-demo": {
+         "command": "/full/path/to/project/.venv/bin/python",
+         "args": ["/full/path/to/project/gmail_readonly.py", "--stdio"]
+       }
+     }
+   }
+   ```
 
-   Run the same `gmail_readonly.py` command from Step 2, but add `--client-json` followed by the quoted absolute path to the download. In the browser, authorize only the test mailbox and the Gmail read-only permission.
+   **stdio on Windows.** Point the command at the Windows virtual environment, and double each backslash, because the file is JSON. In OpenCode, for either version:
 
-   **Optional: sign in from another device.** The default sign-in opens a browser on the same computer and catches Google's reply on a temporary `127.0.0.1` port. On a machine with no browser, such as a server you reach over SSH or a container, add `--paste` as well. The script prints a Google address instead. Open it on any device, sign in, and approve. Google then sends that browser to `http://127.0.0.1:8796/?...`, which fails to load, because nothing on that device is listening there; that is expected. Copy the whole address from the address bar and paste it at the script's hidden prompt. The script checks that it is the loopback address, then trades the code in it for a token using the PKCE verifier and client secret it holds, so the code alone is useless to anyone else. Paste it only into that prompt, never into chat, and do it within a few minutes, because the code expires.
+   ```json
+   "command": ["C:\\full\\path\\to\\project\\.venv\\Scripts\\python.exe",
+               "C:\\full\\path\\to\\project\\gmail_readonly.py", "--stdio"],
+   ```
 
-   **Two port numbers.** The script uses two ports for two different things. Port `8795` is where the MCP server listens. The `run()` call at the bottom of the script sets it, and your agent sends its requests to `http://127.0.0.1:8795/mcp`. Port `8796` is used only during `--paste` sign-in. It is the `PASTE_REDIRECT` address that Google sends your browser back to after you approve, and nothing listens there, which is why that page fails to load. Leave both numbers as they are in the script. If the server runs on `8796` instead, your agent cannot find it at `8795`, and the browser's redirect after a `--paste` sign-in lands on the server, which logs `"GET /..." 404 Not Found`.
+   In Oh My Pi, `command` holds the first path and `args` holds the rest, written the same way.
 
-   Either way, the script checks Google's returned scope before starting the server and keeps the short-lived token in memory. It does not write a token file or refresh the token. The agent configuration needs only the local URL. After authorization, start the agent again from the second terminal.
+4. **Try the fixture.** Start the agent from the project directory, or open that directory in the desktop app. In OpenCode 2, run `opencode reload` if its service was already running. Then check that `gmail-demo` connected: use `/mcps` in OpenCode or `opencode mcp list` in a terminal, and `/mcp test gmail-demo` and `/tools` in Oh My Pi. Ask the agent to call `count_demo_messages` once. Check the tool trace for `mode: fixture` and `matches_on_page: 1`, not a result from your mailbox.
+
+5. **Sign in to your test mailbox.** Close the agent, and stop the fixture server with Ctrl+C if it is running. If you skipped [Shared Setup](#shared-setup-google-cloud-and-gmail-oauth), do it now. Use the Desktop OAuth client JSON from that setup; you do not need to install `gws` or run `gws auth login`. Put the downloaded JSON in a private local directory outside your project and outside synced folders. On Windows, check **Properties > Security**; on macOS/Linux, use a directory with mode `700` and a file with mode `600`. In the browser, authorize only the test mailbox and the Gmail read-only permission.
+
+   - **HTTP:** run the `gmail_readonly.py` command from Step 2 again, adding `--client-json` followed by the quoted absolute path to the download. The script opens Google's sign-in in your browser. The server starts listening only after you approve, so wait for the `Uvicorn running` line, then start the agent again from the second terminal.
+   - **stdio:** add two things to the configuration from Step 3, then start the agent again (in OpenCode 2, run `opencode reload`). First, put `"--client-json", "/full/path/to/client_secret.json"` at the end of `command` in OpenCode or `args` in Oh My Pi. Second, give the server time to wait for your sign-in, because the agent otherwise gives up on a server that does not answer within 30 seconds. Add the timeout beside `command` or `args`: `"timeout": {"startup": 180000}` in OpenCode 2, or `"timeout": 180000` in OpenCode 1 and Oh My Pi. OpenCode 1 ignores the OpenCode 2 form, so use the one that matches your version. The values are in milliseconds, and 180000 matches the three minutes the script waits for Google. When the agent starts, it starts the server, the server opens Google's sign-in in your browser, and the tool appears once you approve. This happens each time the agent starts, because the token lives only in that copy of the server, and it needs a browser on the same computer.
+
+   **Optional, HTTP only: sign in from another device.** On a machine with no browser, such as a server you reach over SSH or a container, add `--paste` as well. The script prints a Google address instead of opening a browser. Open it on any device, sign in, and approve. Google then sends that browser to `http://127.0.0.1:8796/?...`, which fails to load, because nothing on that device is listening there; that is expected. Copy the whole address from the address bar and paste it at the script's hidden prompt. The script checks that it is the loopback address, then trades the code in it for a token using the PKCE verifier and client secret it holds, so the code alone is useless to anyone else. Paste it only into that prompt, never into chat, and do it within a few minutes, because the code expires. The script refuses `--paste` together with `--stdio`, because the hidden prompt needs a terminal to type into, and with stdio the agent holds the server's input.
+
+   **Two port numbers.** The script uses two ports for two different things. Port `8795` is where the MCP server listens over HTTP. The `run()` call at the bottom of the script sets it, and your agent sends its requests to `http://127.0.0.1:8795/mcp`. Port `8796` is used only during `--paste` sign-in. It is the `PASTE_REDIRECT` address that Google sends your browser back to after you approve, and nothing listens there, which is why that page fails to load. Leave both numbers as they are in the script. If the server runs on `8796` instead, your agent cannot find it at `8795`, and the browser's redirect after a `--paste` sign-in lands on the server, which logs `"GET /..." 404 Not Found`. The stdio option uses neither port.
+
+   Either way, the script checks Google's returned scope before it starts serving and keeps the short-lived token in memory. It does not write a token file or refresh the token, and the agent configuration never contains it.
 
 6. **Test with a Read-Only Request.** Prompt the agent:
 
    > Check my Gmail test inbox using only `gmail-demo`. Call `count_demo_messages` once. Tell me whether it ran in Gmail or fixture mode and report the count on the first page. Do not use the shell, open messages, or change anything in Gmail.
 
-   Check the tool trace for one call with `mode: gmail`. Compare the count with the test mailbox. If the token expires, stop the server and authorize again yourself. If the trace says `fixture`, see the list below.
+   Check the tool trace for one call with `mode: gmail`. Compare the count with the test mailbox. The token expires about an hour after you sign in. When it does, sign in again yourself: restart the server for HTTP, or restart the agent for stdio. If the trace says `fixture`, or the tool reports an error, see the list below.
 
 **If something goes wrong on Path B:**
 
-- **`"GET / HTTP/1.1" 404 Not Found` in the server terminal.** Something, usually a browser, opened the bare address `http://127.0.0.1:8795/`. That is expected: the server answers only at `/mcp`, and it expects MCP messages sent with `POST`, not a page load, so use the `curl` check in Step 2 instead of a browser. The number after `127.0.0.1:` in that log line is the port of the program that connected; the server's own port is on the `Uvicorn running on` line. If that line shows `8796` instead of `8795`, the port in the script's `run()` call was changed, and the redirect from a `--paste` sign-in is landing on the server. Set it back to `8795`, as described in **Two port numbers** in Step 5, and restart the server and the agent.
-- **The agent cannot connect, or `/mcps` or `/mcp test` shows `gmail-demo` as failed.** Check that the server terminal is still running, that the agent configuration uses `http://127.0.0.1:8795/mcp` exactly, and that the server and agent run on the same side of WSL. Do not change the port in the script.
-- **The trace says `fixture` after you signed in.** The agent is still connected to a fixture server you started earlier. Stop every running copy of the server, start it again with `--client-json`, then restart the agent.
+*The server does not start, or the check finds nothing.*
+
+- **The server stops with `address already in use`, `[Errno 98]`, or `[WinError 10048]`.** Another program is already listening on the port, and it is usually an earlier copy of this server that is still running in another terminal. Press Ctrl+C in that terminal, or find the program with `Get-NetTCPConnection -LocalPort 8795 -State Listen` in PowerShell or `lsof -i :8795` on macOS, Linux, or WSL, and stop it. Then start the server again. Do not change the port to get around the error. If the message names `8796`, the port in the script's `run()` call was changed; set it back to `8795`, as described in **Two port numbers** in Step 5.
+- **The `curl` check in Step 2 prints nothing at all.** The `-s` option hides connection errors, so an empty result usually means nothing is listening on port 8795. Run the first command again without `-s` to see the error, and read the port on the server's `Uvicorn running on` line. If you changed the port in the script or the agent configuration, set both back to `8795`.
+- **`"GET / HTTP/1.1" 404 Not Found` in the server terminal.** Something, usually a browser, opened the bare address `http://127.0.0.1:8795/`. That is expected: the server answers only at `/mcp`, and it expects MCP messages sent with `POST`, not a page load, so use the `curl` check in Step 2 instead of a browser. If the `Uvicorn running on` line shows `8796` instead of `8795`, see **Two port numbers** in Step 5.
+
+*The agent cannot reach the server.*
+
+- **With HTTP, `gmail-demo` shows as failed with `ECONNREFUSED`.** Nothing was listening at the address when the agent tried it. Check that the server terminal shows the `Uvicorn running on http://127.0.0.1:8795` line, that the agent configuration uses `http://127.0.0.1:8795/mcp` exactly, and that the server and agent run in the same environment, as the **Same environment** note near the top describes. With `--client-json`, the server starts listening only after you finish signing in. If you started the server after the agent, reconnect `gmail-demo` from `/mcps`, or restart the agent (in OpenCode 2, run `opencode reload`).
+- **With stdio, `gmail-demo` shows as failed.** The agent could not start the server, or the server did not answer in time. Check that each path in the configuration exists where the agent runs, and that a live sign-in has the timeout from Step 5. Then run the same command yourself in a terminal. A working server prints nothing and waits for input, so press Ctrl+C to stop it. If it prints an error instead, that error is what the agent saw.
+- **`gmail-demo` does not appear at all.** The agent did not read your configuration. Check that the file is in the directory you opened, that its name is exactly `opencode.json` or `.omp/mcp.json`, and that its shape matches your OpenCode version. In OpenCode 2, run `opencode reload` after any change.
+
+*Sign-in does not finish.*
+
+- **Google refuses the sign-in because the app is still being tested or is open only to approved testers, and the script exits with its sign-in failure message.** The account you chose is not on the **Test users** list, you picked a different account at sign-in, or the audience is set to **Internal**. Add your test Gmail address exactly, as in the [Shared Setup](#shared-setup-google-cloud-and-gmail-oauth) Audience step, then sign in again with that account.
 - **With `--paste`, the browser shows a 404 page instead of failing to load.** Another program on that device is listening on port 8796 and answered the redirect. The address bar still holds the address to paste, so copy it as usual.
-- **Google refuses the sign-in because the app is still being tested or is open only to approved testers, and the script exits with its sign-in failure message.** The account you chose is not on the **Test users** list, you picked a different account at sign-in, or the audience is set to **Internal**. Add your test Gmail address exactly, as in the [Shared Setup](#shared-setup-google-cloud-and-gmail-oauth) Audience step, then run the script again with `--client-json` and sign in with that account. Stop any fixture server still running from earlier first, or the agent will keep reporting `fixture`.
-- **The `curl` check in Step 2 prints nothing at all.** The `-s` option hides connection errors, so an empty result usually means nothing is listening on port 8795. Run the first command again without `-s` to see the error, and read the port on the server's `Uvicorn running on` line. If you changed the port in the script or the agent configuration, set both back to `8795`, as described in **Two port numbers** in Step 5.
+
+*The tool runs but the result is wrong.*
+
+- **The trace says `fixture` after you signed in.** The agent is still connected to a fixture server. With HTTP, stop every running copy of the server, start it again with `--client-json`, then restart the agent. With stdio, check that the configuration includes `--client-json` and the path to your client file.
+- **The tool returns an error instead of a count.** The server reached Google, and Gmail did not answer with a usable reply. Turn on the log from Step 2, sign in again, and repeat the request; the log names the cause. `HTTP 401` means the token expired or was revoked, so sign in again. `HTTP 403` with `accessNotConfigured` means the Gmail API is not enabled in the Cloud project that owns your Desktop client; enable it as in the [Shared Setup](#shared-setup-google-cloud-and-gmail-oauth), wait a few minutes, and sign in again. A failure *before a usable reply* means the request never reached Gmail, often because the network requires a proxy; the script deliberately ignores proxy settings, so try another network.
 
 ## Path C: Hosted MCP
 
@@ -428,7 +597,7 @@ This simulation illustrates the setup and the read-only test. It does not sign i
 
 7. **Configure the MCP connection.** In an otherwise empty local directory, create the configuration for one agent. The configuration names an environment variable, `CS357_GMAIL_ACCESS_TOKEN`, rather than containing the token, so the file holds nothing secret. Use the whole address, including `/mcp/v1`.
 
-   **[OpenCode v2](https://opencode.ai/docs/mcp-servers/)** (`opencode.json`):
+   **[OpenCode 2](https://opencode.ai/docs/mcp-servers/)** (`opencode.json`):
 
    ```json
    {
@@ -441,6 +610,21 @@ This simulation illustrates the setup and the read-only test. It does not sign i
            "codemode": false,
            "headers": {"Authorization": "Bearer {env:CS357_GMAIL_ACCESS_TOKEN}"}
          }
+       }
+     }
+   }
+   ```
+
+   **OpenCode 1** (`opencode.json`):
+
+   ```json
+   {
+     "mcp": {
+       "gmail-demo": {
+         "type": "remote",
+         "url": "https://gmailmcp.googleapis.com/mcp/v1",
+         "oauth": false,
+         "headers": {"Authorization": "Bearer {env:CS357_GMAIL_ACCESS_TOKEN}"}
        }
      }
    }
@@ -487,7 +671,7 @@ This simulation illustrates the setup and the read-only test. It does not sign i
    }
    ```
 
-9. **Check the connection.** In OpenCode, run `/mcps` and look for `gmail-demo`. In Oh My Pi, run `/mcp test gmail-demo`, then `/tools`. Either way, you should see `search_threads` among Google's tools. As in Step 5, a tool name in the list is not permission to use it.
+9. **Check the connection.** In OpenCode, run `/mcps` and look for `gmail-demo`; in OpenCode 2, run `opencode reload` first if its service was already running. In Oh My Pi, run `/mcp test gmail-demo`, then `/tools`. Either way, you should see `search_threads` among Google's tools. As in Step 5, a tool name in the list is not permission to use it.
 
 10. **Test with a Read-Only Request.** Prompt the agent:
 
@@ -506,7 +690,7 @@ This simulation illustrates the setup and the read-only test. It does not sign i
 - **A preview or project-access error.** If Google says the project or account cannot use the service, the preview is not enabled for you. Use Path A or Path B instead of adding scopes or switching to another account.
 - **An empty list.** Check the subject of your test message and that you signed in to the test account. A page can also come back with no threads but a `nextPageToken`; for this exercise, a single test message on the first page is enough.
 
-**For any path**, check the tool trace for the requested search. Compare the result with the test mailbox and, for the CLI, your manual run. Stop the turn if the agent proposes a different operation. If the list is empty, check the subject and signed-in test account before changing the query. Do not test the grant by attempting a write.
+**For any path**, check the tool trace for the requested search. Compare the result with the test mailbox and, for the CLI, your manual run. Stop the turn if the agent proposes a different operation. If the list is empty, check the subject and signed-in test account before changing the query. Do not test the grant by attempting a write. When an MCP server shows as failed, OpenCode's own log usually says why: on Linux and WSL, look in `~/.local/share/opencode/log`.
 
 ## Protect the Returned Data
 
