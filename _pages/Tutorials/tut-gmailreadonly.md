@@ -195,12 +195,16 @@ If you are not sure which to choose, start with HTTP.
    import getpass
    import logging
    import os
+   import platform
    import sys
+   import time
+   from importlib import metadata
    from pathlib import Path
 
    import httpx
    from google_auth_oauthlib.flow import InstalledAppFlow
    from mcp.server.mcpserver import MCPServer
+   from mcp.server.mcpserver.exceptions import ToolError
 
    SCOPE = "https://www.googleapis.com/auth/gmail.readonly"
    URL = "https://gmail.googleapis.com/gmail/v1/users/me/messages"
@@ -221,14 +225,29 @@ If you are not sure which to choose, start with HTTP.
        LOG.setLevel(logging.INFO)
 
 
-   def google_reason(response: httpx.Response) -> str:
-       """Summarize Google's error reply, such as a disabled API or an expired token."""
+   def log_environment() -> None:
+       """Record which Python and package versions are running, to catch a wrong interpreter."""
+       versions = []
+       for name in ("mcp", "httpx", "google-auth-oauthlib"):
+           try:
+               versions.append(f"{name} {metadata.version(name)}")
+           except metadata.PackageNotFoundError:
+               versions.append(f"{name} missing")
+       # Shorten the home directory to ~ so the log does not carry the account name.
+       python = str(Path(sys.executable)).replace(str(Path.home()), "~")
+       in_venv = "yes" if sys.prefix != sys.base_prefix else "no"
+       LOG.info("environment: Python %s at %s (virtual environment: %s) on %s; %s",
+                platform.python_version(), python, in_venv, platform.platform(), ", ".join(versions))
+
+
+   def google_reason(response: httpx.Response) -> tuple[str, str]:
+       """Return Google's short error code (safe to show the agent) and its full message (log only)."""
        try:
            error = response.json()["error"]
            reasons = ", ".join(e.get("reason", "?") for e in error.get("errors", []))
-           return f"{error.get('status', '')} {reasons}: {error.get('message', '')}".strip()
+           return f"{error.get('status', '')} {reasons}".strip(), error.get("message", "")
        except (ValueError, KeyError, TypeError, AttributeError):
-           return "no details in the reply"
+           return "no error code", "no details in the reply"
 
 
    def authorize(client_json: Path, paste: bool = False) -> str:
@@ -262,7 +281,13 @@ If you are not sure which to choose, start with HTTP.
        if isinstance(scopes, str):
            scopes = scopes.split()
        if scopes != [SCOPE] or not grant.get("access_token"):
-           raise ValueError("The token must grant Gmail read-only access only.")
+           # Scope names are not secret, and they show exactly what Google granted.
+           raise ValueError(f"Google granted {scopes or 'no scopes'}, not only {SCOPE}.")
+       expires_in = grant.get("expires_in", "?")
+       expires_at = grant.get("expires_at")
+       until = time.strftime(" (until %H:%M:%S)", time.localtime(expires_at)) if expires_at else ""
+       LOG.info("signed in; Google granted only %s; the token expires in %s seconds%s",
+                SCOPE, expires_in, until)
        return grant["access_token"]
 
 
@@ -275,6 +300,7 @@ If you are not sure which to choose, start with HTTP.
            if token is None:
                LOG.info("count_demo_messages called in fixture mode")
                return {"mode": "fixture", "matches_on_page": 1}
+           started = time.monotonic()
            try:
                with httpx.Client(timeout=10, trust_env=False) as client:
                    response = client.get(
@@ -287,12 +313,26 @@ If you are not sure which to choose, start with HTTP.
                    if not isinstance(messages, list) or len(messages) > 3:
                        raise ValueError("Unexpected Gmail response.")
            except httpx.HTTPStatusError as e:
-               LOG.error("Gmail answered HTTP %s: %s", e.response.status_code, google_reason(e.response))
-               raise RuntimeError("Gmail read failed. Check the test grant or restart.") from None
+               code, message = google_reason(e.response)
+               status = e.response.status_code
+               LOG.error("Gmail answered HTTP %s after %.1f s: %s: %s",
+                         status, time.monotonic() - started, code, message)
+               # ToolError's text reaches the agent. It holds the status and Google's
+               # error code, never anything from the mailbox.
+               reply = f"Gmail read failed: HTTP {status} {code}. Check the test grant or restart."
+               LOG.error("returned to the agent: %s", reply)
+               raise ToolError(reply) from None
            except (httpx.HTTPError, ValueError, AttributeError) as e:
-               LOG.error("Gmail read failed before a usable reply: %s: %s", type(e).__name__, e)
-               raise RuntimeError("Gmail read failed. Check the test grant or restart.") from None
-           LOG.info("count_demo_messages called in Gmail mode: %d match(es) on the first page", len(messages))
+               cause = e.__cause__ or e.__context__
+               LOG.error("Gmail read failed before a usable reply after %.1f s: %s: %s (cause: %r)",
+                         time.monotonic() - started, type(e).__name__, e, cause)
+               reply = (f"Gmail read failed before a usable reply ({type(e).__name__}). "
+                        "Check the network or restart.")
+               LOG.error("returned to the agent: %s", reply)
+               raise ToolError(reply) from None
+           LOG.info("count_demo_messages called in Gmail mode: HTTP %s after %.1f s, "
+                    "%d match(es) on the first page",
+                    response.status_code, time.monotonic() - started, len(messages))
            return {"mode": "gmail", "matches_on_page": len(messages)}
 
        return server
@@ -326,6 +366,7 @@ If you are not sure which to choose, start with HTTP.
        if args.stdio and args.paste:
            parser.error("--paste needs a terminal to type into; use it without --stdio")
        setup_logging(args.log_file)
+       log_environment()
        LOG.info("starting: mode=%s transport=%s", "gmail" if args.client_json else "fixture",
                 "stdio" if args.stdio else "http://127.0.0.1:8795/mcp")
        token = None
@@ -336,7 +377,6 @@ If you are not sure which to choose, start with HTTP.
            except Exception as e:
                LOG.error("sign-in failed: %s: %s", type(e).__name__, e)
                raise SystemExit("Google sign-in failed or the grant was not Gmail read-only.") from None
-           LOG.info("signed in; Google granted only %s", SCOPE)
        server = make_server(token)
        if args.stdio:
            server.run(transport="stdio")
@@ -385,7 +425,7 @@ If you are not sure which to choose, start with HTTP.
 
    The first reply should include `"serverInfo":{"name":"CS357 Gmail demo"`. The second should end with `"isError":false,"structuredContent":{"mode":"fixture","matches_on_page":1}`. Neither request sends a session header: `stateless_http=True` lets each request stand on its own, and `json_response=True` sends a plain JSON reply instead of an event stream. If you are on Windows without WSL, you can skip this check and use the agent check in Step 4 instead.
 
-   **Optional: keep a log.** Add `--log-file` and a file name to any `gmail_readonly.py` command on this page, for example `--log-file gmail_demo.log`. The server then records when it started and in which mode, whether sign-in succeeded and why it failed if it did not, each tool call, and, when Gmail refuses a request, the HTTP status and the reason Google gives. It never records the token or anything from your mailbox, and it writes only to that file, so the log is safe with stdio as well. With stdio, add `"--log-file", "/full/path/to/project/gmail_demo.log"` to the server's command in Step 3, with an absolute path, because the agent decides which directory the server starts in. Read the log whenever the agent reports an error from the tool, and delete it when you finish.
+   **Optional: keep a log.** Add `--log-file` and a file name to any `gmail_readonly.py` command on this page, for example `--log-file gmail_demo.log`. The server then records which Python and package versions it is running, when it started and in which mode, whether sign-in succeeded and when the token expires, or why sign-in failed, and each tool call with how long Gmail took to answer. When Gmail refuses a request, it records the HTTP status and the reason Google gives. It never records the token or anything from your mailbox, and it shortens your home directory to `~`, and it writes only to that file, so the log is safe with stdio as well. With stdio, add `"--log-file", "/full/path/to/project/gmail_demo.log"` to the server's command in Step 3, with an absolute path, because the agent decides which directory the server starts in. Read the log whenever the agent reports an error from the tool, and delete it when you finish.
 
 3. **Connect your coding agent.** Find your agent and version below, and save its configuration in the project directory. Check the OpenCode version with `opencode --version`, as the **Which OpenCode?** note near the top describes.
 
@@ -506,7 +546,7 @@ If you are not sure which to choose, start with HTTP.
 
    > Check my Gmail test inbox using only `gmail-demo`. Call `count_demo_messages` once. Tell me whether it ran in Gmail or fixture mode and report the count on the first page. Do not use the shell, open messages, or change anything in Gmail.
 
-   Check the tool trace for one call with `mode: gmail`. Compare the count with the test mailbox. The token expires about an hour after you sign in. When it does, sign in again yourself: restart the server for HTTP, or restart the agent for stdio. If the trace says `fixture`, or the tool reports an error, see the list below.
+   Check the tool trace for one call with `mode: gmail`. Compare the count with the test mailbox. The token expires about an hour after you sign in. When it does, sign in again yourself: restart the server for HTTP, or restart the agent for stdio. If the tool reports an error, the message names the HTTP status and Google's short error code, such as `HTTP 401 UNAUTHENTICATED`; the list below says what each one means. If the trace says `fixture`, see the list as well.
 
 **If something goes wrong on Path B:**
 
@@ -530,7 +570,7 @@ If you are not sure which to choose, start with HTTP.
 *The tool runs but the result is wrong.*
 
 - **The trace says `fixture` after you signed in.** The agent is still connected to a fixture server. With HTTP, stop every running copy of the server, start it again with `--client-json`, then restart the agent. With stdio, check that the configuration includes `--client-json` and the path to your client file.
-- **The tool returns an error instead of a count.** The server reached Google, and Gmail did not answer with a usable reply. Turn on the log from Step 2, sign in again, and repeat the request; the log names the cause. `HTTP 401` means the token expired or was revoked, so sign in again. `HTTP 403` with `accessNotConfigured` means the Gmail API is not enabled in the Cloud project that owns your Desktop client; enable it as in the [Shared Setup](#shared-setup-google-cloud-and-gmail-oauth), wait a few minutes, and sign in again. A failure *before a usable reply* means the request never reached Gmail, often because the network requires a proxy; the script deliberately ignores proxy settings, so try another network.
+- **The tool returns an error instead of a count.** The server reached Google, and Gmail did not answer with a usable reply. The error names the cause, and the log from Step 2 adds Google's full explanation and the token's expiry time. `HTTP 401` means the token expired or was revoked, so sign in again. `HTTP 403` with `accessNotConfigured` means the Gmail API is not enabled in the Cloud project that owns your Desktop client; enable it as in the [Shared Setup](#shared-setup-google-cloud-and-gmail-oauth), wait a few minutes, and sign in again. A failure *before a usable reply* means the request never reached Gmail, often because the network requires a proxy or something on the computer inspects HTTPS traffic; the script deliberately ignores proxy settings, so try another network. If the log's environment line shows `virtual environment: no`, the server is running on a different Python from the one Step 2 set up, so start it with the `.venv` command from Step 2.
 
 ## Path C: Hosted MCP
 
@@ -694,7 +734,7 @@ This simulation illustrates the setup and the read-only test. It does not sign i
 
 ## Protect the Returned Data
 
-The OAuth scope controls what the tool can do in Gmail. It does not control where the result goes after Gmail returns it. When an agent runs a command, the output can enter its conversation history and be sent to the model provider. Asking the agent to report only a count limits its reply, not what it sees. The CLI search returns message and thread IDs. The self-hosted MCP server counts the IDs before returning the result, so the model receives neither IDs nor message metadata. Google's hosted server returns whatever its tool returns; with `THREAD_VIEW_IDS_ONLY`, that is thread IDs without per-thread message metadata, and the model sees them. On a real account, even IDs and search results can reveal that someone received mail matching a particular query.
+The OAuth scope controls what the tool can do in Gmail. It does not control where the result goes after Gmail returns it. When an agent runs a command, the output can enter its conversation history and be sent to the model provider. Asking the agent to report only a count limits its reply, not what it sees. The CLI search returns message and thread IDs. The self-hosted MCP server counts the IDs before returning the result, so the model receives neither IDs nor message metadata. When Gmail refuses a request, the model receives only the HTTP status and Google's short error code. Google's hosted server returns whatever its tool returns; with `THREAD_VIEW_IDS_ONLY`, that is thread IDs without per-thread message metadata, and the model sees them. On a real account, even IDs and search results can reveal that someone received mail matching a particular query.
 
 If a task needs only a count, leave message bodies, subjects, senders, attachments, and links out of the tool result. For real data, filter the result locally **before** it reaches the model. A local model can avoid sending the result to a hosted provider, but the agent may still keep local transcripts or pass data to other tools. Do not share a transcript or screenshot that contains mailbox data or credentials.
 
