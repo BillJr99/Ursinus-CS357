@@ -309,7 +309,18 @@ If you are not sure which to choose, start with HTTP.
                        params={"q": QUERY, "maxResults": 3, "fields": "messages(id)"},
                    )
                    response.raise_for_status()
-                   messages = response.json().get("messages", [])
+                   try:
+                       messages = response.json().get("messages", [])
+                   except ValueError:
+                       # Record what came back instead of JSON. Only the first bytes of a
+                       # body that is not JSON are logged, so no message data is recorded.
+                       body = response.content
+                       LOG.error("Gmail answered HTTP %s but the body is not JSON: type=%r encoding=%r "
+                                 "length header=%r bytes=%d starts=%r",
+                                 response.status_code, response.headers.get("content-type"),
+                                 response.headers.get("content-encoding"),
+                                 response.headers.get("content-length"), len(body), body[:16])
+                       raise
                    if not isinstance(messages, list) or len(messages) > 3:
                        raise ValueError("Unexpected Gmail response.")
            except httpx.HTTPStatusError as e:
