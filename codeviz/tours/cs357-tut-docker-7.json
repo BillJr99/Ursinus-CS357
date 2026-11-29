@@ -9,21 +9,26 @@
   {
    "kind": "reveal",
    "lines": "1-2",
+   "description": "Create both host folders before mounting them. Section 8 explains why: Docker creates a missing host path as root, which leaves you a folder you cannot write to."
+  },
+  {
+   "kind": "focus",
+   "lines": "4-5",
    "description": "Run interactively and remove the container on exit, naming it `agent`. The page says the discipline that makes everything safe is one read-write mount and everything else read-only or absent."
   },
   {
    "kind": "focus",
-   "lines": "3",
+   "lines": "6",
    "description": "Mount `$HOME/agents/project` at `/work` read-write. The page says this folder is a git repository, so every change the agent makes is listed by `git status` and revertible with `git checkout`."
   },
   {
    "kind": "focus",
-   "lines": "4",
+   "lines": "7",
    "description": "Mount `$HOME/notes/vault` at `/reference` with `:ro`. The page says the agent reads these and physically cannot modify them."
   },
   {
    "kind": "focus",
-   "lines": "5-6",
+   "lines": "8-9",
    "description": "Pass `AGENT_API_KEY` through from your shell with `-e` and no value, which the page says avoids baking the key into the image or its history. The course's own stack needs no key, because the model is local."
   }
  ]

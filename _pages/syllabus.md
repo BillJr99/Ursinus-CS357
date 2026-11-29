@@ -679,7 +679,7 @@ Every tool and technique in this course has a tutorial you can work through at y
 **In course order**
 
 - [The Shell, in Full]({{ site.baseurl }}/Tutorials/Shell)
-- [Docker from Zero]({{ site.baseurl }}/Tutorials/Docker)
+- [Introduction to Docker]({{ site.baseurl }}/Tutorials/Docker)
 - [Agentic CLI Tools]({{ site.baseurl }}/Tutorials/AgentCLIs)
 - [AI Coding Agent Security]({{ site.baseurl }}/Tutorials/CodingAgentSecurity)
 - [Agent Containers and Isolation]({{ site.baseurl }}/Tutorials/ContainerIsolation)
@@ -700,7 +700,7 @@ Every tool and technique in this course has a tutorial you can work through at y
 - [GitHub Superpowers for AI Developers]({{ site.baseurl }}/Tutorials/GitHubPowerTools)
 - [Offline RAG and LoRA, End to End: Build, Reopen, Fine-Tune, and Compare on Your Own Machine]({{ site.baseurl }}/Tutorials/OfflineRAGFineTuning)
 - [The Second Brain]({{ site.baseurl }}/Tutorials/SecondBrain)
-- [RAG From Zero: Chunk, Embed, Retrieve, Ground, and Measure]({{ site.baseurl }}/Tutorials/RAGFromZero)
+- [Introduction to RAG: Chunk, Embed, Retrieve, Ground, and Measure]({{ site.baseurl }}/Tutorials/IntroductionToRAG)
 - [Visual Agents]({{ site.baseurl }}/Tutorials/VisualAgents)
 - [Memory and the Small Context Window Principle]({{ site.baseurl }}/Tutorials/MemoryAndContext)
 - [Agent Observability and Tracing]({{ site.baseurl }}/Tutorials/Observability)

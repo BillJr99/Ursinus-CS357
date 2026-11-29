@@ -131,7 +131,7 @@ grep -rn 'billmongan.com/Ursinus-CS357[/-]' _pages/Activities/ | grep -v '<new-r
 Inside a deck, a link to a course page must be the absolute URL for that reason:
 
 ```
-[Docker from Zero](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Docker)
+[Introduction to Docker](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Docker)
 ```
 
 Pages are Jekyll-processed and use `{{ site.baseurl }}` in their bodies as usual.

@@ -11,7 +11,7 @@ and pull requests from inside the container.
 **Ollama is the one thing that stays on your host.**  It runs natively for
 model performance; code inside the container reaches it at
 `http://host.docker.internal:11434`, the host-bridge pattern from the
-[Docker from Zero tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Docker).
+[Introduction to Docker tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Docker).
 
 The full walk-through (Ollama first, then Docker, then GitHub setup,
 credential options, practice steps, and troubleshooting) is the

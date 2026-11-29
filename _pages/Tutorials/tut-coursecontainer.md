@@ -13,7 +13,7 @@ tags:
 ---
 *The six steps that build the course container, and how to update it later.*
 
-This is Route A of the Overview assignment.  Do A1 through A6 once, on your host, and then return to the [Overview assignment]({{ site.baseurl }}/Assignments/Overview).  Every lab this semester runs in what you build here.  [Docker from Zero]({{ site.baseurl }}/Tutorials/Docker) explains what each piece is doing, and [Setup Basics]({{ site.baseurl }}/Tutorials/SetupBasics) has the terminal and token references.
+This is Route A of the Overview assignment.  Do A1 through A6 once, on your host, and then return to the [Overview assignment]({{ site.baseurl }}/Assignments/Overview).  Every lab this semester runs in what you build here.  [Introduction to Docker]({{ site.baseurl }}/Tutorials/Docker) explains what each piece is doing, and [Setup Basics]({{ site.baseurl }}/Tutorials/SetupBasics) has the terminal and token references.
 
 
 ## A1. Install Docker Desktop
@@ -158,7 +158,7 @@ ls -la .devcontainer
 
 > **Watch out!**  If you saved the files from a browser instead, check the names, because browsers sometimes save `Dockerfile` as `Dockerfile.txt`, and Docker will not find it under that name.
 
-Open the Dockerfile and *read it*; it is exactly the anatomy from Docker from Zero Section 5 (`FROM`, `ARG`, `RUN`, `ENV`, `WORKDIR`, `CMD`), and every `pip` line names its lab.  Then commit the files; they are part of your work:
+Open the Dockerfile and *read it*; it is exactly the anatomy from Introduction to Docker Section 5 (`FROM`, `ARG`, `RUN`, `ENV`, `WORKDIR`, `CMD`), and every `pip` line names its lab.  Then commit the files; they are part of your work:
 
 ```bash
 git add .devcontainer

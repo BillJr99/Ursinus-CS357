@@ -40,6 +40,14 @@ KEYS="OPENROUTER_API_KEY ANTHROPIC_API_KEY OPENAI_API_KEY GEMINI_API_KEY"
 HERE=$(pwd -P)
 LAUNCHER_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P) || exit 1
 DOCKERFILE=$LAUNCHER_DIR/AgentBox.Dockerfile
+if [ "$(id -u)" = 0 ]; then
+  echo "Run this launcher as your ordinary workstation user, without sudo." >&2
+  exit 1
+fi
+if [ "$HERE" = "/" ] || [ "$HERE" = "$(cd "$HOME" && pwd -P)" ]; then
+  echo "Refusing to share $HERE. cd into a single project directory first. Nothing was changed."
+  exit 1
+fi
 case "$LAUNCHER_DIR/" in
   "$HERE/"*) echo "Keep the launcher and Dockerfile outside the shared project." >&2; exit 1 ;;
 esac
@@ -49,14 +57,6 @@ if [ -L "${BASH_SOURCE[0]}" ] || [ -L "$DOCKERFILE" ]; then
 fi
 if [ ! -f "$DOCKERFILE" ]; then
   echo "Put AgentBox.Dockerfile beside cs357-agent-box.sh before running it." >&2
-  exit 1
-fi
-if [ "$(id -u)" = 0 ]; then
-  echo "Run this launcher as your ordinary workstation user, without sudo." >&2
-  exit 1
-fi
-if [ "$HERE" = "/" ] || [ "$HERE" = "$(cd "$HOME" && pwd -P)" ]; then
-  echo "Refusing to share $HERE. cd into a single project directory first. Nothing was changed."
   exit 1
 fi
 if [ -n "${URSINUSAI_API_KEY:-}" ] && [ "${NET:-}" = "none" ]; then

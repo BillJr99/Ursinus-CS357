@@ -18,7 +18,7 @@ The bench has four parts, and we build them in order: **the shell** (Step 0, the
 
 This tutorial builds **one environment that runs every CS357 lab**: a Docker container with the whole course Python stack preinstalled (retrieval, classical ML, NLP, explainability, plus Node.js with promptfoo for evaluation and opencode, the coding agent), bind-mounted onto a directory that is a **git repository with a GitHub remote**, so everything you write inside the container is versioned and pushed like normal work.
 
-One deliberate exception: **Ollama stays on your host.**  Model inference is the performance-critical piece, so it runs natively with direct access to your hardware, and your containerized code reaches it over the host bridge at `http://host.docker.internal:11434`.  That hostname is doing real work: inside a container, `localhost` means *the container*, so reaching your own machine needs a different name.  The [Docker from Zero tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Docker) (Section 7, *host.docker.internal: Talking to the Host*) explains that and everything else here from the ground up; today we put it to work.  When a step below feels like magic, that is the page to read.
+One deliberate exception: **Ollama stays on your host.**  Model inference is the performance-critical piece, so it runs natively with direct access to your hardware, and your containerized code reaches it over the host bridge at `http://host.docker.internal:11434`.  That hostname is doing real work: inside a container, `localhost` means *the container*, so reaching your own machine needs a different name.  The [Introduction to Docker tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Docker) (Section 7, *host.docker.internal: Talking to the Host*) explains that and everything else here from the ground up; today we put it to work.  When a step below feels like magic, that is the page to read.
 
 Two ideas carry the whole design:
 
@@ -275,7 +275,7 @@ cs357-work/
   README.md
 ```
 
-Open the Dockerfile and *read it*; it is exactly the anatomy from Docker from Zero Section 5 (`FROM`, `ARG`, `RUN`, `ENV`, `WORKDIR`, `CMD`), and every `pip` line names its lab.  Commit the files; they are part of your work:
+Open the Dockerfile and *read it*; it is exactly the anatomy from Introduction to Docker Section 5 (`FROM`, `ARG`, `RUN`, `ENV`, `WORKDIR`, `CMD`), and every `pip` line names its lab.  Commit the files; they are part of your work:
 
 ```bash
 git add .devcontainer
@@ -320,7 +320,7 @@ Expected output (yours will show your models and digests):
 {'models': [{'name': 'llama3.2:latest', 'model': 'llama3.2:latest', 'modified_at': '...', 'size': 2019393189, 'digest': '...', 'details': {...}}]}
 ```
 
-If you see a `models` list containing `llama3.2`, the whole architecture works: containerized Python -> `host.docker.internal` -> native Ollama, exactly Model 2 from the Docker from Zero activity, now load-bearing.  (Try `curl http://localhost:11434/api/tags` from the same container prompt and watch it fail; `localhost` inside the container is *the container*, not your machine.  That failure is correct behavior.)
+If you see a `models` list containing `llama3.2`, the whole architecture works: containerized Python -> `host.docker.internal` -> native Ollama, exactly Model 2 from the Introduction to Docker activity, now load-bearing.  (Try `curl http://localhost:11434/api/tags` from the same container prompt and watch it fail; `localhost` inside the container is *the container*, not your machine.  That failure is correct behavior.)
 
 The image also sets `OLLAMA_HOST=http://host.docker.internal:11434`, so tools that read that variable find the host server automatically; in your own code, use the `host.docker.internal` URL whenever a lab handout says `localhost:11434`.
 
@@ -832,7 +832,7 @@ Everything after today is this loop:
 
 Now the *why*, in this course's own terms.  Later in the semester you will run **agent loops**: code that reads model output and then *does things*: writes files, renames, deletes, retries.  Agents fail in creative ways, and an agent that misparses a response and executes `rm` on the wrong path is not hypothetical; it is a lab week.  Inside the course container, the worst any runaway script can touch is `/workspace`; that is **isolation** from Step 8.5, enforced by the mount rather than by hope.  And because `/workspace` is a git repository pushed to GitHub, even a trashed workspace is one `git checkout` (worst case, one fresh `git clone`) from restored: that is **reversibility**, and it is the reason the daily loop above insists on committing at every working stopping point rather than at the end.  Your documents, your other courses, your credentials (if you took the PAT route): unreachable, by construction.
 
-The same property answers "did I break my environment or my code?": exit, rerun `docker compose run --rm cs357`, and you have a factory-fresh environment on the same workspace.  If the bug survives, it is yours.  For the mechanics underneath every claim in this paragraph (writable layers, bind mounts, network namespaces) see the [Docker from Zero activity](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Docker).
+The same property answers "did I break my environment or my code?": exit, rerun `docker compose run --rm cs357`, and you have a factory-fresh environment on the same workspace.  If the bug survives, it is yours.  For the mechanics underneath every claim in this paragraph (writable layers, bind mounts, network namespaces) see the [Introduction to Docker activity](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Docker).
 
 ---
 
@@ -866,7 +866,7 @@ The entries are in step order.  Find the step you are on, and work down its entr
 
 **Step 4: the first build fails partway through the big pip layer.**  Almost always a network hiccup during the large ML downloads.  Rerun `docker compose build`; completed layers are cached and the build resumes at the failed step.
 
-**Step 5: connection refused to `host.docker.internal:11434` (the 5.1 failure).**  Diagnose with the ladder from Docker from Zero Model 2: (1) from the *host*, `curl http://localhost:11434/api/tags`; if this fails, Ollama is not running; start it.  (2) If the host works but the container does not, and you are **on Linux**, the container was probably started without the host-gateway mapping; `host.docker.internal` is automatic on Docker Desktop (macOS/Windows) but must be opted into on Docker Engine.  The course `docker-compose.yml` includes `extra_hosts: ["host.docker.internal:host-gateway"]` and `devcontainer.json` includes the matching `--add-host` run argument, so this bites only when running the image by hand: add `--add-host=host.docker.internal:host-gateway` to your `docker run`.  (3) Some Ollama installs bind only to `127.0.0.1`, which the host gateway cannot reach; setting the environment variable `OLLAMA_HOST=0.0.0.0` where Ollama starts (see Ollama's docs for your OS) makes it listen on all interfaces.
+**Step 5: connection refused to `host.docker.internal:11434` (the 5.1 failure).**  Diagnose with the ladder from Introduction to Docker Model 2: (1) from the *host*, `curl http://localhost:11434/api/tags`; if this fails, Ollama is not running; start it.  (2) If the host works but the container does not, and you are **on Linux**, the container was probably started without the host-gateway mapping; `host.docker.internal` is automatic on Docker Desktop (macOS/Windows) but must be opted into on Docker Engine.  The course `docker-compose.yml` includes `extra_hosts: ["host.docker.internal:host-gateway"]` and `devcontainer.json` includes the matching `--add-host` run argument, so this bites only when running the image by hand: add `--add-host=host.docker.internal:host-gateway` to your `docker run`.  (3) Some Ollama installs bind only to `127.0.0.1`, which the host gateway cannot reach; setting the environment variable `OLLAMA_HOST=0.0.0.0` where Ollama starts (see Ollama's docs for your OS) makes it listen on all interfaces.
 
 **Step 5: model responses are slow inside the container.**  They should be exactly as fast as from the host, because inference runs *on the host* and the container only sends HTTP requests.  If host-side `ollama run llama3.2 "hi"` is also slow, that is your hardware and a small model like `llama3.2` is the right call; if only the containerized call is slow, something is off in your networking, so ask in the course channel with your Step 5.1 transcript.
 
@@ -903,7 +903,7 @@ The entries are in step order.  Find the step you are on, and work down its entr
 | Standing instructions for the agent | `AGENTS.md` in the repo root, committed |
 | Undo whatever the agent did | `git checkout .` (or `git checkout <file>`) |
 | Native fallback | each lab's Before-You-Start installs + `localhost:11434` instead of the bridge |
-| How it all works | [Docker from Zero activity](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Docker) |
+| How it all works | [Introduction to Docker activity](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Docker) |
 
 ---
 

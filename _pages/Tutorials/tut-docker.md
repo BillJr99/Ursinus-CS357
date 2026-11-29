@@ -1,7 +1,7 @@
 ---
 layout: textbook
 permalink: /Tutorials/Docker
-title: 'CS357: Foundations of Artificial Intelligence - Docker from Zero'
+title: 'CS357: Foundations of Artificial Intelligence - Introduction to Docker'
 info:
   coursenum: CS357
   purpose: "To explain what containers, images, volumes, and ports actually are, so that the local AI stack you run all semester is something you understand rather than something you copy."
@@ -443,8 +443,13 @@ RUN curl -fsSL https://omp.sh/install | PI_INSTALL_DIR=/usr/local/bin sh -s -- -
 
 # (Aider is Python: pip install aider-chat)
 
-# Never run as root inside a container you are handing to an agent
-RUN useradd -m agent
+# Never run as root inside a container you are handing to an agent.
+# The node image already has a user, node, with uid 1000, which is the uid
+# most Linux and WSL users have. Rename it to agent rather than adding a
+# second user at uid 1001, so the agent can write to the folder you mount
+# and the files it creates belong to you.
+RUN usermod --login agent --move-home --home /home/agent node \
+    && groupmod --new-name agent node
 USER agent
 WORKDIR /work
 CMD ["bash"]
@@ -461,6 +466,9 @@ The discipline that makes everything else safe is **one read-write mount and eve
 
 <!-- run: id=cs357-tut-docker-7 viz=show -->
 ```bash
+# Create both host folders first, as in Section 8, so Docker does not create them as root
+mkdir -p "$HOME/agents/project" "$HOME/notes/vault"
+
 docker run -it --rm \
   --name agent \
   -v "$HOME/agents/project:/work" \
@@ -488,7 +496,7 @@ What is deliberately **not** mounted matters more than what is:
 
 Coding agents prompt before each shell command or file write.  That prompt is the safety mechanism when the agent runs on your laptop, and it is also why people get prompt-fatigued and start approving without reading, which is worse than no prompt at all.
 
-Most agents offer a way to skip the prompts.  Claude Code, for example, has `--dangerously-skip-permissions`; other tools call this "yolo", "auto-approve", or "full-auto" mode.  The name is a warning, and it is accurate **on a host**.
+Most agents offer a way to skip the prompts.  In opencode, the agent in this image, it is the `--auto` flag; Claude Code calls it `--dangerously-skip-permissions`, and other tools call it "yolo", "auto-approve", or "full-auto" mode.  The name is a warning, and it is accurate **on a host**.
 
 Inside a properly constrained container, the calculus changes: the container boundary replaces the per-action prompt.
 
@@ -505,7 +513,7 @@ docker run -it --rm \
   --pids-limit 256 \
   --memory 4g \
   -e AGENT_API_KEY \
-  course-agent claude --dangerously-skip-permissions
+  course-agent opencode --auto
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-8) <!-- code-viz link -->
 
@@ -523,14 +531,14 @@ Isolation gets stronger when the container's *own* filesystem is read-only and o
 docker run -it --rm \
   --read-only \
   --tmpfs /tmp:rw,size=256m \
-  --tmpfs /home/agent/.cache:rw,size=512m \
+  --tmpfs /home/agent:rw,exec,size=512m,uid=1000,gid=1000 \
   -v "$HOME/agents/project:/work" \
   -v "$HOME/notes/vault:/reference:ro" \
   course-agent
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-9) <!-- code-viz link -->
 
-`--read-only` makes the entire container root filesystem immutable; the two `--tmpfs` mounts give back the scratch space that tools need, in memory, discarded on exit.  An agent under this configuration cannot install a background service, cannot modify its own tooling, and cannot leave anything behind outside `/work`.
+`--read-only` makes the entire container root filesystem immutable; the two `--tmpfs` mounts give back the scratch space that tools need, in memory, discarded on exit: `/tmp`, and the agent's home directory, where opencode keeps its settings and session history.  An agent under this configuration cannot install a background service, cannot modify its own tooling, and cannot leave anything behind outside `/work`.
 
 **A ladder of configurations,** from most permissive to most constrained; pick the lowest rung that still lets the work happen:
 
@@ -561,7 +569,7 @@ docker run --rm --network none course-agent \
   sh -c 'getent hosts api.anthropic.com || echo NO-NETWORK-as-expected'
 
 # Should show only /work as a writable bind mount
-docker run --rm -v "$HOME/agents/project:/work" course-agent mount | grep /work
+docker run --rm -v "$HOME/agents/project:/work" course-agent mount | grep ' /work '
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-10) <!-- code-viz link -->
 
@@ -667,7 +675,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
     *Starter hint:* Save the Section 9.1 Dockerfile as `Dockerfile.agent` and build it:
     <!-- run: id=cs357-tut-docker-13 viz=show -->
     ```bash
-    mkdir -p ~/agents/project ~/agents/reference
+    mkdir -p ~/agents/project ~/notes/vault
     git -C ~/agents/project init
     docker build -f Dockerfile.agent -t course-agent .
     ```

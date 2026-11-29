@@ -1,7 +1,9 @@
 ---
 layout: textbook
-permalink: /Tutorials/RAGFromZero
-title: 'CS357: Foundations of Artificial Intelligence - RAG From Zero: Chunk, Embed, Retrieve, Ground, and Measure'
+permalink: /Tutorials/IntroductionToRAG
+redirect_from:
+  - /Tutorials/RAGFromZero
+title: 'CS357: Foundations of Artificial Intelligence - Introduction to RAG: Chunk, Embed, Retrieve, Ground, and Measure'
 info:
   coursenum: CS357
   purpose: "To practice retrieval-augmented generation one step at a time on a small corpus, measure it with a golden set written before indexing, see what retrieval changes by switching it off, and then try the same pipeline on a corpus you choose."

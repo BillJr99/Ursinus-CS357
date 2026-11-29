@@ -7,7 +7,7 @@
 # stays OUTSIDE this container is Ollama:
 # it runs natively on your host for model performance, and code inside the
 # container reaches it at http://host.docker.internal:11434 -- exactly the
-# host-bridge pattern from the "Docker from Zero" activity.
+# host-bridge pattern from the "Introduction to Docker" activity.
 #
 # Build it (from inside your work repo's .devcontainer/ folder):
 #   docker compose build

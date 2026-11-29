@@ -181,7 +181,7 @@ Your containerized code reaches Ollama at `http://host.docker.internal:11434`.  
 | **The image is the environment** | One course Dockerfile, built once, gives everyone a byte-for-byte identical lab environment.  "Works on my machine" stops being a sentence anyone says |
 | **The mount is the only door** | The container can see exactly one directory of your machine, the workspace you mount into it.  For a course where you run agent code that takes actions, that boundary is the blast-radius principle, enforced by architecture |
 
-The [Development Environment activity]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-devenvironment.md) is the in-class version of these same six steps, and [Docker from Zero]({{ site.baseurl }}/Tutorials/Docker) explains the concepts from first principles whenever a step below feels like magic.
+The [Development Environment activity]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-devenvironment.md) is the in-class version of these same six steps, and [Introduction to Docker]({{ site.baseurl }}/Tutorials/Docker) explains the concepts from first principles whenever a step below feels like magic.
 
 > **Budget about an hour, most of it downloads.**  Start the A4 image build as soon as you reach it and do Step 1 while it runs.
 

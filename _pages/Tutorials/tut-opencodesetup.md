@@ -725,7 +725,12 @@ ENV OLLAMA_HOST=http://host.docker.internal:11434
 
 # Never run an agent as root. If something does go wrong inside the container,
 # it goes wrong as an ordinary user.
-RUN useradd --create-home --shell /bin/bash agent
+# The node image already has a user, node, with uid 1000, which is the uid
+# most Linux and WSL users have. Rename it to agent rather than adding a
+# second user at uid 1001, so the agent can write to the folder you mount
+# and the files it creates belong to you.
+RUN usermod --login agent --move-home --home /home/agent --shell /bin/bash node \
+    && groupmod --new-name agent node
 USER agent
 
 WORKDIR /workspace
@@ -939,7 +944,7 @@ Take ten minutes in your notebook, at three levels.
 
 ## Where This Goes Next
 
-*Your AI Workbench* builds the container this runs in and sets up the credentials that belong on your host rather than inside it.  *Coding Agents* takes the permission block apart, writes a plugin, and drives the full issue-to-pull-request loop.  *Skills: Design One, Then Measure It* is about writing a skill worth loading rather than installing one.  *MCP* builds a tool server from nothing, so the configuration in Part IV stops being a magic incantation.  *Docker from Zero* and *Terminal and Filesystem Isolation for Agent Safety* are where the container in Part V is built from first principles, including what a mount does and does not isolate.  This page stays here as the thing you check when a piece of it stops loading.
+*Your AI Workbench* builds the container this runs in and sets up the credentials that belong on your host rather than inside it.  *Coding Agents* takes the permission block apart, writes a plugin, and drives the full issue-to-pull-request loop.  *Skills: Design One, Then Measure It* is about writing a skill worth loading rather than installing one.  *MCP* builds a tool server from nothing, so the configuration in Part IV stops being a magic incantation.  *Introduction to Docker* and *Terminal and Filesystem Isolation for Agent Safety* are where the container in Part V is built from first principles, including what a mount does and does not isolate.  This page stays here as the thing you check when a piece of it stops loading.
 
 ## Further Reading
 

@@ -14,7 +14,7 @@
   {
    "kind": "focus",
    "lines": "3-4",
-   "description": "Two `--tmpfs` mounts give back the scratch space tools need: `/tmp` and the agent's `.cache` directory, both in memory and discarded on exit."
+   "description": "Two `--tmpfs` mounts give back the scratch space tools need: `/tmp`, and the agent's home directory, where opencode keeps its settings and session history. Both are held in memory and discarded on exit."
   },
   {
    "kind": "focus",

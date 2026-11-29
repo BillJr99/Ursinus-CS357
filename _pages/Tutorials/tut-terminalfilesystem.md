@@ -340,11 +340,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends git ca-certific
 
 # Run as a non-root user. If the agent ever does escape its mount, it should
 # land as nobody-in-particular rather than as root on your host's UID 0.
-RUN useradd --create-home --shell /bin/bash agent
+# The node image already has a user, node, with uid 1000, which is the uid
+# most Linux and WSL users have. Rename it to agent rather than adding a
+# second user at uid 1001, so the agent can write to the folder you mount
+# and the files it creates belong to you.
+RUN usermod --login agent --move-home --home /home/agent --shell /bin/bash node \
+    && groupmod --new-name agent node
 USER agent
 ENV HOME=/home/agent
 
-# The agent itself
+# The agent itself. NPM_CONFIG_PREFIX points every global npm install at a
+# folder the agent owns, including the one pi runs for its plugin below.
+ENV NPM_CONFIG_PREFIX="$HOME/.npm-global"
 RUN npm install -g --prefix "$HOME/.npm-global" @mariozechner/pi-coding-agent
 ENV PATH="$HOME/.npm-global/bin:$PATH"
 
@@ -363,7 +370,7 @@ Build it once:
 docker build -t course-pi .
 ```
 
-> **Why `--prefix` instead of a plain global install?**  A bare `npm install -g` as a non-root user fails on permissions, and the usual fix (`sudo npm i -g`) installs the agent as root, which is exactly the thing this whole tutorial is arguing against.  Pointing npm's global prefix at the agent's own home keeps the install unprivileged and keeps the whole agent inside one directory you can inspect.
+> **Why `--prefix` instead of a plain global install?**  A bare `npm install -g` as a non-root user fails on permissions, and the usual fix (`sudo npm i -g`) installs the agent as root, which is exactly the thing this whole tutorial is arguing against.  Pointing npm's global prefix at the agent's own home keeps the install unprivileged and keeps the whole agent inside one directory you can inspect.  `NPM_CONFIG_PREFIX` sets the same prefix for every later `npm install -g` in the image, which matters because `pi install` runs one of its own to add the plugin, and without it that install fails on the same permissions.
 
 ### Running it with a boundary you chose
 
@@ -371,6 +378,9 @@ Now apply Student B's lesson from the section above.  One writable mount for the
 
 <!-- run: id=cs357-tut-terminalfilesystem-6 viz=show -->
 ```bash
+# Create the reference folder first, so Docker does not create it as root
+mkdir -p "$HOME/agents/knowledgebase"
+
 docker run -it --rm \
   --add-host=host.docker.internal:host-gateway \
   -v "$PWD:/workspace:rw" \

@@ -19,7 +19,7 @@
   {
    "kind": "focus",
    "lines": "10-11",
-   "description": "The third check runs `mount` and greps for `/work`. The comment says it should show only `/work` as a writable bind mount. The page says to test the flags rather than take them on faith."
+   "description": "The third check runs `mount` and keeps only the line for the `/work` mount point; the spaces around `/work` stop `grep` from matching other lines that merely contain the word. The comment says it should show only `/work` as a writable bind mount. The page says to test the flags rather than take them on faith."
   }
  ]
 }

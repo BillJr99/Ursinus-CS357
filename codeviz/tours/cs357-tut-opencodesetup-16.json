@@ -28,8 +28,8 @@
   },
   {
    "kind": "focus",
-   "lines": "19-25",
-   "description": "The container creates a non-root user `agent` and switches to it, so anything that goes wrong goes wrong as an ordinary user. `WORKDIR /workspace` sets the working directory, and `CMD [\"opencode\"]` is the default command."
+   "lines": "19-30",
+   "description": "The container renames the image's built-in `node` user to `agent` and switches to it, so anything that goes wrong goes wrong as an ordinary user. The node image already has a user, `node`, with uid 1000, which is the uid most Linux and WSL users have. Renaming it to `agent` keeps that uid, so the agent can write to the folder you mount and the files it creates belong to you; a second user added with `useradd` would get uid 1001 instead. `WORKDIR /workspace` sets the working directory, and `CMD [\"opencode\"]` is the default command."
   },
   {
    "kind": "predict",

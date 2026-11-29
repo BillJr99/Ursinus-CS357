@@ -1,5 +1,6 @@
 plugins:
   - jekyll-relative-links
+  - jekyll-redirect-from
 #  - jekyll-target-blank
 
 relative_links:

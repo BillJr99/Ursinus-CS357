@@ -182,7 +182,7 @@ docker run -it --rm \
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-3) <!-- code-viz link -->
 
-One writable mount (`/work`, git-tracked), one read-only mount, and **no credential of any kind**, because the model is reached across `host.docker.internal` on hardware you own.  A container that needs no secret cannot leak one.  The **[Docker from Zero]({{ site.baseurl }}/Tutorials/Docker)** module builds `course-agent` and explains each flag, including when disabling the permission prompts becomes a reasonable trade rather than a reckless one.
+One writable mount (`/work`, git-tracked), one read-only mount, and **no credential of any kind**, because the model is reached across `host.docker.internal` on hardware you own.  A container that needs no secret cannot leak one.  The **[Introduction to Docker]({{ site.baseurl }}/Tutorials/Docker)** module builds `course-agent` and explains each flag, including when disabling the permission prompts becomes a reasonable trade rather than a reckless one.
 
 ---
 

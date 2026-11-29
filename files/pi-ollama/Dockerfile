@@ -18,7 +18,7 @@
 #
 # Ollama stays on your HOST, as everywhere else in this course.  The container
 # reaches it at http://host.docker.internal:11434 -- the host-bridge pattern
-# from the "Docker from Zero" tutorial.
+# from the "Introduction to Docker" tutorial.
 
 FROM node:24-bookworm
 

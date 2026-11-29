@@ -16,7 +16,7 @@ tags:
 
 > **Supplemental: optional prep for hardening an agent's container, the self-paced work that [Agent Containers and Isolation]({{ site.baseurl }}/Tutorials/ContainerIsolation) describes.**  This is self-paced reference material rather than a class session.  Do the installs and image pulls before you start: Docker Desktop plus roughly 6 GB of images.  Build the **3-container minimal stack** first (Ollama, `llmproxy`, Open WebUI); the full 20-service tour below is reference.  Bring what will not start to the open studio in *How I AI*, Part III.
 
-The *Docker from Zero: Containers for Agent Builders* tutorial gave you one container, and one container is a demo; a *stack* of containers that talk to each other is infrastructure.  This tutorial deploys the course's local AI ecosystem (model servers, a unifying gateway, tool servers, web frontends, and autonomous agents) and teaches the wiring discipline that makes two dozen services coexist: tiered roles, a port plan, per-service identity directories, and `host.docker.internal` as the connective tissue.  The path today: **the tier model → the inference foundation → the gateway → frontends and tools → agents → wiring and verification**.
+The *Introduction to Docker* tutorial gave you one container, and one container is a demo; a *stack* of containers that talk to each other is infrastructure.  This tutorial deploys the course's local AI ecosystem (model servers, a unifying gateway, tool servers, web frontends, and autonomous agents) and teaches the wiring discipline that makes two dozen services coexist: tiered roles, a port plan, per-service identity directories, and `host.docker.internal` as the connective tissue.  The path today: **the tier model → the inference foundation → the gateway → frontends and tools → agents → wiring and verification**.
 
 ## Key Concepts
 
@@ -288,7 +288,7 @@ curl -s http://localhost:4000/v1/chat/completions \
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentstack-6) <!-- code-viz link -->
 
-When a cell of the matrix fails, the diagnostic ladder from the *Docker from Zero: Containers for Agent Builders* tutorial applies: host-side first, container-side second, then the `--add-host` flag, the port row, and the logs, in that order.
+When a cell of the matrix fails, the diagnostic ladder from the *Introduction to Docker* tutorial applies: host-side first, container-side second, then the `--add-host` flag, the port row, and the logs, in that order.
 
 ---
 

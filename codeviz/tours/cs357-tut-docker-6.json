@@ -33,8 +33,8 @@
   },
   {
    "kind": "focus",
-   "lines": "26-30",
-   "description": "Create a non-root user `agent`, switch to it with `USER agent`, set `WORKDIR /work`, and default to `bash`. The comment says never run as root inside a container you hand to an agent."
+   "lines": "26-35",
+   "description": "Rename the image's built-in `node` user to `agent`, switch to it with `USER agent`, set `WORKDIR /work`, and default to `bash`. The comment says never run as root inside a container you hand to an agent. The node image already has a user, `node`, with uid 1000, which is the uid most Linux and WSL users have. Renaming it to `agent` keeps that uid, so the agent can write to the folder you mount and the files it creates belong to you; a second user added with `useradd` would get uid 1001 instead."
   }
  ]
 }

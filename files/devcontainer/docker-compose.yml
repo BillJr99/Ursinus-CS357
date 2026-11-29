@@ -19,7 +19,7 @@
 # direct access to your hardware); everything else runs in this container.
 # Inside the container, `localhost` means the container itself, so your
 # code talks to Ollama at http://host.docker.internal:11434 instead --
-# the same bridge you practiced in the "Docker from Zero" activity.
+# the same bridge you practiced in the "Introduction to Docker" activity.
 
 services:
   cs357:

@@ -29,7 +29,7 @@
   {
    "kind": "focus",
    "lines": "12",
-   "description": "Run `claude --dangerously-skip-permissions`. The page says to read the command as a sentence: the agent may act without asking, and the worst it can do is damage one git-tracked folder."
+   "description": "Run `opencode --auto`, opencode's switch for skipping the permission prompts. The page says to read the command as a sentence: the agent may act without asking, and the worst it can do is damage one git-tracked folder."
   }
  ]
 }

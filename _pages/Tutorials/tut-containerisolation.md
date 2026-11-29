@@ -18,7 +18,7 @@ tags:
 This tutorial is the background reading for putting an AI agent in a box.  It covers the two Linux kernel features that Docker builds on, the threat model for an agent that can write and run code, the safety gates that belong inside the agent loop itself, and the four mechanisms that set an agent's blast radius.  Use it whenever you put a tool server, such as an MCP server, in a container: restrict it one boundary at a time, try to cross each boundary, and write a blast-radius statement you can defend against this material.  "It runs in Docker" is not by itself a security claim, and this page is where you learn why.
 {: .tb-lede}
 
-If you have never used Docker, read [Docker from Zero]({{ site.baseurl }}/Tutorials/Docker) first.  This page assumes you know what an image, a container, a volume, and a port mapping are.
+If you have never used Docker, read [Introduction to Docker]({{ site.baseurl }}/Tutorials/Docker) first.  This page assumes you know what an image, a container, a volume, and a port mapping are.
 
 ---
 
@@ -367,7 +367,7 @@ A container protects you exactly as much as your mount layout does.
 
 ### Run OpenCode and Oh My Pi in Herdr
 
-You will create a small Git project and share it with two agents in one container. Docker must already be running. On Windows, use Bash in WSL with Docker integration enabled. See [Docker from Zero]({{ site.baseurl }}/Tutorials/Docker) if you need to set it up. See [Agentic CLI Tools]({{ site.baseurl }}/Tutorials/AgentCLIs) for more on Herdr's panes.
+You will create a small Git project and share it with two agents in one container. Docker must already be running. On Windows, use Bash in WSL with Docker integration enabled. See [Introduction to Docker]({{ site.baseurl }}/Tutorials/Docker) if you need to set it up. See [Agentic CLI Tools]({{ site.baseurl }}/Tutorials/AgentCLIs) for more on Herdr's panes.
 
 #### Create the project and copy in the launcher
 
