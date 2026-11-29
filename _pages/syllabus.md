@@ -616,6 +616,142 @@ schedule:
     dlink: "Assignments/ReadingGroup"
     points: "10"
     rubricpath: "_pages/Assignments/asmt-readinggroup.md"
+additional_links:
+- name: "Tutorials"
+  description: "Every tool and technique in this course has a tutorial you can work through at your own pace.  Each session's slide deck links that day's tutorials under Further Reading, and this section lists them all.  The first list follows the order of the course.  The second holds the tutorials that no session links to, for when a project or a question takes you there."
+  items:
+  - title: "The Shell, in Full"
+    link: "Tutorials/Shell"
+  - title: "Introduction to Docker"
+    link: "Tutorials/Docker"
+  - title: "Agentic CLI Tools"
+    link: "Tutorials/AgentCLIs"
+  - title: "AI Coding Agent Security"
+    link: "Tutorials/CodingAgentSecurity"
+  - title: "Agent Containers and Isolation"
+    link: "Tutorials/ContainerIsolation"
+  - title: "The Local Model Landscape"
+    link: "Tutorials/LocalModels"
+  - title: "The Hardware Behind AI"
+    link: "Tutorials/Hardware"
+  - title: "End-to-End OpenCode Setup"
+    link: "Tutorials/OpenCodeSetup"
+  - title: "Building a Local Agent From Scratch: Prompt, Remember, Iterate, Skill, Command"
+    link: "Tutorials/LocalAgentFromScratch"
+  - title: "Agent Skills and Plugins: What They Are, How They Are Stored, and How to Publish One"
+    link: "Tutorials/AgentSkills"
+  - title: "Why Different Answers Every Time? Sampling, Temperature, and Generation"
+    link: "Tutorials/SamplingAndTemperature"
+  - title: "The Persona Pipeline: One Model, Four Personas, and a Rule About Who Sees What"
+    link: "Tutorials/PersonaPipeline"
+  - title: "AI-Assisted Development and Vibe Coding"
+    link: "Tutorials/VibeCoding"
+  - title: "Governing Coding Agents"
+    link: "Tutorials/AgentGovernance"
+  - title: "Tokens, Embeddings, and Attention: How Models Represent Meaning"
+    link: "Tutorials/TokensEmbeddingsAttention"
+  - title: "AI by Hand: Tokens, Cosine, Attention, Softmax, and a Forward Pass"
+    link: "Tutorials/AIByHand"
+  - title: "Pydantic AI From the Loop Up: Tools, Validation, the Agentic Loop, Memory, Skills, and MCP"
+    link: "Tutorials/PydanticAI"
+  - title: "Syncing Obsidian to GitHub and Wiring Agents to Your Vault"
+    link: "Tutorials/ObsidianSync"
+  - title: "MCP, REST, and OAuth 2.0"
+    link: "Tutorials/MCPOAuth"
+  - title: "Gmail Read-Only Tools with OpenCode and Oh My Pi"
+    link: "Tutorials/GmailReadOnly"
+  - title: "GitHub Superpowers for AI Developers"
+    link: "Tutorials/GitHubPowerTools"
+  - title: "Offline RAG and LoRA, End to End: Build, Reopen, Fine-Tune, and Compare on Your Own Machine"
+    link: "Tutorials/OfflineRAGFineTuning"
+  - title: "The Second Brain"
+    link: "Tutorials/SecondBrain"
+  - title: "Introduction to RAG: Chunk, Embed, Retrieve, Ground, and Measure"
+    link: "Tutorials/IntroductionToRAG"
+  - title: "Visual Agents"
+    link: "Tutorials/VisualAgents"
+  - title: "Memory and the Small Context Window Principle"
+    link: "Tutorials/MemoryAndContext"
+  - title: "Agent Observability and Tracing"
+    link: "Tutorials/Observability"
+  - title: "Handoff Protocols: Claims, Stale Claims, and a Handoff Skill for Your Project"
+    link: "Tutorials/HandoffProtocols"
+  - title: "Agent Frameworks"
+    link: "Tutorials/AgentFrameworks"
+  - title: "Orchestration Patterns: Pipeline, Router, and Supervisor"
+    link: "Tutorials/OrchestrationPatterns"
+  - title: "Agent Teams"
+    link: "Tutorials/AgentTeams"
+  - title: "From Second Brain to Chief of Staff"
+    link: "Tutorials/ProductionAssistant"
+  - title: "Measuring Multi-Agent Patterns: Calibration, Reward Hacking, the Judge Loop, and the Shootout"
+    link: "Tutorials/MultiAgentMeasurement"
+  - title: "LLM Judges and promptfoo: A Rubric, a Judge, and How Far to Trust It"
+    link: "Tutorials/LLMJudges"
+  - title: "AI for Accessibility: Opportunity, Gaps, and Universal Design"
+    link: "Tutorials/AIAccessibility"
+  - title: "Tokens, Energy, and Cost: Measuring What Your Agent Spends"
+    link: "Tutorials/TokensEnergyCost"
+  - title: "Bias Probes on Your Own System"
+    link: "Tutorials/BiasProbes"
+  - title: "Agentic Case Studies: Migration, Browsing, and Research Agents"
+    link: "Tutorials/AgentCaseStudies"
+  - title: "Testing Agents"
+    link: "Tutorials/TestingAgents"
+  - title: "Red-Teaming LLMs"
+    link: "Tutorials/RedTeaming"
+  - title: "Terminal and Filesystem Isolation for Agent Safety"
+    link: "Tutorials/FilesystemIsolation"
+  - title: "From Requirements to Deployment with a Coding Agent"
+    link: "Tutorials/FullStackWithAgents"
+  - title: "Agentic OpenWebUI"
+    link: "Tutorials/AgenticOpenWebUI"
+  - title: "AI Regulation"
+    link: "Tutorials/Regulation"
+  - title: "Building an AI Chess Coach"
+    link: "Tutorials/ChessAICoach"
+  - title: "Debugging AI Agents"
+    link: "Tutorials/AgentDebugging"
+  - title: "Ethical Frameworks for Agentic AI"
+    link: "Tutorials/EthicalFrameworks"
+  - title: "Explainability and Human-Centric Design"
+    link: "Tutorials/Explainability"
+  - title: "Explainability in Depth"
+    link: "Tutorials/ExplainabilityDeep"
+  - title: "From Rewards to Preferences"
+    link: "Tutorials/RLHF"
+  - title: "From Text Generation to a Neural Network"
+    link: "Tutorials/TextGenToNN"
+  - title: "Hosting with Cloudflare"
+    link: "Tutorials/Cloudflare"
+  - title: "How LLMs Are Built"
+    link: "Tutorials/LLMPretraining"
+  - title: "Model Cards and Datasheets"
+    link: "Tutorials/DataCards"
+  - title: "Model Types and the Model Lifecycle"
+    link: "Tutorials/ModelTypes"
+  - title: "Multimodal Agents"
+    link: "Tutorials/MultimodalAgents"
+  - title: "Publishing Your Work"
+    link: "Tutorials/Publishing"
+  - title: "ShipIt: Build, Test, CI, and Publish One Artifact"
+    link: "Tutorials/ShipIt"
+  - title: "Demo Day: External Guests and Technical Interview Practice"
+    link: "Tutorials/DemoDay"
+  - title: "RESTful LLM Access"
+    link: "Tutorials/RESTLLMAPI"
+  - title: "Serving LLMs in Production"
+    link: "Tutorials/LLMServing"
+  - title: "Structured Peer Review"
+    link: "Tutorials/PeerReview"
+  - title: "Team Charter and Norms"
+    link: "Tutorials/GroupCharter"
+  - title: "The AI Maker"
+    link: "Tutorials/AIMaker"
+  - title: "The Local Agent Stack"
+    link: "Tutorials/AgentStack"
+  - title: "The Philosophy and Psychology of AI"
+    link: "Tutorials/PhilosophyAI"
 ---
 
 This course is about building agents you understand and can run yourself.  The sections below explain how the course gives you real choice over your path, how to read an assignment, how to prepare for each hands-on session, and how I value and evaluate the day-to-day work of participating, including engaging with your classmates' work.  Please read them now, and come back to the participation and preparation guides throughout the term.
@@ -633,82 +769,6 @@ I have designed this course around deliberate choices, in the spirit of Universa
 - **The depth is in the activity, not in a list of links.**  Each session's activity carries the theory, the worked example, and the code, and where a topic runs past the seventy-five minutes we have together, it continues in an extension section at the end of that same activity, clearly marked as self-paced.  Nothing graded assumes those sections.  The readings on the schedule are books, papers, and the occasional thing you play with in a browser, and each one says plainly what it is.  Each session's deck links its tutorials, and the Tutorials section below lists them all.
 
 If a path you want is not on the menu, please propose it.  The choices are here so you leave this course able to stand up, operate, and reason about an AI system of your own.
-
-## Tutorials
-
-Every tool and technique in this course has a tutorial you can work through at your own pace.  Each session's slide deck links that day's tutorials under Further Reading, and this section lists them all.  The first list follows the order of the course.  The second holds the tutorials that no session links to, for when a project or a question takes you there.
-
-**In course order**
-
-- [The Shell, in Full]({{ site.baseurl }}/Tutorials/Shell)
-- [Introduction to Docker]({{ site.baseurl }}/Tutorials/Docker)
-- [Agentic CLI Tools]({{ site.baseurl }}/Tutorials/AgentCLIs)
-- [AI Coding Agent Security]({{ site.baseurl }}/Tutorials/CodingAgentSecurity)
-- [Agent Containers and Isolation]({{ site.baseurl }}/Tutorials/ContainerIsolation)
-- [The Local Model Landscape]({{ site.baseurl }}/Tutorials/LocalModels)
-- [The Hardware Behind AI]({{ site.baseurl }}/Tutorials/Hardware)
-- [End-to-End OpenCode Setup]({{ site.baseurl }}/Tutorials/OpenCodeSetup)
-- [Building a Local Agent From Scratch: Prompt, Remember, Iterate, Skill, Command]({{ site.baseurl }}/Tutorials/LocalAgentFromScratch)
-- [Agent Skills and Plugins: What They Are, How They Are Stored, and How to Publish One]({{ site.baseurl }}/Tutorials/AgentSkills)
-- [Why Different Answers Every Time? Sampling, Temperature, and Generation]({{ site.baseurl }}/Tutorials/SamplingAndTemperature)
-- [The Persona Pipeline: One Model, Four Personas, and a Rule About Who Sees What]({{ site.baseurl }}/Tutorials/PersonaPipeline)
-- [AI-Assisted Development and Vibe Coding]({{ site.baseurl }}/Tutorials/VibeCoding)
-- [Governing Coding Agents]({{ site.baseurl }}/Tutorials/AgentGovernance)
-- [Tokens, Embeddings, and Attention: How Models Represent Meaning]({{ site.baseurl }}/Tutorials/TokensEmbeddingsAttention)
-- [AI by Hand: Tokens, Cosine, Attention, Softmax, and a Forward Pass]({{ site.baseurl }}/Tutorials/AIByHand)
-- [Pydantic AI From the Loop Up: Tools, Validation, the Agentic Loop, Memory, Skills, and MCP]({{ site.baseurl }}/Tutorials/PydanticAI)
-- [Syncing Obsidian to GitHub and Wiring Agents to Your Vault]({{ site.baseurl }}/Tutorials/ObsidianSync)
-- [MCP, REST, and OAuth 2.0]({{ site.baseurl }}/Tutorials/MCPOAuth)
-- [Gmail Read-Only Tools with OpenCode and Oh My Pi]({{ site.baseurl }}/Tutorials/GmailReadOnly)
-- [GitHub Superpowers for AI Developers]({{ site.baseurl }}/Tutorials/GitHubPowerTools)
-- [Offline RAG and LoRA, End to End: Build, Reopen, Fine-Tune, and Compare on Your Own Machine]({{ site.baseurl }}/Tutorials/OfflineRAGFineTuning)
-- [The Second Brain]({{ site.baseurl }}/Tutorials/SecondBrain)
-- [Introduction to RAG: Chunk, Embed, Retrieve, Ground, and Measure]({{ site.baseurl }}/Tutorials/IntroductionToRAG)
-- [Visual Agents]({{ site.baseurl }}/Tutorials/VisualAgents)
-- [Memory and the Small Context Window Principle]({{ site.baseurl }}/Tutorials/MemoryAndContext)
-- [Agent Observability and Tracing]({{ site.baseurl }}/Tutorials/Observability)
-- [Handoff Protocols: Claims, Stale Claims, and a Handoff Skill for Your Project]({{ site.baseurl }}/Tutorials/HandoffProtocols)
-- [Agent Frameworks]({{ site.baseurl }}/Tutorials/AgentFrameworks)
-- [Orchestration Patterns: Pipeline, Router, and Supervisor]({{ site.baseurl }}/Tutorials/OrchestrationPatterns)
-- [Agent Teams]({{ site.baseurl }}/Tutorials/AgentTeams)
-- [From Second Brain to Chief of Staff]({{ site.baseurl }}/Tutorials/ProductionAssistant)
-- [Measuring Multi-Agent Patterns: Calibration, Reward Hacking, the Judge Loop, and the Shootout]({{ site.baseurl }}/Tutorials/MultiAgentMeasurement)
-- [LLM Judges and promptfoo: A Rubric, a Judge, and How Far to Trust It]({{ site.baseurl }}/Tutorials/LLMJudges)
-- [AI for Accessibility: Opportunity, Gaps, and Universal Design]({{ site.baseurl }}/Tutorials/AIAccessibility)
-- [Tokens, Energy, and Cost: Measuring What Your Agent Spends]({{ site.baseurl }}/Tutorials/TokensEnergyCost)
-- [Bias Probes on Your Own System]({{ site.baseurl }}/Tutorials/BiasProbes)
-- [Agentic Case Studies: Migration, Browsing, and Research Agents]({{ site.baseurl }}/Tutorials/AgentCaseStudies)
-- [Testing Agents]({{ site.baseurl }}/Tutorials/TestingAgents)
-- [Red-Teaming LLMs]({{ site.baseurl }}/Tutorials/RedTeaming)
-- [Terminal and Filesystem Isolation for Agent Safety]({{ site.baseurl }}/Tutorials/FilesystemIsolation)
-- [From Requirements to Deployment with a Coding Agent]({{ site.baseurl }}/Tutorials/FullStackWithAgents)
-
-**More tutorials**
-
-- [Agentic OpenWebUI]({{ site.baseurl }}/Tutorials/AgenticOpenWebUI)
-- [AI Regulation]({{ site.baseurl }}/Tutorials/Regulation)
-- [Building an AI Chess Coach]({{ site.baseurl }}/Tutorials/ChessAICoach)
-- [Debugging AI Agents]({{ site.baseurl }}/Tutorials/AgentDebugging)
-- [Ethical Frameworks for Agentic AI]({{ site.baseurl }}/Tutorials/EthicalFrameworks)
-- [Explainability and Human-Centric Design]({{ site.baseurl }}/Tutorials/Explainability)
-- [Explainability in Depth]({{ site.baseurl }}/Tutorials/ExplainabilityDeep)
-- [From Rewards to Preferences]({{ site.baseurl }}/Tutorials/RLHF)
-- [From Text Generation to a Neural Network]({{ site.baseurl }}/Tutorials/TextGenToNN)
-- [Hosting with Cloudflare]({{ site.baseurl }}/Tutorials/Cloudflare)
-- [How LLMs Are Built]({{ site.baseurl }}/Tutorials/LLMPretraining)
-- [Model Cards and Datasheets]({{ site.baseurl }}/Tutorials/DataCards)
-- [Model Types and the Model Lifecycle]({{ site.baseurl }}/Tutorials/ModelTypes)
-- [Multimodal Agents]({{ site.baseurl }}/Tutorials/MultimodalAgents)
-- [Publishing Your Work]({{ site.baseurl }}/Tutorials/Publishing)
-- [ShipIt: Build, Test, CI, and Publish One Artifact]({{ site.baseurl }}/Tutorials/ShipIt)
-- [Demo Day: External Guests and Technical Interview Practice]({{ site.baseurl }}/Tutorials/DemoDay)
-- [RESTful LLM Access]({{ site.baseurl }}/Tutorials/RESTLLMAPI)
-- [Serving LLMs in Production]({{ site.baseurl }}/Tutorials/LLMServing)
-- [Structured Peer Review]({{ site.baseurl }}/Tutorials/PeerReview)
-- [Team Charter and Norms]({{ site.baseurl }}/Tutorials/GroupCharter)
-- [The AI Maker]({{ site.baseurl }}/Tutorials/AIMaker)
-- [The Local Agent Stack]({{ site.baseurl }}/Tutorials/AgentStack)
-- [The Philosophy and Psychology of AI]({{ site.baseurl }}/Tutorials/PhilosophyAI)
 
 ## A Note on the Use of Generative AI
 
