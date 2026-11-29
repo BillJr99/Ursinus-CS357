@@ -589,6 +589,234 @@ If you are not sure which to choose, start with HTTP.
 - **The tool returns an error instead of a count.** The server reached Google, and Gmail did not answer with a usable reply. The error names the cause, and the log from Step 2 adds Google's full explanation and the token's expiry time. `HTTP 401` means the token expired or was revoked, so sign in again. `HTTP 403` with `accessNotConfigured` means the Gmail API is not enabled in the Cloud project that owns your Desktop client; enable it as in the [Shared Setup](#shared-setup-google-cloud-and-gmail-oauth), wait a few minutes, and sign in again. A failure *before a usable reply* means the request never reached Gmail, often because the network requires a proxy or something on the computer inspects HTTPS traffic; the script deliberately ignores proxy settings, so try another network. If the log's environment line shows `virtual environment: no`, the server is running on a different Python from the one Step 2 set up, so start it with the `.venv` command from Step 2.
 - **The trace says `mode: gmail` with `matches_on_page: 0`.** The search worked and found no message with the subject `CS357 MCP DEMO` in the account you signed in with. Check that you sent the test message with exactly that subject, that it is not in Spam or Trash, which the search skips, and that you chose the same test account on Google's sign-in screen. Gmail answers a search with no matches with an empty `HTTP 204` reply, which the server counts as zero.
 
+### Going Further: Change What the Server Searches and Returns
+
+So far, the server makes every decision about the mailbox. It always runs the same search, and it always returns a single number. That is what keeps this path safe to try with an agent, and it is also why the tool can feel limited. Let's change it in three ways: first the search itself, then what comes back, and finally who chooses the search. Each change is a small edit to `gmail_readonly.py`. You can make any one of them alone, or all three in any order, because each edit replaces a short piece of text that the others leave alone.
+
+After any edit, stop the server with Ctrl+C and start it again, then restart the agent so that it reads the new tool description. With stdio, restarting the agent restarts the server too. In OpenCode 2, run `opencode reload` as well.
+
+**Change the search.** The search lives in one line near the top of the script:
+
+```python
+QUERY = 'subject:"CS357 MCP DEMO"'
+```
+
+Replace it with any search you could type into Gmail's own search box. For example, to count recent messages from yourself:
+
+```python
+QUERY = 'from:me newer_than:7d'
+```
+
+A few searches to try:
+
+| Search | What it matches |
+|---|---|
+| `subject:"CS357 MCP DEMO"` | Messages whose subject contains that exact phrase (the original) |
+| `from:someone@example.com` | Messages sent by that address |
+| `to:me is:unread` | Unread messages addressed to you |
+| `newer_than:7d` | Messages from the last 7 days (`d`, `m`, and `y` also work) |
+| `after:2026/11/01 before:2026/12/01` | Messages from November 2026 |
+| `has:attachment filename:pdf` | Messages with a PDF attached |
+| `label:cs357-demo` | Messages you tagged with a label named `CS357-DEMO` |
+| `"final exam" -from:me` | Messages containing that phrase that you did not send |
+
+Gmail's [search operators](https://support.google.com/mail/answer/7190) list the rest. Before you run a new search through the server, try it in Gmail's search box first: the server sees exactly what that box shows, except that it skips Spam and Trash and stops at three messages.
+
+**Return the messages, not just a count.** Next, let's have the tool return who sent each message, to whom, when, its subject, and the start of its text. This takes seven edits. Gmail's search returns only message IDs, so the server now asks Gmail for each message by its ID and keeps only those five fields.
+
+Before you make this change, notice what it gives up. Until now, the model never saw anything from your mailbox. After it, the subject, the addresses, and up to 2,000 characters of each message's text go to the model, and from there to its provider. Use only your test mailbox, and treat everything in a message as untrusted text: an email that tells the agent to do something is still just an email.
+
+First, replace
+
+```python
+import argparse
+import contextlib
+```
+
+with
+
+```python
+import argparse
+import base64
+import contextlib
+```
+
+Then replace
+
+```python
+PASTE_REDIRECT = "http://127.0.0.1:8796/"
+```
+
+with
+
+```python
+PASTE_REDIRECT = "http://127.0.0.1:8796/"
+MAX_BODY = 2000  # characters of each message's text to return
+```
+
+Add two helper functions directly above `make_server` by replacing
+
+```python
+def make_server(token: str | None) -> MCPServer:
+```
+
+with
+
+```python
+def plain_text(part: dict) -> str:
+    """Return the first plain-text section of a message, decoded from Gmail's base64url."""
+    data = part.get("body", {}).get("data")
+    if part.get("mimeType") == "text/plain" and data:
+        return base64.urlsafe_b64decode(data + "=" * (-len(data) % 4)).decode("utf-8", "replace")
+    for child in part.get("parts", []):
+        text = plain_text(child)
+        if text:
+            return text
+    return ""
+
+
+def read_message(client: httpx.Client, token: str, message_id: str) -> dict[str, str]:
+    """Fetch one message and keep only who sent it, to whom, when, its subject, and its text."""
+    response = client.get(
+        f"{URL}/{message_id}",
+        headers={"Authorization": "Bearer " + token},
+        params={"format": "full"},
+    )
+    response.raise_for_status()
+    payload = response.json().get("payload", {})
+    headers = {h.get("name", "").lower(): h.get("value", "") for h in payload.get("headers", [])}
+    return {
+        "from": headers.get("from", ""),
+        "to": headers.get("to", ""),
+        "date": headers.get("date", ""),
+        "subject": headers.get("subject", ""),
+        "body": plain_text(payload)[:MAX_BODY],
+    }
+
+
+def make_server(token: str | None) -> MCPServer:
+```
+
+Inside `count_demo_messages`, change the description and the type of what the tool returns, because it now returns a list of messages as well as a count. Replace
+
+```python
+-> dict[str, int | str]:
+        """Count up to three matches
+```
+
+with
+
+```python
+-> dict[str, object]:
+        """Read up to three messages
+```
+
+and give fixture mode a sample message by replacing
+
+```python
+            return {"mode": "fixture", "matches_on_page": 1}
+```
+
+with
+
+```python
+            sample = {"from": "demo@example.com", "to": "you@example.com", "date": "",
+                      "subject": "CS357 MCP DEMO", "body": "This is the fixture's sample message."}
+            return {"mode": "fixture", "matches_on_page": 1, "messages": [sample]}
+```
+
+Then fetch each message while the connection to Gmail is still open, by replacing
+
+```python
+                if not isinstance(messages, list) or len(messages) > 3:
+                    raise ValueError("Unexpected Gmail response.")
+```
+
+with
+
+```python
+                if not isinstance(messages, list) or len(messages) > 3:
+                    raise ValueError("Unexpected Gmail response.")
+                details = [read_message(client, token, m["id"]) for m in messages]
+```
+
+Finally, return the details along with the count, by replacing
+
+```python
+        return {"mode": "gmail", "matches_on_page": len(messages)}
+```
+
+with
+
+```python
+        return {"mode": "gmail", "matches_on_page": len(messages), "messages": details}
+```
+
+The error handling from before still covers these requests: if Gmail refuses one of them, the agent gets the same short HTTP status, and the log records Google's full reply.
+
+**Let the agent choose the search.** Last, let's let the model pass its own search, so you can ask the agent questions such as "how many unread messages do I have from last week?" This takes four edits. First, give the tool a `query` argument. Its default is the script's `QUERY`, so the tool still works when the agent passes nothing. Replace
+
+```python
+    def count_demo_messages()
+```
+
+with
+
+```python
+    def count_demo_messages(query: str = QUERY)
+```
+
+Then tell the model what the argument is for, because the description is all it sees of the tool. Replace
+
+```python
+for the fixed CS357 demo subject."""
+```
+
+with
+
+```python
+for a Gmail search query, such as subject:"CS357 MCP DEMO"."""
+```
+
+Then check the query and record it in the log before the server uses it, and search with it instead of `QUERY`. Replace
+
+```python
+        if token is None:
+            LOG.info("count_demo_messages called in fixture mode")
+```
+
+with
+
+```python
+        if not 0 < len(query) <= 200:
+            raise ToolError("The search query must be between 1 and 200 characters.")
+        LOG.info("search query from the agent: %s", query)
+        if token is None:
+            LOG.info("count_demo_messages called in fixture mode")
+```
+
+and replace
+
+```python
+                    params={"q": QUERY,
+```
+
+with
+
+```python
+                    params={"q": query,
+```
+
+The model now decides what to search for, but the server still decides everything else. Whatever the query, this function can only list messages, it stops at three, and it returns only the fields its code builds: a count, plus the five fields if you made the previous change. The model cannot send, delete, or label mail, because the function never asks Gmail to, and the `gmail.readonly` grant would refuse it anyway. In other words, the model can ask for anything, but it receives only what the MCP function was written to return. The server's code enforces that limit, whatever the prompt says.
+
+A count alone can still reveal something. If the agent asks how many messages match `from:mybank.com newer_than:7d`, the answer `1` tells it that you heard from your bank this week, and a prompt-injected agent could ask a long series of such yes-or-no questions. To keep the agent inside the messages you chose to share, make the server add a fixed label to every search. Create a Gmail label named `CS357-DEMO`, apply it to your test messages, and use this in place of the `params` text you just added:
+
+```python
+                    params={"q": f"label:cs357-demo ({query})",
+```
+
+Now the agent can search freely, but only among the messages you labeled.
+
 ## Path C: Hosted MCP
 
 On this path we do not run a server at all. Google runs one at `https://gmailmcp.googleapis.com/mcp/v1`, and the agent connects to it over streamable HTTP with a short-lived access token in a request header. That makes it the shortest path to set up once your project has access, and the one with the most tools you did not ask for: Google's server can draft, label, and trash mail as well as search it. In this exercise the read-only OAuth grant, not the tool menu or the prompt, is what keeps the agent from changing anything.
