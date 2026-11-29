@@ -309,18 +309,23 @@ If you are not sure which to choose, start with HTTP.
                        params={"q": QUERY, "maxResults": 3, "fields": "messages(id)"},
                    )
                    response.raise_for_status()
-                   try:
-                       messages = response.json().get("messages", [])
-                   except ValueError:
-                       # Record what came back instead of JSON. Only the first bytes of a
-                       # body that is not JSON are logged, so no message data is recorded.
-                       body = response.content
-                       LOG.error("Gmail answered HTTP %s but the body is not JSON: type=%r encoding=%r "
-                                 "length header=%r bytes=%d starts=%r",
-                                 response.status_code, response.headers.get("content-type"),
-                                 response.headers.get("content-encoding"),
-                                 response.headers.get("content-length"), len(body), body[:16])
-                       raise
+                   if response.status_code == 204 or not response.content:
+                       # Google answers 204 No Content when the field mask leaves nothing
+                       # to return, which here means that no message matched.
+                       messages = []
+                   else:
+                       try:
+                           messages = response.json().get("messages", [])
+                       except ValueError:
+                           # Record what came back instead of JSON. Only the first bytes of a
+                           # body that is not JSON are logged, so no message data is recorded.
+                           body = response.content
+                           LOG.error("Gmail answered HTTP %s but the body is not JSON: type=%r encoding=%r "
+                                     "length header=%r bytes=%d starts=%r",
+                                     response.status_code, response.headers.get("content-type"),
+                                     response.headers.get("content-encoding"),
+                                     response.headers.get("content-length"), len(body), body[:16])
+                           raise
                    if not isinstance(messages, list) or len(messages) > 3:
                        raise ValueError("Unexpected Gmail response.")
            except httpx.HTTPStatusError as e:
@@ -582,6 +587,7 @@ If you are not sure which to choose, start with HTTP.
 
 - **The trace says `fixture` after you signed in.** The agent is still connected to a fixture server. With HTTP, stop every running copy of the server, start it again with `--client-json`, then restart the agent. With stdio, check that the configuration includes `--client-json` and the path to your client file.
 - **The tool returns an error instead of a count.** The server reached Google, and Gmail did not answer with a usable reply. The error names the cause, and the log from Step 2 adds Google's full explanation and the token's expiry time. `HTTP 401` means the token expired or was revoked, so sign in again. `HTTP 403` with `accessNotConfigured` means the Gmail API is not enabled in the Cloud project that owns your Desktop client; enable it as in the [Shared Setup](#shared-setup-google-cloud-and-gmail-oauth), wait a few minutes, and sign in again. A failure *before a usable reply* means the request never reached Gmail, often because the network requires a proxy or something on the computer inspects HTTPS traffic; the script deliberately ignores proxy settings, so try another network. If the log's environment line shows `virtual environment: no`, the server is running on a different Python from the one Step 2 set up, so start it with the `.venv` command from Step 2.
+- **The trace says `mode: gmail` with `matches_on_page: 0`.** The search worked and found no message with the subject `CS357 MCP DEMO` in the account you signed in with. Check that you sent the test message with exactly that subject, that it is not in Spam or Trash, which the search skips, and that you chose the same test account on Google's sign-in screen. Gmail answers a search with no matches with an empty `HTTP 204` reply, which the server counts as zero.
 
 ## Path C: Hosted MCP
 
