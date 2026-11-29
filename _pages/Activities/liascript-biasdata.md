@@ -537,6 +537,8 @@ The first three exercises extend the bias measurements from Parts I to III; the 
 
 *Societal:* The mitigations in Model 3 (datasheets, disaggregated evaluation, rubrics, human oversight, external auditing) all cost time, money, and access.  Who bears those costs in the AI industry today, and who should?  Is there a case for mandatory external auditing of high-stakes AI systems, as we have for financial audits and pharmaceutical trials?  What would the governance structure look like?  Most people who use AI assistants cannot run local models, cannot read terms of service, and cannot see how their inputs are used; does that gap between technically informed and technically naive users create a fairness problem, and who should close it?
 
+*Reflection Question:* What is the carbon and water cost of a deployment you would run?
+
 ---
 
 -> Coming Up Next: *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* takes section 6 of your one-pager, the evaluation and monitoring section, and makes it real: you run your judge against your own project's outputs, audit the disagreements, critique another team's proposal, and then threat-model the system your policy governs.  Have your data-flow diagram, your Question 12 disclosure, and your Question 19 cost clause ready; the session tests whether their measurements are ones you can actually take.  The disaggregation drill you practiced today returns there too.

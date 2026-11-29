@@ -316,18 +316,11 @@ schedule:
     dlink: "Assignments/TeamSurvey"
     points: "10"
     rubricpath: "_pages/Assignments/asmt-teamsurvey.md"
-  readings:
-  - rtitle: "Bring a laptop with Docker Desktop installed, or come anyway and we will set up the native route together."
-    rlink: false
 - week: "1"
   date: "1"
   title: "Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log"
   link: "Activities/liascript-codingagents.md"
   liapage: true
-  readings:
-  - rtitle: "Reading Response: Describe one time you accepted AI-generated code or text without really reading it, and what would have caught what you missed."
-  - rtitle: "Have your cs357-work repository and your working opencode install ready."
-    rlink: false
 - week: "2"
   date: "0"
   title: "Running Your Own AI: Ollama, OpenWebUI, and Private Local Models"
@@ -348,7 +341,6 @@ schedule:
     rubricpath: "_pages/Projects/proj-pblthread.md"
   readings:
   - rtitle: "Mitchell, Chapter 3, part 1 of 4"
-  - rtitle: "Reading Response: What changed once the model ran on your own machine?"
 - week: "2"
   date: "1"
   title: "Skills: Design One, Then Measure It"
@@ -361,8 +353,6 @@ schedule:
     rubricpath: "_pages/Assignments/asmt-skilldesignstudy.md"
   readings:
   - rtitle: "Mitchell, Chapter 3, part 2 of 4"
-  - rtitle: "Have your working Ollama setup and your opencode install ready."
-    rlink: false
 - week: "3"
   date: "0"
   title: "Prompt Engineering as Agent Design: System Prompts, Personas, and Comparing Models"
@@ -377,8 +367,6 @@ schedule:
   - rtitle: "Mitchell, Chapter 3, part 3 of 4"
   - rtitle: "Chalmers, \"What We Talk to When We Talk to Language Models\""
     rlink: "https://philarchive.org/rec/CHAWWT-8"
-  - rtitle: "Have your Ollama setup and your OpenCode Studio charter, contract, and skills ready for the lab checkpoint."
-    rlink: false
   - rtitle: "Persona Pipeline starter pack"
     rlink: "files/persona-pipeline-starter.zip"
 - week: "3"
@@ -386,9 +374,6 @@ schedule:
   title: "The Karpathy Loop and the Gauntlet Loop: Iterating With an Agent"
   link: "Activities/liascript-iterationloops.md"
   liapage: true
-  readings:
-  - rtitle: "Have your OpenCode Studio artifact ready for a gauntlet round."
-    rlink: false
 - week: "4"
   date: "0"
   title: "Hallucinations and Evaluating Agent Outputs"
@@ -420,7 +405,7 @@ schedule:
   readings:
   - rtitle: "Ollama Structured Outputs"
     rlink: "https://docs.ollama.com/capabilities/structured-outputs"
-  - rtitle: "Instructor with Pydantic and Ollama"
+  - rtitle: "Using Pydantic with Ollama"
     rlink: "https://python.useinstructor.com/integrations/ollama/"
 - week: "5"
   date: "0"
@@ -435,10 +420,8 @@ schedule:
   readings:
   - rtitle: "Hugging Face MCP Course"
     rlink: "https://huggingface.co/learn/mcp-course/"
-  - rtitle: "Install Obsidian before class."
+  - rtitle: "Obsidian Vault"
     rlink: "https://obsidian.md"
-  - rtitle: "Gmail Read-Only Tools with OpenCode and Oh My Pi"
-    rlink: "Tutorials/GmailReadOnly"
 - week: "5"
   date: "1"
   title: "RAG Knowledge Base: Code and No-Code Routes"
@@ -451,15 +434,11 @@ schedule:
     rubricpath: "_pages/Assignments/asmt-skilldesignstudy.md"
   readings:
   - rtitle: "Mitchell, Chapter 4"
-  - rtitle: "Reading Response: Connect RAG to a corpus of your own."
   - rtitle: "LangChain RAG from Scratch (video)"
     rlink: "https://www.youtube.com/watch?v=rz40ukZ3krQ&t=10s"
 - week: "6"
   date: "0"
   title: "RAG Knowledge Base: Code and No-Code Routes"
-  readings:
-  - rtitle: "Have your team's Stakeholder Brief draft ready for peer review."
-    rlink: false
 - week: "7"
   date: "1"
   title: "How I AI: A Vault, a Charter, and Agents That Talk Through GitHub and Dropbox"
@@ -482,10 +461,6 @@ schedule:
     dlink: "Assignments/ToolsMCP"
     points: "100"
     rubricpath: "_pages/Assignments/lab-toolsmcp.md"
-  readings:
-  - rtitle: "Have your stuck points and your pipeline-in-progress ready for the open studio."
-  - rtitle: "Agent Containers and Isolation"
-    rlink: "Tutorials/ContainerIsolation"
 - week: "8"
   date: "0"
   title: "How I AI: A Vault, a Charter, and Agents That Talk Through GitHub and Dropbox"
@@ -541,8 +516,6 @@ schedule:
     dlink: "Projects/PBLThread#sprint-checks"
     points: "3"
     submission_types: "written"
-  readings:
-  - rtitle: "Reading Response: What is the longest-running piece of work you have done with an AI tool, and where did it start losing the thread?"
 - week: "11"
   date: "1"
   title: "Orchestration and Multi-Agent Patterns"
@@ -553,8 +526,6 @@ schedule:
     dlink: "Assignments/MultiAgentDebate"
     points: "100"
     rubricpath: "_pages/Assignments/lab-multiagentdebate.md"
-  readings:
-  - rtitle: "Reading Response: When does a multi-agent design help, and when does it just cost tokens?"
 - week: "12"
   date: "0"
   title: "Critique, Consensus, and the LLM Judge: One Loop, Three Uses"
@@ -595,7 +566,6 @@ schedule:
     points: "100"
     rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
   readings:
-  - rtitle: "Reading Response: What is the carbon and water cost of a deployment you would run?"
   - rtitle: "Crawford, Atlas of AI, Chapter 1, Earth"
   - rtitle: "Crawford, Atlas of AI, Chapter 6, Affect"
   - rtitle: "Alpine et al., \"AI-driven productivity gains enable more CO₂ emissions than they avoid in a global energy–economy model\""
@@ -612,9 +582,6 @@ schedule:
     points: "3"
     submission_types: "written"
   readings:
-  - rtitle: "Reading Response: Name one design choice you would make differently in a system you deploy."
-  - rtitle: "Have your judge, three artifacts from your final project, and your integrated project and proposal ready."
-    rlink: false
   - rtitle: "Gandalf (Lakera)"
     rlink: "https://gandalf.lakera.ai/"
   - rtitle: "Tensor Trust"
@@ -633,9 +600,6 @@ schedule:
     dlink: "Assignments/LitReview"
     points: "100"
     rubricpath: "_pages/Assignments/asmt-litreview.md"
-  readings:
-  - rtitle: "Have your gallery-walk artifact ready to display, and your SQR cards."
-    rlink: false
 - week: "15"
   date: "0"
   title: "Project Studio and Gallery Walk (Class Switch Day: follows a Thursday schedule)"
@@ -652,8 +616,6 @@ schedule:
     dlink: "Assignments/ReadingGroup"
     points: "10"
     rubricpath: "_pages/Assignments/asmt-readinggroup.md"
-  readings:
-  - rtitle: "Have your integrated system and your demo script ready; it should run end to end at the start of class."
 ---
 
 This course is about building agents you understand and can run yourself.  The sections below explain how the course gives you real choice over your path, how to read an assignment, how to prepare for each hands-on session, and how I value and evaluate the day-to-day work of participating, including engaging with your classmates' work.  Please read them now, and come back to the participation and preparation guides throughout the term.
@@ -697,6 +659,7 @@ Every tool and technique in this course has a tutorial you can work through at y
 - [Pydantic AI From the Loop Up: Tools, Validation, the Agentic Loop, Memory, Skills, and MCP]({{ site.baseurl }}/Tutorials/PydanticAI)
 - [Syncing Obsidian to GitHub and Wiring Agents to Your Vault]({{ site.baseurl }}/Tutorials/ObsidianSync)
 - [MCP, REST, and OAuth 2.0]({{ site.baseurl }}/Tutorials/MCPOAuth)
+- [Gmail Read-Only Tools with OpenCode and Oh My Pi]({{ site.baseurl }}/Tutorials/GmailReadOnly)
 - [GitHub Superpowers for AI Developers]({{ site.baseurl }}/Tutorials/GitHubPowerTools)
 - [Offline RAG and LoRA, End to End: Build, Reopen, Fine-Tune, and Compare on Your Own Machine]({{ site.baseurl }}/Tutorials/OfflineRAGFineTuning)
 - [The Second Brain]({{ site.baseurl }}/Tutorials/SecondBrain)

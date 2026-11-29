@@ -848,6 +848,8 @@ Every rule in 8 to 11 should name a path and a condition, so that it can be chec
 
 *Societal*: A complete trace of an agent's actions is also a complete record of what its user asked for, hashed or not.  Who else could want that file, under what circumstances, and does storing a hash instead of the text protect the user in the ways they would expect?  And if a race, a stale claim, or a bad handoff message between two agents causes a wrong outcome for a real person, who is responsible when the failure belongs to the interaction rather than to any single agent?
 
+*Reflection Question:* What is the longest-running piece of work you have done with an AI tool, and where did it start losing the thread?
+
 ---
 
 -> Coming Up Next: In *Orchestration and Multi-Agent Patterns* we stop handing work between agents by hand and start composing them: pipelines, routers, and a supervisor loop in which a model decides which agent runs next.  Every one of those compositions passes work across a seam, and today's trace and claim rules are how you will see what crossed it.  Have your `SKILL.md` draft and its checklist ready; the roster, budget, and stop condition you meet there are rules 8 through 12 in another form.

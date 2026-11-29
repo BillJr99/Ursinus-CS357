@@ -385,6 +385,8 @@ In this Part you apply the pipeline and the measurements to real documents you c
 
 *Societal:* A law firm deploys RAG over 10,000 legal documents to help paralegals find relevant precedents.  The chunking strategy splits some court opinions mid-sentence, occasionally separating the holding (the decision) from its reasoning.  Who is harmed if the system retrieves the holding without the reasoning?  What audit, run how often and by whom, would you require before deploying such a system?
 
+*Reflection Question:* Connect RAG to a corpus of your own.
+
 ---
 
 ## -> Coming Up Next

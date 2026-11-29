@@ -873,6 +873,8 @@ In this part, you will probe your local model across five different task types t
 
 *Societal*: Local AI puts the full capability of a language model in the hands of any individual with a modern laptop, with no oversight, no logging, and no terms of service enforcement.  What are two benefits and two risks of that shift in power from institutions to individuals?  Who benefits most from local AI, and who might be harmed?
 
+*Reflection Question:* What changed once the model ran on your own machine?
+
 ---
 
 -> Coming Up Next: Your model is running and you have turned your first dial on it.  In *Skills: Design One, Then Measure It*, you work on the instructions the agent reads before it produces anything, and measure whether they changed the output.  Keep this stack running, because the OpenCode Studio lab drives opencode against the model you just stood up, and *Prompt Engineering as Agent Design* edits system prompts against this same live model, where the temperature slider from Section 3c is one of the things we vary.  (*Why* that dial behaves the way it does gets its full treatment in *Why Different Answers Every Time?  Sampling, Temperature, and Generation*.)

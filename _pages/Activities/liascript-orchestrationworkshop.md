@@ -1174,6 +1174,8 @@ Answer one prompt at each level in your notebook.
 - Splitting work into narrow roles is how both efficient organizations and surveillance systems operate.  A pipeline of agents that each know only their own step can process sensitive data (a student's grades, a person's medical history) without any single agent "knowing" the whole picture.  Is that a privacy protection or a way to blur accountability?  Who is responsible when a pipeline of agents that each followed the rules produces a harmful outcome?
 - An organization replaces a fixed approval workflow with a supervisor agent "for flexibility," and every run now takes a different path.  What does an auditor lose, and which of this deck's controls would you require before you agreed that the system is accountable?
 
+*Reflection Question:* When does a multi-agent design help, and when does it just cost tokens?
+
 ---
 
 -> Coming Up Next: *Critique, Consensus, and the LLM Judge: One Loop, Three Uses* takes the check you wrote today and asks what happens when it cannot be a program: a critic model that sends issues back to a generator, several generators compared by meaning, and a judge that scores against a rubric.  That loop is the core of the Multi-Agent Patterns lab.  Have `supervise` and your cost table ready.

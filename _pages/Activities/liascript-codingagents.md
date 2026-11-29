@@ -848,6 +848,8 @@ The move to cowork raises the stakes on everything this session taught about rev
 
 > *Hint:* Consider the history of compilers (which eliminated assembly programmers), high-level languages (which eliminated much manual memory management), and IDEs with autocomplete (which changed how code is written).  What new roles emerged after each of those transitions?
 
+*Reflection Question:* Describe one time you accepted AI-generated code or text without really reading it, and what would have caught what you missed.
+
 ---
 
 ## Sizing the Blast Radius Before You Hand Over the Keys

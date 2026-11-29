@@ -487,6 +487,8 @@ Write a combined reflection of 150-200 words addressing at least two of the thre
 
 [[___ Your reflection here ___]]
 
+*Reflection Question:* Name one design choice you would make differently in a system you deploy.
+
 ---
 
 -> Coming Up Next: *Project Studio and Gallery Walk* is the last review round before Demo Day: every team hosts a live station with its architecture diagram and evaluation table, walks every other station with SQR cards, triages what it hears into fix, disclose, and defer, and signs the release-readiness checklist.  Today's work feeds it three times: the residual risk from row 5 of the worksheet is the known failure case you must show at your station, the control from Exercise 4 is evidence for the checklist's reproducibility row, and your human-to-judge agreement number is what you report at its stand-up.  Rehearse the failure case before then.
