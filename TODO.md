@@ -85,3 +85,7 @@
 - [ ] Consider consolidating the tutorial pages, including the ones the syllabus does not link, so that the course keeps only the tutorials that correspond to the course schedule.  Merge or retire the rest, and update the links to any page that moves, with a redirect from its old address. (added 2026-11-29)
 - [ ] Break up assignment and project deliverables into smaller pieces, each with its own deadline, so students submit and get feedback on each piece in turn. (added 2026-11-29)
 - [ ] Engage external partners (industry, nonprofit, campus offices or community organizations) as project clients, guest reviewers or sources of real problems and data for the course. (added 2026-11-29)
+
+- [ ] Use ungrading, and have assignments expire early, with a limited-use alternative: an oral defense in place of an expired assignment. (added 2026-11-29)
+- [ ] Use ungrading. (added 2026-11-29)
+- [ ] Have teams establish themselves up front, and write a script that forms those groups. (added 2026-11-29)
