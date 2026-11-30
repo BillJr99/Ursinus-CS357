@@ -394,7 +394,7 @@ def verify(obj):
     return problems
 
 out = {"@type": "Event", "name": "Gallery Walk", "startDate": "next Tuesday",
-       "location": {"@type": "Place", "name": "Pfahler 208"}, "vibe": "fun"}
+       "location": {"@type": "Place", "name": "Pfahler 107"}, "vibe": "fun"}
 print(verify(out))
 # ['Event.startDate should be date', 'Event has a term outside the vocabulary: vibe']
 ```
