@@ -357,6 +357,52 @@ Recap: agreement tells you whether the rubric wording means the same thing to yo
 
 ---
 
+## Model 4: Verification With an Ontology
+
+A judge model gives an opinion; some properties of an output need no opinion at all.  An **ontology** (in its lightest form, a standard vocabulary) fixes the names of the things an output may talk about, the properties each one must carry, and the type of each value: an event has a name, a start date, and a place, and a start date is a date.  Checking an output against that vocabulary is deterministic, the same way the `_quote_found` evidence check is: it passes or fails without asking a model.
+
+- **Check first, judge second.**  Before the judge scores an artifact, test that every type and property it uses is a term in the vocabulary, that the required properties are present, and that each value has the right type.  A mismatch fails closed and goes to a human, like `PARSE_ERROR`.
+- **Judge only what a schema cannot decide.**  The LLM judge then scores what no vocabulary can settle (is the claim cited, is the answer direct), and its score is never asked to cover a missing field.
+- **Reuse a standard vocabulary before inventing one.**  Frank Coyle (UC Berkeley) built [Onto-Explorer](https://onto-explorer.codesupreme.ai/) to explore twelve widely used standard vocabularies before you build: describe your domain and it shows which terms fit, where the vocabularies overlap, and when a specialist vocabulary is the better choice.  As Coyle's site notes, its matching uses keywords, not AI, so it finds words, not meaning; choosing the right term is still your judgment.
+
+### Checking an Output Against the Vocabulary
+
+The vocabulary below is a hand-written stand-in for the terms you would pick in Coyle's Onto-Explorer: two types, each with its required properties and their value types.  The check returns a list of problems, and an empty list means the output may go on to the judge.
+
+```python
+from datetime import date
+
+VOCAB = {
+    "Event": {"name": str, "startDate": date, "location": dict},
+    "Place": {"name": str},
+}
+
+def verify(obj):
+    kind = obj.get("@type")
+    if kind not in VOCAB:
+        return [f"unknown type: {kind}"]
+    problems = []
+    for prop, want in VOCAB[kind].items():
+        if prop not in obj:
+            problems.append(f"{kind} is missing {prop}")
+        elif not isinstance(obj[prop], want):
+            problems.append(f"{kind}.{prop} should be {want.__name__}")
+    extra = set(obj) - set(VOCAB[kind]) - {"@type"}
+    problems += [f"{kind} has a term outside the vocabulary: {p}" for p in sorted(extra)]
+    if isinstance(obj.get("location"), dict):
+        problems += verify(obj["location"])
+    return problems
+
+out = {"@type": "Event", "name": "Gallery Walk", "startDate": "next Tuesday",
+       "location": {"@type": "Place", "name": "Pfahler 208"}, "vibe": "fun"}
+print(verify(out))
+# ['Event.startDate should be date', 'Event has a term outside the vocabulary: vibe']
+```
+
+A check this small catches the failures a judge is worst at noticing (an invented property, a date written as a phrase) and leaves the judge the questions only a reader can answer.
+
+---
+
 ## 6.  Exercises
 
 1.  *Twelve samples.*
@@ -399,3 +445,4 @@ Recap: agreement tells you whether the rubric wording means the same thing to yo
 - [promptfoo documentation](https://www.promptfoo.dev/docs/intro/): the harness from Part II, including the full list of assertion types and the results viewer.
 - Hamel Husain, ["Your AI Product Needs Evals"](https://hamel.dev/blog/posts/evals/): the error-analysis-first approach to evaluation, which is the discipline behind the disagreement table.
 - [Inspect AI](https://inspect.aisi.org.uk/) (UK AI Security Institute): the Dataset, Solver, and Scorer framework, the Python-native alternative to promptfoo as a harness.
+- Frank Coyle (UC Berkeley), [Onto-Explorer](https://onto-explorer.codesupreme.ai/): explore the standard vocabularies before you build; the source of the terms for the Model 4 check.

@@ -548,6 +548,8 @@ schedule:
     rlink: "https://www.promptfoo.dev/docs/intro/"
   - rtitle: "Inspect AI (UK AI Security Institute)"
     rlink: "https://inspect.aisi.org.uk/"
+  - rtitle: "Frank Coyle (UC Berkeley), Onto-Explorer: Explore the Standard Vocabularies Before You Build"
+    rlink: "https://onto-explorer.codesupreme.ai/"
   - rtitle: "Coded Bias (film), before Tuesday, November 24"
     rlink: "https://www.codedbias.com/"
   - rtitle: "O'Neil, Weapons of Math Destruction, the chapter on predictive models in education, before Tuesday, November 24"
