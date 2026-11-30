@@ -136,7 +136,8 @@ def judge(artifact, rubric=RUBRIC, model="llama3.2"):
             "messages": [{"role": "system", "content": system},
                          {"role": "user", "content": user}]}, timeout=180)
         raw = r.json()["message"]["content"]
-        data = json.loads(raw.replace("```json", "").replace("```", ""))
+        fence = chr(96) * 3   # three backticks, written so the slide's code block stays intact
+        data = json.loads(raw.replace(fence + "json", "").replace(fence, ""))
         total = sum(c["weight"] * data["scores"][c["name"]]["level"] / 4
                     for c in rubric["criteria"])
         return total, data

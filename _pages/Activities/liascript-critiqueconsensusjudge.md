@@ -159,7 +159,8 @@ def critique(draft):
     out = llm(RUBRIC, draft, temperature=0.0)  # cold: deterministic evaluation
     try:
         # Strip markdown code fences if the model adds them
-        clean = out.replace("```json", "").replace("```", "").strip()
+        fence = chr(96) * 3   # three backticks, written so the slide's code block stays intact
+        clean = out.replace(fence + "json", "").replace(fence, "").strip()
         return json.loads(clean)
     except Exception as e:
         print(f"[critique:parse] {e} on output: {out[:80]}")
