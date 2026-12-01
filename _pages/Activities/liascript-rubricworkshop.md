@@ -402,6 +402,135 @@ print(verify(out))
 
 A check this small catches the failures a judge is worst at noticing (an invented property, a date written as a phrase) and leaves the judge the questions only a reader can answer.
 
+### Going Further: Classes, Properties, and Constraints on Triples
+
+The Event and Place check tests one object against a short vocabulary.  A fuller ontology also states which kinds of thing exist, which links may join them, and which rules the facts must obey, and the check then runs over the **triples** an LLM extracted from text.  Five pieces make up an ontology:
+
+| Piece | Plain meaning | Example |
+|---|---|---|
+| Class | A kind of thing | Person, Student, Professor, Course, Room |
+| Subclass relation (is-a) | One class sits inside another | Every Student is a Person; every Professor is a Person |
+| Individual | One particular thing | `S1` (a student), `ProfM` (a professor), `CS357` (a course), `Pfahler107` (a room) |
+| Property (relation) | A named link between two things, with a domain (what may be on the left) and a range (what may be on the right) | `enrolledIn`: domain Student, range Course. `teaches`: domain Professor, range Course. `locatedIn`: domain Course, range Room |
+| Constraint | A rule the facts must obey | A course is located in at most one room. Nothing is both a Student and a Professor (the classes are disjoint) |
+{: .tb-full}
+
+A single fact is a triple: subject, property, object. `S1 enrolledIn CS357` is one triple. Knowledge is a set of triples, and the ontology tells you which triples are even sayable.
+
+**What it is not.** It is not a database of true facts (the ontology says `enrolledIn` must link a Student to a Course; it does not say `S1` is enrolled). It is not AI. It is vocabulary plus rules. Coyle's explorer matches your description to vocabulary terms by keyword, which finds words, not meaning.
+
+Picture it as boxes and arrows: Person at the top, with Student and Professor below it joined by "is-a" arrows; Course and Room to the right; `teaches`, `enrolledIn`, and `locatedIn` as labeled arrows; "disjoint" written across Student and Professor, and "at most one" on `locatedIn`.  The code below is a program that reads that picture.
+
+#### The Check, as Code
+
+Suppose you ask an LLM to extract facts as triples from this paragraph: "S1 is in CS357, which meets in Pfahler 107 (and, the registrar says, Pfahler 208).  ProfM teaches CS357."  The check below compares each triple to the picture.  It uses only the Python standard library.
+
+```python
+# A tiny ontology and a consistency check for triples an LLM extracted from text.
+SUBCLASS = {"Student": "Person", "Professor": "Person"}          # is-a
+DISJOINT = [{"Student", "Professor"}]                             # cannot be both
+PROPS = {                                                          # property: (domain, range)
+    "teaches":    ("Professor", "Course"),
+    "enrolledIn": ("Student",   "Course"),
+    "locatedIn":  ("Course",    "Room"),
+}
+MAX_ONE = {"locatedIn"}                                            # a course has at most one room
+TYPES = {                                                          # individuals and their classes
+    "ProfM": {"Professor"}, "S1": {"Student"}, "S2": {"Student"},
+    "CS357": {"Course"}, "Pfahler107": {"Room"}, "Pfahler208": {"Room"},
+}
+
+def isa(cls, want):
+    while cls:
+        if cls == want:
+            return True
+        cls = SUBCLASS.get(cls)
+    return False
+
+def has_type(ind, want):
+    return any(isa(c, want) for c in TYPES.get(ind, ()))
+
+def check(triples):
+    problems, seen = [], {}
+    for s, p, o in triples:
+        if p not in PROPS:
+            problems.append(f"{p}: not a property in the ontology"); continue
+        for who in (s, o):
+            if who not in TYPES:
+                problems.append(f"{who}: not a known individual")
+        dom, rng = PROPS[p]
+        if s in TYPES and not has_type(s, dom):
+            problems.append(f"{s} {p} {o}: subject must be a {dom}")
+        if o in TYPES and not has_type(o, rng):
+            problems.append(f"{s} {p} {o}: object must be a {rng}")
+        if p in MAX_ONE:
+            seen.setdefault((s, p), set()).add(o)
+    for (s, p), objs in seen.items():
+        if len(objs) > 1:
+            problems.append(f"{s} {p}: at most one allowed, got {sorted(objs)}")
+    for ind, cls in TYPES.items():
+        for pair in DISJOINT:
+            if pair <= cls:
+                problems.append(f"{ind}: classes {sorted(pair)} are disjoint")
+    return problems
+
+claims = [
+    ("S1", "enrolledIn", "CS357"),        # fine
+    ("CS357", "teaches", "ProfM"),        # arguments swapped
+    ("ProfM", "enrolledIn", "CS357"),     # wrong class for subject
+    ("S2", "enrolledIn", "CS999"),        # unknown individual
+    ("CS357", "locatedIn", "Pfahler107"), # fine alone
+    ("CS357", "locatedIn", "Pfahler208"), # second room
+    ("S1", "advisedBy", "ProfM"),         # property not in ontology
+]
+for p in check(claims):
+    print(p)
+print("clean case:", check(claims[:1] + claims[4:5]))
+```
+
+It prints:
+
+```text
+CS357 teaches ProfM: subject must be a Professor
+CS357 teaches ProfM: object must be a Course
+ProfM enrolledIn CS357: subject must be a Student
+CS999: not a known individual
+advisedBy: not a property in the ontology
+CS357 locatedIn: at most one allowed, got ['Pfahler107', 'Pfahler208']
+clean case: []
+```
+
+The first and fifth claims in the list pass silently, which is the point: a check that says nothing means "well formed."  Line by line: the swapped `teaches` (a domain and range check catches what a reader skims past), the professor enrolled in a course (a class check), the unknown course `CS999` (an invented individual, the commonest LLM failure), the invented property `advisedBy` (a vocabulary check, exactly the `vibe` failure above), and the two rooms (a cardinality constraint, which no single triple can show: it takes two facts together).
+
+#### Where This Sits Next to the Judge
+
+| Question about an output | Who decides it |
+|---|---|
+| Is every property a term in the vocabulary? | The ontology check, deterministic |
+| Does every value have the right type and class? | The ontology check |
+| Do two facts contradict each other (two rooms, a student who is also a professor)? | The ontology check |
+| Is the claim actually true in the world? | Not the ontology. A human, or a source check such as `_quote_found` |
+| Is the answer helpful, direct, cited? | The judge, calibrated against humans |
+{: .tb-full}
+
+Check first, judge second.  A triple the ontology rejects goes to a human and never reaches the judge, the same way `PARSE_ERROR` does.
+
+#### Try It
+
+1.  On paper, add one class and one property to the ontology for your own project domain (a `Ticket`, a `Document`, a `Source`), with its domain, range, and one constraint.
+2.  Write two triples an LLM might produce that break your rule and one that is well formed.
+3.  Trade with a neighbor, who decides pass or fail by the rules alone.
+
+#### Checks for Understanding
+
+- *The check passes. Is the output true?* No. Passing means well formed against the vocabulary, not true. `S1 enrolledIn CS357` passes whether or not S1 is enrolled.
+- *Which of the seven claims above is the only one the check cannot catch if you remove the `MAX_ONE` line?* The two-room claim (both `locatedIn` triples are individually valid).
+- *The model invents `CS999` and the check reports "not a known individual." Is the model wrong or is the ontology incomplete?* Either; it goes to a human. A new real course means add the individual, an invented one means a bad output. The check cannot tell which, only that the two disagree.
+- *Why reuse a standard vocabulary instead of inventing one?* Other tools and data already use the standard terms, so the output interoperates and each term's meaning is documented. Coyle's explorer shows where the vocabularies overlap so you do not name one thing twice.
+
+> "The ontology understands the text."  The ontology never reads the text.  It reads the triples the LLM extracted, and the extraction can be wrong in a way the ontology accepts (a wrong student in the right class).
+{: .tb-pitfall data-title="Common Misconception"}
+
 ---
 
 ## 6.  Exercises

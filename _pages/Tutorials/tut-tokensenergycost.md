@@ -368,6 +368,188 @@ On Demo Day, the technical segment shows the token and cost table next to your e
 
 ---
 
+# Part V: Counting Tokens by Tokenizer, and Pricing a Chat
+
+Parts I to IV used the counts the model server handed back.  This part explains what those counts are made of, why two tokenizers disagree about the same text, and how to turn a count into a price and a context-window check before you run anything.  The measured counts still come from the model server (Ollama's `prompt_eval_count` and `eval_count`; OpenCode's sidebar and `opencode stats`).  Counting by hand is for planning only.
+
+## 10.  What a Token Is
+
+A model does not read letters or words.  It reads **tokens**: chunks of text from a fixed vocabulary the tokenizer learned, usually 100,000 to 200,000 entries.  Common words are one token.  Rare words, names, and numbers are split into pieces.  The model's input, output, price, and context limit are all counted in tokens, not words.
+
+## 11.  Tokenizing Real Sentences
+
+These were produced with `tiktoken` 0.14.0 (OpenAI's open tokenizer library), run locally, with two of its encodings: `cl100k_base` (used by GPT-4 and GPT-3.5-era models) and `o200k_base` (used by GPT-4o-era models). A tokenizer belongs to a model family. Llama, Gemini, Claude and others use different vocabularies, so their counts will differ; tiktoken counts are a teaching example, not a count for your model.
+
+Command: `uv run --with tiktoken python tok.py`, where `tok.py` encodes each string with `tiktoken.get_encoding(name).encode(s)` and decodes each id to show the piece. Pieces are shown with their leading space, which is part of the token.
+
+| Text | Characters | Words | `cl100k_base` | `o200k_base` | Pieces in `o200k_base` |
+|---|---|---|---|---|---|
+| The cat sat on the mat. | 23 | 6 | 7 | 7 | `The`, ` cat`, ` sat`, ` on`, ` the`, ` mat`, `.` |
+| Tokenization is unbelievably straightforward. | 45 | 4 | 7 | 6 | `Token`, `ization`, ` is`, ` unbelievably`, ` straightforward`, `.` (`cl100k_base` splits ` unbelievably` into ` unbelie` + `vably`) |
+| Ursinus College is in Collegeville, Pennsylvania. | 49 | 6 | 11 | 11 | `U`, `rs`, `inus`, ` College`, ` is`, ` in`, ` College`, `ville`, `,`, ` Pennsylvania`, `.` |
+| The quick brown fox jumps over the lazy dog. | 44 | 9 | 10 | 10 | one token per word and the final `.` |
+| Explain photosynthesis in one sentence. | 39 | 5 | 8 | 7 | `Explain`, ` photos`, `ynthesis`, ` in`, ` one`, ` sentence`, `.` |
+| def add(a, b): return a + b | 27 | 7 | 10 | 10 | `def`, ` add`, `(a`, `,`, ` b`, `):`, ` return`, ` a`, ` +`, ` b` |
+| Mongan | 6 | 1 | 2 | 2 | `M`, `ongan` |
+| ontology | 8 | 1 | 1 | 1 | `ontology` |
+| unhappiness | 11 | 1 | 3 | 3 | `un`, `h`, `appiness` |
+| 1234567 | 7 | 1 | 3 | 3 | `123`, `456`, `7` (digits chunk in threes) |
+| hello (no space) and ` hello` (with a space) | 5 and 6 | 1 | 1 and 1 | 1 and 1 | two different tokens |
+| Hello, world! | 13 | 2 | 4 | 4 | `Hello`, `,`, ` world`, `!` |
+| I love you. Te quiero. 我爱你. | 27 | 6 | 13 | 11 | `I`, ` love`, ` you`, `.`, ` Te`, ` quiero`, `.`, ` 我`, `爱`, `你`, `.` (`cl100k_base` splits the Chinese into byte fragments) |
+{: .tb-full}
+
+### What to Notice
+
+1. The rule of thumb "a token is about four characters, or three quarters of a word" is a planning figure for English prose, not a law. The first row is 23 characters and 7 tokens (3.3 characters per token); `Mongan` is 6 characters and 2 tokens (3.0). A name the vocabulary has not seen costs more than a common word of the same length.
+2. A word and its capitalized or spaced variant are different tokens (`hello` and ` hello`). This is why prompts that differ only by a space can change a model's behavior.
+3. `ontology` is one token but `unhappiness` is three. Frequency in the training text, not length, decides whether a string is a token.
+4. The two encodings disagree on 3 of the 13 rows in the table: the same text costs more or less depending on the tokenizer. The newer vocabulary was cheaper on the multilingual line (11 against 13), which matters for pricing in languages other than English.
+5. Numbers are chunked in threes, which is one reason models are shaky at arithmetic on long numbers.
+
+## 12.  Cost and Context-Window Arithmetic
+
+Two prices and one window decide a request. Every number below is a parameter you replace with your model's published value. **The prices here are illustrative round numbers, not any provider's current price list.** Read the real price page the day you do the arithmetic and write down the model, the page and the date.
+
+- Input price, illustrative: $3 per million tokens. Output price, illustrative: $15 per million tokens. Output costs more because each output token takes a separate pass through the model.
+- Context window, illustrative: 8,192 tokens, counting input plus output.
+
+**One request.** A 600-token prompt and a 300-token answer:
+
+- Input cost: 600 / 1,000,000 x $3 = $0.0018. Output cost: 300 / 1,000,000 x $15 = $0.0045. Total: $0.0063.
+
+**A chat of 10 turns where the history is resent every turn** (the model keeps no memory; the client resends everything). The system prompt is 500 tokens, each user message is 100 tokens, each answer is 300 tokens. Turn *n* sends 500 + 400 x (n - 1) + 100 = 600 + 400 x (n - 1) input tokens.
+
+| Turn | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Input tokens | 600 | 1,000 | 1,400 | 1,800 | 2,200 | 2,600 | 3,000 | 3,400 | 3,800 | 4,200 |
+
+- Total input over the chat: 24,000 tokens. Total output: 10 x 300 = 3,000 tokens. (Output is only 11% of the tokens and it is 38% of the cost: 3,000 x `$15/M` = `$0.045` against 24,000 x `$3/M` = `$0.072`. Total `$0.117`.)
+- **The lesson:** input grows by a constant step each turn, so the total input grows with the *square* of the number of turns. Doubling the turns roughly quadruples the input cost. This is why the Memory and Context tutorial's trimming and summarizing matter, and why a critic agent that is shown the whole transcript costs so much more than one shown only the draft.
+- **When does the window run out?** Turn *n* needs 600 + 400 x (n - 1) + 300 (the answer it must also fit) at most 8,192. Turn 19 sends 7,800 input tokens and needs 8,100 in all, which fits. Turn 20 sends 8,200 input tokens, which already exceeds the window before it writes a word. The chat breaks at turn 20 without trimming.
+
+**Speed.** From the recorded Ollama call in Section 1: 412 input tokens read in 0.61 s (675 tokens a second) and 41 output tokens written in 2.10 s (19.5 tokens a second). Reading is one parallel pass, and writing is one pass per token.
+
+### Try It
+
+1.  Predict, then count with the table above: how many tokens is `Collegeville` alone?
+
+    *Answer:* two tokens in both encodings (`College` and `ville`, with no leading space when the word stands alone; inside a sentence the first piece carries its space).  The point is the prediction, then the check.
+
+2.  Using the illustrative prices, price a request with a 2,000-token prompt and a 500-token answer.
+
+    *Answer:* 2,000/1,000,000 x 3 = `$0.006`; 500/1,000,000 x 15 = `$0.0075`; total `$0.0135`.
+
+3.  A 12-turn chat with the same sizes as above: how many input tokens in total, and does turn 12 fit an 8,192-token window?
+
+    *Answer:* turn 12 sends 600 + 400 x 11 = 5,000 input tokens; the total over 12 turns is 12 x 600 + 400 x (0 + 1 + ... + 11) = 7,200 + 400 x 66 = 33,600 input tokens.  Turn 12 needs 5,300 in all, which fits.
+
+4.  Your team: copy this sprint's token counts from OpenCode's sidebar or `opencode stats` into the evidence folder's table, marking each row measured or estimated.
+
+### Checks for Understanding
+
+- *Why do output tokens cost more than input tokens?* Input is processed in one parallel pass. Each output token needs its own pass, and passes cannot be parallelized across tokens of the same answer.
+- *A teammate's token estimate uses characters divided by four. What does the report say about that row?* It is marked estimated, not measured. For code and non-English text the estimate is worse.
+- *Your prompt stays the same but your model changes. Do the token counts change?* Usually yes: each model has its own tokenizer.
+- *Does a cached prompt change the input count?* The count stays; the price and time can drop. Record cache reads separately.
+
+> "A token is a word."  It is neither a word nor a character.  `Mongan` is two tokens; `ontology` is one.
+{: .tb-pitfall data-title="Common Misconception"}
+
+---
+
+# Part VI: How Far Published Estimates Spread
+
+The estimate in Part III used your own measurements and named assumptions.  This part sets it beside published figures for training and running a model, so you can see how far real estimates spread.  The course's learning goal asks you to analyze the carbon and water footprint of a deployment and to propose efficiency changes, and Area 1 of the Responsible AI report turns token counts into energy, carbon, and cost.  The deck *Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference* (Part VII) uses a 3 Wh query and a 500 mL bottle per 35 prompts; the newer disclosures below put the per-query energy lower by roughly an order of magnitude, and the spread is the lesson.
+
+**Ground rules.**  Every number here is an estimate from a stated method, and some are company self-reports that no outside party has verified.  Two numbers that look like they measure the same thing often do not (for instance, "energy in the GPU" versus "energy at the wall including cooling and idle machines").  Ask "what is included?" before comparing any two figures.
+
+## 13.  Training a Model
+
+| Model (year of the source) | What was measured or estimated | Figure | Source |
+|---|---|---|---|
+| GPT-3, 175B parameters (estimate published 2021) | Training electricity | 1,287 MWh (the paper's Table 4); 552.1 tCO2e gross, on V100 GPUs | Patterson et al., "Carbon Emissions and Large Neural Network Training," arXiv:2104.10350 (2021), Table 4. An estimate by Google researchers using OpenAI's hardware and run data; OpenAI did not publish these numbers |
+| BLOOM, 176B (2022) | Measured training electricity on the Jean Zay cluster in France (low-carbon grid, about 57 gCO2e per kWh) | 433,196 kWh (433 MWh). 24.69 tCO2e from running power alone; 50.5 tCO2e for the whole life cycle: 11.2 t embodied in the hardware (22%), 24.69 t dynamic (49%), 14.6 t idle consumption (29%) | Luccioni, Viguier and Ligozat, "Estimating the Carbon Footprint of BLOOM," arXiv:2211.02001 (2022), Tables 3 and the energy table. Measured by the model's builders, with the grid factor named |
+| Llama 3.1, 405B / 70B / 8B (2024) | Meta's own reported training | 405B: 30.84 million GPU hours, 8,930 tCO2e location-based. 70B: 7.0 million GPU hours, 2,040 tCO2e. 8B: 1.46 million GPU hours, 420 tCO2e. The family total is 39.3 million GPU hours and 11,390 tCO2e location-based. Market-based emissions are listed as 0, because Meta matches 100% of its electricity with renewable purchases | Meta, Llama 3.1 model card (2024), Hugging Face. Company self-report, not independently verified |
+| Mistral Large 2 (2025) | A full life-cycle analysis, after 18 months of operation to January 2025 | 20.4 ktCO2e and 281,000 cubic meters of water consumed, covering training, inference over the period and equipment | Mistral AI, "Our contribution to a global environmental standard for AI" (July 2025). Company report; the company says it follows the AFNOR Frugal AI method and ISO 14040/44, reviewed by outside consultancies, and notes that reliable life-cycle data for GPUs does not exist |
+{: .tb-full}
+
+**Training water.** Li, Yang, Islam and Ren, "Making AI Less 'Thirsty': Uncovering and Addressing the Secret Water Footprint of AI Models," arXiv:2304.03271 (first posted 2023; revised 2025; published in *Communications of the ACM*) estimate that training GPT-3 in Microsoft's US data centers can directly evaporate **700,000 liters** of fresh water on site (scope 1, cooling) and consume **5.4 million liters** in total once the water used to generate the electricity is added (their Table 1, "U.S. Average" row: 0.708 million liters on site plus 4.731 million off site, using a site water-usage effectiveness of 0.55 liters per kWh and 3.142 liters per kWh for the grid's water). The authors say this information has not been disclosed, so it is an outsiders' estimate of GPT-3, and they describe it as conservative.
+
+
+## 14.  Running a Model (Inference)
+
+Energy and water per prompt are far more disputed than training figures, because they depend on the model, the prompt length, the hardware, how busy the servers are, and what the accountant counts.
+
+| Source (year) | Per-prompt figure | What it covers | Caveat |
+|---|---|---|---|
+| Google, "Measuring the environmental impact of AI inference" (Google Cloud blog, August 21, 2025) | Median Gemini Apps text prompt: **0.24 Wh**, **0.03 gCO2e**, **0.26 mL of water** (about five drops), which Google compares to under nine seconds of TV | Full serving system: active chips, idle chips kept ready, host CPU and RAM, data-center overhead (cooling and power distribution), cooling water. Google says counting only the active TPUs or GPUs gives 0.10 Wh, 0.02 g and 0.12 mL, which it calls "an optimistic scenario at best" | Company's own measure of its own fleet; the energy is from May 2025, the carbon uses 2024 fleet averages, and Google says it has not been independently verified. The median prompt, not the heavy one |
+| OpenAI, Sam Altman, "The Gentle Singularity" blog post (June 2025) | Average ChatGPT query: about **0.34 Wh**, and about **0.000085 gallons** of water (roughly one fifteenth of a teaspoon, about 0.3 mL) | Not documented in the post | A single sentence in a blog post, with no method, no model named, and no stated boundary. Treat as a company claim |
+| Epoch AI, "How much energy does ChatGPT use?" (February 2025) | A typical GPT-4o query: about **0.3 Wh** | An outside estimate from one second of H100 time at 1,500 W with a 70% power factor (1,050 watt-seconds, about 0.3 Wh) | Epoch says heavier queries (long inputs, long outputs, reasoning models) can be substantially higher. Its own long-input estimates reach about 2.5 Wh for a 10,000-token input and about 40 Wh for a 100,000-token one |
+| Alex de Vries (2023), as reported by ZME Science | About **3 Wh** per ChatGPT query | A 2023 outside estimate. This is the figure still printed in the course's cost-of-inference session | Older hardware, older assumptions; Epoch's 2025 estimate is about ten times lower |
+| Mistral, life-cycle analysis (July 2025) | One 400-token response on Le Chat: **1.14 gCO2e** and **45 mL of water** | The whole life cycle charged to the response, including the hardware, so it is not a like-for-like with Google's 0.26 mL | Company report; reviewed by outside consultants |
+| Li et al., "Making AI Less 'Thirsty'" (2023, updated 2025) | GPT-3 drinks a 500 mL bottle of water for roughly **10 to 50** medium-length responses depending on where and when it runs; the US-average row gives 16.9 mL per request, or 29.6 requests per bottle (Arizona 16.7, Washington 10.5, Texas 65.9, Ireland 70.4) | On-site cooling water plus the water used to make the electricity | A GPT-3 estimate from 0.004 kWh per request; the authors note the real figure could be several times higher for modern serving |
+{: .tb-full}
+
+**Water per 1,000 prompts, from the table above (a unit conversion; each line is one source's own assumption set):** Google 0.26 L; Mistral 45 L; Li et al. (US average) about 16.9 L. The spread is a factor of about 170 between the lowest and the highest, and it comes mostly from what the water count includes: on-site cooling only, or also the water consumed to generate the electricity, or also the manufacturing life cycle.
+
+**Energy per 1,000 prompts:** Google 0.24 kWh; Epoch 0.3 kWh; Altman 0.34 kWh; the 2023 estimate 3 kWh. A factor of 12 from lowest to highest, and the recent three are within about 45% of each other (0.24 to 0.34 is a spread of 42%).
+
+## 15.  The Whole Industry, So One Prompt Has a Scale
+
+| Figure | Value | Source |
+|---|---|---|
+| US data-center electricity, 2023 | About 176 TWh, about 4.4% of US electricity (the draft report text reads 178 TWh); up from 58 TWh in 2014; 325 to 580 TWh projected for 2028 | Shehabi et al., *2024 United States Data Center Energy Usage Report*, Lawrence Berkeley National Laboratory, LBNL-2001637 (December 2024). The projection is a range because the report cannot see how many AI servers will ship |
+| US data-center direct water, 2023 | 66 billion liters (hyperscale and colocation 84%); 60 to 124 billion liters projected for hyperscale alone in 2028. Indirect water (consumed generating the electricity) nearly 800 billion liters | Same report. The copy this table was built from was an embargoed draft; check the final text before quoting the water numbers |
+| Global data-center electricity | About 415 TWh in 2024 (about 1.5% of world electricity), growing about 12% a year for five years; about 945 TWh in 2030 in the IEA's base case | International Energy Agency, *Energy and AI* (April 2025). Its later update puts 2025 near 485 TWh. Projections, not measurements |
+{: .tb-full}
+
+## 16.  Converting to Things You Know
+
+Assumptions, stated so a student can replace them: a US home uses about **861 kWh a month**, or 10,332 kWh a year, which is **28.3 kWh a day** (EIA, average residential customer, 2023; the annual and daily figures are our multiplication). A 500 mL bottle is 0.5 L. A recent smartphone battery holds about 13 Wh (an assumption; check your own phone's specification).
+
+| Quantity | Conversion (worked) |
+|---|---|
+| GPT-3 training, 1,287 MWh | 1,287,000 kWh / 28.3 kWh a day = about **45,000 household-days**, or about **125 household-years** |
+| BLOOM training, 433,196 kWh | About **15,300 household-days**, or about 42 household-years |
+| GPT-3 training water, 700,000 L on site | 700,000 / 0.5 = **1.4 million bottles**. For the 5.4 million liter total, 10.8 million bottles |
+| Mistral Large 2 life-cycle water, 281,000 m3 (281 million L) | 562 million bottles |
+| One prompt at 0.24 Wh (Google) | One phone charge (13 Wh) is about **54 prompts**. One household-day buys about **118,000 prompts** |
+| One prompt at 0.34 Wh (Altman) | One phone charge is about 38 prompts; one household-day about 83,000 prompts |
+| One prompt at 3 Wh (2023 estimate) | One phone charge is about 4 prompts; one household-day about 9,400 prompts |
+| Helpdesk chatbot, the deck's example: 3,000 queries a day for 30 days = 90,000 queries | At 3 Wh: 270 kWh (about 9.5 household-days). At 0.24 Wh: 21.6 kWh (about 0.76 of a household-day). The deck's water arithmetic uses 0.5 L per 35 prompts; at 0.26 mL a prompt it is about 23 L a month instead of about 1,300 L |
+| US data-center water, 66 billion L, 2023 | About 26,000 Olympic pools (2.5 million L each) of direct use |
+{: .tb-full}
+
+## 17.  What Each Estimate Gets Wrong
+
+- **Training is one event; inference is every use.** A single training run is dwarfed by a popular service's use over time. With a billion prompts a day at 0.24 Wh, one day of inference is 240,000 kWh, which is 240 MWh, about 19% of GPT-3's training run, every day. (This is arithmetic on a hypothetical volume, not a reported figure.)
+- **The boundary changes the answer.** Counting only active chips, adding idle chips, adding cooling and power loss, adding the water used at the power plant, and adding the manufacturing of the hardware each increase the number, and each is a defensible choice. Google's own report shows a factor of about 2.4 between its narrow and broad counts (0.10 against 0.24 Wh).
+- **Location is a multiplier.** Li et al.'s table has the same model needing 10.5 to 70.4 requests to drink a bottle depending on the data center. Patterson et al. report that the carbon-free share of the grid, and so the emissions, vary by roughly five to ten times by location. BLOOM's 24.7 tonnes would have been several times larger on a high-carbon grid.
+- **Self-reports are not audits.** Meta's market-based figure of zero emissions is a statement about renewable electricity purchases, not about the electricity the GPUs drew. The course already has the misconception that "renewable energy makes AI carbon-neutral": it removes none of the energy, the water, or the embodied carbon of the hardware.
+- **Some things are missing everywhere.** Mistral says reliable life-cycle data for GPUs does not exist, and Epoch notes that long inputs and reasoning models move the per-prompt number a lot. Do not treat any of the figures here as exact.
+
+### Discussion Activity
+
+1. **On your own, 2 minutes.** On paper, before any figures are shown: guess how many ChatGPT-style prompts equal one smartphone charge, and how many bottles of water the training of GPT-3 used. Write both down. (The figures above: roughly 4 to 54 prompts depending on the source, and 1.4 million bottles for the on-site water alone.)
+2. **Pairs, 4 minutes.** Take one row from Section 14 and one from Section 15, say what is included and what is left out, and decide whether you would rely on it for a decision. Each pair names a number it trusts least and why.
+3. **Together, 4 minutes.** Discuss: your team's final project sends N prompts a day. Which of these would you report: the energy per prompt (and whose figure), the water per prompt, the training cost of the model you chose, or none? Which design choices cut the number most: a smaller model, a cache, a shorter prompt, a local model, a different region? Our answer: report your measured token counts, state every assumption by name and source, and never present an estimate as a measurement.
+
+### Questions to Work Through
+
+- *Two sources give 0.26 mL and 45 mL for one prompt's water. Which is right?* Neither is wrong; they count different things. Google counts cooling water used in its data centers. Mistral's number includes the water charged to the whole life cycle, hardware included, and the response lengths differ (400 tokens against a median prompt).
+- *Why did the per-prompt energy estimate fall from 3 Wh to about 0.3 Wh in two years?* Faster and more efficient hardware, smaller and more efficient models, better batching, and a different method (a measured production median against a 2023 assumption). It did not necessarily fall for every prompt: long inputs and reasoning models can cost much more.
+- *Training cost one big number once; inference is smaller each time. Which matters more?* It depends on volume. At the hypothetical billion prompts a day above, inference uses 240 MWh a day and passes GPT-3's 1,287 MWh of training in about 5.4 days. For a model used by four teams, training dominates. Ask for the volume before answering.
+- *A company reports zero market-based emissions. What does that mean?* The company bought enough renewable electricity to match its use on paper. The GPUs still drew the power, and the grid they drew from still emitted what it emitted.
+
+**Misconception.** "A single AI query uses a swimming pool of water." No source above supports that. The published per-prompt figures run from a fraction of a milliliter to tens of milliliters. The concern is the multiplication by billions of prompts and by the training runs, and the missing disclosure.
+
+### Sources for This Part
+
+1. Patterson et al., "Carbon Emissions and Large Neural Network Training," arXiv:2104.10350 (2021). 2. Luccioni, Viguier, Ligozat, "Estimating the Carbon Footprint of BLOOM, a 176B Parameter Language Model," arXiv:2211.02001 (2022). 3. Li, Yang, Islam, Ren, "Making AI Less 'Thirsty'," arXiv:2304.03271 (2023, v5 2025), *Communications of the ACM*. 4. Meta, Llama 3.1 model card, Hugging Face (2024). 5. Mistral AI, "Our contribution to a global environmental standard for AI" (July 2025). 6. Google, "Measuring the environmental impact of AI inference," Google Cloud Blog (August 21, 2025). 7. Sam Altman, "The Gentle Singularity" (June 2025). 8. Epoch AI, "How much energy does ChatGPT use?" (February 2025). 9. Shehabi et al., *2024 United States Data Center Energy Usage Report*, LBNL-2001637 (December 2024). 10. International Energy Agency, *Energy and AI* (April 2025). 11. U.S. Energy Information Administration, average monthly residential electricity consumption, 2023 (861 kWh). 12. Strubell, Ganesh, McCallum, ACL 2019, already cited in the course deck. The course deck states GPT-3 training at "roughly 500 tonnes"; the source table (Patterson et al., Table 4) gives 552.1 tCO2e, so say 552 in class.
+
+---
+
 ## Exercises
 
 Everything below is optional.  This is a tutorial, so nothing here is collected or graded.  If you are on a final-project team, though, keep this work: it is the start of your Area 1 evidence.
