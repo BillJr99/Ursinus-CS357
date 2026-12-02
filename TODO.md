@@ -89,3 +89,11 @@
 - [ ] Use ungrading, and have assignments expire early, with a limited-use alternative: an oral defense in place of an expired assignment. (added 2026-11-29)
 - [ ] Use ungrading. (added 2026-11-29)
 - [ ] Have teams establish themselves up front, and write a script that forms those groups. (added 2026-11-29)
+
+- [ ] Organize and streamline the project process and team organization (added 2026-12-02). Things to tackle:
+  - **Team formation and size:** settle how teams form and the team size (this semester is 4 teams of 4 per the syllabus), and whether the team survey (`asmt-teamsurvey.md`) drives formation.
+  - **Roles:** collapse the two role sets into one (see the earlier entry) and write it once.
+  - **Milestones and check-ins:** a short, predictable list of sprint boundaries and check-ins, each with one owner and one date, in step with the sprint-grading and rebalancing entries above.
+  - **Demo Day order without drawing lots:** publish a deterministic presentation order (for example by team name or a fixed schedule) instead of drawing lots.
+  - **Project page and rubric consolidation:** one place for the final project, proposal and project-thread instructions and one rubric, with the other pages linking to it.
+  - **Duplicated or conflicting instructions to reconcile (pointers only):** `_pages/Projects/proj-finalproject.md`, `_pages/Projects/proj-finalprojectproposal.md` and `_pages/Projects/proj-pblthread.md` (sprint check, standups, roles), `_pages/syllabus.md` (team size and Demo Day: four teams, about fifteen minutes each), and the OneNote Class Agendas for the project sessions.
