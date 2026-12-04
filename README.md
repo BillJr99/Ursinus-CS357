@@ -58,6 +58,8 @@ API and the build stops.
 
 ## Term Rollover
 
+For a step-by-step guide to forking this repository and setting it up for your own course or term (configuration, submodules, local builds, and Canvas), see [FORKS.md](FORKS.md).
+
 Deck links are not written out in full. A page body composes them from config:
 
 ```
