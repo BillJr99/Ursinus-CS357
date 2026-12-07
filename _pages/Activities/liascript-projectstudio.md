@@ -138,6 +138,21 @@ For each piece of feedback your team received, the Coordinator reads it out, the
 
 [[___ Your triage table here ___]]
 
+### Printable Triage Sheet
+
+Print this (or copy it into your team's living document) and fill one row per piece of feedback.  Use one row per card, and keep the feedback word for word.
+
+| # | Feedback (verbatim) | Bucket (Fix / Disclose / Future) | Owner and date (Fix) | Disclosure sentence (Disclose) |
+|---|---------------------|----------------------------------|----------------------|--------------------------------|
+| 1 |                     |                                  |                      |                                |
+| 2 |                     |                                  |                      |                                |
+| 3 |                     |                                  |                      |                                |
+| 4 |                     |                                  |                      |                                |
+| 5 |                     |                                  |                      |                                |
+| 6 |                     |                                  |                      |                                |
+
+*If your team is missing its feedback cards,* write your own: each teammate lists one Strength, one Question and one Risk that a visitor to your demo would raise, and the team triages those instead.
+
 *Hint:* The hardest items to triage are the ones where the team disagrees about whether something is "core" or "peripheral."  Here is the test: if this failure happens during the demo and you have not disclosed it, does it undermine the audience's understanding of what the system does?  If yes, it is Disclose at minimum, and Fix if there is time.
 
 ---
@@ -158,6 +173,17 @@ Before demo day, every team verifies each item and the Evaluator signs off on it
 | 6. Reproducibility: seeds fixed, model versions pinned and listed, setup steps tested by the teammate who did not write them | Yes / No | The teammate who did not write the README has successfully set up the system from scratch |
 
 The Evaluator signs off only when all six items are Yes with evidence.  A partial checklist is not done.
+
+### Examples of Acceptable Evidence
+
+| Item | Acceptable evidence | Not acceptable |
+|------|---------------------|----------------|
+| 1. Happy path in under 3 minutes | "Fresh clone to answer: 2 min 41 s, timed by Sam on the Scribe's laptop." | "It runs pretty fast." |
+| 2. Evaluation table current | A link to `eval_results.md` in the repository, with the date of the last run (and the commit that produced it). | A table that lives only in a slide, or one last run in October. |
+| 3. Governance document matches the system | "Read sections 3 to 7 aloud; section 5 said the system logs prompts, so we checked the log file and it does." | "We wrote it carefully." |
+| 4. One failure rehearsed, disclosure worded | The disclosure sentence in the triage table, and the input that triggers the failure, which the team showed once. | A failure the team can describe but cannot reproduce. |
+| 5. Everyone can give the 90-second story | Each teammate delivered it once to the rest of the team, with a time (for example 1:22) and the Evaluator's note. | "We all know how it works." |
+| 6. Reproducible | "Priya, who did not write the README, set it up from scratch on her own laptop; the seed is 42, the model is llama3.2, and the dependencies are pinned in `requirements.txt`." | "It works on my machine." |
 
 [[___ Evaluator sign-off and notes here ___]]
 
@@ -194,6 +220,20 @@ The Evaluator signs off only when all six items are Yes with evidence.  A partia
 *You've succeeded when:* Every teammate can deliver all four components in 90 seconds or less, and the team agrees that the disclosure and the trust affordance both come across clearly.
 
 [[___ Your team's delivery notes here ___]]
+
+**Exercise 4 (timed README drill).**  Test whether your README is enough on its own.  The teammate who did not write the README opens a fresh clone of your repository (or a clean container) and follows the README step by step, with no help from the author, while another teammate watches the clock.
+
+*What to do:* Start the timer when the clone finishes.  Stop it when the system prints its first correct answer.  The author may not speak, type or point.  The reader says aloud every step they take, and the timekeeper writes down each place the reader stopped and why (a missing step, an unpinned version, a file that was not committed).  Fix the README for each stop, and run it again if there is time.
+
+*Starter hint:* The target is under 3 minutes (checklist item 1).  If it takes longer, record the time anyway and the first step that cost the most. 
+
+*You've succeeded when:* Someone other than the author reached a correct answer from the README alone, you have a time written down, and every place the reader stopped is fixed in the README or disclosed.
+
+[[___ Your drill time, stops and README fixes here ___]]
+
+**Closing commitment.**  Before you leave, say one sentence aloud, with a name in it: "By [day], [owner] will [fix for the biggest risk your partner team named], and we will know it worked when [evidence]."  The Scribe writes it at the top of your living document.
+
+[[___ Your team's commitment here ___]]
 
 ---
 
