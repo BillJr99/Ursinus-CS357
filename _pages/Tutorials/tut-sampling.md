@@ -714,7 +714,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
 - Ari Holtzman et al. "The Curious Case of Neural Text Degeneration."  *ICLR* (2020).  The paper that introduced nucleus sampling.
 - Tom Yeh.  *AI by Hand*, softmax worksheets.
 - Melanie Mitchell.  *AI: A Guide for Thinking Humans*, Chapter 3.
-- Ollama parameter reference (the `options` block: `temperature`, `top_k`, `top_p`, `repeat_penalty`, `num_predict`, `seed`, `stop`): https://github.com/ollama/ollama/blob/main/docs/modelfile.md#valid-parameters-and-values and the API docs at https://github.com/ollama/ollama/blob/main/docs/api.md
+- Ollama parameter reference (the `options` block: `temperature`, `top_k`, `top_p`, `repeat_penalty`, `num_predict`, `seed`, `stop`): https://docs.ollama.com/modelfile#valid-parameters-and-values and the API docs at https://github.com/ollama/ollama/blob/main/docs/api.md
 
 ---
 

@@ -1,7 +1,7 @@
 # Personal Deliberation Harness: starter files
 
 Starter scaffolding for the **Personal Deliberation Harness** pathway of the
-[Local Agent Lab, Direction 5](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/LocalAgent/Direction5).
+Local Agent Lab, Direction 5 (link no longer available).
 
 This is a starting point, not a solution.  It runs, and it is deliberately
 missing the parts that make it yours.

@@ -1322,7 +1322,7 @@ One more distinction belongs in this table.  Claude Code hooks also come in `pro
 ## Further Reading
 
 - Shunyu Yao et al. "ReAct: Synergizing Reasoning and Acting in Language Models."  *ICLR* (2023).  The reasoning pattern underlying most coding agents.
-- Plandex documentation: https://docs.plandex.ai, especially the "plans" concept and log review workflow.
+- Plandex documentation: https://web.archive.org/web/20240907174216/https://docs.plandex.ai/, especially the "plans" concept and log review workflow.
 - OpenCode GitHub repository: https://github.com/sst/opencode, read the README for architecture decisions, and https://opencode.ai/docs/cli/ for the `--auto` flag that turns permission prompts off.
 - OpenCode permissions and plugins: https://opencode.ai/docs/permissions/ and https://opencode.ai/docs/plugins/, the source for the `permission` block and the `tool.execute.before` hook in Part IIb.
 - Claude Code hooks: https://code.claude.com/docs/en/hooks, the source for the `PreToolUse` hook shape, exit codes, and JSON decisions in Part IIb.

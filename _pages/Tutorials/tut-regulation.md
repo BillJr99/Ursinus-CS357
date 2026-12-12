@@ -192,9 +192,9 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
 ## Further Reading
 
 - EU AI Act full text (Regulation 2024/1689): https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689
-- NIST AI RMF 1.0: https://airc.nist.gov/RMF
-- FDA AI/ML-Based Software as a Medical Device: https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-and-machine-learning-software-medical-device
-- Federal Reserve SR 11-7 Model Risk Management Guidance: https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm
+- NIST AI RMF 1.0: https://www.nist.gov/itl/ai-risk-management-framework
+- FDA AI/ML-Based Software as a Medical Device: https://web.archive.org/web/20250709112541/https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-and-machine-learning-software-medical-device
+- Federal Reserve SR 11-7 Model Risk Management Guidance: https://web.archive.org/web/20220109211308/https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm
 - Future of Privacy Forum.  "Student Privacy and AI." https://fpf.org/
 
 

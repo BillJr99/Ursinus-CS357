@@ -286,8 +286,8 @@ You now have an orchestration substrate that is neither raw shell nor a framewor
 ## Further Reading
 
 - OpenWebUI documentation: Tools, Functions (pipes and filters), and Knowledge: https://docs.openwebui.com
-- OpenWebUI API reference (OpenAI-compatible endpoints, files, and RAG): https://docs.openwebui.com/getting-started/api-endpoints
-- Ollama OpenAI compatibility documentation: https://github.com/ollama/ollama/blob/main/docs/openai.md
+- OpenWebUI API reference (OpenAI-compatible endpoints, files, and RAG): https://web.archive.org/web/20260211150128/https://docs.openwebui.com/getting-started/api-endpoints/
+- Ollama OpenAI compatibility documentation: https://docs.ollama.com/api/openai-compatibility
 - Hands-on notebooks from this tutorial: [OpenWebUI_API_Client_With_Upload.ipynb](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/notebooks/OpenWebUI_API_Client_With_Upload.ipynb) and [OpenWebUI_MultiAgent_Goal_Workflow.ipynb](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/notebooks/OpenWebUI_MultiAgent_Goal_Workflow.ipynb)
 - Course tutorial: [The Local Agent Stack](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentStack)
 
