@@ -393,7 +393,7 @@ Now that you can run models locally, the next module examines the security impli
 - Jiang et al. "Mistral 7B." arXiv:2310.06825 (2023).  The Mistral 7B architecture and benchmark results.
 - Microsoft Research.  "Phi-3 Technical Report." arXiv:2404.14219 (2024).  Small model, large capability through data curation.
 - Ollama model library: https://ollama.com/library
-- GGUF quantization format documentation: https://github.com/ggerganov/llama.cpp/blob/master/docs/gguf.md
+- GGUF quantization format documentation: https://github.com/ggml-org/ggml/blob/master/docs/gguf.md
 
 ## Terminal Walkthrough
 

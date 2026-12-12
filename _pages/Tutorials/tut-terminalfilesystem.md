@@ -1112,7 +1112,7 @@ Identity directories and bind mounts are filesystem-level controls.  The next ac
 
 ## Further Reading
 
-- "The Principle of Least Privilege."  OWASP Top Ten documentation. https://owasp.org/www-project-developer-guide/draft/design/web_app_checklist/digital_identity/, foundational security principle applied throughout this tutorial.
+- "The Principle of Least Privilege."  OWASP Top Ten documentation. https://web.archive.org/web/20241205123959/https://owasp.org/www-project-developer-guide/draft/design/web_app_checklist/digital_identity/, foundational security principle applied throughout this tutorial.
 - Docker Documentation: "Use volumes." https://docs.docker.com/storage/volumes/, specifically the sections on bind mounts vs. named volumes and read-only mounts.
 - pi.  https://pi.dev, the terminal coding agent used in the worked example; small enough that its whole footprint fits in a Dockerfile you can read.
 - pi-openai-compat.  https://github.com/BillJr99/pi-openai-compat, the pi plugin that registers OpenAI-compatible endpoints (Ollama, OpenWebUI, and others) as native pi providers, several at once.
