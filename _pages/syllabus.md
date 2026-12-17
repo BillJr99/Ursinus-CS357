@@ -502,10 +502,10 @@ schedule:
     dlink: "Assignments/ToolsMCP"
     points: "100"
     rubricpath: "_pages/Assignments/lab-toolsmcp.md"
-  - dtitle: "Lab: RAG Knowledge Base Handed Out"
-    dlink: "Assignments/RAGKnowledgeBase"
+  - dtitle: "Project Increment: Add Retrieval (RAG) Handed Out"
+    dlink: "Projects/IncrementRAG"
     points: "100"
-    rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
+    rubricpath: "_pages/Projects/increment-rag.md"
   - dtitle: "Project: Literature Review Handed Out"
     dlink: "Assignments/LitReview"
     points: "100"
@@ -539,6 +539,12 @@ schedule:
   title: "Critique, Consensus, and the LLM Judge: One Loop, Three Uses"
   link: "Activities/liascript-critiqueconsensusjudge.md"
   liapage: true
+  deliverables:
+  - dtitle: "Project Increment: Add Retrieval (RAG) First Draft Due"
+    dlink: "Projects/IncrementRAG"
+    points: 9
+    rubricpath: "_pages/Projects/increment-rag.md"
+    rubricsection: first_draft
   readings:
   - rtitle: "Hamel Husain, \"Your AI Product Needs Evals\""
     rlink: "https://hamel.dev/blog/posts/evals/"
@@ -571,10 +577,10 @@ schedule:
     dlink: "Assignments/LitReview"
     points: "3"
     rubricpath: "_pages/Assignments/asmt-litreview-phase1.md"
-  - dtitle: "Lab: RAG Knowledge Base Due"
-    dlink: "Assignments/RAGKnowledgeBase"
+  - dtitle: "Project Increment: Add Retrieval (RAG) Due"
+    dlink: "Projects/IncrementRAG"
     points: "100"
-    rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
+    rubricpath: "_pages/Projects/increment-rag.md"
   readings:
   - rtitle: "Crawford, Atlas of AI, Chapter 1, Earth"
   - rtitle: "Crawford, Atlas of AI, Chapter 6, Affect"
