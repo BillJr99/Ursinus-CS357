@@ -60,8 +60,6 @@
 - [ ] Refine the rubrics and the assignment steps: make each rubric row match what the assignment steps ask students to do, and make each step concrete enough to check.
 - [ ] Give each lab and assignment a component that relates directly to the team project, so the work students do in labs and assignments also moves their project forward. (added 2026-11-09)
 
-- [ ] Add an ungraded interview with each student (a short one-on-one conversation about their work and progress).
-
 - [ ] Break the AI Workbench lecture, tutorial, and Overview assignment into a gentler start. Teach only the shell, Git, and agent setup students need right away. Move Docker and agent isolation to a later meeting.
 
 - [ ] Use a developer agent skill in a CS357 lab or project checkpoint. Choose one focused skill from [Matt Pocock’s skills](https://github.com/mattpocock/skills) or [Poteto’s Noodle skills](https://github.com/poteto/noodle/tree/main/skills), such as a testing or code-review workflow. Have students apply it to a small change and explain how they checked the result.

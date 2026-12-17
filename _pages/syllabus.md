@@ -464,6 +464,9 @@ schedule:
     dlink: "Assignments/ToolsMCP"
     points: "100"
     rubricpath: "_pages/Assignments/lab-toolsmcp.md"
+  - dtitle: "Participation: One-on-One Interview"
+    dlink: "Assignments/Interview"
+    points: 0
 - week: "8"
   date: "0"
   title: "How I AI: A Vault, a Charter, and Agents That Talk Through GitHub and Dropbox"
