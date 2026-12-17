@@ -276,6 +276,8 @@ schedule:
     rlink: "https://teachablemachine.withgoogle.com/"
   - rtitle: "AI Capabilities and Limitations (Anthropic Skilljar)"
     rlink: "https://anthropic.skilljar.com/ai-capabilities-and-limitations"
+  - rtitle: "Working in the Terminal (LiaScript activity)"
+    rlink: "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-Exercises/main/Terminal/liascript-terminal.md"
 - week: "0"
   date: "1"
   title: "The Agent Loop: Perceive, Plan, Act"
