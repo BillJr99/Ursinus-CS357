@@ -12,7 +12,7 @@ tags:
 - testing
 ---
 
-AI tools can help at every stage of building software. They are fast, and they are confident even when they are wrong. This tutorial walks through the five stages and, for each one, says where AI helps and what you still have to check yourself. The rule underneath all of it is simple: you are responsible for what you ship, so anything an AI gives you gets reviewed and verified before it goes in.
+AI tools can help at every stage of building software. They are fast, and they are confident even when they are wrong. This tutorial walks through the five stages and, for each one, says where AI helps and what you still have to check yourself. You are responsible for what you ship, so review and verify anything an AI gives you before it goes in.
 
 ## The Five Stages
 
@@ -58,7 +58,7 @@ def is_leap_year_fixed(year):
 fixed version fails on: []
 ```
 
-Both blocks above were run in a fresh Python 3.12 container before this page was published, and the output is what it printed. The lesson is the order of the work: the requirement came first, the checks came from the requirement, and the checks, not the AI's confidence, decided whether the code was done.
+Both blocks above were run in a fresh Python 3.12 container before this page was published, and the output is what it printed. Notice the order of the work: the requirement came first, the checks came from the requirement, and the checks, not the AI's confidence, decided whether the code was done.
 
 ## Habits That Keep You Safe
 

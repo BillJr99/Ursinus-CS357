@@ -24,7 +24,7 @@ A language model only knows what it saw in training. Retrieval-augmented generat
 
 You need only Python 3, with no extra packages. Paste the five cells in order into one file, such as `rag_zero.py`, and run `python3 rag_zero.py`. Plan on about an hour. Nothing here is graded: the [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/RAGKnowledgeBase) is where you use it.
 
-To keep everything on one machine, two pieces are stand-ins, and they are labeled as such: a word-count "embedding" in place of a real embedding model, and a sentence-copying "model" in place of a language model. The lab swaps in the real ones.
+To keep everything on one machine, two labeled pieces are stand-ins: a word-count "embedding" in place of a real embedding model, and a sentence-copying "model" in place of a language model. The lab swaps in the real ones.
 
 | Term | What it means |
 |---|---|

@@ -58,7 +58,7 @@ We will use an electronic shared notebook throughout the class.  You'll be able 
 
 ## Syllabus (5 Pts)
 
-Please take a moment to familiarize yourself with [the course syllabus]({{ site.baseurl }}).  Then **please include your answers to the following questions in your Canvas submission**:
+Please read [the course syllabus]({{ site.baseurl }}).  Then **please include your answers to the following questions in your Canvas submission**:
 
 1.  What is the grade reduction per day for late work?
 2.  How does the flexible submission policy work, and how can you request an extension?
@@ -68,7 +68,7 @@ Please take a moment to familiarize yourself with [the course syllabus]({{ site.
 
 ### Syllabus Quiz
 
-Take the Syllabus Quiz in Canvas.  It is built from this course's syllabus, so read the parts about late work, when assignments close, the On-Time Submissions category, and final exams week first.  These are the questions it asks about those policies, and you will pick your answers in Canvas:
+Take the Syllabus Quiz in Canvas.  It asks about late work, when assignments close, the On-Time Submissions category, and final exams week, so read those parts of the syllabus first.  Here are the questions. You will choose your answers in Canvas:
 
 1.  How much is taken off a late deliverable for each day it is late?
     - a) 5% per day

@@ -25,8 +25,8 @@ This is a short one-on-one conversation about your work and your progress. It is
 ## What to Do
 
 1. Sign up for a time slot using the sign-up link I post on Canvas for this week.
-2. Come to my office or the video link on your slot. Plan on about 10 minutes.
-3. Think about the three questions below before you come. Notes are fine.
+2. At your time, come to my office or join the video link. Plan on about 10 minutes.
+3. Think about the three questions below before you come. You may bring notes.
 
 ## The Three Questions
 
