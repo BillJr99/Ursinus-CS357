@@ -42,11 +42,9 @@
 
 - [ ] Rebalance the sprint boundaries: Sprint 2 runs only from the Project Sprint session to the gallery walk (two class days), yet it carries all agents implemented (Direction A) and a 4-6 page risk analysis (Direction B). (added 2026-10-31)
 
-
 - [ ] Collapse the two role sets (Manager, Recorder, Presenter, Reflector in class; Coordinator, Builder, Evaluator, Scribe on the project) into one, and keep standups, decisions, and roles on one team board or PROJECT.md. (added 2026-10-31)
 
 - [ ] Run the CATME-style peer pulse at every sprint boundary, not only at check-ins 2 and 3. (added 2026-10-31)
-
 
 - [ ] Consider meeting minutes with attendance, and with one owner and a date on every action item, as an individual-participation record. (added 2026-10-31)
 
@@ -64,10 +62,6 @@
 - [ ] Give each lab and assignment a component that relates directly to the team project, so the work students do in labs and assignments also moves their project forward. (added 2026-11-09)
 
 - [ ] Add an ungraded interview with each student (a short one-on-one conversation about their work and progress).
-
-
-- [ ] Have students submit any warmup survey in Canvas.
-- [ ] Include an updated syllabus quiz based on the current syllabus.
 
 - [ ] Break the AI Workbench lecture, tutorial, and Overview assignment into a gentler start. Teach only the shell, Git, and agent setup students need right away. Move Docker and agent isolation to a later meeting.
 
