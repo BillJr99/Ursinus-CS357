@@ -62,10 +62,9 @@ info:
       fstarttime: "8:00 AM"
       fendtime: "11:00 AM"
       froom: "Pfahler 107"
-  flexible_submission_policy: "In the absence of <a href=\"#accommodations\">accommodations</a> arranged in advance with the instructor or college, all assignments are due at 11:59 PM Eastern Time on the date(s) stated on the schedule.  With prior permission and a reasonable first draft submission by the deliverable deadline, any student may request a three day extension on any deliverable, as often as needed.  Assignments will be accepted without prior permission following the original deadline, or, if requested, following the three-day extension deadline, with a points deduction of 10% per day if submitted before 11:59 PM Eastern Time on the day submitted.  If a student adds the course late, deliverables due prior to or on the day of that student's registration will be due twice the number of days following the first day of the semester that they registered (for example, a student who registers on the third day of the semester shall receive six days to submit assignments from the first three days, and then the remainder of this policy takes effect for those and for all other deliverables).  Under no circumstances (including accommodations) can late work be accepted after the final class meeting, nor during final exams week, nor after the exam."
   late_penalty_per_period: 10
   late_penalty_period: "day"
-  attendance: "Students may miss up to 4 classes without justification, although students are encouraged to communicate with me prior to missing class (or immediately after) so that we can discuss what was missed and how to catch up.  Any student who misses more than 4 classes will receive a full letter grade reduction for each subsequent class missed from the final letter grade.  A lateness to class shall count as one-half of an absence for purposes of this policy."  
+  deliverable_lock_days: 10
   banner: |
     <div style="width: 100%; display: table; border-collapse:separate; border-spacing:5px;">
     <div style="width: 100%; display: table-row;">
@@ -224,13 +223,15 @@ goals:
 
 grade_breakdown:
 - category: "Labs"
-  weight: "37.5%"
+  weight: "34%"
 - category: "Written Assignments"
-  weight: "12.5%"
+  weight: "11%"
 - category: "Final Project and Project Thread Milestones"
-  weight: "37.5%"
+  weight: "34%"
 - category: "Class Activities and Participation"
-  weight: "12.5%"
+  weight: "11%"
+- category: "On-Time Submissions"
+  weight: "10%"
 
 letter_grades:
 - letter: "A+"
