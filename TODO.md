@@ -3,7 +3,6 @@
 - [ ] Break the assignments and labs into smaller, digestible steps, done one at a time rather than in large parts.  Explain the tools as they come up, including git, hooks, and permissions, instead of assuming them.  Build the charter files and the agent files (AGENTS.md and the rest) from scratch with the students rather than handing them a scaffold. (added 2026-09-22)
 - [ ] Teach each concept in isolation first, one at a time: hooks, skills, MCP, permissions, and the rest, each one small enough to run on its own and see what it does.  Then write a tutorial that puts them together into one working system, so students see how the pieces compose only after each piece is already familiar. (added 2026-09-22)
 - [ ] Break each assignment down the way the OpenCode Studio and Local Agent labs need to be broken down: into smaller pieces, each completed and checked in one iteration, so that students take one small step at a time rather than working through a large part before seeing any result. (added 2026-09-24)
-- [ ] Improve materials and tutorials on using the shell and configuring applications. (added 2026-09-25)
 - [ ] Eliminate "bring with you" items from the readings
 - [ ] Slow down the first half of the course: spread the early units (workbench and coding agents, local AI, skills, prompt engineering, the Karpathy and Gauntlet loops, tool use, and MCP) across more meetings, and shift the first-half deliverable dates to match, so each concept gets its own small, runnable step before the next begins. (added 2026-09-30)
 - [ ] Consider an assignment in which students fine-tune a small model with LoRA or build a RAG system over a corpus of their own, then compare the two on held-out questions (the Offline RAG and LoRA tutorial is a possible starting point). (added 2026-10-07)
@@ -78,8 +77,6 @@
 - [ ] Break up assignment and project deliverables into smaller pieces, each with its own deadline, so students submit and get feedback on each piece in turn. (added 2026-11-29)
 - [ ] Engage external partners (industry, nonprofit, campus offices or community organizations) as project clients, guest reviewers or sources of real problems and data for the course. (added 2026-11-29)
 
-- [ ] Have teams establish themselves up front, and write a script that forms those groups. (added 2026-11-29)
-
 - [ ] Organize and streamline the project process and team organization (added 2026-12-02). Things to tackle:
   - **Team formation and size:** settle how teams form and the team size (this semester is 4 teams of 4 per the syllabus), and whether the team survey (`asmt-teamsurvey.md`) drives formation.
   - **Roles:** collapse the two role sets into one (see the earlier entry) and write it once.
@@ -88,9 +85,7 @@
   - **Project page and rubric consolidation:** one place for the final project, proposal and project-thread instructions and one rubric, with the other pages linking to it.
   - **Duplicated or conflicting instructions to reconcile (pointers only):** `_pages/Projects/proj-finalproject.md`, `_pages/Projects/proj-finalprojectproposal.md` and `_pages/Projects/proj-pblthread.md` (sprint check, standups, roles), `_pages/syllabus.md` (team size and Demo Day: four teams, about fifteen minutes each), and the OneNote Class Agendas for the project sessions.
 - [ ] Condense the course material and align it with the assignments: make class notes and tutorials concise and cohesive, put each example where students need it for an assignment, and replace repeated explanations with links. (added 2026-12-02)
-- [ ] Canvas availability windows (Ursinus Boilerplate Code's Canvas deploy and any other assignment-creating scripts): unlock each assignment on its syllabus hand-out date instead of the term start, and lock it N days after its due date, where N = ceil(100 / late penalty percent per day) from the syllabus (10% per day gives 10 days). Inline updates and syncs move unlock_at and lock_at whenever the hand-out or due date changes. Expire assignments on the last class day at the latest, and update the course skills that set due and lock dates and install the updated skills wherever they are used.
 - [ ] Make the LiaScript decks flow more like the teaching briefs (the order and pacing used in class), and move the other material into tutorials linked from the decks; add a speaker view in LiaScript if it supports one. (added 2026-12-07)
-- [ ] Use my LiaScript renderer (http://www.billmongan.com/LiaScript/, the BillJr99/LiaScript fork) instead of the stock https://liascript.github.io/course/ renderer for every deck link. (added 2026-12-07)
 
 - [ ] Assignments: add a first-draft due date before each final due date. Grade the first draft all-or-nothing on submission, with heavy written feedback. Grade the final draft partly on how well the student incorporated that feedback and reflected on it, including a short reflection on the changes.
 - [ ] Specify that the literature review is a survey paper. Give students a step-by-step guide to the required format, and consider providing a first draft. Make the bibliography an individual assignment, not a group assignment. (added 2026-12-15)

@@ -207,7 +207,7 @@ for text, meta in zip(hits["documents"][0], hits["metadatas"][0]):
 
 > **You should see.** Three lines, and the file your readme expects for that question is among them.  If it is not, no model can give the right answer from these passages, so fix this first.  Reword the question, or look at how that file split into paragraphs.
 
-A heading on its own line becomes a chunk with no information in it, and it can crowd out the paragraph you wanted.  If that happens in your index, fold each heading into the paragraphs under it, as Step 6 of the [RAG Worked Example](https://liascript.github.io/course/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-ragworkshop.md#11) does, and say in your readme what changed.
+A heading on its own line becomes a chunk with no information in it, and it can crowd out the paragraph you wanted.  If that happens in your index, fold each heading into the paragraphs under it, as Step 6 of the [RAG Worked Example](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-ragworkshop.md#11) does, and say in your readme what changed.
 
 ---
 
