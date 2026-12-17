@@ -84,7 +84,6 @@
 - [ ] Break up assignment and project deliverables into smaller pieces, each with its own deadline, so students submit and get feedback on each piece in turn. (added 2026-11-29)
 - [ ] Engage external partners (industry, nonprofit, campus offices or community organizations) as project clients, guest reviewers or sources of real problems and data for the course. (added 2026-11-29)
 
-- [ ] Use ungrading, and have assignments expire early, with a limited-use alternative: an oral defense in place of an expired assignment. (added 2026-11-29)
 - [ ] Have teams establish themselves up front, and write a script that forms those groups. (added 2026-11-29)
 
 - [ ] Organize and streamline the project process and team organization (added 2026-12-02). Things to tackle:
