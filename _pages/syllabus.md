@@ -223,13 +223,13 @@ goals:
 
 grade_breakdown:
 - category: "Labs"
-  weight: "34%"
+  weight: "35%"
 - category: "Written Assignments"
-  weight: "11%"
+  weight: "10%"
 - category: "Final Project and Project Thread Milestones"
-  weight: "34%"
+  weight: "35%"
 - category: "Class Activities and Participation"
-  weight: "11%"
+  weight: "10%"
 - category: "On-Time Submissions"
   weight: "10%"
 
@@ -820,7 +820,7 @@ I write every assignment to be transparent about three things, so you are never 
 
 Please read the Purpose first.  It tells you what the assignment is for, and that is the fastest way to make good decisions when the task gets open-ended.  Much of this course is open-ended on purpose, because operating real systems is.  Every assignment also asks you to reflect and to disclose your use of AI tools honestly, and I count both as part of the work, for the reasons set out in *A Note on the Use of Generative AI* above.
 
-## Class Activities and Participation (12.5%)
+## Class Activities and Participation (10%)
 
 Our meetings are hands-on POGIL sessions.  You work in your team through activities that build the concepts and run the systems, rather than sitting through lectures.  Class works best when you arrive ready, having worked through the activity, attempted the reading response, and brought a question or something you got stuck on, often something you tried to run on your own machine that did not behave.  Bringing that is how I know the preparation happened, and it is usually where the best discussion starts.
 
