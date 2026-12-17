@@ -68,7 +68,6 @@
 
 - [ ] Discuss AI in the software development lifecycle (AI SDLC): where AI can help with requirements, design, implementation, testing, and maintenance, and what people still need to review and verify.
 - [ ] Consolidate the course goals and course objectives into one list. Preserve each distinct learning outcome and remove duplicates.
-- [ ] Add a grading component tied to on-time submissions, by making the number of on-time submissions and attendance graded Gradebook elements (for example, Canvas assignment groups or columns that count toward the final grade), and update the syllabus grading section and the code/ scripts that build the Gradebook to match.
 - [ ] Simplify the lectures so they build up the scaffolding the assignments need, which then lets the assignments carry less scaffolding themselves.
 - [ ] Spread out the assignment types: add more written assignments and perhaps fewer lab and project submissions, or make the written assignment a lab and eliminate written assignments outright.
 
