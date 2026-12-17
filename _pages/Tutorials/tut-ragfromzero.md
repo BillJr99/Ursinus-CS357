@@ -6,7 +6,7 @@ redirect_from:
 title: 'CS357: Foundations of Artificial Intelligence - Introduction to RAG: Chunk, Embed, Retrieve, Ground, and Measure'
 info:
   coursenum: CS357
-  purpose: "To build a retrieval-augmented generation (RAG) pipeline one step at a time in plain Python, and to measure it with a test you write before you index anything. The next project increment puts the same pipeline into your team's project."
+  purpose: "To build a retrieval-augmented generation (RAG) pipeline one step at a time in plain Python, and to measure it with a test you write before you index anything. The RAG Knowledge Base lab builds the same pipeline with real models."
   eyebrow: "Tutorial"
   numbering: false
 tags:
@@ -22,9 +22,9 @@ tags:
 A language model only knows what it saw in training. Retrieval-augmented generation (RAG) lets it answer from your documents instead: find the few passages that match a question, hand them to the model, and ask it to answer only from those passages. In this tutorial you build each piece in plain Python, see what it prints, and then measure whether the whole thing works.
 {: .tb-lede}
 
-You need only Python 3, with no extra packages. Paste the five cells in order into one file, such as `rag_zero.py`, and run `python3 rag_zero.py`. Plan on about an hour. Nothing here is graded: the [RAG project increment](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/IncrementRAG) is where you use it.
+You need only Python 3, with no extra packages. Paste the five cells in order into one file, such as `rag_zero.py`, and run `python3 rag_zero.py`. Plan on about an hour. Nothing here is graded: the [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/RAGKnowledgeBase) is where you use it.
 
-To keep everything on one machine, two pieces are stand-ins, and they are labeled as such: a word-count "embedding" in place of a real embedding model, and a sentence-copying "model" in place of a language model. The increment swaps in the real ones.
+To keep everything on one machine, two pieces are stand-ins, and they are labeled as such: a word-count "embedding" in place of a real embedding model, and a sentence-copying "model" in place of a language model. The lab swaps in the real ones.
 
 | Term | What it means |
 |---|---|
@@ -228,7 +228,7 @@ With retrieval off, the prompt has an empty `Passages:` section, and the answer 
 ANSWER: The co-op workshop is open Tuesday and Thursday from 4pm to 8pm, and Saturday from 10am to 2pm. [hours.md]
 ```
 
-**Watch out:** the stand-in abstained with retrieval off only because it can copy and there was nothing to copy. A real language model can still write an answer from training, and it may sound just as sure. You will see that in the increment.
+**Watch out:** the stand-in abstained with retrieval off only because it can copy and there was nothing to copy. A real language model can still write an answer from training, and it may sound just as sure. You will see that in the lab.
 
 ## Step 5: Measure
 
@@ -306,9 +306,9 @@ Read it one row at a time. The membership answer is grounded and wrong: the bare
 2. **Predict:** if you fold each heading into the paragraphs under it, so no chunk is a bare heading, will recall@1 go up, down or stay the same? Write it down, then try it: when a paragraph starts with `#`, save the heading and prefix it to the paragraphs below it instead of storing it.
 3. Why can a score threshold (`min_score`) not be the whole abstention policy? Try `search_notes(index, "Does the co-op sell new bikes?")` and look at the top score.
 
-## Next: Put It in Your Project
+## Next: The RAG Knowledge Base Lab
 
-The [RAG project increment](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/IncrementRAG) has your team write a golden set for your own project's documents, add retrieval to your project (in code or in Langflow), and measure it with the same three checks.
+The [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/RAGKnowledgeBase) has you build the same pipeline with a real embedding model and a real language model, on the code path (Chroma and Pydantic AI) or the no-code path (Langflow), and check it with your own golden questions.
 
 ## Further Reading
 
