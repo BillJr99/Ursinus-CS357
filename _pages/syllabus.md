@@ -344,6 +344,8 @@ schedule:
     rubricpath: "_pages/Projects/proj-pblthread.md"
   readings:
   - rtitle: "Mitchell, Chapter 3, part 1 of 4"
+  - rtitle: "AI in the Software Development Lifecycle"
+    rlink: "Tutorials/AISDLC"
 - week: "2"
   date: "1"
   title: "Skills: Design One, Then Measure It"

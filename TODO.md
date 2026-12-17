@@ -64,7 +64,6 @@
 
 - [ ] Use a developer agent skill in a CS357 lab or project checkpoint. Choose one focused skill from [Matt Pocock’s skills](https://github.com/mattpocock/skills) or [Poteto’s Noodle skills](https://github.com/poteto/noodle/tree/main/skills), such as a testing or code-review workflow. Have students apply it to a small change and explain how they checked the result.
 
-- [ ] Discuss AI in the software development lifecycle (AI SDLC): where AI can help with requirements, design, implementation, testing, and maintenance, and what people still need to review and verify.
 - [ ] Consolidate the course goals and course objectives into one list. Preserve each distinct learning outcome and remove duplicates.
 - [ ] Simplify the lectures so they build up the scaffolding the assignments need, which then lets the assignments carry less scaffolding themselves.
 - [ ] Spread out the assignment types: add more written assignments and perhaps fewer lab and project submissions, or make the written assignment a lab and eliminate written assignments outright.
