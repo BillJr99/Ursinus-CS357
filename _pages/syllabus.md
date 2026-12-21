@@ -391,8 +391,6 @@ schedule:
     rubricpath: "_pages/Assignments/asmt-stakeholderbrief.md"
   readings:
   - rtitle: "Mitchell, Chapter 3, part 4 of 4"
-  - rtitle: "Bring three prompts where a model gave you a confidently wrong answer."
-    rlink: false
 - week: "4"
   date: "1"
   title: "Tool Use and Function Calling"
