@@ -58,7 +58,7 @@ tags:
 
 In this Project Thread milestone, your team finds out what the world already knows about your stakeholder's problem, and whether that knowledge agrees with the plan you are proposing.  The review runs in two phases.  In **Phase 1**, each team member works alone and builds an annotated bibliography of 2-3 sources.  In **Phase 2**, the team writes one page that connects everyone's sources to the problem statement, names the gap your project will address, and says what the evidence changes about the plan.  The assignment goes out before your [Final Project Proposal]({{ site.baseurl }}/Projects/FinalProjectProposal) is due, and the [course schedule]({{ site.baseurl }}/) has the due date for each phase.
 
-A literature review is an argument: *here is what is known, here is who knows it, here is the hole in it, and here is why that hole matters to our stakeholder.*
+A literature review is an argument: *here is what is known, here is who knows it, here is the hole in it, and here is why that hole matters to our stakeholder.*  This assignment is a survey paper: it surveys what is published on your stakeholder's problem and what that evidence means for your plan, rather than testing one hypothesis.
 
 | Phase | Who submits | What you submit | How it is graded |
 |-------|-------------|-----------------|------------------|
@@ -87,7 +87,7 @@ Start at the library databases (through the Ursinus library site) and Google Sch
 
 1. Search the stakeholder's vocabulary and yours.  The education literature says "formative feedback" where computer science says "evaluation loop."
 2. When you find one good source, chain it.  **Citation chaining** means following its references backward to older work, and using Google Scholar's "Cited by" to go forward to newer work.  It is the fastest way to map a literature.
-3. To reach the stakeholder's discipline, look up which journals their field reads (your interview's "what should we read?" question was for this), or ask a librarian.
+3. To reach the stakeholder's discipline, ask a librarian or follow the reading list from your interview.
 4. Log your search terms as you go, because each annotation reports how you found its source.
 
 > **You should have.**  A short list of candidates, each with a link or DOI and the search terms (or the source you chained from) that found it.
@@ -137,7 +137,7 @@ faster feedback increases revision, and it complicates our success criterion,
 because we planned to measure final essay scores, and those may not move.
 ```
 
-Notice what the credibility assessment does.  It goes past "peer-reviewed, so credible" to say **what this source can and cannot support**, based on the venue, method, incentives, and recency.  The relevance part names an element of the problem statement, and it says what changes.
+The credibility assessment goes past "peer-reviewed, so credible" to say **what this source can and cannot support**.  The relevance part names an element of the problem statement and says what changes.
 
 ### Step 1.6: Fill in the skeleton and submit
 
@@ -159,7 +159,7 @@ A **synthesis** connects sources to each other and to your problem, instead of s
 
 ### Step 2.1: Outline by idea, not by source
 
-Meet after every Phase 1 bibliography is in, and name the primary author.  Then outline the page by idea, with each heading tied to your problem statement.  Here is the difference, in two constructed sentences:
+Meet after every Phase 1 bibliography is in and name the primary author.  Outline the page by idea, with each heading tied to your problem statement.  Here is the difference:
 
 ```text
 Weak:    Rivera and Chen studied automated feedback.  Okafor studied writing centers.
@@ -167,17 +167,44 @@ Strong:  Two of our sources agree that fast feedback increases revision, but nei
          finds better final essays, and that is the outcome our partner cares about.
 ```
 
-The strong sentence makes a claim that the sources support together.  At least once, show where your disciplines converge, conflict, or measure success differently, and what that means for the project.
+The strong sentence makes a claim that the sources support together.
 
 > **Watch out.**  The team's combined review must span **at least two disciplinary perspectives** (for example, computer science and public health), including the stakeholder's discipline.  A review whose every source is a computer science paper fails this requirement, regardless of quality.
 
-> **You should have.**  An outline whose headings are ideas, each listing the sources that support or complicate it.
+### Required format for the one-page synthesis
+
+Use these sections, in this order.
+
+1. **Title and team.** Project title, team name, primary author.
+2. **The problem (2-3 sentences).** Restate the stakeholder problem from your brief and why it matters.
+3. **What the literature says (2-4 short sections).** One idea per section. Each section makes a claim the sources support together, not a summary of one source. Say where the disciplines converge, conflict, or measure success differently.
+4. **The gap (one paragraph).** Name the specific missing thing, then show what exists, what is missing, and why it matters to the stakeholder.
+5. **What this changes about the plan (bullets or a small table).** One entry per proposal element: confirmed, complicated, or changed, with the source responsible and what you will do.
+6. **Where the evidence is weakest (1-2 sentences).**
+7. **Bibliography.** The combined Phase 1 bibliography in one consistent citation style.
+
+Filled example, constructed for this page so do not cite it:
+
+> **The problem.** Our partner, a county health clinic, books appointments by phone during business hours, and no-shows cluster among patients who cannot call during the workday.
+> **What the literature says.** Two surveys find that text-message reminders cut no-shows by about a fifth, and a clinical study reports the same size of effect for patients with chronic conditions. Both note the effect fades after six months unless staffing changes.
+> **The gap.** No study tests reminders scheduled around a patient's work hours, which is what our partner needs.
+> **What this changes about the plan.** Confirmed: reminders are worth building. Changed: we planned evening staff calls; we now test time-of-day text scheduling first.
+
+Copy this bare outline and fill every line:
+
+```text
+Title and team (primary author):
+The problem:
+What the literature says (one idea per section):
+The gap (what exists, what is missing, why it matters):
+What this changes about the plan (confirmed / complicated / changed, source):
+Where the evidence is weakest:
+Bibliography:
+```
 
 ### Step 2.2: Name the gap, and your weakest evidence
 
-**The gap** is the specific missing thing your project will address: a question no source answers, a population no study covers, or a tool no one has built for this context.  Show that it follows from the sources: what exists, what is missing, and why the missing piece matters to your stakeholder.  "More work is needed" is not a gap.  Compare it with the gap your proposal claimed, which may turn out to be the same, narrower, or different.
-
-Then say honestly where your sources are weakest, such as a question only one source addresses, or a perspective missing from the set.
+**The gap** is the specific missing thing your project will address: a question no source answers, a population no study covers, or a tool no one has built for this context.  "More work is needed" is not a gap.  Compare it with the gap your proposal claimed, which may be the same, narrower, or different.  Then say honestly where your sources are weakest.
 
 ### Step 2.3: State what this changes about the plan
 

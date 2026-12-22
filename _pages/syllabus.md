@@ -806,7 +806,7 @@ This semester the section runs as **4 teams of 4 students**.  That is large enou
 
 I form the teams; you do not have to find each other.  I build project teams from the Team Formation Survey, balancing schedules, work styles, and deadline habits, and every team writes and signs a charter with rotating roles, psychological-safety ground rules, and a conflict repair process.  The intra-team check-ins are where we keep that charter honest.  If your team is struggling, please say so early, either in the confidential pulse of any check-in or in office hours, and we'll work through it together.
 
-There is no midterm or final exam.  Demo Day is held in our final exam period (Wednesday, December 16, 8:00-11:00 AM, Pfahler 107) and hosts the final presentations; the project, labs, written assignment, and participation carry the grade.  Our four teams present for about fifteen minutes each.
+There is no midterm or final exam.  Demo Day is held in our final exam period (Wednesday, December 16, 8:00-11:00 AM, Pfahler 107) and hosts the final presentations; the project, labs, written assignment, and participation carry the grade.  Our four teams present for about fifteen minutes each.  Teams present in order of team name, so the presentation schedule is fixed before the day.
 
 ## How Assignments Are Structured: Purpose, Task, and Criteria
 
