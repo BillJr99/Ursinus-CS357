@@ -171,16 +171,16 @@ The strong sentence makes a claim that the sources support together.
 
 > **Watch out.**  The team's combined review must span **at least two disciplinary perspectives** (for example, computer science and public health), including the stakeholder's discipline.  A review whose every source is a computer science paper fails this requirement, regardless of quality.
 
-### Required format for the one-page synthesis
+### Required format for the synthesis
 
-Use these sections, in this order.
+Use these sections, in this order.  Sections 1 to 5 fit on one page.  Sections 6 and 7 follow on the next page and do not count toward it.
 
 1. **Title and team.** Project title, team name, primary author.
 2. **The problem (2-3 sentences).** Restate the stakeholder problem from your brief and why it matters.
 3. **What the literature says (2-4 short sections).** One idea per section. Each section makes a claim the sources support together, not a summary of one source. Say where the disciplines converge, conflict, or measure success differently.
 4. **The gap (one paragraph).** Name the specific missing thing, then show what exists, what is missing, and why it matters to the stakeholder.
-5. **What this changes about the plan (bullets or a small table).** One entry per proposal element: confirmed, complicated, or changed, with the source responsible and what you will do.
-6. **Where the evidence is weakest (1-2 sentences).**
+5. **Where the evidence is weakest (1-2 sentences).** Name the question only one source addresses, or the perspective missing from the set.
+6. **What this changes about the plan (bullets or a small table).** One entry per proposal element: confirmed, complicated, or changed, with the source responsible and what you will do.
 7. **Bibliography.** The combined Phase 1 bibliography in one consistent citation style.
 
 Filled example, constructed for this page so do not cite it:
@@ -188,6 +188,7 @@ Filled example, constructed for this page so do not cite it:
 > **The problem.** Our partner, a county health clinic, books appointments by phone during business hours, and no-shows cluster among patients who cannot call during the workday.
 > **What the literature says.** Two surveys find that text-message reminders cut no-shows by about a fifth, and a clinical study reports the same size of effect for patients with chronic conditions. Both note the effect fades after six months unless staffing changes.
 > **The gap.** No study tests reminders scheduled around a patient's work hours, which is what our partner needs.
+> **Where the evidence is weakest.** Only one source covers patients with chronic conditions, and none includes patients who work nights.
 > **What this changes about the plan.** Confirmed: reminders are worth building. Changed: we planned evening staff calls; we now test time-of-day text scheduling first.
 
 Copy this bare outline and fill every line:
@@ -197,8 +198,9 @@ Title and team (primary author):
 The problem:
 What the literature says (one idea per section):
 The gap (what exists, what is missing, why it matters):
-What this changes about the plan (confirmed / complicated / changed, source):
 Where the evidence is weakest:
+--- next page ---
+What this changes about the plan (confirmed / complicated / changed, source):
 Bibliography:
 ```
 
