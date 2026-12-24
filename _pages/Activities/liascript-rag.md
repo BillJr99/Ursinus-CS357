@@ -55,7 +55,7 @@ Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Pr
 4. Part IV: score a retriever by hand and in code (Model 4)
 5. Reflection, on your own
 
-The end of Part II is a good stopping point between meetings.  The two Extensions at the end are self-paced, and nothing graded assumes them.
+We take this in three meetings: Parts I and II, then Part III, then Part IV with the first Extension, which checks whether an answer's citations hold up.  The second Extension is self-paced.  Nothing graded assumes either one.
 
 ---
 
@@ -415,7 +415,7 @@ In *RAG Worked Example: Build the Pipeline Together*, we build the lab's whole p
 
 ---
 
-# Extension: RAG Records With Pydantic: Valid Is Not Faithful (self-paced)
+# Extension: RAG Records With Pydantic: Valid Is Not Faithful
 
 An answer can have the right format and still cite a source it was never given.  This cell checks both.  Two Pydantic records describe what was retrieved and what was answered, and a separate function compares them.  A word count stands in for the embedding, so you need only `pip install pydantic`.
 
