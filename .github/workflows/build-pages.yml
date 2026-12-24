@@ -112,6 +112,12 @@ jobs:
       - name: Install dependencies
         run: bundle install
 
+      # The author's working notes hold text that Jekyll reads as a broken template, which stops the
+      # whole build. No course page links to them. "exclude" in _config.yml does not help, because
+      # "files" is in "include" there, and that wins.
+      - name: Leave out the working notes of an outside lesson
+        run: rm -rf files/ai-engineering-from-scratch/manuals
+
       - name: Build with Jekyll
         run: bundle exec jekyll build --destination ./_site
 
