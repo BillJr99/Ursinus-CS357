@@ -460,7 +460,7 @@ A helper that stops reading when the text looks finished, or keeps only the text
 
 ### Tokens as a Trace Attribute
 
-The OpenTelemetry example above named its attributes `prompt_tokens` and `completion_tokens`, which works but is private to your code.  The OpenTelemetry GenAI semantic conventions define shared names, so any backend that understands them can chart tokens without being told what your fields mean ([GenAI spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md)):
+The OpenTelemetry example above named its attributes `prompt_tokens` and `completion_tokens`, which works but is private to your code.  The OpenTelemetry GenAI semantic conventions define shared names, so any backend that understands them can chart tokens without being told what your fields mean ([GenAI spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-inference.md)):
 
 | Convention attribute | From Ollama | Meaning |
 |:--|:--|:--|
