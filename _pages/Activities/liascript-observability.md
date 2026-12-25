@@ -55,14 +55,12 @@ In Part IV, your team writes its own handoff skill for the project in your [Fina
 
 ## Today's Plan
 
-Anything marked self-paced is for outside class, and nothing graded assumes it.
+We take this in two meetings, and the stopping point is exact:
 
-1. Opening demos: RAG with a real embedding, the same retriever as an MCP tool, and an agent that can see one folder
-2. Part I, why the small context principle pushes state out of the window (Model 1)
-3. Part II, agents that talk: the handoff through a shared folder, with the claim race run in code (Model 3); the issue thread between two agents (Model 2) is self-paced
-4. Part III, observability and traceability: logs and traces, one loop step written as a trace, and reading one (Model 4)
-5. Part IV, handoff protocols: start, stop, restart, and your team's own `SKILL.md` for your project, written together (Model 5)
-6. Report out: each Presenter says your team's Sprint 1 goal and the one thing you will show at the sprint check (a running piece for Directions A and C, one cited finding for Direction B).  If time allows: one rule the medium enforces, and one rule that holds only because both agents chose to follow it
+1. *Agents That Talk: Multi-Agent Communication* covers the opening demos, Part I, and Part II: the small context principle, messages and blackboards, and the claim race through a shared folder, with Model 3 run in code.  Stop after Model 3.
+2. *Observability, Traceability, and Handoff Protocols* starts at Part III: logs, metrics, and traces, the trace read line by line (Model 4), then Part IV, where your team writes its own `SKILL.md` (Model 5).  Part V and the extensions are self-paced.
+
+Anything marked self-paced is for outside class, and nothing graded assumes it.
 
 ---
 # Opening Demos: What an Agent Can See, Reach, and Leave Behind

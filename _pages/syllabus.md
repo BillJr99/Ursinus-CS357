@@ -483,6 +483,10 @@ schedule:
     dlink: "Projects/FinalProjectProposal"
     points: "25"
     rubricpath: "_pages/Projects/proj-finalprojectproposal.md"
+  - dtitle: "Lab: RAG Knowledge Base Handed Out"
+    dlink: "Assignments/RAGKnowledgeBase"
+    points: "100"
+    rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
   readings:
   - rtitle: "From Second Brain to Chief of Staff"
     rlink: "Tutorials/ProductionAssistant"
@@ -515,14 +519,6 @@ schedule:
   link: "Activities/liascript-critiqueconsensusjudge.md"
   liapage: true
   deliverables:
-  - dtitle: "Project: Final Project Proposal Due"
-    dlink: "Projects/FinalProjectProposal"
-    points: "25"
-    rubricpath: "_pages/Projects/proj-finalprojectproposal.md"
-  - dtitle: "Lab: RAG Knowledge Base Handed Out"
-    dlink: "Assignments/RAGKnowledgeBase"
-    points: "100"
-    rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
   - dtitle: "Project: Sprint Check Handed Out"
     dlink: "Projects/PBLThread#sprint-checks"
     points: "3"
@@ -544,16 +540,29 @@ schedule:
   link: "Activities/liascript-ragworkshop.md"
   liapage: true
   deliverables:
-  - dtitle: "Lab: RAG Knowledge Base Due"
-    dlink: "Assignments/RAGKnowledgeBase"
-    points: "100"
-    rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
+  - dtitle: "Project: Final Project Proposal Due"
+    dlink: "Projects/FinalProjectProposal"
+    points: "25"
+    rubricpath: "_pages/Projects/proj-finalprojectproposal.md"
   readings:
   - rtitle: "Introduction to RAG: Chunk, Embed, Retrieve, Ground, and Measure"
     rlink: "Tutorials/IntroductionToRAG"
 - week: "11"
   date: "0"
-  title: "Agents That Talk, Observability, and Handoff Protocols"
+  title: "Agents That Talk: Multi-Agent Communication"
+  link: "Activities/liascript-observability.md"
+  liapage: true
+  deliverables:
+  - dtitle: "Lab: RAG Knowledge Base Due"
+    dlink: "Assignments/RAGKnowledgeBase"
+    points: "100"
+    rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
+  readings:
+  - rtitle: "Hamel Husain, \"Your AI Product Needs Evals\""
+    rlink: "https://hamel.dev/blog/posts/evals/"
+- week: "11"
+  date: "1"
+  title: "Observability, Traceability, and Handoff Protocols"
   link: "Activities/liascript-observability.md"
   liapage: true
   deliverables:
@@ -562,12 +571,10 @@ schedule:
     points: "100"
     rubricpath: "_pages/Assignments/lab-multiagentdebate.md"
   readings:
-  - rtitle: "Hamel Husain, \"Your AI Product Needs Evals\""
-    rlink: "https://hamel.dev/blog/posts/evals/"
   - rtitle: "Handoff Protocols: Claims, Stale Claims, and a Handoff Skill for Your Project"
     rlink: "Tutorials/HandoffProtocols"
-- week: "11"
-  date: "1"
+- week: "12"
+  date: "0"
   title: "Judge Pipeline Workshop: Build and Audit a Judge"
   link: "Activities/liascript-rubricworkshop.md"
   liapage: true
@@ -578,12 +585,18 @@ schedule:
     rlink: "https://inspect.aisi.org.uk/"
   - rtitle: "Frank Coyle (UC Berkeley), Onto-Explorer: Explore the Standard Vocabularies Before You Build"
     rlink: "https://onto-explorer.codesupreme.ai/"
-  - rtitle: "Coded Bias (film), before Tuesday, November 24"
+- week: "12"
+  date: "1"
+  title: "Training Data, Bias, and Explainability"
+  link: "Activities/liascript-biasdata.md"
+  liapage: true
+  readings:
+  - rtitle: "Coded Bias (film), before Thursday, November 19"
     rlink: "https://www.codedbias.com/"
-  - rtitle: "O'Neil, Weapons of Math Destruction, the chapter on predictive models in education, before Tuesday, November 24"
+  - rtitle: "O'Neil, Weapons of Math Destruction, the chapter on predictive models in education, before Thursday, November 19"
 - week: "13"
   date: "0"
-  title: "Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference"
+  title: "IP, Privacy, Governance, and the Cost of Inference"
   link: "Activities/liascript-biasdata.md"
   liapage: true
   deliverables:
