@@ -928,3 +928,242 @@ The setup itself is written up in [Herding Agents](https://www.billmongan.com/po
 
     > *Hint: An approval prompt is the sub-agent saying "a person should decide this."  If the supervisor can answer it, who is actually deciding?  Think about the runaway loop in Question 8, and what happens when nothing in the loop is ever forced to stop for a human.*
 
+# Extension
+
+
+## Part VI: The Same Code on a Real Model
+
+
+### Code Route: Swap in Ollama
+
+> **Runs on your machine, not here.**  This block talks to the Ollama server on your own laptop at `localhost:11434`, which a web page cannot reach.
+
+Copy the five cells from Part V into one file, `orchestrate.py`, and paste this block after the Setup cell.  Every pattern looks up `llm()` by name, so redefining it sends the pipeline, the router, and the sub-agents to Ollama.  In Step 3, pass `model_supervisor` instead of `naive_supervisor`.  `"format": "json"` limits the reply to JSON; the fail-closed stop stays, because a format limit promises nothing about the content.
+
+```python
+import requests
+import traceback
+
+CONFIG.update({"model": "llama3.2", "provider_url": "http://localhost:11434/api/chat"})
+
+
+def chat_once(system, user, json_only=False):
+    """One request to Ollama.  Returns the text, or "" after printing a located error."""
+    body = {"model": CONFIG["model"], "stream": False,
+            "options": {"temperature": CONFIG["temperature"], "seed": CONFIG["seed"]},
+            "messages": [{"role": "system", "content": system},
+                         {"role": "user", "content": user}]}
+    if json_only:
+        body["format"] = "json"
+    try:
+        r = requests.post(CONFIG["provider_url"], json=body, timeout=120)
+        r.raise_for_status()
+        return r.json()["message"]["content"].strip()
+    except Exception as e:
+        print(f"[orchestrate:chat_once] {e}")
+        traceback.print_exc()
+        return ""
+
+
+def llm(system, user):
+    """Replaces the stand-in: every pattern below now calls the real model."""
+    CALLS.append(system[:24])
+    return chat_once(system, user)
+
+
+SUPERVISOR = ("You are an orchestrator. Choose the next step and reply with ONLY JSON. "
+              "Available sub-agents: extractor, writer, polisher. "
+              'Reply {"action":"call","agent":"<name>","input":"<text>"} '
+              'to delegate, or {"action":"stop","answer":"<final text>"} when done.')
+
+
+def model_supervisor(task, transcript):
+    """A real supervisor.  supervise() already counts this call and parses the reply."""
+    return chat_once(SUPERVISOR, f"TASK: Write the digest for these messages.\n{task}\n\n"
+                                 f"TRANSCRIPT SO FAR:\n{json.dumps(transcript, indent=2)}",
+                     json_only=True)
+```
+
+Run `python orchestrate.py` and save the full output.  Your output will differ from this page, because a real model does not make the stand-in's scripted mistakes; it makes its own.  An empty reply from `chat_once` means the request failed, and `supervise` stops it as a malformed decision instead of guessing.
+
+### What One Real Run Looked Like
+
+Here is what `llama3.2` did with this code at temperature 0 and seed 42.  Your run will differ, but look for the same three things.
+
+- **The polish kept every fact, and the check still failed it.**  The model wrote "Thursday, 7pm," and the check looks for the exact text "Thursday at 7pm."  A check in code checks exactly what it says, and this one was stricter than we meant.
+- **The router stayed inside its labels and was still wrong.**  It called the moved frisbee game an `event` instead of a `change`, and the pizza an `event`, so the pizza went into the digest.  The closed-set guard catches labels the model invents, not wrong labels taken from the list.  Catching those takes a labeled test set.
+- **The supervisor skipped the extractor.**  It called the writer first and then tried to stop five times.  With no facts to check against, `supervise` refused every stop, and the budget ended the run after 6 turns and 7 model calls, with no answer.  That is an honest "nothing checked," not a wrong answer.
+
+A second run with the same seed worded the draft differently and dropped "10am" from one event in the polish, but it stopped for the same reasons.  A fixed seed and temperature 0 make a run more repeatable, not identical.
+
+> **Checkpoint 5 (code route).**  Add a row to the Checkpoint 4 table for each pattern on the real model.  Did the real polish stage keep every day and time?  Did the real router stay inside its four labels?  Which stop condition ended the real supervisor's run, and after how many turns and model calls?  If two runs with the same seed differ, write down where.
+
+### No-Code Route: Run the Protocol by Hand
+
+The lab's no-code route runs each role as a saved Open WebUI preset, or as a prompt node on a Langflow canvas, and moves text between them by hand.  The three patterns work the same way, except that you are the code.
+
+1.  **Pipeline.**  Save three presets with the `EXTRACT`, `DRAFT`, and `POLISH` system prompts from the Setup cell.  Paste the five messages into the first, its output into the second, and that output into the third.  Then do the check yourself: is every day and time from the extract still in the polished digest?  If not, keep the draft and write down why.
+2.  **Router.**  Save a fourth preset with the `CLASSIFY` prompt, and send each message to it on its own.  Any reply that is not exactly `event`, `change`, or `question` goes to "needs a person," and you write that down.
+3.  **Supervisor.**  Save a fifth preset with the `SUPERVISOR` prompt from the code route.  On each turn, paste the task and your running transcript into it, and carry out its decision by hand with the other presets.  You enforce the controls: refuse any agent not on the roster, refuse a stop whose answer fails your check, stop at a repeated request, and stop at six turns.  Log every turn in a spreadsheet: the decision, the result, the check, and the running count of model calls.
+
+> **Checkpoint 5 (no-code route).**  Add your rows to the Checkpoint 4 table from the spreadsheet.  Which control was hardest to enforce by hand, and what does that tell you about where the code route's guarantees come from?
+
+### Where These Controls Appear in the Lab
+
+| Today | In the Multi-Agent Patterns lab |
+|---|---|
+| `CONFIG["spawn_budget"]`, read from configuration | `round_budget` and the debate's `num_rounds` in `config.json` (Before You Start) |
+| The malformed-decision stop | Invalid critic JSON fails closed: the loop treats it as "revise" and logs it (Part A) |
+| The newest checked text returned on an early stop, flagged | On budget exhaustion, the loop returns the final draft with its outstanding critique attached (Part A, Practice) |
+| `check_times`, a check in code at a seam | Answer extraction anchored on a required `ANSWER:` line, with a located warning when it is missing (Part B, Practice) |
+| `CALLS`, counted per pattern | Each Try It counts the pattern's model calls against a single call (Parts A to C); the matched-budget shootout is in the [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MultiAgentMeasurement) tutorial |
+| Located error messages such as `[orchestrate:chat_once]` | Every model call wrapped in a handler that prints a located message and a traceback (the proficient level of each Part's rubric row) |
+
+The supervisor's writer, check, and refused stop already make a critique-and-refine loop, with a program as the critic instead of a model.  Part A of the lab replaces that program with a critic model and a written rubric.  Measuring when that critic is wrong is the first part of the [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MultiAgentMeasurement) tutorial.
+
+---
+
+## Part VII: Synthesis and Practice
+
+This part adds two reliability upgrades, reflection and recovery, summarized from *Part III: Loops That Recover*.  Then the exercises extend what you built: a supervisor that stops correctly, a verification stage for the pipeline, a labeled test set for the router, and a message format for a planner.  They lead straight into the lab, so the design decisions you make here carry forward.
+
+### Model 5: Reflection and Recovery, Keeping Composed Loops Reliable
+
+*(A short summary of Part III; go back to it for the full treatment.)*
+
+**Why this matters:** every orchestration in this deck is still a loop, and loops fail the way loops do: they oscillate, overrun their budgets, crash, and repeat the same mistake.  Two upgrades address this.  The first is the **reflection loop** (Reflexion, Shinn et al., 2023): after each complete attempt the agent critiques its trajectory and stores a short lesson in memory, and the next attempt starts with those lessons loaded.  It works best on tasks with a clear success signal you expect to run many times; a poor self-critique stores a bad lesson, and every lesson costs context.  The second is the **recovery and budget model**: even a well-built loop needs circuit breakers that keep a small failure from spreading:
+
+| Control | One-line implementation | What it prevents |
+|---------|------------------------|------------------|
+| Max iterations | `if step >= MAX_STEPS: return partial_result`, a hard ceiling, whatever the agent "thinks" | Infinite loops and runaway spend |
+| Token budget check | Estimate the next call's tokens; compress context if it will not fit | Silent front-truncation of the task mid-thought |
+| Idempotency check | Flag any repeated `(action, args_hash)` pair as possible oscillation | Alternating between two actions forever |
+| Escalation gate | Pause for a human before irreversible actions taken under uncertainty | Low-confidence irreversible harm |
+| Checkpointing | Save full state after each action; on crash, resume, never restart | Lost progress on long or expensive tasks |
+
+Here is one compact loop with both upgrades:
+
+```python
+LESSONS = []                                      # reflection memory: survives across attempts
+
+def attempt(task, max_steps=6):
+    state = load_checkpoint(task) or fresh_state(task, lessons=LESSONS)
+    seen = set()                                  # idempotency ledger
+    for step in range(state.step, max_steps):     # budget: hard ceiling
+        if not fits_in_context(state):
+            state = compress(state)               # budget: summarize, never truncate silently
+        action = plan_next(state)                 # the ordinary perceive/plan call
+        if (action.name, action.args_hash) in seen:
+            return escalate("oscillating", state) # recovery: flag it, do not spin
+        seen.add((action.name, action.args_hash))
+        if action.irreversible and state.uncertain:
+            return escalate("needs approval", state)   # recovery: human gate
+        state.observe(execute(action))
+        save_checkpoint(task, state, step)        # recovery: crash-safe resume point
+        if state.done:
+            break
+    LESSONS.append(critique(state.trajectory))    # reflection: store one lesson for next time
+    return state.result
+```
+
+#### Critical Thinking Questions
+
+22.  Which of the five controls does Part II's *pipeline* barely need, and which does a dynamic *planner or supervisor* need most?  Explain using the difference in who writes the control flow.
+
+    > *Hint: Your code fixes the pipeline at three steps, so it meets the max-iterations control by construction.  A planner chooses its own next step on every turn, so the ceiling, the idempotency ledger, and the escalation gate are all that stand between it and a run with no end.*
+
+23.  The nightly digest pipeline mangles a date once a week.  Write the one-sentence Reflexion lesson you would want stored, and name the safeguard that keeps a bad lesson (say, "always skip the polish stage") from quietly making every later run worse.
+
+    > *Hint: A lesson should name the strategy that works, not just criticize the failure.  And because the same model that failed writes the lessons, they deserve the same review as any seam: log them, cap how many load per run, and audit them when quality drifts.*
+
+---
+
+### Exercises
+
+1.  **A supervisor that stops correctly.**  The [Orchestration Patterns tutorial]({{ site.baseurl }}/Tutorials/OrchestrationPatterns) sets this exercise with its starter hint and its success check; do it there.
+
+2.  **Add a fact-check stage to the Part II pipeline.**
+
+   *What to do:* Add a fourth stage to the Part II `digest_pipeline`: a `verify` stage that compares the polished digest against the extracted facts and returns a JSON object saying whether any fact in the digest disagrees with them.  Then show it catching a planted error: change a date in the digest by hand before you pass it to the verify stage.
+
+   *Starter hint:*
+   ```python
+   def verify_stage(facts, final_digest):
+       return llm(
+           """You are a fact-checker. Compare the digest to the extracted facts.
+           Return JSON: {"consistent": true/false, "issues": ["list any discrepancies"]}.
+           Output only the JSON.""",
+           f"Extracted facts:\n{facts}\n\nDigest to verify:\n{final_digest}",
+           temperature=0.0  # deterministic: fact-checking should not vary
+       )
+
+   # Test with a seeded error: change "Thursday" to "Friday" in the final digest
+   corrupted = final.replace("Thursday", "Friday")
+   result = verify_stage(facts, corrupted)
+   print("Verification result:", result)  # should report the date discrepancy
+   ```
+
+   *You've succeeded when:* Your verify stage finds the planted date error and lists it in `issues`, and it reports `"consistent": true` when the digest matches the facts.  Compare this model-based check with Step 1's `check_times`: which one would you trust, and for which kind of error?
+
+3.  **Evaluate the router with a labeled test set.**
+
+   *What to do:* Write 12 help-desk tickets (4 hardware, 4 software, 4 accounts) whose correct categories you know.  Run the Part II router on all 12 and compute its accuracy.  Then weaken the router's prompt on purpose (remove the instruction that limits the output to one of three words) and measure again.  Report the difference.
+
+   *Starter hint:*
+   ```python
+   test_tickets = [
+       ("My keyboard is not responding after I spilled water on it.", "hardware"),
+       ("The application crashes every time I open the Reports tab.", "software"),
+       ("My account was locked after three failed login attempts.", "accounts"),
+       # ... add 9 more with known correct labels
+   ]
+
+   correct = 0
+   for ticket_text, true_label in test_tickets:
+       predicted_label, _ = route(ticket_text)
+       if predicted_label == true_label:
+           correct += 1
+   accuracy = correct / len(test_tickets)
+   print(f"Router accuracy: {accuracy:.0%}")
+   ```
+
+   *You've succeeded when:* You have an accuracy for both the constrained and the unconstrained router, and you can explain in one sentence why the closed-set instruction (or the guard in code) improved it.
+
+4.  **Design a planner message format.**
+
+   > *Hint: Think about what the planner needs to know when a worker fails.  It has to decide whether to retry the task, skip it, adjust the timeline, or ask the user for help, and it has to decide using only what the failure report says.  Which fields does the failure report need to support all four of those decisions?*
+
+   *What to do:* On paper, design the JSON messages for the planner and its workers in the study-schedule task from Model 1.  Your design must specify (a) what the planner sends a worker as a task assignment, (b) what a worker sends back to report success, and (c) what a worker sends back to report a failure, including what the planner needs in order to revise the plan.  Write out three example messages in full.
+
+   *Starter hint:*
+   ```json
+   // Planner -> Worker: task assignment
+   {"task_id": "t1", "action": "study", "topic": "probability", "duration_minutes": 60, "deadline": "2026-12-10"}
+
+   // Worker -> Planner: success report
+   {"task_id": "t1", "status": "complete", "notes": "Covered chapters 4-6, comfortable with Bayes theorem"}
+
+   // Worker -> Planner: failure report (what should go here?)
+   {"task_id": "t1", "status": "blocked", "reason": "...", "suggestion": "..."}
+   ```
+
+   *You've succeeded when:* Your failure report carries enough for the planner to decide whether to reassign the task, adjust the timeline, or ask the user for clarification, without asking the worker any follow-up questions.
+
+---
+
+## Further Reading
+
+- [Orchestration Patterns](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OrchestrationPatterns): a pipeline, a router, and a supervisor, each on its own, in Python and by hand with presets.
+- [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MultiAgentMeasurement): the measurement the lab leaves out.
+- The [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate), where the budget, the fail-closed parse, and the call counts are graded.
+- [Agent Teams](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentTeams): a monolith versus a team, topology and shared state, ending with a sketch of your own project's team.
+- [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/PydanticAI): the RAG lab's agent caps its loop with `UsageLimits(request_limit=4)`, the same budget idea enforced by a framework instead of your own `range()`.  Read it before Agent Frameworks if you have not yet seen a framework take over the hand-written loop.
+- [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentFrameworks), for frameworks that build the supervisor pattern for you, and what they move into their own prompts when they do.
+- [From Second Brain to Chief of Staff: one personal agent followed into production](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/ProductionAssistant)
+- Anthropic engineering blog.  "Building Effective Agents" (2024, online).  The workflow patterns in this deck.
+- Wu et al. "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation."  (2023).
+
+---
+
+## Going Deeper (optional)
+Everything below is optional, and nothing graded depends on it.  The fixed shapes are one line each under the pattern table in Part I, with the flow sketches.  The supervisor loop is in Part IV, and the real-model and no-code routes are in Part VI.
