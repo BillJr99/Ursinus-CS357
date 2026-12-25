@@ -500,10 +500,6 @@ schedule:
   link: "Activities/liascript-orchestrationworkshop.md"
   liapage: true
   deliverables:
-  - dtitle: "Lab: Tools and MCP Due"
-    dlink: "Assignments/ToolsMCP"
-    points: "100"
-    rubricpath: "_pages/Assignments/lab-toolsmcp.md"
   - dtitle: "Project: Intra-Team Check-In (Norming into Performing) Due"
     dlink: "Projects/PBLThread"
     points: "3"
