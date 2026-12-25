@@ -725,3 +725,206 @@ Answer one prompt at each level in your notebook.
 
 *Reflection Question:* When does a multi-agent design help, and when does it just cost tokens?
 
+# Read Before Next Class
+
+
+## Part III: Loops That Recover
+
+Orchestration decides who runs next.  This part is about what happens when one of them fails, which is the more common case in production: the loop architectures, the safety controls that bound them, and the harder-than-it-sounds question of how an agent knows it is finished.
+
+### Four Loop Architectures
+
+Self-correction makes agents more reliable: ReAct writes out reasoning before each action so the agent can catch its own mistakes; Reflexion learns from a whole failed attempt.  Production systems layer them.
+
+| Pattern | Core Idea | When to Use It | Primary Failure Mode |
+|---------|-----------|----------------|----------------------|
+| **Simple Loop** | Act once, observe the result, and repeat until a "done" signal arrives or a step limit is reached. | Short, well-defined tasks where you know the loop will end quickly and reliably. | An infinite loop when the done signal never fires: the agent runs forever and spends an unbounded API budget. |
+| **ReAct** (Yao et al., 2022) | Before every action, write a "Thought:" that explains the reasoning, then an "Action:", then observe the result.  The reasoning stays in the context, where a person can inspect it. | Multi-step tasks that reason over tool outputs, where you want the agent's logic to be auditable. | The context window fills before the task is done, earlier reasoning is cut off, and the agent loses track of what it has already done. |
+| **Reflexion** (Shinn et al., 2023) | After each complete attempt, the agent writes a "lesson" critiquing its own trajectory and stores it in episodic memory.  The next attempt starts with those lessons loaded. | Tasks with a clear success or failure signal you can measure afterward, and tasks you expect to run many times. | Every lesson adds tokens to the context, and if the agent judges itself poorly, it stores bad lessons that make later runs worse. |
+| **Tree-of-Thought** (Yao et al., 2023) | At each step, branch into k candidate next actions, score each one with a separate LLM call, and expand only the best-scoring branch. | Tasks where early choices are hard to undo and the quality of the plan matters more than speed or cost. | It costs k times as many calls per step as a simple loop; for k = 3 and a 10-step task, that is 30 scoring calls on top of the main calls. |
+
+**The inner loop and the outer loop.**  The *inner loop* is the model generating the tokens of one completion, which is deterministic for a fixed temperature and seed.  The *outer loop* is the agent choosing actions, calling tools, and updating its context, which is random and long-running.  Most failures happen in the outer loop, but most of the compute cost is in the inner loop.
+
+#### Critical Thinking Questions
+
+10.  A ReAct agent is working on a ten-step research task.  Each step adds about 800 tokens to the context (thought, action, and observation).  The model's context window is 32,000 tokens.  At what step does the agent risk running out of context, and what can it do at that point?
+
+   > *Hint: Divide the window size by the tokens per step.  Then, if the agent has to summarize earlier content to make room, what is most important to keep: the most recent steps, the earliest steps, or something else?*
+
+11.  Reflexion stores lessons in episodic memory between runs.  How does a lesson stored in memory differ from a change to the agent's system prompt, and when would you prefer each?
+
+   > *Hint: A system prompt change affects every future run, permanently.  A memory entry lasts until it is cleared or overridden.  If your ResearchAgent keeps making the same mistake, which mechanism fits better, and what would make you choose the other?*
+
+12.  Tree-of-Thought scores k branches at each step with an LLM judge.  If k = 3 and the task has 5 steps, how many LLM calls does the agent make in the worst case, with every branch scored at every step?  Compare that with a simple loop over the same 5 steps.
+
+   > *Hint: Each step generates 3 branches and scores 3 branches, for 6 calls.  Multiply by 5 steps and compare with the simple loop's 5 calls.  When is six times the cost worth paying?*
+
+---
+
+### A ReAct Trace: Five Steps in Detail
+
+Reading a real ReAct trace makes the pattern concrete: each "Thought:" records a decision based on what the agent just observed, so you can find the exact point where it made a wrong assumption.
+
+The task: *"Find the three most-cited papers on transformer self-attention published before 2020 and list their citation counts."*
+
+| Step | Thought | Action | Observation | Next Thought |
+|------|---------|--------|-------------|--------------|
+| 1 | The task asks for citation data. I should search Semantic Scholar, which has an API for academic papers and returns citation counts. I will start with a broad search and filter by year. | `search_papers(query="transformer self-attention", year_max=2019, limit=10)` | Returns 10 papers with titles and Semantic Scholar IDs, but no citation counts are included in the search response. | Citation counts require a separate API call per paper ID. I have 10 IDs. I will look up the most likely candidates by title first rather than fetching all 10 counts. |
+| 2 | "Attention Is All You Need" (Vaswani et al., 2017) is almost certainly the most-cited transformer paper. I will fetch its citation count first as a baseline. | `get_paper_citations(paper_id="204e3073870fae3d05bcbc2f6a8e263d9b72e776")` | Returns: 97,432 citations as of today's date. | That is the most-cited paper. Now I will fetch the BERT paper, which is also transformer-based and pre-2020. |
+| 3 | BERT (Devlin et al., 2018) is a major transformer paper published before 2020. I will retrieve its citation count next. | `get_paper_citations(paper_id="df2b0e26d0599ce3e70df8a9da02e51594e0e992")` | Returns: 51,618 citations. | Two papers found with counts. I need a third. The search results include "Universal Language Model Fine-Tuning (ULMFiT)" by Howard and Ruder (2018); I will check it. |
+| 4 | ULMFiT is a 2018 NLP transfer learning paper. It appeared in the top 10 search results, making it a reasonable candidate for third most-cited. | `get_paper_citations(paper_id="1e077413b25c4d68cd0a8e6e8e42fcc50c85db7a")` | Returns: 4,441 citations. | I now have three papers with citation counts: 97,432; 51,618; 4,441. I can compile and return the final answer. All sub-goals are satisfied. |
+| 5 | I have all data needed to answer the task. No more tool calls are required. The three papers are identified and their citation counts are verified from the API. | *(No tool call, generating final answer text)* | - | Task complete. Returning the three papers and their citation counts to the user. |
+
+At step 1, the agent sees that it needs two separate API calls instead of assuming one call returns everything.  At step 5, it ends because it has met every sub-goal, not because it reached a step limit.  Step 4, though, is a flawed choice: ULMFiT is built on an LSTM language model, not a transformer, so it does not meet the task's "transformer self-attention" requirement at all.  The Thought sounds reasonable while it quietly drops a constraint, which is why the misconception below matters.
+
+#### Critical Thinking Questions
+
+13.  At step 4, the agent picked the third candidate by a rule of thumb ("ULMFiT appeared in the top 10 results").  A more careful approach would fetch the citation counts for all 10 papers from step 1 and sort them.  What do you trade between the rule of thumb (fewer steps, lower cost) and the exhaustive approach (a guaranteed answer)?
+
+    > *Hint: The rule of thumb reaches step 5 in 4 API calls.  The exhaustive approach needs 10 citation lookups plus 1 search, or 11 calls.  For this task, which would you choose, and what would change your answer?*
+
+14.  Rewrite step 4 assuming the API call fails with a timeout (HTTP 408).  What belongs in the "Next Thought" column?  Write the full Thought the agent should produce to handle this without abandoning the task or repeating the call that just timed out.
+
+    > *Hint: The agent should (a) acknowledge the failure, (b) decide whether to retry or try another approach, and (c) have a fallback.  What is a good fallback if the Semantic Scholar API is down?*
+
+15.  In this trace, the agent stops because it judged at step 5 that it was finished.  Name two ways the original task could have been written to make that stop more reliable, without depending on the agent's own sense that it is "done."
+
+    > *Hint: What machine-checkable requirement could the task include?  For example, instead of "find three papers," what if the task named a property each paper must have that a program could verify?*
+
+> **Common Misconception:** Students often assume a ReAct trace is a log of what the model "really thought," that the `Thought:` entries are genuine inner reasoning.  They are not.  The `Thought:` entries are generated text, just like the `Action:` entries.  The model writes them because the ReAct prompt tells it to, not because they reflect a separate internal deliberation.  A model can therefore write a confident `Thought:` that is wrong, or that contradicts its own next step.  ReAct traces help with debugging and auditing because they make the agent's reasoning *visible and checkable*, but being visible does not make it correct.  Check the key claims in each Thought against the observations they rest on.
+
+Now that you have walked through a ReAct loop step by step, the next section looks at what can go wrong when such a loop runs unsupervised, and at the engineering controls that prevent it.
+
+---
+
+### Loop Safety Controls
+
+Six controls keep agent loops safe in production.  They are circuit breakers: they do not prevent every failure, but they keep a small failure from turning into a large one.  Every unsupervised agent needs at least a step limit and a gate that escalates to a person.
+
+| Control | Implementation | What It Prevents |
+|---------|----------------|------------------|
+| **Max iterations** | `if step >= MAX_STEPS: return partial_result`, a hard ceiling on loop iterations, whether or not the agent thinks it is done. | Infinite loops and runaway API costs that can use up a budget in minutes. |
+| **Token budget check** | Before each LLM call, check `tokens_used + estimated_next_tokens < context_limit`, and compress the context if it does not fit. | Context overflow and reasoning cut off mid-thought, which produces incoherent or dangerous output. |
+| **Idempotency check** | Keep a set of the `(action_name, args_hash)` pairs seen so far; if the current action matches one, flag it as possible oscillation instead of running it again. | Oscillation: an agent alternating between two actions forever, spending tokens and budget without progress. |
+| **Confidence threshold** | `if agent.confidence < THRESHOLD: escalate_to_human()`: if the agent rates its own certainty below a set level, it pauses and asks a person instead of acting on a guess. | An agent acting on a low-confidence guess when being wrong is costly. |
+| **Human escalation gate** | `if action.is_irreversible() and uncertainty > 0.3: pause_and_notify()`: before any write, delete, send, or purchase that carries real uncertainty, stop and ask a person to approve it. | Irreversible harm from a low-confidence or misunderstood instruction. |
+| **Checkpointing** | `state.save(step, context, memory, external_actions)`: after each action finishes, save the full state to disk or a database. | Lost progress on long tasks after a crash, a timeout, or an infrastructure failure. |
+
+**Idempotency and oscillation** deserve a closer look.  An agent oscillates when it alternates between two actions: `search("climate data")` finds nothing new, so it calls `refine_query("climate data 2024")`, which finds nothing new, so it calls `search("climate data")` again.  The idempotency check stores a hash of `(action_name, args)` and flags the repeat.
+
+**Checkpointing** lets a loop pick up after a failure.  The checkpoint stores the full context window, the history of tool calls, and any outside state (files written, IDs retrieved).  On restart, the agent resumes from the last checkpoint instead of from zero.  Checkpointing is most useful for tasks that take hours or make expensive API calls.
+
+#### Critical Thinking Questions
+
+16.  The idempotency check compares `(action, args)` hashes.  An agent calls `search("transformer attention mechanisms")` at step 2 and gets 5 results.  It calls other tools, and at step 8 it calls `search("transformer attention mechanisms")` again, hoping the search index has newer results.  Is that true oscillation or a legitimate repeat query?  How would you change the idempotency check to allow legitimate repeats while still catching oscillation?
+
+    > *Hint: What separates a legitimate repeat from an oscillation: the time that has passed, the number of actions in between, or the agent's stated reason for repeating?  Which of those can a program check?*
+
+17.  A checkpointed agent resumes at step 7 after a crash.  Steps 1 to 6 included writing a file to a cloud storage bucket.  When it resumes, should the agent confirm that the file exists before going on, or trust the checkpoint's record of what it did?  Make the strongest case you can for one answer.
+
+    > *Hint: Consider two cases: (a) the write succeeded and the crash came afterward; (b) the write appeared to succeed but failed silently because of a network problem.  Which case is more dangerous to get wrong, and does that change your answer?*
+
+18.  The token budget check estimates the cost of the next call before making it.  Why estimate, rather than just letting the API call fail when the context is too long?
+
+    > *Hint: What happens when a context window overflows depends on the server.  Many hosted APIs reject the request with an error, which stops the loop partway through the task.  Some local servers and client libraries cut the input instead, often from the start of the context, without telling you.  If that cut removes the task description or the early reasoning, what happens to the quality of the answer?  Is a silently cut context more dangerous than a budget failure you detect, and is an error partway through any better than planning ahead?*
+
+---
+
+### Termination: How Does an Agent Know It Is Done?
+
+"Done" sounds obvious but is hard to define: an agent generates text in a loop and must decide when to stop.  Stop too early and the work is unfinished; stop too late and you get a perfectionism spiral.  Three approaches:
+
+**An explicit stop condition.**  The task specification includes a success criterion a program can check.  For example: *"Return when you have found exactly 3 papers and each has a citation count above 1,000."*  The agent checks the criterion against the data it has collected, not against its own sense of being done.
+
+**Self-assessed completion.**  The agent emits a `DONE` token or calls a `finish()` tool when it believes the task is complete.  The ReAct trace above works this way.  The risk is that the agent declares completion too early (believing it answered the question when it did not) or never (the perfectionism spiral, where it keeps improving the answer without stopping).
+
+**Budget exhaustion.**  The outer loop ends when a budget (steps, tokens, dollars, or wall-clock time) runs out, and it returns whatever partial result exists at that point.  This is reliable and predictable, but on a complex task it may return unfinished work.
+
+Production systems usually combine all three: an explicit criterion when one is possible, self-assessment as the main signal, and budget exhaustion as a hard fallback.  The point to keep is that **"done" is a property of the task specification, not of the agent's internal state**.
+
+#### Critical Thinking Questions
+
+19.  An agent is asked to *"Write a complete test suite for this Python module."*  The task gives no count of required tests.  The agent writes 12 tests and declares itself done.  How would you rewrite the task to give the agent a more checkable stopping criterion without dictating the solution?
+
+    > *Hint: Which properties of a test suite can a program verify?  Coverage percentage?  A test for each public function?  At least one edge case per function?  Pick a criterion a program can check that does not tell the agent how to write the tests.*
+
+20.  In a "perfectionism spiral," an agent keeps improving its output and never declares that it is finished.  Describe what this failure looks like in the ReAct trace format (write out the `Thought:` entries across five consecutive steps), and name the control from the Loop Safety Controls table that breaks the cycle.
+
+    > *Hint: In a perfectionism spiral, each Thought says something like "The draft is good, but it could be improved by..." even when the draft is already strong.  Which control puts a hard ceiling on how long that can go on?*
+
+---
+
+### Multiple Choice Checkpoint
+
+A ReAct agent is on step 18 of a task.  Its context window shows 28,000 of 32,000 tokens used.  It decides to call a tool that usually returns a 6,000-token observation.  What should it do before making that call?
+
+[( )] Make the tool call and let the API truncate the response automatically
+[( )] Immediately terminate the task and return the partial result
+[(X)] Summarize or compress earlier context to free token budget before making the tool call
+[( )] Switch to Tree-of-Thought because it uses fewer tokens
+
+---
+
+## Part IV: The Supervisor Loop
+
+Everything so far is *fixed* orchestration: the pipeline, the router, and even the recovery and reflection loops in Part III.  **You** wrote the control flow before the run started, and no run can take a path you did not write.  This part asks what changes when that is no longer true.  It gives you a working supervisor loop, about ten lines long, to read, run, and question.
+
+### Model 3: Two Families of Orchestration
+
+A fixed pipeline is a commuter train: the same stops in the same order, a timetable you can print ahead, and an easy audit.  Dynamic orchestration is a taxi whose driver picks the route while driving.  Neither is better; they answer different questions.
+
+**Family 1: fixed (known) orchestration.**  *You*, the developer, wire a predetermined graph of agents.  The nodes and edges are set before any input arrives, and the control flow lives in your Python, not in a model's output.  The pipeline and the router from Parts I and II both belong here.  Their strengths are the ones you have already seen: predictability, debugging one step at a time (inspect any intermediate output), and a bounded cost (you can count the model calls before you run).
+
+**Family 2: dynamic orchestration.**  The orchestrator, often called a **supervisor**, is itself an LLM.  You give it the task and a *roster* of available sub-agents, and on each turn *it* decides which sub-agent to run, whether to start a new one for a subtask it just discovered, or whether the work is done.  The control flow is now a model's *output*, not your code.  Its strengths mirror Family 1's: flexibility, open-endedness, and the ability to handle tasks whose shape you could not list in advance.  So do its costs: unpredictable paths, harder debugging (the answer to "why did it do that?" lives in a prompt), and open-ended spending unless you cap it.
+
+| | Fixed / known orchestration | Dynamic / supervisor orchestration |
+|---|---|---|
+| Who authors the control flow | The developer, before runtime | An orchestrator LLM, each turn |
+| Path through the agents | The same every run (up to loops you bounded) | Chosen at runtime; may differ per input |
+| Debugging story | Inspect the intermediate at each fixed seam | Read the supervisor's decisions in a trace |
+| Cost | Countable before you run | Open-ended until you impose a budget |
+| Best when | The workflow is known in advance | The workflow cannot be enumerated in advance |
+
+This takes Part I's rule (**choose the least dynamic pattern that solves the problem**) one step further: fixed families before dynamic ones, and a *bounded* dynamic supervisor before free-roaming autonomy.
+
+### 3.  Dynamic Orchestration: the Supervisor Loop
+
+When you cannot draw the diagram in advance, you make the orchestrator itself an LLM.  This is the pattern behind LangGraph's **supervisor** and LangChain's **DeepAgents** ([Agent Frameworks]({{ site.baseurl }}/Tutorials/AgentFrameworks)).
+
+The mechanism is a loop.  You give the supervisor the task and a **roster**: a menu of sub-agents, and the tools each one may use.  On each turn, the supervisor model reads the task, the roster, and the transcript so far, and emits one *action*: "call sub-agent X on this input," "start a new researcher for this subtask I just found," or "STOP, here is the answer."  Your code carries out the chosen action, appends the result to the transcript, and asks the supervisor again.  DeepAgents adds machinery around this loop (a planning tool that writes a to-do list, sub-agents that run in *isolated context windows* so their scratch work never reaches the main thread, and a synthesis step at the end), but underneath it is the same loop in which the model decides the next move.
+
+Compare it with the fixed families.  A router makes **one** classification and then hands off; a supervisor makes a **new** decision on **every** turn and may keep starting sub-agents.  That is where both its power and its danger come from.
+
+### 3b.  A Supervisor You Can Watch: herdr and HerdrDroid
+
+The Code Cell's supervisor is about ten lines of Python, and its sub-agents are function calls.  I run the same pattern every day, with full coding agents as the sub-agents, and the levers you just read about are what make it safe to leave running.  Here is how it is set up.
+
+**One server, one tab per agent.**  The agents run on a small always-on server, not on my laptop.  [herdr](https://herdr.dev/), an agent-aware terminal multiplexer, keeps each one (Claude Code, Codex, Grok, Muse and several others) alive in its own labelled tab with its own working folder, so I can disconnect and come back later.  Because herdr recognizes each agent, it reports each tab's state: **working**, **done**, **idle**, or **blocked** waiting for a person.
+
+**The supervisor is an agent, and herdr is its tool.**  One agent acts as the orchestrator.  It reads the task, chooses which agent should do each part, and hands that part over by typing a prompt into the chosen agent's tab through herdr's command line.  It then watches that tab's state and reads the reply, the way `supervise()` appends each result to its transcript.  A small wrapper around those herdr commands refuses to type into a tab that is busy or that is waiting at an approval prompt, so the orchestrator cannot answer a question that belongs to a person.
+
+**HerdrDroid puts the person in the loop.**  [HerdrDroid](https://www.billmongan.com/software/herdrdroid/) is an Android app I wrote that signs in to that server over SSH and shows every tab as a card with its state, its model, and how much of its usage allowance is left.  When an agent stops to ask for approval, the question becomes a card with one button per answer, so I can approve, refuse, or redirect the work from my phone.
+
+!?[A 44-second screen recording of HerdrDroid: an orchestrating Claude agent splits a task and sends parts to Codex, Muse and Grok; their cards turn to Working; Grok stops at Needs you, and its approval is answered from the phone; all three finish and Claude collects the results](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/media/herdrdroid-orchestration.mp4)
+
+*A mock-up: the computer, the agents' tasks and the usage figures are made up, but the app is the real HerdrDroid, recorded on an Android emulator.  [Poster frame](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/media/herdrdroid-orchestration-poster.png).*
+
+Each piece of the setup has a counterpart in the Code Cell.
+
+| Idea from the Code Cell | In `supervise()` | In the herdr setup |
+|---|---|---|
+| Supervisor | The model call that picks the next action | An orchestrating coding agent |
+| Roster | `ROSTER`, the menu of sub-agents | The labelled herdr tabs the orchestrator may send work to |
+| Action | `{"agent": ..., "input": ...}` | One prompt typed into one tab |
+| Transcript | The `transcript` list | Each agent's own session log, plus herdr's state for every tab |
+| Spawn budget | `SPAWN_BUDGET` | Each agent's usage allowance; an agent near its limit is set aside until it resets |
+| Fail closed to a person | `[stopped: ...]` instead of a guessed answer | A **blocked** tab waits for me, and the approval reaches my phone as a card |
+
+The setup itself is written up in [Herding Agents](https://www.billmongan.com/posts/2026/10/herdr-multiagent-mcpproxy/).
+
+#### Critical Thinking Questions
+
+21. In the herdr setup, the orchestrator may not answer an approval prompt in another agent's tab, even when the answer looks obvious.  Which lever from **What you still own** does that rule put into practice, and what failure would you expect if the orchestrator were allowed to approve its own sub-agents' requests?
+
+    > *Hint: An approval prompt is the sub-agent saying "a person should decide this."  If the supervisor can answer it, who is actually deciding?  Think about the runaway loop in Question 8, and what happens when nothing in the loop is ever forced to stop for a human.*
+
