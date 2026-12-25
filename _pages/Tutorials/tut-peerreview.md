@@ -112,7 +112,7 @@ Which of the following is a valid Risk entry on an SQR card?
 
 ## The Intra-Group Check-In
 
-**Why this matters:** Inter-group review keeps the *work* healthy; intra-group review keeps the *team* healthy.  The check-in is a short structured form, informed by the CATME Smarter Teamwork research on behaviorally anchored peer evaluation ([catme.org](https://www.catme.org/)), that every member completes **privately, to the instructor only**, at three points in the semester (**just after the stakeholder-brief exchange, the proposal review, and the gallery walk on the course schedule**) deliberately timed after the thread's crunch points, when memories of how the team actually behaved are fresh.
+**Why this matters:** Inter-group review keeps the *work* healthy; intra-group review keeps the *team* healthy.  The check-in is a short structured form, informed by the CATME Smarter Teamwork research on behaviorally anchored peer evaluation ([catme.org](https://www.catme.org/)), that every member completes **privately, to the instructor only, at the end of each sprint**. The sprint boundaries are the right moments because memories of how the team actually behaved are fresh, and a problem named at a boundary is still fixable.
 
 The form, per teammate (and for yourself):
 
@@ -131,7 +131,7 @@ Alongside the private check-in, one public instrument continues: **every progres
 
 ### Questions to Work Through
 
-4.  The check-ins are scheduled just after the stakeholder-brief exchange, the proposal review, and the gallery walk.  What would be lost if there were only one check-in, at the gallery walk?  Name two distinct failure patterns the earlier check-ins can catch while they are still fixable.
+4.  The check-ins run at each sprint boundary.  What would be lost if there were only one check-in, at the gallery walk?  Name two distinct failure patterns the earlier check-ins can catch while they are still fixable.
 
     > *Hint: Pattern one: workload asymmetry that starts small early in the project and compounds, visible at the first check-in, entrenched by the last.  Pattern two: the silent member drifting away (or the dominant member crowding others out): at the first check-in this is a conversation; by the gallery walk it is a grade dispute.  Feedback has a half-life; the final check-in can only document, not repair.*
 
@@ -144,7 +144,7 @@ Alongside the private check-in, one public instrument continues: **every progres
     > *Hint: The check-in informs the instructor; it does not inform the teammate.  If the first time they hear about the problem is in an instructor conversation, they were denied the cheap, early, face-saving chance to fix it, which is what the charter's conflict protocol exists to provide.  The check-in AND the direct repair move are both required; each does a job the other cannot.*
 {: start="4"}
 
-The structured check-in at the three scheduled milestones is:
+The structured check-in, private and per sprint, is:
 
 - Shared with your teammates so everyone knows where they stand
 - Anonymous and used to assign a team-wide penalty
@@ -209,7 +209,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
 
 ## Where This Goes Next
 
-You will use SQR cards for real at the Stakeholder Brief exchange on the course schedule, and your first private check-in is due at the same milestone.  The cycle (artifact, review, revise, present) then repeats at the design critique and the gallery walk, all the way to Demo Day.
+You will use SQR cards for real at the Stakeholder Brief exchange on the course schedule.  The cycle (artifact, review, revise, present) then repeats at the design critique and the gallery walk, all the way to Demo Day.  Your private check-in comes due at each sprint boundary rather than on a fixed milestone, so it lands where your team's work actually turned.
 
 ---
 
