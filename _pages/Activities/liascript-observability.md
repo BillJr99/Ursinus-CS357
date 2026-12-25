@@ -49,7 +49,7 @@ Work in your POGIL (Process Oriented Guided Inquiry Learning) team with your rot
 
 **You need:** your `cs357-work` repository from *How I AI*, with its `.ai/` directory, and the two course templates linked in Part IV.  There is nothing to install today; both code cells run in this page.
 
-In Part IV, your team writes its own handoff skill for the project in your [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProjectProposal), so have your project repository open.  The [sprint check](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/Teams#7-sprint-check-five-minutes-per-team) page says what you will show and how it is marked.
+In Part IV, your team writes its own handoff skill for the project in your [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProjectProposal), so have your project repository open.  The [sprint check](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/Teams#sprint-check) page says what you will show and how it is marked.
 
 ---
 

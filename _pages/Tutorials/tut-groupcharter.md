@@ -16,7 +16,7 @@ tags:
 Today your new semester team writes its constitution.  This tutorial is modeled on the **Team Contract Exercise developed by the SWEET Center at Worcester Polytechnic Institute** (WPI SWEET Center Team Contract Exercise), which has teams agree on norms, decision rules, and repair procedures *before* the first conflict rather than during it.  We move from **getting to know each other honestly → understanding how teams develop and what makes them safe → writing an enforceable charter you will all sign**.
 {: .tb-lede}
 
-You drafted a small pre-draft charter in the Overview assignment.  Bring it: you will expand it into the real thing.  The signed charter is due with the proposal, and your team revisits it at the midpoint.
+You drafted a small pre-draft charter in the Overview assignment.  Bring it: you will expand it into the real thing.  The signed charter is due at the charter milestone on the course schedule, and your team formally revisits and revises it at the midpoint charter revisit on the schedule.
 
 **The one-page version first.**  [Working as a Team]({{ site.baseurl }}/Projects/Teams) carries the charter blanks, the ownership table, the private check-in, the repair ladder, and the sprint check.  This tutorial is the worked detail behind those lines: the get-to-know protocol, why teams storm, and the language for the harder clauses.
 
