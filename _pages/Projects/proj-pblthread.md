@@ -142,16 +142,16 @@ Every artifact below has its own assignment or activity page.  The table is the 
 | 4 | **Stakeholder Brief kickoff** | Speed-dating topic-generation round in class; teams identify a stakeholder outside CS to interview, or decide to build a stakeholder persona. | [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) |
 | 5 | **Peer review round 1** | Brief drafts are exchanged across teams in class for SQR review. | [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview) |
 | 6 | **Stakeholder Brief due** | 2-3 page brief, revised after peer review: the issue in the stakeholder's own terms, the disciplines involved, a problem statement an agent system could address. The Final Project Proposal is handed out the same session, and the Final Project itself at the next class meeting. | [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) |
-| 7 | **Intra-team check-in 1** | Signed team progress report, plus the first confidential individual pulse to the instructor. | [Check-Ins](#intra-team-check-ins-1-3) |
+| 7 | **Intra-team check-in 1** | Signed team progress report, plus the first confidential individual pulse to the instructor. | [check-in ladder]({{ site.baseurl }}/Projects/Teams#6-when-something-is-wrong) |
 | 8 | **Final project directions handed out** | Choose one of three directions: [Custom Agent Team]({{ site.baseurl }}/Projects/FinalProject), [Responsible AI Audit]({{ site.baseurl }}/Projects/FinalProject), or [Open-Source Agent]({{ site.baseurl }}/Projects/FinalProject). | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 | 9 | **Charter revisit** | Midpoint: the team re-reads its charter, discusses what held and what did not, and files a revision. | [Team Charter and Norms activity]({{ site.baseurl }}/Tutorials/GroupCharter) |
-| 10 | **Intra-team check-in 2** | Second signed progress report and confidential pulse, now with the peer-evaluation section (below). | [Check-Ins](#intra-team-check-ins-1-3) |
+| 10 | **Intra-team check-in 2** | Second signed progress report and confidential pulse, now with the peer-evaluation section (below). | [check-in ladder]({{ site.baseurl }}/Projects/Teams#6-when-something-is-wrong) |
 | 11 | **Proposal due** | The proposal builds on the Stakeholder Brief; the Literature Review is handed out five days earlier, after check-in 2, and feeds the sprints. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 | 12 | **Literature Review, Phase 1** (individual) | Each member builds an annotated bibliography of 2-3 sources, alone, before the team synthesizes anything. | [Literature Review]({{ site.baseurl }}/Assignments/LitReview) |
 | 13 | **Literature Review, Phase 2** (team) | One page connecting everyone's sources to the problem statement and naming the gap your project addresses. | [Literature Review]({{ site.baseurl }}/Assignments/LitReview) |
 | 14 | **Peer review round 2** | Cross-team SQR critique of the proposals, in class at the *Project Sprint* session. | [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview) |
 | 15 | **Sprints 1-3** | Three sprints between the proposal and the last day of class, with rotating roles, runnable increments, evaluation updates, and Responsible AI measurements (token counts, traces, correctness audits, and bias probes) logged at every boundary. Sprint 1 spans the Thanksgiving break; plan for it in your charter's cadence. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
-| 16 | **Sprint check** | One combined ten-minute check at the start of class: a member I pick at random shows one thing running (Direction B: one cited finding), and the Coordinator says what is next and what is blocking. The check is marked shown or not yet. Every member's linked standup line is their evidence line, and the check includes the peer pulse. | [Sprint Check](#sprint-checks) |
+| 16 | **Sprint check** | One combined ten-minute check at the start of class: a member I pick at random shows one thing running (Direction B: one cited finding), and the Coordinator says what is next and what is blocking. The check is marked shown or not yet. Every member's linked standup line is their evidence line, and the check includes the peer pulse. | [Sprint Check]({{ site.baseurl }}/Projects/Teams#7-sprint-check-five-minutes-per-team) |
 | 17 | **Gallery walk + peer review round 3** | Walk each other's work with SQR cards at the final studio. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 | 18 | **Final submission and Demo Day** | The final project is due on the last day of class, and teams present on final exam day: a technical demo, a non-technical stakeholder-facing segment, a disseminable artifact, and the Responsible AI Report on the team's own work. Demo Day is also the team's deliberate adjourning: the final reflection, contribution statements, and your professional portfolio artifact close the thread. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 
@@ -163,6 +163,52 @@ The survey is **not in the LMS**. It lives on [Working as a Team]({{ site.baseur
 
 Your individual responses are read only by the instructor and never shared. What your future team learns about how you work, it learns from you, at the first meeting.
 
+
+## The Team Playbook
+
+The playbook is your team's operating system.  The structure is **deliberately heavier early** (the forming and storming stages, up through the midpoint charter revisit) **and lighter later** (norming and performing).  Scaffolding comes down as the team shows it no longer needs it.
+
+### One Weekly Team Note
+
+Keep the playbook in one running file, with one dated entry per team meeting.  The file can be `TEAM-NOTES.md` in your project repository or one shared document.  Each entry holds the agenda (posted before the meeting), every member's three-line standup, the notes (with action items, owners, and dates), and the week's decisions in the decision-log format below.  One team meeting a week is enough.  Every practice on this page still applies to every team.  The note is where they all live, so nothing gets written twice.  At the Proposal Clinic, start the note with your meeting day and time and the name of the member who owns the first agenda.
+
+### Standups
+
+Open every team meeting with the three-line standup, and post it in your team note (twice weekly until the midpoint revisit, then at least once a week).  Each member answers, in writing or out loud:
+
+```
+Since last time I: ...
+Before next time I will: ...
+I am blocked by / worried about: ...
+```
+
+The third line is the one that matters.  It is the psychological-safety line.  A standup where nobody is ever blocked is a standup where nobody is being honest.
+
+During the sprints, write the first line with a link to the commit, issue, or document that shows the work.  That linked line is your **evidence line** for the sprint check.  By Demo Day, these lines make up most of your contribution statement.
+
+### Decision Log
+
+Every non-trivial team decision gets one row in the running decision log, kept as a section of your weekly team note (or as its own `DECISIONS.md`).  Format:
+
+| Date | Decision | Alternatives Considered | Why | Primary Author | Revisit When |
+|------|----------|------------------------|-----|----------------|--------------|
+| 2026-09-18 | Stakeholder: campus sustainability office | Local food bank; Bio dept lab group | Best access + clear agent-shaped problem | (member name) | If interview access falls through |
+
+The decision log is what the "approach" rubric dimension reads.  It also ends the late-semester "wait, why did we do it this way?" argument: you look it up.
+
+### Meeting Agenda and Notes Discipline
+
+- Until the midpoint revisit: every meeting has a written agenda posted **before** the meeting and notes posted **after** (the POGIL Recorder owns this).  Notes capture decisions, action items with owners and dates, and open questions.
+- After the revisit: agendas may be a single line, but decisions and action items are still logged.  Sprint retrospectives always get full notes.
+
+### POGIL Role Rotation Cadence
+
+Roles rotate.  There are two role sets, and they are deliberately different.  The activity roles (**Manager**, **Recorder**, **Presenter**, **Reflector**) rotate within POGIL class sessions.  The project roles (**Coordinator**, **Builder**, **Evaluator**, **Scribe**) rotate across the sprint weeks of the final project.
+
+- **Weekly** until the midpoint revisit, so every member holds every role at least once before the final project begins.
+- **Per sprint** from the proposal through Demo Day, documented in the contribution statements.
+
+Rotation is not optional and not tradeable.  The point is that everyone practices every job, including the ones they would not volunteer for.
 
 ## Working as a Team
 

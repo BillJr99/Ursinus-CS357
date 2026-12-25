@@ -524,7 +524,7 @@ Use this time to settle what is still open in your team's [Final Project Proposa
 1.  **Direction.**  The direction you are choosing, and the one you nearly chose instead.
 2.  **Blocker.**  The one open question that is blocking your proposal.
 3.  **Authors.**  The primary author of each proposal section.
-4.  **Weekly meeting.**  Your team's meeting day and time, and who owns the first agenda.  This starts your [weekly team note](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/PBLThread#one-weekly-team-note), where every [Team Playbook](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/PBLThread#the-team-playbook) practice lives.
+4.  **Weekly meeting.**  Your team's meeting day and time, and who owns the first agenda.  This starts your [weekly team note](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/Teams#4-ownership-table), where every [Team Playbook](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/PBLThread) practice lives.
 
 While you write, I circulate and answer line 2 on the spot.  Before you leave, put the card in your team note as its first entry.
 
