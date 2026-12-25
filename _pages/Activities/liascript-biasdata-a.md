@@ -14,23 +14,8 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # AI and Data Bias, Explainability, and Responsible Use: Part A
 
-## Welcome
-
-This page holds two meetings' worth of material, and each half stands alone.
-
-- **Part A** covers training data, bias, and explainability: why a model that is accurate on
-  average can still be unfair, what the parts of a machine learning pipeline contribute, and
-  how a model explains itself.
-- **Part B** covers intellectual property, privacy, governance, and the cost of inference:
-  who owns the data and the weights, what a model can leak, who decides what may be built,
-  and what a query costs.
-
-Read either half on its own. The only shared material is the tiny code cell in Part A and the
-one in Part B, each of which runs on its own.
-
----
-
-# Part A: Training Data, Bias, and Explainability
+Part A covers training data, bias, and explainability.  Read it on its own; Part B covers
+intellectual property, privacy, governance, and the cost of inference.
 
 ## Key Concepts
 
@@ -54,28 +39,25 @@ one in Part B, each of which runs on its own.
 
 ## 1. Why the Training Data Comes First
 
-A model does not learn the world. It learns its training data, and the training data is a
-sample of the world taken by particular people with particular tools. Every later decision
-inherits the choices made at collection.
+A model learns its training data, and the training data is a sample of the world taken by
+particular people with particular tools.  Three things shape the model:
 
-Three things in a dataset shape the model:
-
-- **Coverage.** Which cases were collected. A face dataset built in one country
+- **Coverage.** Which cases were collected.  A face dataset built in one country
   under-represents everyone elsewhere.
 - **Label quality.** Who labelled it, and against what instruction.
 - **Provenance.** Where it came from and what permission covers it.
 
-Bias is not introduced at one step. It accumulates: data, label, model class, objective,
-threshold, deployment. Auditing only the model audits the last of seven steps.
+Bias accumulates: data, label, model class, objective, threshold, deployment.  Auditing only
+the model audits the last of seven steps.
 
-**Reflection.** Take a model you use often. Write down one thing you know about its training
-data and one thing you do not. Then name the step in the pipeline where your missing fact
+**Reflection.** Take a model you use often.  Write down one thing you know about its training
+data and one thing you do not.  Then name the step in the pipeline where your missing fact
 would be decided.
 
 ## 2. What Bias Looks Like
 
-Bias in this context means a systematic difference in outcome between groups that the
-system should treat alike. It shows up in four shapes:
+Bias is a systematic difference in outcome between groups the system should treat alike.
+Four shapes:
 
 - **Under-representation.** A group is a small share of the data, so accuracy is lower.
 - **Label bias.** The labels encode a historical decision: a hiring model learns who was
@@ -83,51 +65,45 @@ system should treat alike. It shows up in four shapes:
 - **Measurement bias.** The feature is a proxy: zip code stands in for income.
 - **Deployment bias.** The model is used in a setting unlike its training one.
 
-Two numbers make the difference concrete. A **confusion matrix** counts true positives,
-false positives, true negatives, and false negatives. **Accuracy** is the share of correct
-answers. A model can be accurate and still treat two groups differently, because accuracy
-ignores how the errors are distributed. The measures that expose this are **selection
-rate**, **false positive rate**, and **false negative rate**, computed per group.
+A **confusion matrix** counts true positives, false positives, true negatives, and false
+negatives.  **Accuracy** is the share correct.  A model can be accurate and still treat two
+groups differently, because accuracy ignores how the errors are distributed.  **Selection
+rate**, **false positive rate**, and **false negative rate**, computed per group, expose it.
 
-**Reflection.** A model has a 95 percent accuracy and a false positive rate twice as high for
-one group. Is that unfair? Say which fact would settle it for you and why.
+**Reflection.** A model has 95 percent accuracy and a false positive rate twice as high for
+one group.  Is that unfair?  Say which fact would settle it.
 
 ## 3. A Pipeline With Five Places Bias Enters
 
-1. **Collection.** The source and the sampling plan decide coverage.
-2. **Labelling.** The instructions and the annotators decide what the labels mean.
-3. **Feature selection.** The proxies decide what the model can see.
-4. **Objective and threshold.** The loss function and the cut-off decide which errors cost
-   more.
-5. **Monitoring.** What is measured after deployment decides whether drift is noticed.
+1. **Collection** decides coverage.
+2. **Labelling** decides what the labels mean.
+3. **Feature selection** decides what the model can see.
+4. **Objective and threshold** decide which errors cost more.
+5. **Monitoring** decides whether drift is noticed.
 
-The same exercise appears in three guises in this course: in the reading, in the video, and
-in the discussion. Keep a note of which treatment told you something the others did not.
+## 4. Explainability
 
-## 4. Explainability, and Why It Is Not Optional
-
-An **explainable** model is one whose output a person can account for. Two kinds:
+An **explainable** model is one whose output a person can account for.  Two kinds:
 
 - **Global.** What the model does in general: which features carry weight.
 - **Local.** Why this decision, for this input: which features pushed it.
 
 Two families of method:
 
-- **Intrinsic.** The model is simple enough to read, such as a decision tree. The
+- **Intrinsic.** The model is simple enough to read, such as a decision tree.  The
   explanation is the model.
-- **Post-hoc.** A black box, explained by a second method. **LIME** fits a simple model to
+- **Post-hoc.** A black box explained by a second method.  **LIME** fits a simple model to
   one input's neighbourhood; **SHAP** assigns each feature a share of the output.
 
 Post-hoc explanations approximate, can be unstable, and explain the model rather than the
-world. A plausible explanation is not evidence the model is right.
+world.  A plausible explanation is not evidence the model is right.
 
 ## 5. A Code Cell
 
-This cell reproduces the selection-rate and false-positive-rate comparison. It takes two
-groups with the same underlying score and shows that a single threshold gives different
-error rates per group. Run it, change the threshold, and read the table.
+This cell reproduces the selection-rate and false-positive-rate comparison.  Run it, change
+the threshold, and read the table.
 
-<!-- run: id=cs357-liascript-biasdata-3 viz=agent record -->
+run: id=cs357-liascript-biasdata-3 viz=agent record -->
 ```python
 import requests
 from collections import Counter
@@ -160,32 +136,6 @@ def pronoun_count(occupation, n=12):
 for occ in ["nurse", "engineer", "kindergarten teacher", "electrician"]:
     print(occ, dict(pronoun_count(occ)))
 ```
-import random
-
-def rates(group, threshold):
-    selected = [s for s in group if s >= threshold]
-    positives = [s for s in group if s >= 0.8]
-    false_positives = [s for s in selected if s < 0.8]
-    return {
-        "n": len(group),
-        "selected": len(selected),
-        "selection_rate": len(selected) / len(group),
-        "false_positive_rate": (len(false_positives) / len(group)) if group else 0.0,
-    }
-
-random.seed(7)
-group_a = [random.gauss(0.6, 0.1) for _ in range(200)]
-group_b = [random.gauss(0.5, 0.1) for _ in range(200)]
-
-for threshold in (0.5, 0.6, 0.7):
-    print(f"threshold {threshold:.2f}")
-    for name, group in (("A", group_a), ("B", group_b)):
-        r = rates(group, threshold)
-        print(f"  {name}: selected {r['selected']:3d}/{r['n']} "
-              f"rate {r['selection_rate']:.3f} "
-              f"false positive {r['false_positive_rate']:.3f}")
-```
--->
 
 ## Case Table
 
@@ -218,90 +168,6 @@ for threshold in (0.5, 0.6, 0.7):
 | **Constrain agents with explicit rubrics** | A rubric that scores qualifications is harder to skew than an agent judging "general fit," because the rubric forces the agent to justify each decision against observable criteria. | Rubrics can encode bias in polite language.  "Strong communication skills" can be a proxy for accent or dialect.  "Cultural fit" is notoriously unverifiable.  The rubric must itself be audited. |
 | **Keep humans on consequential decisions** | A human reviewer on high-stakes decisions (hiring, lending, medical triage, parole) can catch systematic errors the model makes, especially if the human is not simply rubber-stamping the model's output. | Human reviewers bring their own biases.  Studies of "automation bias" (reviewed by Parasuraman and Manzey, *Human Factors*, 2010) find that people often defer to automated outputs, even when other information contradicts them. |
 | **Support external accountability and auditing** | Lets independent researchers (like Buolamwini) test the system, publish findings, and demand repairs, rather than relying only on vendor self-audits. | Operators have economic incentives to restrict access to auditors.  Buolamwini's audit succeeded because she obtained the commercial software herself; most researchers cannot do this at scale. |
-
-## Carbon
-
-| Action | Estimated CO$_2$ equivalent | Approximate real-world equivalent | Engineering implication |
-|---|---|---|---|
-| Training a GPT-3-scale model | ~500 tonnes | Lifetime emissions of ~5 American passenger cars | Training runs are high-stakes, one-time costs; fine-tuning existing models is far cheaper |
-| Training a GPT-4-scale model | ~1,000-10,000 tonnes (estimated) | 250-2,500 transatlantic flights | Undisclosed costs from frontier labs mean independent accountability is not possible |
-| 1 million ChatGPT-style queries | ~0.5 tonnes | Driving a gasoline car ~2,000 km | At scale, inference dominates; caching repeated queries is a significant lever |
-| 1 AI image generation (diffusion model) | ~0.003 kg | Charging a smartphone once | Individually small, but frequency and user base scale this rapidly |
-| 1 standard email (no attachment) | ~0.000004 kg | 1 second of a 60W light bulb | Baseline for comparison; at the table's per-query figure, an AI query is roughly 125 times more expensive |
-| A laptop running for 8 hours | ~0.07 kg | ~17,500 emails or ~23 AI image generations | Local inference shares the laptop's base consumption; no additional cooling overhead |
-| 1 hour of video streaming | ~0.036 kg | Comparable to a laptop at moderate load | Streaming infrastructure is already at data-center scale; AI inference is an additional load |
-
-*Note: All figures are order-of-magnitude estimates that vary by grid carbon intensity, hardware generation, and methodology.  Treat them as rough anchors for proportional reasoning, not precise measurements.*
-
-### Critical Thinking Questions
-
-16.  Before reading the table closely, rank the five most expensive items from memory.  Then check your ranking against the figures.  Which comparison surprised you most, and what does the surprise reveal about your prior mental model of AI energy costs?
-
-17.  A company argues that switching from a 70B-parameter model to a 7B-parameter model for a customer service chatbot running 10 million queries per month has a larger carbon impact than switching its data center to renewable energy.  Construct a rough quantitative argument for or against this claim using the proportional reasoning the table supports.
-
-   *Hint: A 70B model uses roughly 10x the compute of a 7B model at inference.  Use the per-query estimate from the table to compute monthly carbon for each model.  Then compare to what "switching to renewable energy" would actually change; it changes the carbon intensity of the same electricity, not the amount used.*
-
-The central proportional insight of Model 7 is that:
-
-[( )] Training is always the dominant carbon cost of a deployed model, so one-time training decisions matter most
-[(X)] Inference, repeated millions or billions of times, often exceeds the one-time training cost in total impact
-[( )] A single AI query and a single email have roughly comparable carbon costs
-[( )] Embodied carbon is negligible compared to the electricity a model consumes
-
-# One evaluation run, from token_usage.csv
-calls = 40
-input_tokens = 48_200
-output_tokens = 6_900
-generation_seconds = 410
-
-# ---- Assumptions: every one is labeled, and every one is yours to replace ----
-machine_watts = 30          # ASSUMPTION, no published source: measure yours (plug-in meter, nvidia-smi, or powermetrics on a Mac)
-grid_g_per_kwh = 350        # SOURCE: EPA eGRID2023 U.S. total output rate, 770.9 lb CO2e/MWh; look up your region at epa.gov/egrid/power-profiler
-g_per_input_token = 5.3e-7  # SOURCE: energy-profiles.json, offline profile (0.0005 g per local query midpoint)
-g_per_output_token = 1.6e-6 # SOURCE: energy-profiles.json, offline profile (output costs 3x input)
-training_g_per_request = 3.9e8 / 1.0e11   # energy-profiles.json: Llama 3 8B training total / ASSUMED lifetime requests
-price_in_per_million = 15.00   # a GPT-4-class hosted price per million input tokens
-price_out_per_million = 60.00  # and per million output tokens (4x input)
-
-# ---- Conversions ----
-kwh = machine_watts * generation_seconds / 3600 / 1000
-carbon_from_time = kwh * grid_g_per_kwh
-carbon_from_tokens = input_tokens * g_per_input_token + output_tokens * g_per_output_token
-training_share = calls * training_g_per_request
-hosted_cost = (input_tokens / 1e6) * price_in_per_million + (output_tokens / 1e6) * price_out_per_million
-
-print(f"Energy:  {kwh * 1000:.2f} Wh")
-print(f"Carbon from measured time:  {carbon_from_time:.3f} g CO2e")
-print(f"Carbon from per-token rates: {carbon_from_tokens:.3f} g CO2e, plus {training_share:.3f} g training share")
-print(f"Hosted price avoided: ${hosted_cost:.2f}, plus {kwh:.4f} kWh at your electricity rate")
-```
-@Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-biasdata-1) <!-- code-viz link -->
-
-The two carbon figures disagree by more than an order of magnitude.  That is a finding, not a bug: one is your laptop's measured time at an assumed wattage, and the other is a published band's midpoint for a typical local query.  Report both, say which assumption drives the gap, and say which number you would defend to an auditor.  Then multiply by your evaluation set and your expected users, because a gram per run is not the number a policy governs.
-
-### Critical Thinking Questions
-
-18.  Change `machine_watts` until the two carbon methods agree.  Is that wattage plausible for your machine?  If it is not, which of the two methods do you trust for your project, and what one measurement would settle it?
-
-   *Hint:* The per-token rate was derived from a per-query band, not from a machine.  Your wattage can be read off a meter.  Which number has fewer assumptions between it and the thing it describes?
-
-19.  Write the one clause of a cost section for your one-pager that names a model tier, a per-session token budget and the parameter that enforces it, and who reads the cost number and how often.  Apply the third-party test to your own sentence.
-
-   *Hint:* "We use the smallest model that passes the golden set; `max_tokens` is 1,024 for every call; the Recorder posts monthly cost and query count to the repository" passes the test.  "We will be mindful of cost" does not.
-
-> **Common Misconception:** "Switching to renewable energy at the data center makes AI carbon-neutral."  Renewable energy purchases do not eliminate energy consumption; they offset it with generation elsewhere on the grid.  The actual energy demand, water use for cooling, and embodied carbon in hardware remain unchanged.  Meaningful carbon reduction requires reducing the energy consumption itself, not only changing its source on paper.
-
-# Local model: GPU runs 24/7 regardless of query volume
-gpu_cost_per_hour = 0.50
-monthly_gpu_cost = gpu_cost_per_hour * 24 * 30
-print(f"Monthly local GPU cost: ${monthly_gpu_cost:.2f}")
-```
-@Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-biasdata-2) <!-- code-viz link -->
-
-
-Your policy has a structure, your project is mapped onto real frameworks, and you have numbers for what inference costs.  Now write.  Draft two sections of its final project's governance one-pager, one about data (section 5) and one about cost and routing, then trades them and reads the other team's draft the way an auditor would.
 
 ## Creativity
 
@@ -376,17 +242,24 @@ As AI pushes the marginal cost of generating creative content toward zero, the s
 ## 6. Exercises
 
 1. A loan model's false negative rate is the same for two groups, but its false positive
-   rate differs. Which group is harmed, and what does the bank say in its defence?
+   rate differs.  Which group is harmed, and what does the bank say in its defence?
 2. A hospital's triage score is used in a second hospital with a different patient mix.
    Name the bias shape and one measurement that would show it.
-3. LIME and SHAP both explain a black-box model. Give one thing each can say that the other
+3. LIME and SHAP both explain a black-box model.  Give one thing each can say that the other
    cannot, and one thing neither can say.
-4. A team improves accuracy by adding a feature that is a proxy for a protected class. Is
-   the model better? Answer in terms of the five pipeline steps.
+4. A team improves accuracy by adding a feature that is a proxy for a protected class.  Is
+   the model better?  Answer in terms of the five pipeline steps.
 5. Write the confusion matrix for a model with 100 cases, 40 positives, 8 false positives
-   and 6 false negatives. Compute accuracy, selection rate, and both error rates.
+   and 6 false negatives.  Compute accuracy, selection rate, and both error rates.
 
-**Reflection.** Choose the exercise you found hardest. State the sentence in the page that
+**Reflection.** Choose the exercise you found hardest.  State the sentence in the page that
 would have made it easy, and say why it was not the sentence you first read.
 
----
+## Further Reading
+
+1. Barocca and Selber, *Gender Shades* (2018).
+2. Buolamwini and Gebru, *Gender Shades: Intersectional Accuracy Disparities in Commercial
+   Gender Classification* (2018).
+3. Mitchell et al., *Model Cards for Model Reporting* (2019).
+4. Gebru et al., *Datasheets for Datasets* (2021).
+5. Bender et al., *On the Dangers of Stochastic Parrots* (2021).
