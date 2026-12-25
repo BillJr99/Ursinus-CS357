@@ -15,7 +15,7 @@ tags:
 
 A team project rarely fails because nobody could do the work.  It fails because two people did the same work, or nobody did it, or a decision made in week two got reopened in week ten.  Each artifact below solves one of those problems, and all of them are short.  The examples are constructed for this page.
 
-The team charter comes first, and the [Group Charter tutorial]({{ site.baseurl }}/Tutorials/GroupCharter) covers it.
+The team charter, the ownership table, and the check-in ladder come first: [Working as a Team]({{ site.baseurl }}/Projects/Teams) covers them.
 
 ## A GANTT-Style Timeline
 

@@ -85,41 +85,21 @@ Accurate answers therefore serve you directly.  The only way to end up on a team
 
 ## Part 1: The Survey
 
-The survey is not in the LMS. The questionnaire lives on the [Project Thread page]({{ site.baseurl }}/Projects/PBLThread#step-1-the-team-formation-survey).  Write your answers and submit them **individually to this assignment** in Canvas; a text entry or an uploaded document is fine.  Do not email your answers.  The questions are reproduced below so you can think before you type:
+The ten questions live on [Working as a Team]({{ site.baseurl }}/Projects/Teams), where the free-times grid is. Ten minutes. Write your answers there and submit them **individually to this assignment** in Canvas; a text entry or an uploaded document is fine. Do not email your answers.
 
-**Logistics (matched on directly):**
+The ten, in order:
 
-1.  **Weekly schedule grid:** List every recurring window in which you could *actually* meet a team outside class: not windows you could theoretically clear, but ones you would reliably show up for, week after week.  Mark at least three, and mark class times, work shifts, practices, and commutes as unavailable so the grid reflects your real week.
-2.  **Deadline style:** When do you actually do your best work: *well before the deadline* or *at the deadline*?  Choose one and add a sentence describing your last group project's rhythm.
-3.  **Time and energy preferences:** When in the day do you do your best focused work?  How many hours per week can you realistically commit to this course's project beyond class time?
+1.  **Weekly schedule grid.** Every recurring window you could reliably meet outside class, ticked, with classes, shifts, practices and commutes marked unavailable. At least three.
+2.  **Deadline habit.** Well before the deadline, or at it? One sentence on your last group project's rhythm.
+3.  **Preferred work.** When in the day you focus best, and how many hours a week you can really give the project.
+4.  **Skills to use.** What you already have that this team should plan around.
+5.  **Skill to learn.** What you want practice in this semester.
+6.  **Interests, ranked.** Your top two or three project domains from the list on the team page.
+7.  **One person you work well with.** Optional.
+8.  **Anything private for the instructor.** Accommodations, outside commitments, past team experiences you do not want to repeat. Optional.
+9.  **Challenges.** What is hard for you in team settings.
+10.  **What matters most.** "For me, a team is working well when ______."
 
-**Working style (confidential like everything here; you choose what to re-share at the charter activity):**
-
-4.  **Challenges:** What is hard for you in team settings?  (Examples: speaking up in groups, asking for help, saying no to extra work.)
-5.  **Energy sources and drains:** What kinds of tasks and teamwork leave you energized, and what kinds drain you?  (Examples: brainstorming energizes you but long silent work sessions drain you, or exactly the reverse; debugging alone recharges you but presenting depletes you.)
-6.  **Pet peeves:** What teammate behavior reliably frustrates you?  Be specific.
-7.  **What matters most:** Complete the sentence: "For me, a team is working well when ______." Take a position.  Then answer its mirror: what matters most to *you* in a teammate?
-8.  **Role tendencies:** In past teams, which role have you naturally gravitated toward: the **facilitator** who keeps the meeting moving, the **builder** who wants to make the thing, the **writer** who shapes the words, or the **skeptic** who asks "are we sure?"  Name your top one or two.  (This informs team formation only: on your team, roles **rotate** on a schedule, so everyone will practice every job, including the ones they would not volunteer for.)
-{: start="4"}
-
-**Interests (secondary matching signal):**
-
-9.  **Project-domain interests:** Rank your top two or three domains you would find meaningful for a semester-long, stakeholder-grounded project.  Example multidisciplinary domains (you may propose others):
-    - **Health** (campus wellness, public health information, accessibility)
-    - **Sustainability / environment** (campus energy, food systems, local conservation)
-    - **Education** (tutoring, advising, K-12 outreach, study support)
-    - **Finance** (financial literacy, budgeting, local nonprofit operations)
-    - **Arts** (archives, exhibitions, creative production, arts organizations)
-    - **Campus life** (student organizations, residence life, dining, events)
-{: start="9"}
-
-**Confidential (seen only by the instructor):**
-
-10.  **(Optional, confidential)** Name **at most one** person in this course you would prefer not to work with.  This field is read **only by the instructor**, is never shared or acknowledged, requires no explanation, and is a preference the instructor will try to honor, **never a guarantee**.  Answering it has no effect on your grade; it exists so that a known-bad pairing never has to be explained publicly.
-11.  **(Optional, confidential)** Is there anything else the instructor should know to help your team thrive?  Accommodations, outside commitments, past team experiences you do not want to repeat, something you are working on as a teammate, anything at all.
-{: start="10"}
-
----
 
 ## Deliverables
 
