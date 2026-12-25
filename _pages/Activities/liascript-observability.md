@@ -73,7 +73,7 @@ Save as `rag_demo.py`:
 
 <!-- run: id=cs357-liascript-observability-1 viz=agent record args="'Who do I tell if I get hurt?'" -->
 ```python
-# rag_demo.py: the co-op corpus from Thursday, with a real embedding model.
+# rag_demo.py: the co-op corpus from the RAG sessions, with a real embedding model.
 # Needs Ollama running and `ollama pull nomic-embed-text:v1.5`. Standard library only.
 import json, math, sys, urllib.request
 
@@ -151,7 +151,7 @@ Now read the bikes run. The top score is 0.642, which is higher than the score o
 Save as `notes_server.py`, next to `rag_demo.py`:
 
 ```python
-# notes_server.py: Thursday's retriever, served as a real MCP tool over stdio.
+# notes_server.py: the RAG retriever, served as a real MCP tool over stdio.
 # Written for the MCP Python SDK 2.x (pip install 'mcp>=2.3,<3'), where FastMCP is now MCPServer.
 from mcp.server.mcpserver import MCPServer
 from rag_demo import search
@@ -850,7 +850,7 @@ Every rule in 8 to 11 should name a path and a condition, so that it can be chec
 
 ---
 
--> Coming Up Next: In *Orchestration and Multi-Agent Patterns* we stop handing work between agents by hand and start composing them: pipelines, routers, and a supervisor loop in which a model decides which agent runs next.  Every one of those compositions passes work across a seam, and today's trace and claim rules are how you will see what crossed it.  Have your `SKILL.md` draft and its checklist ready; the roster, budget, and stop condition you meet there are rules 8 through 12 in another form.
+-> Coming Up Next: Next time (Part III, Observability and Traceability) we turn these claim rules into a record anyone can read: logs, metrics, traces, and the rule behind each action, then write the protocol as a `SKILL.md`.  After that, *Judge Pipeline Workshop* builds a judge and audits it against your hand scores; have this page's trace format in mind, because the judge's output gets traced the same way.
 
 ## Further Reading
 

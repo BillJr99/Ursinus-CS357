@@ -530,7 +530,7 @@ While you write, I circulate and answer line 2 on the spot.  Before you leave, p
 
 ---
 
--> Coming Up Next: *Agents That Talk, Observability, and Handoff Protocols* puts two agents on either end of a shared channel, a GitHub issue thread and a shared folder, and then asks how anyone can see what each one did: logs, traces, and a written handoff protocol.  The trace you write there is the observability version of today's measurement: identifiers and numbers, kept for every run.
+-> Coming Up Next: *Agents That Talk: Multi-Agent Communication* puts two agents on either end of a shared channel, a GitHub issue thread and a shared folder; then *Observability, Traceability, and Handoff Protocols* asks how anyone can see what each one did: logs, traces, and a written handoff protocol.  The record you write there is the observability version of today's measurement: identifiers and numbers, kept for every run.
 
 ## Further Reading
 

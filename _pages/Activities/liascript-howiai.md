@@ -238,7 +238,7 @@ Sketch your own version of the table above before Part II: which agent you would
 
 # Part II: The Repository as Durable Memory
 
-In this part you build the write side, and the collaboration side.  In *Coding Agents* you saw the basic pattern: an issue is the task, a pull request is one agent's attempt, and a review comment is an instruction a *second* agent can pick up without ever sharing the first one's context.  Today we make that survive a long project.  That takes three things a chat window cannot give you: a **charter** that decides the recurring questions once, **plans** reviewed before work starts, and a **written record** that lets anyone reconstruct why the project is the way it is.  *Agents That Talk, Observability, and Handoff Protocols* then puts a second agent on the other end of the same record.
+In this part you build the write side, and the collaboration side.  In *Coding Agents* you saw the basic pattern: an issue is the task, a pull request is one agent's attempt, and a review comment is an instruction a *second* agent can pick up without ever sharing the first one's context.  Today we make that survive a long project.  That takes three things a chat window cannot give you: a **charter** that decides the recurring questions once, **plans** reviewed before work starts, and a **written record** that lets anyone reconstruct why the project is the way it is.  *Design First* and *Agents That Talk* later put a second agent on the other end of this same record.
 
 ## 3.  Conversation Is Not Project State
 
@@ -509,7 +509,7 @@ Pick **one** of your own repositories: `cs357-work`, or your Project Thread repo
 
 ---
 
--> Coming Up Next: In *RAG: Building and Measuring a Knowledge Base* we build the read side of today's vault at scale: a pipeline that chunks your documents, embeds them, retrieves the passages a question needs, and grounds the answer in them, and then a way to measure whether it found the right passage.  Question 4 asked when handing an agent the whole `wiki/` folder stops working; that session is the answer, and the RAG Knowledge Base lab builds it out.
+-> Coming Up Next: In *Design First* you turn your proposal into the design this vault's agents will follow, and you write the protocol section that decides who may touch what.  Then *Agents That Talk* puts a second agent on the other end of today's record, and *Observability, Traceability, and Handoff Protocols* turns today's written record into the trace and the `SKILL.md` a fresh agent reads.
 
 ## Further Reading
 

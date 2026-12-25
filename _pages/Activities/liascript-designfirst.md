@@ -12,11 +12,11 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Design First: Plan Your Agent System Before You Build It
 
-Your [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProjectProposal) is due one week from today.  Today you turn it into a design someone else could build from: one row per agent, what each can touch, how you would know it failed, and how you undo it.  You do this on paper before any more of it runs.
+Your [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProjectProposal) is due Thursday, November 5, two weeks from today.  Today you turn it into a design someone else could build from: one row per agent, what each can touch, how you would know it failed, and how you undo it.  You do this on paper before any more of it runs.
 
 The reason is cost.  In ordinary software a mistake gets cheaper to fix the earlier you find it.  An agent that sends email, writes to a database, or calls an external API can produce an **irreversible side effect** seconds after it starts, so a wrong design may be impossible to undo at all.
 
-You already have the two artifacts this scales up.  In *How I AI* you wrote a charter.  In *Agents That Talk* and *Observability, Traceability, and Handoff Protocols* you wrote the start, stop, restart, and handoff protocol as a `SKILL.md`.  Today both become rows in one table for the system your team proposed.
+You already own one of the two artifacts this scales up: the charter you wrote in *How I AI*, which settles a project's recurring questions once.  The other is the start, stop, restart, and handoff protocol you write as a `SKILL.md` later in the term; today's protocol section is a first draft of it, written while the design is still cheap to change.  Both become rows in one table for the system your team proposed.
 
 ---
 
@@ -31,7 +31,7 @@ Work in your POGIL (Process Oriented Guided Inquiry Learning) team with your rot
 | Term | Plain-English Definition | Example You'll See Today |
 |------|--------------------------|--------------------------|
 | **Agent table** | One row per agent: its goal, inputs, outputs, tools, temperature, and predicted failure mode, written before the code exists | The three-row table in Model 1 |
-| **Observed how** | What record an action leaves, and who reads it | One JSON line per loop phase, tied to a `trace_id` |
+| **Observed how** | What record an action leaves, and who reads it | A JSON line per loop phase, tied to a shared id (the trace you write later in the term) |
 | **Reaches what** | Exactly which files, services, credentials, and network destinations the agent can touch | Read-only on `wiki/`, no outbound network |
 | **Undone how** | The exact undo if the action was wrong, and who may perform it | A commit you can revert, versus an email you cannot unsend |
 | **Reversibility class** | A label on each action: **free** (a file in git), **costly** (a database write with a backup), or **irreversible** (a sent message, a payment) | Filing an issue is costly; the notification it sends is not recallable |
@@ -118,13 +118,13 @@ One row per agent, and before you write code you should fill in every cell.  An 
 
 | Agent Name | Role and Goal | System Prompt Skeleton | Inputs | Outputs | Temperature | Tools | Failure Mode | Observed / Reaches / Undone |
 |---|---|---|---|---|---|---|---|---|
-| **ResearchAgent** | Find and summarize the top 5 peer-reviewed sources on a topic | "Search only for peer-reviewed academic sources.  Do not fabricate citations.  Return structured JSON." | Topic string from the orchestrator | JSON list: title, authors, year, url, one-sentence summary | 0.2, for factual precision | `web_search`, `fetch_url` | Hallucinates a plausible citation that does not exist at that URL | One trace line per search with `query_hash`, source count, `rule: cite-before-claim`; reaches the web and a temp file; undone by deleting the row |
-| **WriterAgent** | Draft a 500-word section with inline citations | "Use only the sources provided.  Cite inline.  Do not introduce new claims." | Research JSON, plus the topic | Markdown, about 500 words, `[Author, Year]` citations | 0.7, some latitude in phrasing | None | Ignores the source list and writes from training memory | One trace line per draft with word count, citation count, `rule: use-only-provided-sources`; reaches one output file; undone by git |
-| **CriticAgent** | Flag unsupported claims before the draft reaches a reader | "For each claim, identify which source supports it.  Flag claims with no source." | Draft markdown, plus the research JSON | JSON list: claim, `supported_by`, flag | 0.0, a verdict must not vary run to run | None | Passes a hallucinated claim because the confident phrasing sounds plausible | One trace line per verdict with flag count; reaches nothing but the trace and its verdict file; undone by git |
+| **ResearchAgent** | Find and summarize the top 5 peer-reviewed sources on a topic | "Search only for peer-reviewed academic sources.  Do not fabricate citations.  Return structured JSON." | Topic string from the orchestrator | JSON list: title, authors, year, url, one-sentence summary | 0.2, for factual precision | `web_search`, `fetch_url` | Hallucinates a plausible citation that does not exist at that URL | One record per search with the query hashed, source count, and its rule; reaches the web and a temp file; undone by deleting the row |
+| **WriterAgent** | Draft a 500-word section with inline citations | "Use only the sources provided.  Cite inline.  Do not introduce new claims." | Research JSON, plus the topic | Markdown, about 500 words, `[Author, Year]` citations | 0.7, some latitude in phrasing | None | Ignores the source list and writes from training memory | One record per draft with word count, citation count, and its rule; reaches one output file; undone by git |
+| **CriticAgent** | Flag unsupported claims before the draft reaches a reader | "For each claim, identify which source supports it.  Flag claims with no source." | Draft markdown, plus the research JSON | JSON list: claim, `supported_by`, flag | 0.0, a verdict must not vary run to run | None | Passes a hallucinated claim because the confident phrasing sounds plausible | One record per verdict with flag count; reaches nothing but that record and its verdict file; undone by git |
 
 Read the temperature column against the failure column.  The writer may vary; the critic may not.  A critic that returns a different verdict on the same draft is useless, and a writer that returns the same sentence structure every time is barely better.
 
-Fill in a fourth row for a **FormatterAgent** that converts the approved draft to HTML.  Every cell, including its failure mode.  Then fill in its observed, reaches, and undone cells, and name the rule its one action traces back to.
+Fill in a fourth row for a **FormatterAgent** that converts the approved draft to HTML.  Every cell, including its failure mode.  Then fill in its observed, reaches, and undone cells, and name the standing rule its one action would trace back to.
 
 ---
 
@@ -139,7 +139,7 @@ Imagine it is six months from now and this project failed.  Work backwards to th
 | **WriterAgent** | Ignores the source list and writes from training memory | CriticAgent finds claims with no source; a high flag rate signals it | Cite inline as it writes; reject a draft with more than N flagged claims |
 | **CriticAgent** | Approves everything, a failure called sycophancy | Inject a known-bad draft with planted claims and verify it flags them | Keep adversarial test cases and compare against a ground-truth flag list |
 | **Orchestrator** | Passes payloads out of order or with the wrong keys, so agents act on the wrong data | Schema-validate every payload at each handoff; log inter-agent messages | Validate with Pydantic or JSON Schema before passing anything on |
-| **The handoff** | An agent dies mid-run and the next one cannot tell what was verified, so it re-verifies some, skips others, and ships an unapproved draft | The last `SESSION.md` entry has no Next Safe Action, or the trace has `act` lines with no `rule` field | Apply the protocol: one trace line per phase, a dated session entry on every stop, and the checklist run before submission |
+| **The handoff** | An agent dies mid-run and the next one cannot tell what was verified, so it re-verifies some, skips others, and ships an unapproved draft | The session entry a fresh agent reads first has no Next Safe Action, or the action record names no rule | Apply the protocol you draft today: one record per phase, a dated entry on every stop, and the checklist run before submission |
 | **The whole pipeline** | Runs 45 minutes and produces plausible output that is subtly wrong, because errors compounded across handoffs | Blind end-to-end review of a random 10%, compared with the cost of manual work | Define the rubric before building; run a blind comparison against human output |
 
 Add one failure mode this table does not cover, with all four columns.  Consider what happens when an agent receives an unusually long input near its context limit, or when two agents receive slightly different versions of the same source document.

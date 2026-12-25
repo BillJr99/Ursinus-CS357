@@ -471,6 +471,14 @@ schedule:
     dlink: "Assignments/ToolsMCP"
     points: "100"
     rubricpath: "_pages/Assignments/lab-toolsmcp.md"
+  - dtitle: "Project: Intra-Team Check-In (Storming into Norming) Due"
+    dlink: "Projects/PBLThread"
+    points: "3"
+    rubricpath: "_pages/Projects/proj-pblthread.md"
+  - dtitle: "Project: Stakeholder Brief Due"
+    dlink: "Assignments/StakeholderBrief"
+    points: "100"
+    rubricpath: "_pages/Assignments/asmt-stakeholderbrief.md"
   - dtitle: "Project: Final Project Handed Out"
     dlink: "Projects/FinalProject"
     points: "100"
@@ -591,6 +599,7 @@ schedule:
   link: "Activities/liascript-biasdata.md"
   liapage: true
   readings:
+  - rtitle: "Benjamin, Race After Technology, Chapters 1-2"
   - rtitle: "Coded Bias (film), before Thursday, November 19"
     rlink: "https://www.codedbias.com/"
   - rtitle: "O'Neil, Weapons of Math Destruction, the chapter on predictive models in education, before Thursday, November 19"
@@ -605,6 +614,7 @@ schedule:
     points: "3"
     rubricpath: "_pages/Assignments/asmt-litreview-phase1.md"
   readings:
+  - rtitle: "Carr, The Glass Cage, Chapters 2-3"
   - rtitle: "Crawford, Atlas of AI, Chapter 1, Earth"
   - rtitle: "Crawford, Atlas of AI, Chapter 6, Affect"
   - rtitle: "Alpine et al., \"AI-driven productivity gains enable more CO₂ emissions than they avoid in a global energy–economy model\""
@@ -621,6 +631,8 @@ schedule:
     points: "3"
     submission_types: "written"
   readings:
+  - rtitle: "From Requirements to Deployment with a Coding Agent"
+    rlink: "Tutorials/FullStackWithAgents"
   - rtitle: "Gandalf (Lakera)"
     rlink: "https://gandalf.lakera.ai/"
   - rtitle: "Tensor Trust"
