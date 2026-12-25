@@ -207,7 +207,7 @@ The report is a required section of your final submission: a section of the repo
 
 ### Area 1: Environmental Tracking and Token Use
 
-Record the input (prompt) and output (completion) tokens for every evaluation run, and then estimate what they cost in energy, carbon, and money.  The [Tokens, Energy, and Cost tutorial]({{ site.baseurl }}/Tutorials/TokensEnergyCost) and the [cost section of the bias and governance session]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-biasdata.md) explain the method.
+Record the input (prompt) and output (completion) tokens for every evaluation run, and then estimate what they cost in energy, carbon, and money.  The [Tokens, Energy, and Cost tutorial]({{ site.baseurl }}/Tutorials/TokensEnergyCost) and the [cost section of the bias and governance session]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-biasdata-a.md) explain the method.
 
 **Count the tokens.**  Keep a `tokens.csv` with one row per model call.  In OpenCode, read the session's token display.  Through Ollama's API, read `prompt_eval_count` (input), `eval_count` (output), and `total_duration` (in nanoseconds, so divide by 1e9) from each response.  Here is the header and one worked row:
 
@@ -259,7 +259,7 @@ Score your outputs against a committed **golden set** (inputs with agreed correc
 
 ### Area 4: Auditing for Potential Bias
 
-Run a **counterfactual or perturbation probe**: send inputs that are identical except for one attribute (a name, a dialect, a neighborhood, a stated group membership) and compare the outputs.  The byline-swap probe from the [Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-biasdata.md) session is the model: change one attribute, hold everything else fixed, sample enough times to support a claim, and disaggregate the results.  Choose attributes that matter to your partner's community.
+Run a **counterfactual or perturbation probe**: send inputs that are identical except for one attribute (a name, a dialect, a neighborhood, a stated group membership) and compare the outputs.  The byline-swap probe from the [Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-biasdata-a.md) session is the model: change one attribute, hold everything else fixed, sample enough times to support a claim, and disaggregate the results.  Choose attributes that matter to your partner's community.
 
 **Evidence to submit:** the probe design (which attribute, which values, how many samples), the disaggregated results table, and either an explanation of any gap or the mitigation you applied and its re-measured result.
 

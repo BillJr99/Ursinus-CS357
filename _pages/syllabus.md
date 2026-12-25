@@ -592,7 +592,7 @@ schedule:
 - week: "12"
   date: "1"
   title: "Training Data, Bias, and Explainability"
-  link: "Activities/liascript-biasdata.md"
+  link: "Activities/liascript-biasdata-a.md"
   liapage: true
   readings:
   - rtitle: "Benjamin, Race After Technology, Chapters 1-2"
@@ -602,7 +602,7 @@ schedule:
 - week: "13"
   date: "0"
   title: "IP, Privacy, Governance, and the Cost of Inference"
-  link: "Activities/liascript-biasdata.md"
+  link: "Activities/liascript-biasdata-b.md"
   liapage: true
   deliverables:
   - dtitle: "Project: Literature Review, Individual Annotated Bibliographies Due"

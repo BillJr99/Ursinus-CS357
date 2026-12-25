@@ -230,7 +230,7 @@ OpenCode's sidebar and `opencode stats` give you totals per session, not per age
 
 ## 6.  Every Assumption Gets a Name
 
-Each conversion is one multiplication by an assumption.  That is fine, but a hidden assumption is not.  The method comes from Part VII of the [Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-biasdata.md) session, which Area 1 points to:
+Each conversion is one multiplication by an assumption.  That is fine, but a hidden assumption is not.  The method comes from Part VII of the [Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-biasdata-a.md) session, which Area 1 points to:
 
 - **Energy** is measured generation time multiplied by your machine's power draw under load.
 - **Carbon** is that energy multiplied by your region's grid carbon intensity.  The Cost of Inference session also asks you to compute it a second way, as tokens multiplied by a per-token rate, and to report both.
@@ -594,7 +594,7 @@ Everything below is optional.  This is a tutorial, so nothing here is collected 
 
 - This course: [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Observability), especially its [token accounting section](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Observability#token-accounting-counting-what-every-call-spends), with `token_usage.py`, the `metered` decorator, and the `opencode export` script.
 - This course: [Agents That Talk, Observability, and Handoff Protocols](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-observability.md), whose Extension "Counting Tokens, the Number Under Every Cost" is where the response in Part I comes from.
-- This course: [Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-biasdata.md), Part VII, for the method and the orders of magnitude behind it.
+- This course: [Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-biasdata-a.md), Part VII, for the method and the orders of magnitude behind it.
 - This course: [The Responsible AI Report](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProject#the-responsible-ai-report-required-in-every-direction) on the Final Project page, and the Responsible AI measurement plan on the [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProjectProposal) page.
 - This course: [Memory and the Small Context Window Principle](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MemoryAndContext), for why input tokens grow as an agent resends its history.
 - This course: the deliberation harness's [`energy-profiles.json`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/deliberation-harness/config/energy-profiles.json) and [`token_meter.py`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/deliberation-harness/tools/token_meter.py).

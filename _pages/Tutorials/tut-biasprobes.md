@@ -465,7 +465,7 @@ Everything below is optional practice.  The required version is Area 4 of your R
 
 - [Final Project: The Responsible AI Report](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProject#the-responsible-ai-report-required-in-every-direction), Area 4 and the notes on each direction.
 - [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProjectProposal), the Responsible AI measurement plan.
-- [Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-biasdata.md), the pronoun probe, the sign-test question, and the byline-swap drill.
+- [Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-biasdata-a.md), the pronoun probe, the sign-test question, and the byline-swap drill.
 - [Judge Pipeline Workshop: Build and Audit a Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-rubricworkshop.md), Section 5, "One Bias Probe: Padding."
 - [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md), on position and verbosity bias.
 - [Model Cards and Datasheets](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/DataCards), on disaggregated evaluation (Mitchell et al., 2019).
