@@ -565,7 +565,7 @@ Check first, judge second.  A triple the ontology rejects goes to a human and ne
 
 ---
 
--> Coming Up Next: *Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference* follows the judge's preferences back to where they came from: the corpus the model learned from, who owns that material, and who gets watched when people use the system, and then puts governance and cost behind what you build.  Its disaggregation drill points today's judge at essays that differ only in their byline.  Then *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* brings today's judge to your own project outputs, so keep `judge.py`, both YAML files, and your disagreement table where you can find them.
+-> Coming Up Next: *Training Data, Bias, and Explainability* follows the judge's preferences back to where they came from: the corpus the model learned from and how a training distribution shapes what it rewards.  Its disaggregation drill points today's judge at essays that differ only in their byline; then *IP, Privacy, Governance, and the Cost of Inference* asks who owns that material and what it costs to run.  *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* brings today's judge to your own project outputs, so keep `judge.py`, both YAML files, and your disagreement table where you can find them.
 
 ---
 

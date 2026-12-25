@@ -11,7 +11,7 @@ info:
     criteria: "I grade this on completeness and thoughtfulness only, never on the content of your answers, with specific and self-aware responses scoring highest.  The full breakdown is in the rubric below."
   points: 10
   goals:
-    - To provide the structured information about availability, working style, and interests that the instructor uses to form compatible semester-long project teams, as the first step in collaborating to develop a strategic intervention (Goal 13)
+    - To provide the structured information about availability, working style, and interests that I use to form compatible semester-long project teams, as the first step in collaborating to develop a strategic intervention (Goal 13)
     - To reflect on your own habits, energy patterns, and values as a teammate before joining a team
   rubric:
     - weight: 50
@@ -23,7 +23,7 @@ info:
     - weight: 50
       description: Thoughtfulness
       preemerging: Answers are perfunctory or copied between items
-      beginning: Answers are generic, they could describe any student ("I like teams that communicate well") and give the instructor nothing to match on
+      beginning: Answers are generic, they could describe any student ("I like teams that communicate well") and give me nothing to match on
       progressing: Answers are specific to you, with at least one item (challenges, energy sources, pet peeves, or what matters most) revealing something a teammate would want to know, but the free-response items are thin
       proficient: The free-response items are specific and self-aware, the challenges and pet-peeve answers describe real situations rather than abstractions, the "what matters most" answer takes a position, and the whole survey would let a stranger predict what you are like to work with (Goal 13)
   readings:
@@ -49,7 +49,7 @@ In other words, you will be placed with people you *can meet with* and whose *cl
 
 Accurate answers therefore serve you directly.  The only way to end up on a team that fits your actual life is to describe your actual life.
 
-**Confidentiality.**  Your individual responses are read **only by the instructor** and are never shared with your teammates or anyone else.  What your future team learns about your working style, it learns from *you*, at the charter activity, where you will be invited to share whichever of these answers you want your teammates to take seriously.
+**Confidentiality.**  Your individual responses are read **only by me** and are never shared with your teammates or anyone else.  What your future team learns about your working style, it learns from *you*, at the charter activity, where you will be invited to share whichever of these answers you want your teammates to take seriously.
 
 <!-- Instructor note (not rendered): when forming teams from these responses, take care not to isolate students from marginalized groups as the lone member of a team where they may be the "only one" (the only woman, the only student of color, etc.). Where numbers permit, place at least two together; where they do not, check in with the student privately before finalizing rosters. -->
 
@@ -85,45 +85,49 @@ Accurate answers therefore serve you directly.  The only way to end up on a team
 
 ## Part 1: The Survey
 
-The survey is not in the LMS. The questionnaire lives on the [Project Thread page]({{ site.baseurl }}/Projects/PBLThread#step-1-the-team-formation-survey).  Write your answers and submit them **individually to this assignment** in Canvas; a text entry or an uploaded document is fine.  Do not email your answers.  The questions are reproduced below so you can think before you type:
+Ten questions, ten minutes. Answer them here and submit **individually to this assignment** in Canvas; a text entry or an uploaded document is fine. Do not email your answers. Your answers are read only by me.
 
-**Logistics (matched on directly):**
+**1. Weekly schedule grid.** Tick every recurring window in which you could *actually* meet a team outside class, week after week. Mark classes, work shifts, practices, and commutes as unavailable so the grid reflects your real week. At least three ticks.
 
-1.  **Weekly schedule grid:** List every recurring window in which you could *actually* meet a team outside class: not windows you could theoretically clear, but ones you would reliably show up for, week after week.  Mark at least three, and mark class times, work shifts, practices, and commutes as unavailable so the grid reflects your real week.
-2.  **Deadline style:** When do you actually do your best work: *well before the deadline* or *at the deadline*?  Choose one and add a sentence describing your last group project's rhythm.
-3.  **Time and energy preferences:** When in the day do you do your best focused work?  How many hours per week can you realistically commit to this course's project beyond class time?
+| Day | Morning | Midday | Afternoon | Evening |
+|---|---|---|---|---|
+| Monday | | | | |
+| Tuesday | | | | |
+| Wednesday | | | | |
+| Thursday | | | | |
+| Friday | | | | |
+| Saturday | | | | |
+| Sunday | | | | |
 
-**Working style (confidential like everything here; you choose what to re-share at the charter activity):**
+**2. Deadline habit.** When do you actually do your best work: *well before the deadline* or *at the deadline*? One sentence on your last group project's rhythm.
 
-4.  **Challenges:** What is hard for you in team settings?  (Examples: speaking up in groups, asking for help, saying no to extra work.)
-5.  **Energy sources and drains:** What kinds of tasks and teamwork leave you energized, and what kinds drain you?  (Examples: brainstorming energizes you but long silent work sessions drain you, or exactly the reverse; debugging alone recharges you but presenting depletes you.)
-6.  **Pet peeves:** What teammate behavior reliably frustrates you?  Be specific.
-7.  **What matters most:** Complete the sentence: "For me, a team is working well when ______." Take a position.  Then answer its mirror: what matters most to *you* in a teammate?
-8.  **Role tendencies:** In past teams, which role have you naturally gravitated toward: the **facilitator** who keeps the meeting moving, the **builder** who wants to make the thing, the **writer** who shapes the words, or the **skeptic** who asks "are we sure?"  Name your top one or two.  (This informs team formation only: on your team, roles **rotate** on a schedule, so everyone will practice every job, including the ones they would not volunteer for.)
-{: start="4"}
+**3. Preferred work.** When in the day do you focus best? How many hours a week can you really give this project beyond class?
 
-**Interests (secondary matching signal):**
+**4. Skills to use.** What do you already have that this team should plan around?
 
-9.  **Project-domain interests:** Rank your top two or three domains you would find meaningful for a semester-long, stakeholder-grounded project.  Example multidisciplinary domains (you may propose others):
-    - **Health** (campus wellness, public health information, accessibility)
-    - **Sustainability / environment** (campus energy, food systems, local conservation)
-    - **Education** (tutoring, advising, K-12 outreach, study support)
-    - **Finance** (financial literacy, budgeting, local nonprofit operations)
-    - **Arts** (archives, exhibitions, creative production, arts organizations)
-    - **Campus life** (student organizations, residence life, dining, events)
-{: start="9"}
+**5. Skill to learn.** What do you want practice in this semester?
 
-**Confidential (seen only by the instructor):**
+**6. Interests, ranked.** Your top two or three domains, from these six or one you propose:
 
-10.  **(Optional, confidential)** Name **at most one** person in this course you would prefer not to work with.  This field is read **only by the instructor**, is never shared or acknowledged, requires no explanation, and is a preference the instructor will try to honor, **never a guarantee**.  Answering it has no effect on your grade; it exists so that a known-bad pairing never has to be explained publicly.
-11.  **(Optional, confidential)** Is there anything else the instructor should know to help your team thrive?  Accommodations, outside commitments, past team experiences you do not want to repeat, something you are working on as a teammate, anything at all.
-{: start="10"}
+- Health (campus wellness, public health information, accessibility)
+- Sustainability / environment (campus energy, food systems, local conservation)
+- Education (tutoring, advising, K-12 outreach, study support)
+- Finance (financial literacy, budgeting, local nonprofit operations)
+- Arts (archives, exhibitions, creative production, arts organizations)
+- Campus life (student organizations, residence life, dining, events)
 
----
+**7. One person you work well with.** Optional.
+
+**8. One person you would rather not work with.** Optional. I try to honor it, there is no guarantee, and it is never shared or acknowledged.
+
+**9. Anything private for me.** Accommodations, outside commitments, past team experiences you do not want to repeat. Optional.
+
+**10. Challenges and what matters most.** What is hard for you in team settings? Then finish the sentence: "For me, a team is working well when ______."
+
 
 ## Deliverables
 
-- Your completed answers to the questionnaire on the [Project Thread page]({{ site.baseurl }}/Projects/PBLThread#step-1-the-team-formation-survey), submitted individually to this assignment in Canvas (text entry or an uploaded document) by the due date on the [course schedule]({{ site.baseurl }}/).
+- Your completed answers to the ten questions above, submitted individually to this assignment in Canvas (text entry or an uploaded document) by the due date on the [course schedule]({{ site.baseurl }}/).
 
 ## Reflection Prompts
 

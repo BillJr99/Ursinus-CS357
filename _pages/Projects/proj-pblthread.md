@@ -142,16 +142,16 @@ Every artifact below has its own assignment or activity page.  The table is the 
 | 4 | **Stakeholder Brief kickoff** | Speed-dating topic-generation round in class; teams identify a stakeholder outside CS to interview, or decide to build a stakeholder persona. | [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) |
 | 5 | **Peer review round 1** | Brief drafts are exchanged across teams in class for SQR review. | [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview) |
 | 6 | **Stakeholder Brief due** | 2-3 page brief, revised after peer review: the issue in the stakeholder's own terms, the disciplines involved, a problem statement an agent system could address. The Final Project Proposal is handed out the same session, and the Final Project itself at the next class meeting. | [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) |
-| 7 | **Intra-team check-in 1** | Signed team progress report, plus the first confidential individual pulse to the instructor. | [Check-Ins](#intra-team-check-ins-1-3) |
+| 7 | **Intra-team check-in 1** | Signed team progress report, plus the first confidential individual pulse to the instructor. | [check-ins]({{ site.baseurl }}/Projects/Teams#5-check-ins) |
 | 8 | **Final project directions handed out** | Choose one of three directions: [Custom Agent Team]({{ site.baseurl }}/Projects/FinalProject), [Responsible AI Audit]({{ site.baseurl }}/Projects/FinalProject), or [Open-Source Agent]({{ site.baseurl }}/Projects/FinalProject). | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 | 9 | **Charter revisit** | Midpoint: the team re-reads its charter, discusses what held and what did not, and files a revision. | [Team Charter and Norms activity]({{ site.baseurl }}/Tutorials/GroupCharter) |
-| 10 | **Intra-team check-in 2** | Second signed progress report and confidential pulse, now with the peer-evaluation section (below). | [Check-Ins](#intra-team-check-ins-1-3) |
+| 10 | **Intra-team check-in 2** | Second signed progress report and confidential pulse, now with the peer-evaluation section (below). | [check-ins]({{ site.baseurl }}/Projects/Teams#5-check-ins) |
 | 11 | **Proposal due** | The proposal builds on the Stakeholder Brief; the Literature Review is handed out five days earlier, after check-in 2, and feeds the sprints. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 | 12 | **Literature Review, Phase 1** (individual) | Each member builds an annotated bibliography of 2-3 sources, alone, before the team synthesizes anything. | [Literature Review]({{ site.baseurl }}/Assignments/LitReview) |
 | 13 | **Literature Review, Phase 2** (team) | One page connecting everyone's sources to the problem statement and naming the gap your project addresses. | [Literature Review]({{ site.baseurl }}/Assignments/LitReview) |
 | 14 | **Peer review round 2** | Cross-team SQR critique of the proposals, in class at the *Project Sprint* session. | [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview) |
 | 15 | **Sprints 1-3** | Three sprints between the proposal and the last day of class, with rotating roles, runnable increments, evaluation updates, and Responsible AI measurements (token counts, traces, correctness audits, and bias probes) logged at every boundary. Sprint 1 spans the Thanksgiving break; plan for it in your charter's cadence. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
-| 16 | **Sprint check** | One combined ten-minute check at the start of class: a member I pick at random shows one thing running (Direction B: one cited finding), and the Coordinator says what is next and what is blocking. The check is marked shown or not yet. Every member's linked standup line is their evidence line, and the check includes the peer pulse. | [Sprint Check](#sprint-checks) |
+| 16 | **Sprint check** | One combined ten-minute check at the start of class: a member I pick at random shows one thing running (Direction B: one cited finding), and the Coordinator says what is next and what is blocking. The check is marked shown or not yet. Every member's linked standup line is their evidence line, and the check includes the peer pulse. | [Sprint Check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) |
 | 17 | **Gallery walk + peer review round 3** | Walk each other's work with SQR cards at the final studio. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 | 18 | **Final submission and Demo Day** | The final project is due on the last day of class, and teams present on final exam day: a technical demo, a non-technical stakeholder-facing segment, a disseminable artifact, and the Responsible AI Report on the team's own work. Demo Day is also the team's deliberate adjourning: the final reflection, contribution statements, and your professional portfolio artifact close the thread. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 
@@ -159,100 +159,10 @@ Every artifact below has its own assignment or activity page.  The table is the 
 
 ## Step 1: The Team Formation Survey
 
-The survey questions are **not in the LMS** (the learning management system).  They live here, on this page.  Read the questions below, write your answers, and submit them **individually** to the **Team Formation Survey** assignment in Canvas (a text entry or an uploaded document is fine; there is no form to fill in).  Do not email your answers.  The [assignment page]({{ site.baseurl }}/Assignments/TeamSurvey) carries the rubric and the reflection prompts; the [course schedule]({{ site.baseurl }}/) carries the dates.
+The survey is **not in the LMS**. It lives on [Working as a Team]({{ site.baseurl }}/Projects/Teams), which also carries what your instructor does with it: shared free times first, then mixed skills, then interests. Write your answers there and submit them **individually** to the [Team Formation Survey]({{ site.baseurl }}/Assignments/TeamSurvey) assignment in Canvas. Do not email your answers. The [course schedule]({{ site.baseurl }}/) carries the dates.
 
-Your answers are the data I use to form the standing teams you will work with all semester.  Teams are *homogenized* on logistics (availability windows and deadline styles) while interests and perspectives are allowed to vary, following the CATME Smarter Teamwork research program ([catme.org](https://www.catme.org/)).  You will not self-select teams.  Accurate answers serve you directly: the only way to end up on a team that fits your actual life is to describe your actual life.
+Your individual responses are read only by the instructor and never shared. What your future team learns about how you work, it learns from you, at the first meeting.
 
-**Confidentiality.**  Your individual responses are read **only by the instructor** and are never shared with your teammates or anyone else.  What your future team learns about your working style, it learns from *you*, at the charter activity.
-
-### Logistics (matched on directly)
-
-1.  **Weekly schedule grid.**  List every recurring window in which you could *actually* meet a team outside class: not windows you could theoretically clear, but ones you would reliably show up for, week after week.  Give at least three, each as a day plus a time range (e.g., "Tue/Thu after 4pm," "Sun 1-4pm").  Note class times, work shifts, practices, and commutes as unavailable so the picture reflects your real week.
-2.  **Deadline style.**  When do you actually do your best work: *well before the deadline* or *at the deadline*?  Choose one and add a sentence describing your last group project's rhythm.
-3.  **Time and energy preferences.**  When in the day do you do your best focused work?  How many hours per week can you realistically commit to this course's project beyond class time?
-
-### Working style (confidential; you choose what to re-share at the charter activity)
-
-4.  **Challenges.**  What is hard for you in team settings?  (Examples: speaking up in groups, asking for help, saying no to extra work.)
-5.  **Energy sources and drains.**  What kinds of tasks and teamwork leave you energized, and what kinds drain you?
-6.  **Pet peeves.**  What teammate behavior reliably frustrates you?  Be specific.
-7.  **What matters most.**  Complete the sentence: "For me, a team is working well when ______." Take a position.  Then answer its mirror: what matters most to *you* in a teammate?
-8.  **Role tendencies.**  In past teams, which role have you naturally gravitated toward: the **facilitator**, the **builder**, the **writer**, or the **skeptic**?  Name your top one or two.  (This informs team formation only: on your team, roles **rotate**, so everyone practices every job.)
-{: start="4"}
-
-### Interests (secondary matching signal)
-
-9.  **Project-domain interests.**  Rank your top two or three domains you would find meaningful for a semester-long, stakeholder-grounded project: **health**, **sustainability / environment**, **education**, **finance**, **arts**, **campus life**, or another you propose.
-{: start="9"}
-
-### Confidential (seen only by the instructor)
-
-10.  **(Optional)** Name **at most one** person in this course you would prefer not to work with.  Read **only by the instructor**, never shared or acknowledged, no explanation required, and a preference the instructor will try to honor, **never a guarantee**.  Answering has no effect on your grade.
-11.  **(Optional)** Is there anything else the instructor should know to help your team thrive?  Accommodations, outside commitments, past team experiences you do not want to repeat, anything at all.
-{: start="10"}
-
----
-
-## Where Your Team Will Be, and When: The Tuckman Map
-
-Tuckman (1965) observed that small groups reliably pass through recognizable developmental stages.  Knowing the map does not let you skip the hard parts.  But it turns "our team is broken" into "our team is storming, right on schedule."  Here is the same idea twice: first as a table, then as advice.
-
-| Tuckman Stage | Where On The Thread | What It Feels Like | What To Do About It |
-|---|---|---|---|
-| **Forming** | Survey through the signed charter | Polite, careful, a little vague. Everyone agrees with everyone. | Use the structure: the survey, the charter activity, and the get-to-know protocol exist to accelerate this stage honestly. |
-| **Storming** | Stakeholder Brief through the Literature Review | First real disagreements: over the stakeholder choice, over who is doing the work, over standards. This usually surfaces during the Brief and Literature Review. | Do not panic and do not go silent. Run the charter's conflict protocol. Storming is a stage, not a verdict (Tuckman, 1965). |
-| **Norming** | Charter revisit through the proposal | The team develops its own shorthand and rhythms. Roles feel natural. | This is exactly why the charter revisit is scheduled where it is: codify what you actually learned to do. |
-| **Performing** | The sprints | Sprints run themselves; the team self-corrects without drama. | Lighten the scaffolding (see the Playbook below) and spend the saved energy on the product. |
-| **Adjourning** | Demo Day | Demo Day, submission, and the end of the team. Often bittersweet. | Close deliberately. The final reflection, contribution statements, and your professional portfolio artifact (pinned repo, project story, drafted post) are the adjourning ritual: the team ends by each member naming what they can now claim. |
-
-**In prose:** expect the beginning to feel easy and the middle to feel hard.  The most common team failure in a semester project is treating the first real conflict (usually while the Brief, the proposal, and the Literature Review are in flight) as evidence that the team is broken, and responding by disengaging.  The charter's conflict protocol, the psychological-safety norm below, and the scheduled charter revisit are placed where they are because that is where teams need them.
-
----
-
-## Psychological Safety Is the Working Norm
-
-Edmondson (1999) defines **psychological safety** as a team's shared belief that the team is safe for interpersonal risk-taking.  She found that teams with it learn faster, because members surface problems, questions, and mistakes early instead of hiding them.  In this course, psychological safety is not an aspiration.  It is the operating requirement for every team activity:
-
-- **Questions are contributions.**  "I don't understand our problem statement" said while the Brief is being drafted is worth more than the same sentence said during the final sprint.
-- **Mistakes are data.**  The thread's assessment philosophy (below) grades approach and process alongside product, so that reporting a failure honestly is never the losing move.
-- **Treat disagreement as a protocol rather than a fight.**  Your charter names the procedure; the peer review activity teaches the repair moves.
-- **Feedback is specific and about the work.**  SQR cards and check-in forms are structured so that feedback names artifacts and behaviors, never persons and character.
-
----
-
-## The Team Charter
-
-> **Handed out** once teams are announced, and **signed and due** at the *Prompt Engineering as Agent Design* session.  See the [course schedule]({{ site.baseurl }}/) for exact dates.
-
-Use this template as a starting point.  The format is flexible, but every row has to be answered concretely.  A paragraph that says "we will use Discord, meet Sundays at 2pm, and rotate roles every two weeks" covers more ground than a table full of vague entries.
-
-| Charter Section | Your Team's Answer |
-|---|---|
-| **Role rotation schedule** | Which POGIL role does each member hold first? How and when do roles rotate? |
-| **Primary communication channel** | Where (Slack, Discord, text, email) and when (response time expectation)? |
-| **Meeting cadence** | When does the team meet outside class? What is the minimum preparation expected before each meeting? |
-| **Disagreement procedure** | When the team disagrees on a technical decision, what is the process for resolving it? Who has the deciding vote, or how do you reach consensus? |
-| **Missed deadline procedure** | If a member cannot meet a deadline, what do they do, and by when? |
-| **Definition of "done"** | What does it mean for a sprint task to be complete? Who checks? |
-
-Submit one charter per team; each member includes it with their own submission.  Typed names at the bottom serve as signatures.
-
-Work through the **[Team Charter and Norms activity]({{ site.baseurl }}/Tutorials/GroupCharter)** together when teams are announced.  It walks the seven required elements and gives you the language for the harder ones.  Revisit it at the midpoint charter check.
-
-
-Your team's first deliverable is not technical.  It is a **contract**, in the style of the team contracts used in WPI's project-based curriculum: a short document, drafted together at the in-class charter activity and signed by every member by the charter's due date in the course schedule, that turns "we'll figure it out" into commitments you can point to later.  The charter must cover seven things:
-
-1.  **Norms and values.**  Three to five concrete, behavioral norms: not "communicate well" but "if you will miss a deadline, say so in the channel at least 24 hours out."  Start from your survey answers.  The pet peeves and "what matters most" answers your members choose to share are the raw material.
-2.  **Meeting cadence with a rotating agenda-owner.**  When and where the team meets (built from your overlapping survey windows), and who owns the agenda.  The agenda-owner role **rotates** each week, so no one person becomes the team's default manager.  The agenda-owner posts the agenda before the meeting and confirms notes exist after it.
-3.  **Rotating roles, with responsibilities in writing.**  The POGIL roles you already use in class (**Manager**, **Recorder**, **Presenter**, **Reflector**) carry directly into project work.  The charter states, in a sentence each, what each role owes the team that week, and records the rotation schedule (weekly until the midpoint charter revisit, per sprint after; see the Playbook below).  Rotation is a charter commitment, and I treat it as binding.
-4.  **Communication channels and response-time expectations.**  Which channel is for what (decisions vs. logistics vs. drafts), and how quickly a teammate is owed a reply (e.g., 24 hours on weekdays, no expectation after 9pm).  Most "my teammate is ignoring me" conflicts are unstated response-time mismatches.
-5.  **Decision-making process.**  How the team decides when it disagrees: consensus with a fallback vote, Manager breaks ties, or "disagree and commit" with a revisit date, plus the standing rule that every non-trivial decision lands in the decision log.
-6.  **A conflict repair process.**  Name friction **early**, while it is still small.  Raise it **inside the team first**, using the move your charter names (many teams use the SQR framing: a strength, a question, a risk; about the situation, not the person).  Escalate to the **instructor as backstop**, not as first resort.  Going to the instructor is never a betrayal, but the repair skill you are here to practice lives in the step before that.
-7.  **Psychological-safety ground rules.**  Concrete commitments that make it safe to speak up: questions are never mocked, mistakes reported early are thanked, disagreement is addressed to the work.  This is not team-building decoration.  In a study of 51 work teams, Edmondson (1999) found that this condition, the ability to speak up without punishment or humiliation, was associated with team learning behavior, and that learning behavior in turn predicted team performance.  Google's later Project Aristotle study of its own teams reached a similar conclusion, naming psychological safety the most important of the team dynamics it examined.
-
-**Every member signs.**  The charter is a **living document**: your team re-reads it at each intra-team check-in (below), asks "does this still describe us?", and files a formal revision at the midpoint revisit.  A charter that never changes is a charter nobody is reading.
-
----
 
 ## The Team Playbook
 
@@ -300,62 +210,12 @@ Roles rotate.  There are two role sets, and they are deliberately different.  Th
 
 Rotation is not optional and not tradeable.  The point is that everyone practices every job, including the ones they would not volunteer for.
 
----
+## Working as a Team
 
-## Intra-Team Check-Ins 1 and 2 {#intra-team-check-ins-1-3}
+The team process lives on one page: [Working as a Team]({{ site.baseurl }}/Projects/Teams). It has the formation survey, the first meeting, the one-page charter with its blanks, the `OWNERS.md` ownership table, the private sprint check-in, the repair ladder, the sprint check, and the close. Read it when your team forms, then use it each sprint.
 
-> **Have these ready.**  Each review round runs on real artifacts: the Stakeholder Brief draft at the first round, the proposal, as it stands that day, at the *Project Sprint* session, and your gallery-walk artifact plus SQR cards at *Project Studio and Gallery Walk*.  A round with nothing to review is a round wasted.
+Tuckman (1965) found that teams pass through forming, storming, norming, and performing. Storming is a stage, not a malfunction, and the charter's conflict protocol is what carries a team through it. Edmondson (1999) found that psychological safety, the belief that you can speak up without punishment, is what lets a team surface problems early. Two or three sentences of theory, one source each; the practice is on the team page.
 
-The structured peer reviews at the brief, proposal, and gallery-walk stages all use the **SQR protocol**: one Strength with evidence, one genuine Question, one Risk with a mitigation.  The **[Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview)** carries the protocol card; bring it to each review round.
-
-Twice in the semester (with the Stakeholder Brief, and between the project hand-out and the proposal) your team pauses for a structured check-in, timed to the Tuckman map above.  Each check-in carries **3 points, assessed within Final Project and Project Thread Milestones**.  Two things are due:
-
-1.  **A team progress report, signed by all members.**  Half a page, using this form.  The signatures matter.  Signing a report you know is rosy is the small version of every engineering-ethics case study you will ever read.
-
-    ```text
-    Check-In N, team name
-    Shipped since the last milestone:
-    Next:
-    Current risks:
-    Prompt (a):
-    Prompt (b):
-    Prompt (c):
-    Signed by:
-    ```
-
-2.  **A confidential individual team-health pulse to the instructor**: a few private sentences on how the team is working *for you*.  This is not a report on your teammates; it is a report on your experience.  Is your voice landing?  Is your workload fair?  Is there anything you cannot raise in the room?  This channel exists for the things psychological safety has not yet made sayable.  Only I read it, and I never quote it back.
-
-The prompts change with the stage your team is in:
-
-- **Check-In 1 (storming into norming):** (a) Name one place where two members' working styles or standards differed; what ground rule did you set or reset in response?  (b) Which charter norm has been hardest to keep, and what will you change?  (c) Name one thing a teammate did that made it safer to speak up.
-- **Check-In 2 (norming into performing):** (a) Role-rotation audit: list who has held each role so far; where has the team quietly specialized?  (b) Workload audit: where is effort unbalanced, and what is the rebalancing plan for the sprints?  (c) What shorthand or rhythm has this team developed that should be codified in the charter revision?
-
-**The confidential peer pulse (Check-In 2 and Sprint Check).**  At the second check-in, and at the combined sprint check, the individual pulse adds a short structured section, adapted from the CATME behaviorally-anchored peer-evaluation dimensions (see the research base above).  Rate **yourself and each teammate** from 1 to 5 on (1) contributing to the team's work, (2) interacting with teammates, (3) keeping the team on track, (4) expecting quality, and (5) having relevant knowledge and skills, with one sentence of evidence for any rating of 2 or below.  Three commitments govern how I use it.  It is **read only by the instructor**.  It is **never mechanically averaged into anyone's grade**.  It informs the individual-contribution component of the final project grade and triggers a coaching conversation when self- and peer-ratings diverge sharply.  I use it as a health instrument, never as a weapon.
-
-At every check-in, the team re-reads its charter against its actual behavior.  The charter is a living document; the check-ins are where it lives.
-
----
-
-## Sprint Check {#sprint-checks}
-
-> **Reference.**  [Coordinating a Team Project]({{ site.baseurl }}/Tutorials/ProjectCoordination) has short examples of a standup, a decision log, a pre-mortem, and a retrospective.
-
-> **Handed out** at the *Agents That Talk, Observability, and Handoff Protocols* session, and **held** at the start of class at the *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* session.  See the [course schedule]({{ site.baseurl }}/).
-
-The two sprint checks are combined into one check after the Thanksgiving break.  The check takes ten minutes at the start of class, with no slides:
-
-1.  I pick one member of your team at random when the check starts, and that person has 90 seconds to show one thing running.  Direction B teams show one cited finding instead.  Every member should be ready to show it, whoever built it.
-2.  Your **Coordinator** says what is next and what is blocking you.  Write those same two lines into that week's team note.
-
-Before the check, every member's latest standup in the team note includes their **evidence line**: the "Since last time I" line, with a link to the commit, issue, or document that shows the work.  The combined check also carries the confidential peer pulse described under the check-ins above, submitted privately by each member in Canvas.
-
-I mark each team **shown** or **not yet**, based on the running piece alone.  The evidence lines and the pulse are expected of every member, but they do not change the mark.  The combined check carries **3 points, assessed within Final Project and Project Thread Milestones**, and the credit is all or nothing: shown earns all 3 points, and not yet earns none.  What you show can be small.  One piece that runs end to end is enough, but a slide about what you plan to build is not.  For example:
-
-- **Direction A.**  The monolith baseline answers one evaluation task end to end and prints a score on your drafted evaluation set.
-- **Direction B.**  One cited finding from your evidence folder and one failure-mode candidate, with its source and the framework step it belongs to.
-- **Direction C.**  The core feature runs on one real input and one test passes in CI on that feature.
-
----
 
 ## Why So Much Process?
 

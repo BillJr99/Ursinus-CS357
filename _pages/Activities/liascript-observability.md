@@ -49,20 +49,18 @@ Work in your POGIL (Process Oriented Guided Inquiry Learning) team with your rot
 
 **You need:** your `cs357-work` repository from *How I AI*, with its `.ai/` directory, and the two course templates linked in Part IV.  There is nothing to install today; both code cells run in this page.
 
-In Part IV, your team writes its own handoff skill for the project in your [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProjectProposal), so have your project repository open.  The [sprint check](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/PBLThread#sprint-checks) page says what you will show and how it is marked.
+In Part IV, your team writes its own handoff skill for the project in your [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProjectProposal), so have your project repository open.  The [sprint check](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/Teams#7-sprint-check) page says what you will show and how it is marked.
 
 ---
 
 ## Today's Plan
 
-Anything marked self-paced is for outside class, and nothing graded assumes it.
+We take this in two meetings, and the stopping point is exact:
 
-1. Opening demos: RAG with a real embedding, the same retriever as an MCP tool, and an agent that can see one folder
-2. Part I, why the small context principle pushes state out of the window (Model 1)
-3. Part II, agents that talk: the handoff through a shared folder, with the claim race run in code (Model 3); the issue thread between two agents (Model 2) is self-paced
-4. Part III, observability and traceability: logs and traces, one loop step written as a trace, and reading one (Model 4)
-5. Part IV, handoff protocols: start, stop, restart, and your team's own `SKILL.md` for your project, written together (Model 5)
-6. Report out: each Presenter says your team's Sprint 1 goal and the one thing you will show at the sprint check (a running piece for Directions A and C, one cited finding for Direction B).  If time allows: one rule the medium enforces, and one rule that holds only because both agents chose to follow it
+1. *Agents That Talk: Multi-Agent Communication* covers the opening demos, Part I, and Part II: the small context principle, messages and blackboards, and the claim race through a shared folder, with Model 3 run in code.  Stop after Model 3.
+2. *Observability, Traceability, and Handoff Protocols* starts at Part III: logs, metrics, and traces, the trace read line by line (Model 4), then Part IV, where your team writes its own `SKILL.md` (Model 5).  Part V and the extensions are self-paced.
+
+Anything marked self-paced is for outside class, and nothing graded assumes it.
 
 ---
 # Opening Demos: What an Agent Can See, Reach, and Leave Behind
@@ -75,7 +73,7 @@ Save as `rag_demo.py`:
 
 <!-- run: id=cs357-liascript-observability-1 viz=agent record args="'Who do I tell if I get hurt?'" -->
 ```python
-# rag_demo.py: the co-op corpus from Thursday, with a real embedding model.
+# rag_demo.py: the co-op corpus from the RAG sessions, with a real embedding model.
 # Needs Ollama running and `ollama pull nomic-embed-text:v1.5`. Standard library only.
 import json, math, sys, urllib.request
 
@@ -153,7 +151,7 @@ Now read the bikes run. The top score is 0.642, which is higher than the score o
 Save as `notes_server.py`, next to `rag_demo.py`:
 
 ```python
-# notes_server.py: Thursday's retriever, served as a real MCP tool over stdio.
+# notes_server.py: the RAG retriever, served as a real MCP tool over stdio.
 # Written for the MCP Python SDK 2.x (pip install 'mcp>=2.3,<3'), where FastMCP is now MCPServer.
 from mcp.server.mcpserver import MCPServer
 from rag_demo import search
@@ -852,7 +850,7 @@ Every rule in 8 to 11 should name a path and a condition, so that it can be chec
 
 ---
 
--> Coming Up Next: In *Orchestration and Multi-Agent Patterns* we stop handing work between agents by hand and start composing them: pipelines, routers, and a supervisor loop in which a model decides which agent runs next.  Every one of those compositions passes work across a seam, and today's trace and claim rules are how you will see what crossed it.  Have your `SKILL.md` draft and its checklist ready; the roster, budget, and stop condition you meet there are rules 8 through 12 in another form.
+-> Coming Up Next: Next time (Part III, Observability and Traceability) we turn these claim rules into a record anyone can read: logs, metrics, traces, and the rule behind each action, then write the protocol as a `SKILL.md`.  After that, *Judge Pipeline Workshop* builds a judge and audits it against your hand scores; have this page's trace format in mind, because the judge's output gets traced the same way.
 
 ## Further Reading
 
