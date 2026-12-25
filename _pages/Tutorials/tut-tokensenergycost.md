@@ -215,6 +215,7 @@ OpenCode's sidebar and `opencode stats` give you totals per session, not per age
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  Check the prediction you made before running the cell.  Which agent read more input tokens, and which wrote more output tokens?  What does high input with low output suggest that agent is being sent?
 
     *Hint:* Question 11 of the Observability tutorial asks the same thing about a critic that uses 70% of the input tokens.  Does a critic need the whole transcript, or only the draft it is judging?
@@ -325,6 +326,7 @@ A blank assumption shows up as a zero or an error in every cell that uses it.  T
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  Before you fill in `machine_watts`, predict whether the time-based and token-based carbon figures will agree to within a factor of two.  Then fill it in with your own measured number and check.
 
 8.  Which parameter in the table has the most assumptions between it and the thing it describes?  Which one could you settle with a single measurement?

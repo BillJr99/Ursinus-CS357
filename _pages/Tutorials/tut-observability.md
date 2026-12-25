@@ -95,6 +95,7 @@ Attributes on spans are the primary mechanism for answering questions about prod
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  Looking at the span tree above, the `llm_generate` span consumed 73% of the total request duration (1710ms out of 2340ms).  Before you decide to optimize the LLM call, what information would you need to determine whether that latency is acceptable or problematic?  Consider both technical and business factors in your answer.
 
     *Hint:* What does your service level agreement (SLA) say?  Is this a synchronous user-facing call or a background batch job?  Does the user experience the full 2340ms, or do you stream tokens as they are generated?
@@ -174,6 +175,7 @@ Logs; structured per-request logging of the input, model response, and finish re
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  The SLA requires "95th-percentile latency under 2 seconds."  Looking at the pseudocode above, which span attributes are strictly necessary to compute and track this SLA, and which attributes are useful for debugging but contribute nothing to the SLA metric itself?  Be specific about which attributes belong in which category and why.
 
     *Hint:* To compute a latency percentile, what is the minimum information you need?  The span start and end times are recorded automatically by OTel; what else do you need, and what attributes in the code above are you collecting beyond that minimum?
@@ -491,6 +493,7 @@ These attributes are still marked *Development* in the specification, and the Ge
 
 ### Questions to Work Through
 
+{:start="10"}
 10.  Run the same question through your agent twice, once with a fresh history and once after ten turns.  `eval_count` barely changes but `prompt_eval_count` and `prompt_eval_duration` grow.  Explain why, and say which of the two numbers an agent that resends its whole history is really paying for.
 
      *Hint:* Every turn resends every earlier turn as input.  What does the Small Context Window Principle from the [Memory and Context tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MemoryAndContext) say to do about it, and which column of your CSV would show that it worked?

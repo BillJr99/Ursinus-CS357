@@ -213,6 +213,7 @@ Pair across tracks: each Track A member brings a tested change with its CI run; 
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  Track B reviews Track A's tests against the persona: which *human* consequence has no test?  Track A reviews Track B's checklist: which item should become automated, and what would that take?
 
     > *Hint: For Track B reviewing Track A: look at the test file and ask "which failure would harm a real user but would not cause a test to fail?"; accessibility failures, misleading error messages, and confusing UI states often fall into this gap.  For Track A reviewing Track B: look at the acceptance checklist and identify any item that could be expressed as a boolean check (pass/fail) that could be run by a script; "works on my phone's screen without sideways scrolling" can be approximated by a responsive layout check; "my roommate completed a tip without instruction" cannot.  Which items are automatable, and what would you need to write to automate them?*

@@ -187,6 +187,7 @@ Remember two things from this section.  An embedding is a point, and cosine simi
 
 ### Questions to Work Through
 
+{:start="3"}
 3.  Let $$\mathbf{a} = (1, 2, 2)$$ stand for "the dog ran" and $$\mathbf{b} = (2, 4, 4)$$ stand for "a dog was running", so $$\mathbf{b} = 2\mathbf{a}$$ exactly.  What does cosine similarity say about vectors that differ only in magnitude, and why is that a desirable property for comparing a short query with a long document?
 
     *Hint:* A short question like "parking rules?" and a long parking policy document might have similar meanings but very different lengths.  Should length penalize similarity?  What does the division by the norms accomplish?
@@ -245,6 +246,7 @@ Remember two things from this section.  Attention replaces one fixed vector per 
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  A token's query is scored against every key, including its own.  Why is it useful for a token to attend to itself at all, rather than only to its neighbors?
 
 5.  Compare the cosine-similarity formula in Section 2 with the attention relevance score $$\mathbf{q}_i \cdot \mathbf{k}_j$$.  Both start with a dot product.  Name the one thing cosine does that attention's relevance score does not, and suggest why attention might not want it.
@@ -283,6 +285,7 @@ Remember two things from this section.  Attention cost grows with the square of 
 
 ### Questions to Work Through
 
+{:start="6"}
 6.  This section states that growing a prompt from 2,000 tokens to 8,000 multiplies the attention work per layer by 16.  Show where 16 comes from, then connect that number to a cost or latency you have already noticed on your own machine.
 {: start="6"}
 
@@ -342,6 +345,7 @@ Remember two things from this Part.  Semantic search is cosine similarity betwee
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  Neither query shares a single content word with its best match.  Identify exactly which line of code performed the "understanding," and what it computes mathematically.
 
     *Hint:* Look at the line `sims = D @ q / ...`.  `D @ q` is a matrix-vector product; what does each entry of the result represent?  Which formula from Section 2 does this implement?
@@ -451,6 +455,7 @@ These two vectors, $$x_{\text{the}} = (1,0)$$ and $$x_{\text{cat}} = (1,1)$$, ar
 
 ### Questions to Work Through
 
+{:start="10"}
 10.  The tokens "the" and "cat" have embeddings $$(1,0)$$ and $$(0,1)$$, orthogonal vectors.  In one sentence, what would it mean geometrically if two tokens had *identical* embeddings, and why would that be a problem?
 
      *Hint:* Embeddings are the model's only handle on meaning.  If two different words map to the same vector, can any later stage ever tell them apart?
@@ -505,6 +510,7 @@ Notice that $$q$$, $$k$$, and $$v$$ are all different from the input $$x$$ and f
 
 ### Questions to Work Through
 
+{:start="12"}
 12.  Verify by hand that $$k_{\text{cat}} = (1, 2)$$ by multiplying $$x_{\text{cat}} = (1,1)$$ by $$W_K$$.  Show the two dot products.
 
      *Hint:* The first component is $$(1,1)$$ dotted with the first column of $$W_K$$, which is $$(1,0)$$.  The second uses the second column $$(1,1)$$.
@@ -550,6 +556,7 @@ The vector $$(0.6698, 1.0)$$ is "cat," now aware of the token before it.  That i
 
 ### Questions to Work Through
 
+{:start="14"}
 14.  "cat" put weight $$0.6698$$ on itself and $$0.3302$$ on "the."  Explain what it would mean if the attention weights had come out $$(0.5, 0.5)$$ instead.  What in the scores would have to be true?
 
      *Hint:* Equal softmax weights require equal scaled scores.  What would that say about how relevant "the" and "cat" are to the query?
@@ -627,6 +634,7 @@ The sum is $$24.9313$$, giving:
 
 ### Questions to Work Through
 
+{:start="17"}
 17.  "sat" won with probability $$0.5791$$, but "the" had a healthy $$0.2130$$.  At a high temperature, roughly what happens to the gap between these two, and how could that change which token is sampled?
 
      *Hint:* Temperature divides the logits before softmax.  Dividing by a number bigger than 1 flattens the distribution; does that make an upset more or less likely?
@@ -687,6 +695,7 @@ Did it help?  Recompute that one logit: $$\text{logit}_{\text{sat}} = 1.3514\cdo
 
 ### Questions to Work Through
 
+{:start="19"}
 19.  The gradient $$p_i - y_i$$ for the true token "sat" was negative ($$-0.4209$$), while for a wrong token like "the" it would be positive ($$+0.2130$$).  Explain how the sign tells gradient descent to *raise* the correct token's logit but *lower* a wrong token's.
 
      *Hint:* Gradient descent moves opposite the gradient.  A negative gradient means subtracting a negative, which raises the weight.  What does a positive gradient do?

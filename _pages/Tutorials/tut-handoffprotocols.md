@@ -109,6 +109,7 @@ Store identifiers and measurements, never content.  The trace gets the task name
 
 ### Questions to Work Through
 
+{:start="3"}
 3.  The `.claim` file is written *after* the rename succeeds.  What does a third agent see if it looks at `claimed/` in the moment between the two steps?  Would the other order be better or worse?
 
 4.  In the table above, "work lands once" is advisory for a synced folder.  Two machines share `handoff/` through a sync service.  Describe a sequence of events in which two results for the same task end up in `done/`.
@@ -337,6 +338,7 @@ On the trace from the first cell, it prints one row for each of the six actions 
 
 ### Questions to Work Through
 
+{:start="5"}
 5.  Predict before you change anything: set `STALE_AFTER = 0` in the first cell and rerun it.  What does "B takes over too early" print now, and what does that tell you about choosing the timeout for a slow but healthy agent?
 
 6.  In the second cell, why does the `time.sleep(0.01)` make the check-then-act bug show up so often?  If you deleted the sleep, would the code be correct?
@@ -375,6 +377,7 @@ The folder version teaches one thing the code does not.  Dragging a file between
 
 ### Questions to Work Through
 
+{:start="9"}
 9.  In the GitHub version, both agents assign themselves within the same minute.  What does the issue show afterward?  Which of rules 8 through 11 did GitHub enforce, and which did it only display?
 
 10.  In the folder version, which of your hand-written trace lines could you check against the medium itself (the files in each folder, the sync service's history), and which could only be taken on trust?
@@ -459,6 +462,7 @@ Read your skill against this checklist from the *Agents That Talk* session.  Eve
 
 ### Questions to Work Through
 
+{:start="11"}
 11.  Mark each of your rules 8 through 11 as enforced by your medium or advisory.  Which one is the first to break if the second agent runs a different model?
 
 12.  Your skill is text the model reads, so every clause is a request.  Pick the one clause you most need to hold every time.  What would a program look at to decide whether it held, and could a `Stop` hook check it?

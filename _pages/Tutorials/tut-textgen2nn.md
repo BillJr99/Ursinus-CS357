@@ -214,6 +214,7 @@ So this network maps $$(1.0, 2.0) \mapsto 3.25$$. Notice that $h_2$ "died" for t
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  Repeat the full trace by hand for $$\mathbf{x} = (2.0, 1.0)$$: same table format, all five rows.  (You should get $$y = 5.5$$, with *both* hidden neurons active.)  The Recorder writes the completed table.
 
    > *Hint: $h_1$ pre-activation is $0.5(2.0) + 1.0(1.0) - 0.5 = 1.5$; $h_2$ pre-activation is $1.0(2.0) - 1.0(1.0) + 0.5 = 1.5$. Both are positive, so ReLU passes both through.  Then $$y = 1.5(1.5) + 2.0(1.5) + 0.25$$.*
@@ -337,6 +338,7 @@ plt.show()   # renders right here in the page; compare each cell to your trace t
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  In the $W_1$ heatmap, one cell is strongly negative ($$w_{22} = -1.0$$).  Using your Part II traces, describe in plain English what that negative weight makes neuron $h_2$ *detect* about the input.  (Consider: when is $h_2$ active, when $x_1 > x_2$, or when $x_1 < x_2$?)
 
    > *Hint: $h_2$'s pre-activation is $x_1 - x_2 + 0.5$. It fires when $x_1 - x_2 > -0.5$, i.e., roughly when $x_1$ is at least as large as $x_2$. A neuron with one positive and one negative incoming weight is computing a comparison between its inputs.  Real networks are full of such learned comparisons.*
@@ -376,6 +378,7 @@ Using the cosine similarity formula from the tokens-and-embeddings activity, $$\
 
 ### Questions to Work Through
 
+{:start="9"}
 9.  Verify $$\cos(\text{cat}, \text{kitten}) \approx 0.982$$ by hand: compute the dot product, both norms, and the ratio.  (Calculator permitted; the Recorder writes all intermediate values.)
 
    > *Hint: dot product $= 0.72 + 0.06 + 0.06 + 0.0 = 0.84$; $$\|\text{cat}\| = \sqrt{0.95} \approx 0.9747$$; $$\|\text{kitten}\| = \sqrt{0.77} \approx 0.8775$$; then $$0.84 / (0.9747 \times 0.8775) \approx 0.982$$.*

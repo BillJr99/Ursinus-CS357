@@ -376,6 +376,7 @@ Examine the printed trace from the tool loop above, or walk through it with your
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  Trace the `messages` list at the start of each loop iteration for the weather question.  Write out the full list after step 0 completes (after the tool result has been appended).  How many elements does it contain, and what is each element's `role`?
 
    > *Hint: Start with system + user (2 elements).  After step 0: the model's assistant message (with tool_calls) is appended, then the tool result message (role: "tool") is appended.  That gives 4 elements total going into step 1.*
@@ -477,6 +478,7 @@ The `chat_completion` function above sends the same payload to two different mod
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  List three things that could break when you switch from one provider to another even though both are "OpenAI-compatible."  For each, give a concrete example of how the breakage would appear at runtime.
 
    > *Hint: Think about model names (a model called `llama3.2` on Ollama may be named differently on another provider), context window limits (a 128k-context message that fits in one model may overflow another), and tool support (some local models do not implement tool calling even if the endpoint accepts the `tools` field).*
@@ -578,6 +580,7 @@ The two calls above differ only in what got pasted into `{context}`.  The "after
 
 ### Questions to Work Through
 
+{:start="10"}
 10.  The template instructs the model to answer "I don't know" when the context is insufficient.  Why is that instruction *in the template itself* rather than a separate rule enforced by your code?  What failure does it guard against when `{context}` is empty or irrelevant?
 
     > *Hint: The model only obeys text it can see. Putting the abstention rule inside the rendered string is the only way the model knows the rule exists. It guards against confident hallucination; without it, an empty `{context}` invites the model to invent a plausible-sounding port number.*
@@ -675,6 +678,7 @@ The tally reports both a winner *and* an agreement fraction.  A 5/5 sweep and a 
 
 ### Questions to Work Through
 
+{:start="13"}
 13.  The classification template ends with `Sentiment:` and demands a single word.  Why does forcing a constrained output format matter *specifically* for consensus voting?  What breaks if each sample returns a free-form paragraph instead?
 
     > *Hint: Votes are only comparable if they are the same *kind* of token. Free-form paragraphs cannot be tallied by `Counter`; "mostly positive with caveats" and "leans positive" are the same vote but count as different strings. Constraining the output to a fixed label set makes aggregation a simple exact-match count.*
@@ -780,6 +784,7 @@ Stage 1's job is *not* to answer the customer; it is to produce machine-readable
 
 ### Questions to Work Through
 
+{:start="16"}
 16.  Stage 1 is asked for JSON only, yet `parse_flags` still searches for the first `{` and last `}` and falls back to a default on failure.  Why is defensive parsing mandatory rather than optional when a model produces the JSON that drives your control flow?
 
     > *Hint: Models are probabilistic; they may wrap JSON in ```` ```json ```` fences, add "Here you go:", or emit malformed JSON. If your pipeline does `json.loads(raw)` directly and stage 1 adds one word of prose, the whole pipeline crashes. Slicing between the outer braces and falling back to a safe default keeps stage 2 running even when stage 1 misbehaves.*

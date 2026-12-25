@@ -191,6 +191,7 @@ Two things to remember from this section.  The server is stateless, so the only 
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  In the before/after pair, both calls send the same `{question}` to the same model with the same temperature and seed.  Explain, in terms of statelessness, why the "before" call cannot answer correctly and the "after" call can.  Where, physically, does the "memory" live?
 
     *Hint:* The server holds no state between requests.  The `after_prompt` string literally contains the sentences "chemistry is on Dec 14" and "chemistry is my weaker subject"; the `before_prompt` string does not.  The model answers from the text in front of it.  So the "memory" is a substring of the prompt you assembled, not a property of the model.
@@ -232,6 +233,7 @@ Cognitive scientists describe human memory as several systems (working, episodic
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  Which of the four memory types is the most volatile, meaning most likely to be lost during a normal agent session without any server failure?  Explain your reasoning by describing the specific mechanism that causes each type to be lost, and rank them from most to least volatile.
 
     *Hint:* "Volatile" means easily lost, not eventually lost.  Working memory is lost when the context fills up or the session ends.  Episodic memory is lost only if the external database fails.  Walk through each type, identify the specific condition that destroys it, then rank them.
@@ -308,6 +310,7 @@ The context window was truncated and the early turns containing the introduction
 
 ### Questions to Work Through
 
+{:start="10"}
 10.  You have an 8,192-token context window.  Your system prompt uses 2,000 tokens and tool definitions use 500 tokens.  Each conversation turn averages 200 tokens (user + assistant combined).  You need to reserve 1,000 tokens for the model's response.  Approximately how many turns can fit before the oldest turns must be dropped?  Show your arithmetic, then explain what a user experiences at exactly the moment when turn dropping begins.
 
      *Hint:* Available tokens for history = total - system prompt - tool defs - response reserve = 8,192 - 2,000 - 500 - 1,000 = 4,692 tokens.  At 200 tokens/turn: 4,692 / 200 = 23.46 turns.  What happens on turn 24?  What does the user notice, if anything?
@@ -344,6 +347,7 @@ Long-term user preference memory can live in a vector store.  After each session
 
 ### Questions to Work Through
 
+{:start="13"}
 13.  You are building a study assistant that tracks a student's progress across an entire 16-week semester, with three sessions per week (approximately 48 sessions total, each lasting 20 turns, roughly 960 total turns).  Recommend a memory strategy or combination of strategies.  Justify your recommendation in terms of cost (how much does it cost to run the 960th turn?), fidelity (what does the agent remember from week 1 when you are in week 16?), and failure mode (what goes wrong most often?).
 
      *Hint:* No single strategy from the table above is best on all three criteria at once.  Think about which combination addresses each criterion: what keeps cost bounded (sliding window or retrieval), what preserves critical long-term information (summary compression or vector store), and what provides perfect fidelity for recent context (full history for recent turns).  Sketch the architecture of your hybrid approach.
@@ -466,6 +470,7 @@ for msg in ["I have exams in chemistry on Dec 14 and statistics on Dec 16.",
 
 ### Questions to Work Through
 
+{:start="16"}
 16.  By the final question ("Remind me: which exam comes first..."), which earlier facts live in `self.summary` rather than in verbatim turns?  Did the agent still answer correctly?  What does that demonstrate about *sufficient* versus *complete* context?
 
      *Hint:* Print `mem.summary` and `mem.turns` after the final exchange.  Which of the 5 original messages are still in verbatim turns?  Which key facts (exam dates, subjects, work schedule) appear in the summary?  The agent answered correctly from a compressed representation; what does that tell you about how much verbatim text is actually necessary?

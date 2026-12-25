@@ -163,6 +163,7 @@ Running `pytest` on this file before any implementation shows five `FAILED` line
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  AC-1 says the function returns "exactly 2 strings."  Is this a testable acceptance criterion?  What would make an acceptance criterion *un*testable?
 
    > *Hint: A testable criterion can be checked by a program without human judgment.  Words like "good," "appropriate," "reasonable," or "fast" make criteria untestable unless you define a measurement.  Is "returns exactly 2 strings" unambiguous enough to write `assert len(results) == 2`?*
@@ -286,6 +287,7 @@ def search_memory(query, k):
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  **Bug 1:** Find the line containing `eval()`.  Explain why calling `eval()` on `query`, a string provided by the user, is a security issue.  Then work out what actually happens when a user passes `query = "__import__('os').system('rm -rf <TARGET>')"`, where `<TARGET>` stands in for a path and is left unwritten on purpose so that nothing on this page is a working destructive command.  Read the f-string carefully before you answer, because the obvious answer is wrong.  Having worked out why that payload does not run, describe the kind of query that would, and say what the difference is.
 
    > *Hint: The expression handed to `eval()` is `"{query}"` with the quotes included, so a payload containing no double quote of its own lands inside a string literal and is simply evaluated to a string.  What happens to that literal if the query itself contains a double quote?  A query of the form `" + <expression> + "` is the shape you are looking for.*

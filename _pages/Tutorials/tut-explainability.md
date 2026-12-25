@@ -117,6 +117,7 @@ Sketch (on paper) the confirmation screen your project shows a human before its 
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  What evidence appears on your screen, and in what order?  Apply the evidence hierarchy from Part I.
 
     *Hint: The most trustworthy evidence goes first.  If your system retrieved a document, show the specific passage.  If it ran a tool, show what the tool returned.  Put the model's narrated summary at the bottom, not the top; it is the least verifiable item.*

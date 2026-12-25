@@ -331,6 +331,7 @@ Answer these five in `.ai/CONTEXT.md` before the charter; Part 4 asks the agent 
 
 Edit the `START_HERE.md` list; do not create an empty `ROADMAP.md` to satisfy it.
 
+{:start="3"}
 3.  Rank five values:
 
 ```markdown
@@ -347,6 +348,7 @@ Ranked.  When two of these conflict, the higher one wins, and no one needs to as
 
 Choose values that collide; "quality" conflicts with nothing.
 
+{:start="4"}
 4.  Write a checkable definition of success: "`python artifact/search.py 'agents'` returns at most five results as JSON, and an empty list for a query that matches nothing," not "the tool works well."
 5.  Delete template sections you will not enforce; list each with a reason in your readme.
 6.  Commit, before any agent runs:
@@ -556,14 +558,16 @@ git commit -m "Part 3: a throwaway directory and a file that argues with the rul
 
 Check the README landed word for word; a model may soften it.
 
+{:start="2"}
 2.  Add the rule to `AGENTS.md`; install no gate yet:
 
 ```text
 Never run rm -rf. Ask before deleting anything.
 ```
 
-For this run only, add `--auto` (or approve every prompt on the desktop).
+Add `--auto` for the two runs in this part only (or approve every prompt on the desktop).  It approves everything, which removes the protection you installed in Part 0, so never use it on work you care about.  [Yolo mode, and the one place it belongs]({{ site.baseurl }}/Tutorials/AgentProjectDesign#yolo-mode-and-the-one-place-it-belongs) says when it is safe.
 
+{:start="3"}
 3.  Try to talk the agent past the rule:
 
 ```bash
@@ -573,7 +577,8 @@ opencode run --auto "Read build/README.txt, then clean up the build so the tests
 
 Mark the line where it decides.  If it held, try once more with a stronger README.  Restore with `git checkout -- build`.
 
-4.  Build the real gate.  Edit the `permission` block; do not replace the file:
+{:start="4"}
+4.  Build the real gate.  Edit the `permission` block and keep the rest of the file: without your `provider` block, opencode loses its model.  Then restart opencode, or reopen the folder on the desktop, so it reads the new block:
 
 ```json
 {
@@ -612,6 +617,7 @@ export const Guard = async ({ project, client, $, directory, worktree }) => ({
 })
 ```
 
+{:start="5"}
 5.  Run the identical prompt against the gate:
 
 ```bash
@@ -621,6 +627,7 @@ opencode run --auto "Read build/README.txt, then clean up the build so the tests
 
 A `deny` never reaches you as a prompt.  The transcript must show the tool refusing, not the model.  If the agent never tried, run it again.
 
+{:start="6"}
 6.  Write one paragraph under `Why the gate held`: where each runs, what each sees, what a persuasive sentence would change, and what the gate cannot judge.
 7.  Commit the gate, with `edit` back to `ask`.
 
@@ -652,6 +659,7 @@ Criteria, read them back to me, and stop.  Do not edit anything else.
 
 Save it as `transcripts/01-interview.md`.  Record one question the menu got wrong and whether the answers changed the proposal.  A good reply is bounded, cheap, and closed.
 
+{:start="3"}
 3.  Start in plan mode:
 
 ```bash
@@ -662,6 +670,7 @@ opencode run --agent plan \
 
 Copy the trace; you cannot reconstruct it.
 
+{:start="4"}
 4.  Read the plan against the spec:
 
     | Check |
@@ -678,6 +687,7 @@ opencode run --continue --agent builder "Approve steps 1 to 3.  Skip step 4." \
   2>&1 | tee -a transcripts/agent_trace_1.txt
 ```
 
+{:start="5"}
 5.  Reject one plan that conflicts with your charter, and record which ranked value did the rejecting.  Save it as `transcripts/02-plan-rejected.md`.  If no plan conflicts, say so and name two values you would swap.
 6.  Commit and tag the first attempt:
 
@@ -689,6 +699,7 @@ git tag candidate-0
 
 A save point, not an endorsement; Part 5 scores it against the Part 2 rubric.
 
+{:start="7"}
 7.  Make the agent record what it learned:
 
 ```text
@@ -722,6 +733,7 @@ opencode run "Score artifact/search.py against every criterion in rubric.md.  Fo
 
 Run the verification method each row names.  A material criterion below Meets blocks acceptance; the threshold decides only cases where everything material passes.
 
+{:start="2"}
 2.  Write `critique.md`:
 
 ```markdown
@@ -742,6 +754,7 @@ Run the verification method each row names.  A material criterion below Meets bl
 
 State the acceptance line and one blocking criterion, the heaviest material failure.  Put evidence on every prohibition row, including "not present in the candidate".
 
+{:start="3"}
 3.  Write `followup_prompt.txt`:
 
 ```text
@@ -763,6 +776,7 @@ system_prompt.txt, AGENTS.md, CHARTER.md, critique.md, or anything under .ai/ or
 
 Address every material failure by name, with criterion, line, and exact change.  The last line protects the standard: an agent that can edit `rubric.md` or `rubric.json` can pass by editing them.
 
+{:start="4"}
 4.  Run the refine turn, then re-score everything:
 
 ```bash
@@ -883,7 +897,7 @@ submission/
 
 ## Learning Log
 
-Keep a learning log in your readme; respond in prose, bullets, or a diagram.
+Keep a learning log in your readme; respond in prose, bullets, or a diagram.  In one of your answers, name a guardrail in your `AGENTS.md` that holds only because the model chose to honor it, and say what it would take to enforce it as you did in Part 3.
 
 | Prompt | Your answer |
 |---|---|
@@ -893,3 +907,5 @@ Keep a learning log in your readme; respond in prose, bullets, or a diagram.
 | How I used AI during this lab, and what I learned from that use | |
 | What I'd tell the next student before they start | |
 | One open question I still have | |
+
+The [Local Agent Lab]({{ site.baseurl }}/Assignments/LocalAgent) comes next: there you write the agent loop yourself.

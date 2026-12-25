@@ -163,6 +163,7 @@ docker run --rm \
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  The writer gets `researcher/workspace` read-only, not the researcher's whole identity directory.  Which files in `config/` and `memory/` should the writer never reach, and why?
 5.  The researcher's `logs/` record every run.  What makes them an audit trail, and what two things could you learn from them after a suspicious run?
 
@@ -228,6 +229,7 @@ docker run --rm \
 
 ### Questions to Work Through
 
+{:start="6"}
 6.  Student A's mount exposes `~/.gitconfig`, which holds a name and email, not a password.  Give a scenario where an agent with read access to it *and* write access to a repository could use it in a way you did not intend.
 7.  Student B's read-only mount seems to break the identity-directory pattern, where the agent writes its own logs and memory.  Add a second `-v` flag that gives write access to one subdirectory while the rest stays read-only.
 
@@ -382,6 +384,7 @@ The difference from Student A is four flags in a `docker run`.
 
 ### Questions to Work Through
 
+{:start="8"}
 8.  `OLLAMA_HOST=0.0.0.0` exposes port 11434 to every machine that can route to yours.  What could an attacker on the same network do, and what change restores container access without leaving the port open?
 
 ---
@@ -591,6 +594,7 @@ The [quickstart README]({{ site.baseurl }}/files/pi-ollama/README.md) collects e
 
 ### Questions to Work Through
 
+{:start="9"}
 9.  The script runs `apt-get` and `npm install` as root on every launch; the image runs them once at build time.  Both execute the same third-party code with full privileges at some point.  What does the image route actually buy, and what property of build time makes it less dangerous?
 
 ---
@@ -699,6 +703,7 @@ The skill routes: `SKILL.md` loads one reference per phase, because guidance tha
 
 ### Questions to Work Through
 
+{:start="10"}
 10.  The skill writes a checkpoint marked `UNKNOWN` *before* a mutation.  Construct a scenario where recording only after the fact causes real damage, and say what the `UNKNOWN` checkpoint lets the next session do.
 11.  An agent produced a passing test suite for code that is plainly wrong.  Using the evidence hierarchy, explain how both can be true, and name the two kinds of evidence that would have caught it.
 

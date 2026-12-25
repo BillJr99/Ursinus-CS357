@@ -108,6 +108,7 @@ The visual artifact and your code-world tooling (harnesses, batch evaluation) co
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  Run your RAG Knowledge Base Lab evaluation question set through the Langflow endpoint with your harness from the *Hallucinations and Evaluating Agent Outputs* activity.  Do the two implementations score identically?  If not, hunt the delta: which knob (chunking, $k$ retrieved documents, prompt wording) silently differs between the Python implementation and the Langflow flow?
 
     *Hint:* Export the Langflow flow JSON and search for your chunk size value.  Is it exactly the same number as in your Python RAG Knowledge Base Lab code?  Check the retriever's $k$ parameter (number of documents retrieved) in the Chroma node settings.
@@ -211,6 +212,7 @@ If the answer is not in the context, say "I don't have that information."
 Context: {context}
 ```
 
+{:start="5"}
 5.  Connect: **Chat Input -> Retriever** (the query path) and **Retriever output -> Prompt {context} input**
 6.  Test with 3 questions: one answerable from the document, one not in the document, and one where the answer is split across two chunks
 {: start="5"}

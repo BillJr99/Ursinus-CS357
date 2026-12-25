@@ -231,6 +231,7 @@ model calls: 5; 3 of 5 messages go on to the pipeline
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  The stand-in invented a label, `announcement`, that the prompt never offered.  Name the line that kept it out of the digest.  What would have happened to the pizza message under the deck's silent fallback?
 5.  The router adds one model call per message.  For which inputs is that cost worth paying, and for which would you skip the router and send everything down the pipeline?
 {: start="4"}
@@ -361,6 +362,7 @@ turn 1: Sure! First I will extract the events, then write the digest.
 
 ### Questions to Work Through
 
+{:start="6"}
 6.  For each of the three runs, name the stop condition that fired and the line of `supervise` that fired it.
 7.  In the naive run, the supervisor asked to stop with the same broken text on turns 4, 5, and 6.  Why did the repeated-call check not end the run at turn 5?  Would you change that, and what would the new status say?
 8.  Why does every early stop return `best()` instead of the newest text in the transcript?  Point to the turn in the naive run where the two would differ.
@@ -419,6 +421,7 @@ The supervisor spent three times the pipeline's calls to reach the same checked 
 
 ### Questions to Work Through
 
+{:start="10"}
 10.  The chatty supervisor cost one call and the pipeline cost three.  Why is the chatty run still the worse result?  What does that tell you about reading a cost table without the "Stopped because" column?
 11.  Describe one change to the task that would make the supervisor worth its cost.  What would the supervisor know at turn 3 that you could not have written down before the run?
 {: start="10"}
@@ -542,6 +545,7 @@ model calls: 3; problems: ['Chess club: Thursday at 7pm']
 
 ### Questions to Work Through
 
+{:start="12"}
 12.  Which pattern did you choose, and what was your answer to the deciding question in step 2?
 13.  What did your check catch, or what would it have missed?  Name one failure you saw that no check of yours would have caught.
 14.  How far off was your call-count prediction?  If you ran a supervisor, which stop condition fired, and was it the one you expected?

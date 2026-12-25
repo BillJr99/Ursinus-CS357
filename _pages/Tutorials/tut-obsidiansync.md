@@ -300,6 +300,7 @@ Use a vault index so the agent can identify which subset of notes to read, then 
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  A teammate argues: "I'll just give the agent access to my entire vault directory and tell it to search for what it needs."  Explain two specific failure modes this causes (one related to context window size, one related to agent decision quality) that the vault index pattern prevents.
 
     > *Hint:* Context window limit: if the agent tries to read all 400 notes, it will hit the model's context window maximum and either fail or silently truncate the most recent notes.  Decision quality: an agent searching blindly through filenames like `note-2026-03-14.md` has no information about content; it can only guess, and it will guess wrong or read irrelevant files.  How does a structured index fix both of these?
@@ -444,6 +445,7 @@ Add a new section with today's date at the bottom of the file, below all existin
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  The YAML metadata block in each memory entry includes `key_decisions` as a list.  Write a ten-line Python function that parses `session-log.md` and returns all `key_decisions` entries tagged with a given `project` name, as a flat list of strings.
 
     > *Hint:* Each entry is separated by `## YYYY-MM-DD`.  Within each entry, the YAML block is between the opening yaml code fence and its closing fence.  You can use the `yaml` module to parse that block.  Walk through the file section by section: when you find a `## ` heading, start a new section; when you hit the closing fence, you've finished the metadata for that section.

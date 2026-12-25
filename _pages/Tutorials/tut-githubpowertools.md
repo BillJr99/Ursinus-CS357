@@ -176,6 +176,7 @@ Compare the same request sent to a local `llama3.2` model (a) without MCP ground
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  In the un-grounded response, identify any method names or parameter names that do not appear in the current `chromadb` documentation.  What is the most likely explanation for the discrepancy?
 
     > *Hint: The model's training data has a cutoff date.  Libraries that move fast (particularly in the AI ecosystem) may have changed their public API after that cutoff.  The model has no way to know this unless it is given current information.*
@@ -236,6 +237,7 @@ Give yourself 12 minutes to answer five questions about an unfamiliar agent fram
 
 ### Questions to Work Through
 
+{:start="6"}
 6.  For each of the five questions above, record which tool (deepwiki or gdagram) you used and how confident you are in the answer (high / medium / low).  What patterns do you notice about which tool works better for which type of question?
 
     > *Hint: Diagram tools are good at "what connects to what" questions.  Text explanation tools are good at "why" and "how" questions.  Neither is good at questions that require reading actual code logic.*

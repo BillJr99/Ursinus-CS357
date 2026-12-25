@@ -107,6 +107,7 @@ Here is the same idea two ways: a stage table, and then a scenario trace through
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  List every point in the scenario where information existed but did not reach the people who needed it.  For each, name a charter norm (specific and observable) that would have routed it correctly.
 
     > *Hint: There are at least three: Q's silence in the channel (a check-in/response-time norm), Q's private message to the Manager that stayed private (a norm about where absence information goes: the channel, not a DM), and R's unilateral takeover (a missed-deadline procedure that says what happens, and when, before anyone rewrites anyone's work).*
@@ -163,6 +164,7 @@ A normal, expected developmental stage that healthy teams pass through
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  Take your Overview pre-draft charter and run every sentence through the enforceability test: could a stranger, reading only your team's channel and documents, tell whether the sentence was being followed?  Count the sentences that pass.  What fraction survived, and what does the most common failure look like?
 
     > *Hint: The most common failure is an attitude word doing the work of a behavior: "respectful," "open," "fair," "flexible."  Each one needs to be traded for a who-does-what-by-when.  This is the same third-party test you will apply to governance clauses later in the course; practice it here first.*

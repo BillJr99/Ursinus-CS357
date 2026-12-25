@@ -294,6 +294,7 @@ Notice the last line: for content containing multi-byte characters (accented let
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  An agent's commit contains: a new file `wiki/people/silverman.md`, an edit to `wiki/index.md`, and a metadata file updated with only one entry (for `silverman.md`) whose `sha` field holds the plain SHA-1 of the file's text (not the git blob SHA).  Find both protocol violations and predict the concrete symptom each one produces on the next Obsidian sync.
 
     *Hint:* Violation 1: the metadata is missing an entry for `wiki/index.md`.  What does the plugin do with a file it has no metadata record for: does it ignore it, overwrite it, or treat it as a conflict?  Violation 2: the SHA is wrong (plain SHA-1 instead of blob SHA).  What does the plugin do when it computes the correct SHA for the file and finds it doesn't match the stored one: does it consider the file dirty, clean, or in conflict?
@@ -361,6 +362,7 @@ Knowing this here matters because a vault and a repository pose the same problem
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  The wiring prompt above passes the PAT via an environment variable rather than including it in the prompt string.  Explain specifically why this matters: what are the two specific places where an inline PAT in a prompt could be exposed to unintended readers?
 
     *Hint:* Consider: (1) where the prompt string goes when you run an agent CLI: does it appear in logs, in process listings (`ps aux`), in the shell history?  (2) What happens if the agent itself is asked to repeat or summarize the instructions it was given?

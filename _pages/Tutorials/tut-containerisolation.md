@@ -96,6 +96,7 @@ A **threat model** lists what can go wrong, how, and what the defense is.  For a
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  The threat table shows that `--network none` blocks data exfiltration via HTTP.  But the agent still needs to call an external LLM API (like Anthropic or OpenAI) to do its work.  How do you give the agent access to exactly one external endpoint while blocking all others?  Describe two different technical approaches.
 
     *Hint: Consider (a) a sidecar proxy container that sits between the agent and the internet and only forwards traffic to allowed destinations, and (b) egress firewall rules at the host level that block all outbound traffic except to specific IP addresses.*
@@ -165,6 +166,7 @@ for iteration in range(MAX_ITERATIONS):
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  The code above calls `human_checkpoint(action)` only for irreversible actions.  Give two examples of actions that an agent might classify as reversible (and therefore skip the human checkpoint) that are actually difficult or impossible to undo in practice.
 
     *Hint: Consider "adding a user to a mailing list": technically reversible, but in practice the email address has been stored in a third-party system and the user has already received a welcome email.  What other actions have this property?*
@@ -193,6 +195,7 @@ Together these set the agent's **blast radius**: the set of things that can poss
 
 ### Questions to Work Through
 
+{:start="9"}
 9.  Your agent needs to summarize files in your `notes/` folder and save summaries to `summaries/`.  Using the table, name the tightest boundary you could give it: which mount is read-only, which is writable, and what network access does it actually need?
 
     *Hint: It needs to read one folder, write one folder, and reach exactly one service, the local model.*
@@ -446,6 +449,7 @@ The walkthrough starts on the workstation. It creates the project, copies the do
 
 > **Answer.**  It should hold nothing you would mind losing or leaking, and it should be a clean git tree, so that you can see and undo what the agent did.
 
+{:start="2"}
 2.  With `NET=none`, why can this agent no longer use a hosted model, and what would you need instead?
 
 > **Answer.**  A hosted model is reached over the network.  You would need a model on hardware the container can reach, with only that route opened.

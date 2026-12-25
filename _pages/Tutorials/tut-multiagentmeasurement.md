@@ -324,6 +324,7 @@ Run `python3 hack.py` again.  You want `Patched rubric on hack: revise` followed
 
 ### Questions to Work Through
 
+{:start="5"}
 5.  Describe your hack in one sentence.  Which criterion's descriptor had the loophole?
 
 6.  What does the existence of reward hacking imply about using any rubric, automated or human, as the only quality gate?
@@ -448,6 +449,7 @@ A loop that always wins on quality can still lose on cost, so report the two tog
 
 ### Questions to Work Through
 
+{:start="9"}
 9.  On average, how many extra model calls did the loop use compared with single shot?  What was the average quality improvement?
 
 10.  On which tasks did the loop *not* improve over single shot?  What do those tasks have in common?
@@ -696,6 +698,7 @@ The judge is a model grading a model, so a person needs to read the final round 
 
 ### Questions to Work Through
 
+{:start="13"}
 13.  **Leniency drift.**  Did the judge get easier in later rounds, awarding a higher level for text that is substantially the same as an earlier round's?  Point to the rows of `judge_rounds.csv` that show it or rule it out.
 
 14.  **Gaming the wording.**  Did the generator satisfy a criterion by echoing the rubric's language (for example, writing the words "edge case" beside a case whose result is never stated) rather than by doing what the criterion asks?  How would you reword that `meets` line to close the loophole, the way you patched the critic in Part II?
@@ -887,6 +890,7 @@ A reader of the thread or the folder listing (for example, `ls -l --time-style=f
 
 ### Questions to Work Through
 
+{:start="17"}
 17.  On your task set, which condition had the best accuracy?  Did it also use the most calls?  What does that tradeoff mean for deciding which one to deploy?
 
 18.  Describe your correlated failure in one sentence.  Why could neither majority vote nor debate fix it?
@@ -967,6 +971,7 @@ Then write one paragraph: who should own this parameter in a deployed system (th
 
 ### Questions to Work Through
 
+{:start="22"}
 22.  At which threshold did the synthesizer give the most useful answer to your long-form question?  Why?
 
 23.  What goes wrong when the threshold is too low?  What goes wrong when it is too high?

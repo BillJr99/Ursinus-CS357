@@ -476,6 +476,7 @@ An already-running session does not pick up a file you just edited.  Quit and re
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  `AGENTS.md` is never named in `opencode.json`, but `CHARTER.md` has to be.  State the rule that explains both facts in one sentence.
 
     *Hint:* One file is found; the others are listed.  Which is which, and what happens to a file that is neither?
@@ -599,6 +600,7 @@ Restart opencode after adding a plugin.  The *Coding Agents* session writes one 
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  A skill is a directory and a plugin is a file named in an array.  Both change what the agent does.  Give the sharpest one-sentence difference you can, then say which one the model can decline to use.
 
     *Hint:* §6 says a skill loads *on demand*, when its description matches.  Who decides that a plugin runs?
@@ -672,6 +674,7 @@ Name the variable after what its token can reach.  `GITHUB_SCRATCH_PAT` for a to
 
 ### Questions to Work Through
 
+{:start="9"}
 9.  You want to deny merging a pull request.  Write the `bash` pattern for the `gh` route, then say why the tool-server route needs no pattern at all.
 
     *Hint:* Count the ways a command line can spell the same operation, including inside a script the agent writes.  Then count the spellings of a tool name.
@@ -842,6 +845,7 @@ Then review, commit, and push from the container or the host, whichever you pref
 
 ### Questions to Work Through
 
+{:start="11"}
 11.  The container has no credential of any kind and the agent can still push to GitHub if you set one up. Explain how both can be true, and what you would have to add to the `docker run` line to make pushing work.
 
     *Hint:* §10 says there is no token in the image. Part IV said a token can arrive as an environment variable. What does that imply about where the decision lives, and what does adding it cost you in blast radius?

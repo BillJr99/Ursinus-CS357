@@ -105,6 +105,7 @@ The first option: the 2% error rate likely concentrates among speakers with spee
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  What would a *disaggregated* accuracy report look like in practice?  Define at least three speaker subgroups that any captioning benchmark should report separately, and explain specifically why each one matters for the people who rely on the tool.
 
    *Hint:* Consider subgroups defined by hearing status, speech production differences, native language, and regional dialect.  For each, ask: does this group have fewer alternative communication options if the tool fails?
@@ -148,6 +149,7 @@ The table below takes five concrete design choices in a typical AI chatbot inter
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  The Web Content Accessibility Guidelines (WCAG) 2.2 define four principles for accessible interfaces, known as **POUR**: Perceivable (users can perceive the content), Operable (users can operate the interface), Understandable (users can understand content and UI behavior), and Robust (content works reliably with assistive technologies).  For each row in the audit table above, identify which POUR principle the design choice most directly affects and explain your reasoning.
 
    *Hint:* Font contrast is primarily a Perceivable issue (can the user detect the content?).  Keyboard navigation is primarily an Operable issue.  Think about what each design choice prevents users from doing.

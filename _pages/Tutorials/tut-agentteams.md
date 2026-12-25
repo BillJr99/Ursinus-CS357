@@ -189,6 +189,7 @@ print("\nSUMMARY:\n", state["summary"])
 
 ### Questions to Work Through
 
+{:start="5"}
 5.  Trace one full pass of the `while` loop: which role fired at each `status`, and what did it write to the shared state?  The Recorder draws the state machine on paper with boxes for each status and arrows labeled with which agent causes the transition.
 
    > *Hint: Start at `status = "extracting"`.  The `extractor` function fires.  After it runs, what is `state["status"]`?  Then which function fires next?*

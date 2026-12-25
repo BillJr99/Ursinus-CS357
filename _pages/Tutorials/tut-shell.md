@@ -248,6 +248,7 @@ They were overwritten and are gone, because > truncates the file before writing;
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  Write a single pipeline that searches `agent.log` for lines containing the word `WARN`, counts them, and also saves just those `WARN` lines to a file called `warnings.txt`, all in one command.  (Hint: `tee` is a command that sends output to both a file and to standard output simultaneously.  Try `grep "WARN" agent.log | tee warnings.txt | wc -l`.)
 
    *Hint:* The exact command syntax is `grep "WARN" agent.log | tee warnings.txt | wc -l`.  Run it and confirm that `warnings.txt` exists and contains the expected lines.
@@ -315,6 +316,7 @@ PATH is the list of directories the shell searches to find commands.  When you t
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  Run `echo $PATH` in your terminal and count how many directories are listed (they are separated by `:`).  Now run `which python3`.  Which directory in your PATH contains `python3`?
 
    *Hint:* The exact command is `echo $PATH | tr ':' '\n'`; the `tr ':' '\n'` part replaces each `:` separator with a newline so you can read one directory per line.  Then compare each directory to the output of `which python3`.
@@ -374,6 +376,7 @@ When a port is "already in use" (a constant companion in the Docker module), `ls
 
 ### Questions to Work Through
 
+{:start="9"}
 9.  A teammate's agent started a local model server in the background with `ollama serve &`.  Ten minutes later they close the terminal; is the server still running?  How would you check, and how would you stop it?
 
    *Hint:* Closing a terminal does not automatically kill background processes.  Run `ps aux | grep ollama` in a new terminal to check.  If it is running, copy the PID from the second column and run `kill <PID>`.
@@ -398,6 +401,7 @@ Open VS Code's integrated terminal with **Ctrl+`** (backtick). It is a full shel
 
 ### Questions to Work Through
 
+{:start="11"}
 11.  Open the VS Code integrated terminal and run `pwd`.  Does the path it prints match the folder you have open in the VS Code Explorer sidebar?  If not, what command would bring the terminal to the same location?
 
     *Hint:* The terminal opens in VS Code's "workspace root", the top-level folder you opened with `File > Open Folder`. If they differ, `cd` to the correct path, or close and reopen the terminal after opening the right folder.

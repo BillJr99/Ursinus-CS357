@@ -99,6 +99,7 @@ They did not document consent, licensing, or whether users of the public forum a
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  The **Collection Process** section asks whether data subjects were aware their data was being collected.  For the customer service transcript dataset above, the posts were publicly visible on a forum.  Does "publicly visible" mean "consented to collection and redistribution"?  Articulate the precise legal and ethical distinction that matters here, and give one example of a collection scenario that would clearly cross the line from acceptable to unacceptable even on a public platform.
 
     *Hint:* Consider the difference between someone visiting a public library and reading a book versus photocopying every book in the library and selling the copies commercially.  Both involve publicly accessible content, but they are not the same act.  What is the analogue for data collection?
@@ -139,6 +140,7 @@ Mitchell et al. (2019) proposed **Model Cards** as the model-level analogue to D
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  The **Intended Use** section of a model card should specify the intended user population and deployment context.  If a model card says "intended for research and personal use," and a student deploys it as a public-facing academic advising chatbot at a university serving 1,500 students, describe the specific gap between intended and actual use.  Explain concretely why that gap matters: what could go wrong that the intended-use evaluation would not have caught?
 
     *Hint:* "Research" use typically means a technically sophisticated user who knows how to interpret model errors.  "Personal use" typically means an individual using the tool for themselves.  An academic advising chatbot serves non-technical users who may act on the model's output without questioning it, and serves them at scale, not individually.  What failure modes are specific to that population and scale?

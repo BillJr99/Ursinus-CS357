@@ -111,6 +111,7 @@ In practice, robust document processing pipelines combine all three: extract tex
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  You are building an agent to process medical imaging reports that arrive as scanned PDFs.  Some are typed, some are handwritten, and all contain critical numeric values (lab results, dosages).  Sketch a multi-stage pipeline that maximizes accuracy on numeric values while minimizing cost.  Justify each stage.
 
     *Hint:* Stage 1: try text extraction (fast, accurate for typed documents).  Stage 2: if text extraction returns empty or garbled text, try OCR. Stage 3: for all numeric fields, use a VLM to cross-check (extract the same field twice using different prompts and compare).  Stage 4: flag any extraction where Stage 1, 2, and 3 disagree for human review.

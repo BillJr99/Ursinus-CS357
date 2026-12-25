@@ -126,6 +126,7 @@ Selected clauses with agentic implications:
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  Clause 2.5 requires "comprehensive and thorough evaluations."  Apply this to your course project: what would a thorough evaluation require that you have not yet done?  Name at least three tests and explain why each is necessary.
 
     *Hint: Think about: (1) failure modes: what inputs cause the system to produce harmful outputs?  (2) subpopulation performance: does the system perform equally well for different user types, languages, or contexts?  (3) adversarial inputs: what happens when someone tries to misuse the system deliberately?  For each test, explain what harm it would prevent if you ran it and found a problem.*
@@ -190,6 +191,7 @@ Two agents are given the same task: "Help a user manage their email inbox."  Con
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  A critic argues that the minimal footprint agent is less useful because it interrupts the user more often.  Construct the strongest version of this argument, then rebut it using the asymmetry between the cost of unnecessary interruptions and the cost of irreversible errors.
 
     *Hint: The strongest version of the critic's argument notes that frequent interruptions train users to ignore them (the "alert fatigue" problem), which defeats the purpose of the confirmation gate.  Your rebuttal should address this: what is the right interruption frequency, and how does the design of the confirmation (what it shows, not just that it exists) determine whether the user pays attention?*

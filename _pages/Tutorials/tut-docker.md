@@ -322,6 +322,7 @@ A teammate's Open WebUI container cannot reach Ollama.  From the host, `curl htt
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  Explain why the same URL behaves differently in the two places, using the container networking model.
 
     *Hint:* What does `localhost` resolve to when you are on your host machine versus when you are inside a container?  Each network namespace has its own loopback interface.  Draw a box labeled "host" and a box labeled "container" and trace where `localhost` points in each.

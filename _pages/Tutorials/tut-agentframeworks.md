@@ -210,6 +210,7 @@ The three frameworks above hide the *plumbing* around a pipeline you still desig
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  In the LangGraph version, the `PipelineState` object is the blackboard.  What is the equivalent shared-state artifact in the CrewAI and AutoGen versions, and which is most visible to the developer?
 
    *Hint:* CrewAI's shared state is the `context` passed between tasks (implicit in the `{variable_name}` template syntax).  AutoGen's shared state is the `groupchat.messages` list.  Which one can you inspect and print most easily during debugging?
@@ -268,6 +269,7 @@ LangChain's default memory sharing is exposing more conversation history than in
 
 ### Questions to Work Through
 
+{:start="8"}
 8.  The table recommends raw SDK code for learning.  Once you have learned the mechanism, what specific signal should tell you it is time to introduce a framework?  Name at least two concrete repetitions that would justify the abstraction.
 
    *Hint:* You know it's time to reach for a framework when you find yourself copying and pasting the same memory management code into every agent, or writing the same tool routing logic for the third time.  Two concrete signals: (1) you've written 50+ lines of boilerplate that every agent needs; (2) you've spent more time debugging your agent infrastructure than your agent's actual task logic.
@@ -495,6 +497,7 @@ Two things decide whether this works.  First, **the provider must be reachable a
 
 ### Questions to Work Through
 
+{:start="11"}
 11.  In the Step 2 loop, list what the framework absorbed from your Local Agent Lab code and what remained yours, then answer: did LangChain absorb any *decision*, or only *plumbing*?  Why does that distinction predict where your future bugs will and will not be?
 
     *Hint:* Absorbed: schema generation from the docstring, request/response formatting, parsing `tool_calls` into objects. Retained: the registry, the step budget, the stopping condition, execution itself. Plumbing bugs now hide inside the framework (harder to see, rarer); decision bugs are still in your ten lines (visible, yours). Which kind was more common in your Local Agent Lab debugging?
@@ -872,6 +875,7 @@ Line the six steps up against the from-scratch code you already wrote.  Pydantic
 
 ### Questions to Work Through
 
+{:start="15"}
 15.  In Steps 1 through 5, list every source of text that ended up in the context window, and next to each one, write whether it was sent on every call or only on some.  Which entries would you cut first if the model's window were 4,096 tokens?
 
     *Hint:* Every call: instructions (including the memory file and the skill menu), the earlier conversation, and every tool description.  Only some calls: a loaded skill's body and tool results, which arrive after the call that requested them and then stay as part of the history.  The cheapest cut is usually tool descriptions the task does not need, which is also why Step 5 matters: you choose which servers to connect.

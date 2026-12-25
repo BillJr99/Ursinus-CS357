@@ -68,6 +68,7 @@ python -m http.server 8000
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-chessaicoach-1) <!-- code-viz link -->
 
+{:start="3"}
 3.  Leave the provider set to **Local only** and play a few moves.  The board enforces full chess rules and a computer opponent replies, **with no AI and no API key at all.**  Keep that in mind: the language model is an *addition*, not the engine.
 
 ---
@@ -346,6 +347,7 @@ The request bodies are nearly identical; the **auth** and the **reply location**
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  A student copies the OpenAI branch, changes the URL to Anthropic's, and keeps `Authorization: Bearer <key>` and `data.choices[0].message.content`.  Predict the two distinct failures they will hit and how each would appear at runtime.
 
    > *Hint: (1) Auth: Anthropic ignores `Authorization` and wants `x-api-key` plus `anthropic-version`, so the request is rejected with an auth/version error before any reply.  (2) Parsing: even with a valid reply, `choices` does not exist on an Anthropic response (the text is under `content[].text`), so `choices[0]` throws.  Same lesson as the REST activity's "empty response" bug, one layer up.*
@@ -527,6 +529,7 @@ You are White.  You play `Nf3`.  Walk the sequence the app performs (see `execut
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  Steps 1-2 (engine + UI) finish in well under a millisecond; steps 3-5 (AI) can take several seconds.  The app updates the board *before* awaiting the AI. Why is that ordering a deliberate UX decision, not an accident?
 
    > *Hint: The move is already legal and known; there is no reason to make the human wait on a network call to see their own move.  Render the certain, cheap result immediately; stream in the slow, uncertain AI result when it arrives.  Never block a deterministic UI update on a probabilistic network call.*
@@ -649,6 +652,7 @@ Three deployment scenarios.  For each, decide where the key should live.
 
 ### Questions to Work Through
 
+{:start="10"}
 10.  In scenario C, a teammate suggests "we'll just obfuscate the key by base64-encoding it in the JavaScript so nobody can read it."  Explain precisely why this does not work.
 
     > *Hint: Anything the browser can decode to make the request, an attacker can also decode; the browser must send the real key over the wire, so it appears decoded in the Network tab regardless of how it was stored in the source. Obfuscation is not encryption; the secret still reaches the client. The only fix is to not send the secret to the client at all.*

@@ -132,6 +132,7 @@ The hands-on core of this tutorial is two Colab-ready notebooks from the course 
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  Notebook 1's upload step has a fallback: if `/v1/files` fails, parse the document locally and paste its text into the prompt.  Identify one way the *fallback* behavior can silently differ from the *upload* behavior for a long document, and how you would detect the difference from the response alone.
 
     > *Hint: Server-side knowledge is chunked and retrieved: only relevant passages reach the prompt.  Client-side injection pastes the document up to whatever fits in context.  For a 100-page document, which approach risks truncation, and which risks retrieving the wrong chunk?  A response that cites material from the document's final pages tells you what about the path taken?*
@@ -225,6 +226,7 @@ If the verdict begins with `REVISE`, the orchestrator loops the affected steps b
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  List every decision in Model 3 that is made by *Python code* rather than by a model (there are at least four).  Then answer: if the workflow misbehaves, why is this list the first place to look?
 
     > *Hint: Which text becomes each call's context; how the plan is split into steps; how many steps run; when the loop terminates; what "begins with REVISE" means.  These are deterministic and inspectable, unlike the model's generations.  Recall the debugging module: check the deterministic scaffolding before blaming the stochastic component.*
@@ -340,6 +342,7 @@ granted once through a consent screen and stored by the platform, so the flow de
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  A Power Automate connector and your Flask server both let a system "create a calendar event."  Name two things the no-code connector gives you for free that you handled yourself in code, and one thing the code version gives you that the connector cannot.
 
     > *Hint: For free: the OAuth flow and token storage, plus a maintained schema/UI for the service's fields.  In code you keep: custom logic, self-hosting and portability, and version-controlled review of exactly what runs.*

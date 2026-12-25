@@ -240,6 +240,7 @@ The same-versus-same gap of about 0.2 steps is what noise alone produces at this
 
 ### Questions to Work Through
 
+{:start="3"}
 3.  Predict what happens to `p` in the 5-seed run if you add eight more matched pairs instead of more seeds.  Write down your prediction, then try it.
 
 4.  With 5 items and no zero gaps, the smallest `p` this test can ever return is 2 out of 32.  Work out why, and what that means for a team that plans to probe with 5 items.
@@ -304,6 +305,7 @@ A hosted chat window usually does not let you set the seed or the temperature, a
 
 ### Questions to Work Through
 
+{:start="5"}
 5.  Your team can afford about 60 hand runs.  Would you spend them on 6 items with 5 runs per variant, or 15 items with 2 runs per variant?  Use Section 4 to defend the choice.
 {: start="5"}
 
@@ -382,6 +384,7 @@ A biased judge biases every number in your correctness audit (Area 3) as well.  
 
 ### Questions to Work Through
 
+{:start="6"}
 6.  The byline-swap drill in the biasdata session is also a judge-side probe.  Which line of the padding loop would you change to turn it into a byline probe, and what would you hold fixed?
 {: start="6"}
 

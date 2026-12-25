@@ -334,6 +334,7 @@ With four rows in `dataset.csv` you get twelve verdicts.  Read the three `value:
 
 ### Questions to Work Through
 
+{:start="3"}
 3.  Predict before running promptfoo: which of the nine verdicts on `s01`, `s02`, and `s03` will be PASS?  Derive your answer from your hand scores alone (level 3 or 4 means PASS).  Then run it and count the cells where the verdict disagrees with your prediction.
 
     *Hint:* The same model read the same text under two different prompts in Sections 4 and 5.  When the two paths disagree, neither one is broken.  The disagreement measures how much the *wording* of the rubric line moves the judge.
@@ -476,6 +477,7 @@ Find which verdicts changed and in which direction, then confirm the original co
 
 ### Questions to Work Through
 
+{:start="5"}
 5.  Look back at your prediction from Question 2.  Was the largest gap where you predicted?  Quote the sample and the level description that explain the gap.
 
 6.  Rewrite the level descriptions of your worst criterion so that the disagreement could not happen: name the countable feature (a source in parentheses, an opposing view in a full sentence, a rebuttal that gives a reason).  Re-run the judge with the revised `RUBRIC` and report that criterion's agreement before and after.  Will your tripwire pass after the rewrite?  Should it?

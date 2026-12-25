@@ -85,6 +85,7 @@ The four functions are not a linear sequence; they form a cycle.  Measurement fi
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  Apply the NIST RMF **Map** function to a course coding agent that can read and execute student-submitted Python files.  Identify at least three distinct stakeholder groups (including at least one group that does not directly interact with the agent), and for each stakeholder group identify one specific potential harm they could experience.
 
     *Hint:* Obvious stakeholders are students and instructors.  Who else might be affected?  Think about other students whose code might be compared or shared, the institution's IT infrastructure if the agent can execute arbitrary code, or the course graders who must act on the agent's feedback.
@@ -130,6 +131,7 @@ High risk; AI systems used in employment and worker management, including CV-scr
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  A student team wants to deploy a health information chatbot for their senior capstone project.  The chatbot will answer general health questions using a public medical knowledge base and will be tested with real Ursinus students as users.  Identify the specific regulatory obligations that apply to this deployment, and describe the concrete steps the team must complete before any student user accesses the chatbot.
 
     *Hint:* Does the chatbot process Protected Health Information?  Even general health questions from identifiable students could constitute PHI if the responses are tied to a specific person's health inquiry.  Does the chatbot "diagnose" anything, or does it only provide general information?  Where is the line between health information and medical advice, and why does that line matter for FDA regulation?

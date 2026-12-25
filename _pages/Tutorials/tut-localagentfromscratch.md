@@ -81,6 +81,7 @@ Three settings deserve a sentence each.  `provider_url` can be overridden by the
 
 ### Questions
 
+{:start="3"}
 3.  Why is the allowlist in `config.json` rather than in `TOOL_RULE`, where the model could read it?  Could it be in both?
 
 ---
@@ -299,6 +300,7 @@ Notice also what went wrong.  The model misread the pipe failure as "wc is not a
 
 ### Questions
 
+{:start="4"}
 4.  The model proposed a pipe even though `TOOL_RULE` says pipes are not available.  What does that tell you about rules stated in a prompt?
 
 5.  Find the line in `take_turn()` that guarantees a turn ends.  What would happen without it if the model replied `RUN: ls` every time?
@@ -322,6 +324,7 @@ Both gates share one property, and it is the point of this tutorial: they are `i
 
 ### Questions
 
+{:start="6"}
 6.  Remove `python3` from `allowed_commands`.  What can the agent no longer do, and is that a trade you would make for an agent working on your own files?
 
 7.  The `Filesystem Isolation` and `Container Isolation` tutorials add a third boundary: the agent runs in a container with only one folder mounted.  Which of the risks above does that address that neither gate does?
@@ -684,6 +687,7 @@ if __name__ == "__main__":
 
 #### Questions to Work Through
 
+{:start="5"}
 5.  Map this loop onto the Karpathy loop from *The Karpathy Loop and the Gauntlet Loop*.  What plays the role of the check that existed before the turn, and what plays the role of restoring a failed increment?
 
 6.  Does a valid `AgentStep` mean a correct answer?

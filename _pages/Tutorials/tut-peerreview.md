@@ -131,6 +131,7 @@ Alongside the private check-in, one public instrument continues: **every progres
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  The check-ins land at Check-In 1, Check-In 2, and the Sprint Check.  What would be lost if there were only one check-in, at the Sprint Check?  Name two distinct failure patterns the earlier check-ins can catch while they are still fixable.
 
     > *Hint: Pattern one: workload asymmetry that starts small early in the project and compounds, visible at the first check-in, entrenched by the last.  Pattern two: the silent member drifting away (or the dominant member crowding others out): at the first check-in this is a conversation; by the gallery walk it is a grade dispute.  Feedback has a half-life; the final check-in can only document, not repair.*
@@ -176,6 +177,7 @@ And three norms that keep the room safe for candid review, whichever side of it 
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  A team receives an SQR card whose Risk is real but whose suggested mitigation is infeasible (it assumes budget the team does not have).  Walk the team's best response through the four moves.  Which move is doing the most work in preventing this from becoming "reviewers just don't get our project"?
 
     > *Hint: Restating is doing the heavy lifting: "the risk you see is X" separates the (valid) risk from the (infeasible) mitigation, so the team can accept one without the other.  Teams that skip restating tend to reject the whole card because its weakest part was weak, and lose the diagnosis along with the prescription.*

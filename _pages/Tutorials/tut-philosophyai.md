@@ -101,6 +101,7 @@ Mary is a seventy-three-year-old widow whose adult children have suggested she t
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  Identify at least three specific psychological mechanisms operating in Mary's case.  For each, explain what the AI system did (or appeared to do) that triggered the mechanism, and note whether the trigger was intentional design.
 
     *Hint: Start with the three mechanisms named in the reading (anthropomorphism, parasocial attachment, illusion of reciprocal disclosure).  For each, identify the specific feature of the AI's behavior that activated it.  Then ask: was that feature deliberately engineered to produce attachment, or is it a side effect of making the system responsive and fluent?*
@@ -160,6 +161,7 @@ Autonomous AI agents introduce a novel version: the agent has no interests in th
 
 ### Questions to Work Through
 
+{:start="7"}
 7.  For each scenario in Model 3, identify which responsible party would bear liability under a *strict liability* regime (harm establishes liability regardless of fault) versus a *negligence* regime (liability requires failure to meet a reasonable standard of care).  Do the regimes produce the same answer?
 
     *Hint: Under strict liability, you ask "who made/deployed the product that caused the harm?"  Under negligence, you ask "who failed to exercise the care that a reasonable professional would have exercised?"  These can point to different parties.  For the medical AI: strict liability might point to the developer; negligence might point to the physician who did not verify.*

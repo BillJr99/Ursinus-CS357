@@ -272,6 +272,7 @@ for task, prompt in TEST_PROMPTS.items():
 
 ### Questions to Work Through
 
+{:start="4"}
 4.  At T=0.0, you ran the factual question three times and (likely) got the same answer all three times.  Is this because the model "knows" the right answer, or because it always picks the highest-probability token?  How would you design an experiment to tell the difference?
 
    > *Hint: Ask the model a factual question where the correct answer is less well known, for example "What is the capital of Burkina Faso?"  Does it still give a consistent answer at T=0?  Is that answer correct?  A model that always gives the same wrong answer at T=0 is being consistent, not knowledgeable.*
@@ -314,6 +315,7 @@ Now that you have data, use it to build a principled parameter guide.  The table
 
 ### Questions to Work Through
 
+{:start="8"}
 8.  For the JSON extraction task, argue for or against using top_p=0.50 (very narrow nucleus).  What risk does a very narrow nucleus introduce that a slightly wider one (top_p=0.85) avoids?
 
    > *Hint: With top_p=0.50, if the model is uncertain between two valid JSON field names (e.g., "first_name" vs. "firstName"), one of them might be excluded from the nucleus.  The model is forced to pick from the remaining tokens, which might be syntactically invalid.  A slightly wider nucleus keeps both plausible options available.  The risk of going too narrow is that you exclude correct options when the model is uncertain about the right answer.*
@@ -412,6 +414,7 @@ for persona, cfg in PERSONAS.items():
 
 ### Questions to Work Through
 
+{:start="11"}
 11.  Run the coding helper at T=0.5 (low end) and at T=0.5 with top_k=5 (very restricted).  Do you notice a difference in output quality?  What does restricting top_k further do to code that restricting temperature alone does not?
 
     > *Hint: Temperature reshapes the whole probability distribution; top_k discards the long tail entirely.  In code generation, the long tail includes both rare variable names (which might be acceptable) and invalid syntax tokens (which are never acceptable).  Restricting top_k aggressively stops the model from ever selecting an obviously wrong token, even one that temperature would have given a small but nonzero chance.*
@@ -444,6 +447,7 @@ This is why "show your work" prompting was always more than a stylistic preferen
 
 ### Questions to Work Through
 
+{:start="13"}
 13.  A classmate says: "Chain-of-thought prompting works because the model explains itself, and explaining forces clarity, the same way it does for people."  Using the paragraph above, give a different explanation of why it works that does not depend on the model understanding its own explanation.
 
     > *Hint: Every emitted token is another full pass through the network, with all previously emitted tokens available in context.  Ten tokens of "steps" is ten more passes and a written record of intermediate results the model can attend to.  The mechanism is extra serial computation plus external storage, not introspection.  A useful test of the two theories: nonsense filler tokens sometimes help a little on some tasks, which the clarity theory does not predict at all.*
@@ -496,6 +500,7 @@ The original price was $50.
 
 ### Questions to Work Through
 
+{:start="15"}
 15.  Model A is wrong, and it is wrong in a specific way that Model B explicitly considers and rejects.  Name the error, and explain what in Model B's transcript caught it.
 
     > *Hint: Model A applied the 20% to the sale price (40 + 20% of 40 = 48) instead of solving for the price the discount was taken from.  Model B catches it by checking its answer against the problem statement and then, separately, by naming the wrong reading and testing it.  That second move, considering an alternative interpretation and ruling it out, is a backtracking behavior, and it is the kind of thing outcome-based training rewards and imitation training rarely teaches.*

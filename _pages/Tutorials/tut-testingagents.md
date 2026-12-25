@@ -107,6 +107,7 @@ Define semantic properties the output must always satisfy (valid JSON, contains 
 
 ### Questions to Work Through
 
+{:start="5"}
 5.  The "hallucination probe" test case checks that the agent does *not* assert something false.  How would you write the assertion in code?  What makes checking for the *absence* of something harder to automate than checking that a response *does* contain something?
 
    *Hint:* Checking `"extra credit" in output` is easy.  But what if the agent says something false in new wording each time?  What kind of check would catch that?
@@ -145,6 +146,7 @@ Think of it like editing a recipe: you adjusted the salt because last week's sou
 
 ### Questions to Work Through
 
+{:start="8"}
 8.  Prompt files should be version-controlled in git just like code files.  What git workflow (branching strategy, commit message conventions, pull request reviews) would you apply to prompt changes?  Why is tracking prompt history important for debugging a production failure that happened three weeks ago?
 
    *Hint:* If a bug appeared in production on a Tuesday, how would you figure out which prompt change introduced it?  What information would you need to have recorded in advance?
