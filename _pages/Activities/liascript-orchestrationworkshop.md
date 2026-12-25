@@ -31,7 +31,7 @@ Work through the models and questions together and keep your answers, because th
 ---
 
 ## Key Concepts
-The [Orchestration Patterns tutorial]({{ site.baseurl }}/Tutorials/OrchestrationPatterns) defines the shared vocabulary: fixed pipeline, check in code, router, supervisor loop, roster, budget, stop condition, and fail closed.  Four terms this deck adds:
+The [Orchestration Patterns tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OrchestrationPatterns) defines the shared vocabulary: fixed pipeline, check in code, router, supervisor loop, roster, budget, stop condition, and fail closed.  Four terms this deck adds:
 
 | Term | Plain-English Definition | Where You See It |
 |---|---|---|
@@ -80,8 +80,8 @@ The planner is left out because a model decides its control flow; Part IV covers
 
 The fixed shapes, in one line each:
 
-- **Sequential pipeline:** the steps are known and each stage refines the last.  This is the `digest_pipeline` from Part II and Step 1.  [Tutorial, section 2]({{ site.baseurl }}/Tutorials/OrchestrationPatterns)
-- **Router / dispatch:** one input, several handlers, exactly one applies.  This is `route()` from Part II and Step 2.  [Tutorial, section 3]({{ site.baseurl }}/Tutorials/OrchestrationPatterns)
+- **Sequential pipeline:** the steps are known and each stage refines the last.  This is the `digest_pipeline` from Part II and Step 1.  [Tutorial, section 2](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OrchestrationPatterns)
+- **Router / dispatch:** one input, several handlers, exactly one applies.  This is `route()` from Part II and Step 2.  [Tutorial, section 3](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OrchestrationPatterns)
 - **Parallel fan-out / gather:** N independent subtasks, then one aggregator.  It is built nowhere else in this course, so here is its sketch:
 
 ```text
@@ -91,7 +91,7 @@ input --> split +--> [ Agent 2 ] --+--> [ Aggregate ] --> output
 ```
 
 - **Critique-refine:** a bounded generator/critic loop.  [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md)
-- **Debate / consensus:** many agents, a fixed vote or clustering rule.  [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md) and [Stochastic Consensus]({{ site.baseurl }}/Assignments/MultiAgentDebate)
+- **Debate / consensus:** many agents, a fixed vote or clustering rule.  [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md) and [Stochastic Consensus](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate)
 
 
 
@@ -140,7 +140,7 @@ python orchestration.py
 
 ---
 
-The full isolated practice is in the [Orchestration Patterns tutorial]({{ site.baseurl }}/Tutorials/OrchestrationPatterns).
+The full isolated practice is in the [Orchestration Patterns tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OrchestrationPatterns).
 
 ### Code Cell
 
@@ -880,7 +880,7 @@ This takes Part I's rule (**choose the least dynamic pattern that solves the pro
 
 ### 3.  Dynamic Orchestration: the Supervisor Loop
 
-When you cannot draw the diagram in advance, you make the orchestrator itself an LLM.  This is the pattern behind LangGraph's **supervisor** and LangChain's **DeepAgents** ([Agent Frameworks]({{ site.baseurl }}/Tutorials/AgentFrameworks)).
+When you cannot draw the diagram in advance, you make the orchestrator itself an LLM.  This is the pattern behind LangGraph's **supervisor** and LangChain's **DeepAgents** ([Agent Frameworks](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentFrameworks)).
 
 The mechanism is a loop.  You give the supervisor the task and a **roster**: a menu of sub-agents, and the tools each one may use.  On each turn, the supervisor model reads the task, the roster, and the transcript so far, and emits one *action*: "call sub-agent X on this input," "start a new researcher for this subtask I just found," or "STOP, here is the answer."  Your code carries out the chosen action, appends the result to the transcript, and asks the supervisor again.  DeepAgents adds machinery around this loop (a planning tool that writes a to-do list, sub-agents that run in *isolated context windows* so their scratch work never reaches the main thread, and a synthesis step at the end), but underneath it is the same loop in which the model decides the next move.
 
@@ -1071,7 +1071,7 @@ def attempt(task, max_steps=6):
 
 ### Exercises
 
-1.  **A supervisor that stops correctly.**  The [Orchestration Patterns tutorial]({{ site.baseurl }}/Tutorials/OrchestrationPatterns) sets this exercise with its starter hint and its success check; do it there.
+1.  **A supervisor that stops correctly.**  The [Orchestration Patterns tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OrchestrationPatterns) sets this exercise with its starter hint and its success check; do it there.
 
 2.  **Add a fact-check stage to the Part II pipeline.**
 
