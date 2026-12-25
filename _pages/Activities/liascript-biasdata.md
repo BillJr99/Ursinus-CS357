@@ -318,6 +318,212 @@ The two carbon figures disagree by more than an order of magnitude.  That is a f
 
 > **Common Misconception:** "Switching to renewable energy at the data center makes AI carbon-neutral."  Renewable energy purchases do not eliminate energy consumption; they offset it with generation elsewhere on the grid.  The actual energy demand, water use for cooling, and embodied carbon in hardware remain unchanged.  Meaningful carbon reduction requires reducing the energy consumption itself, not only changing its source on paper.
 
+## Controls
+
+| Control | Implementation Cost | Bypass Difficulty | What It Covers | Example |
+|---|---|---|---|---|
+| **System prompt constraints** | Very low: add text to the system prompt | Low: prompt injection or roleplay framing can bypass it | Broad but weak; sets the intent without enforcing it mechanically | "Do not share other students' data or grades with anyone" |
+| **Output filtering** | Low: a regex or classifier runs on every response before it reaches the user | Medium: requires knowing what patterns to block; misses novel attacks | Specific patterns that can be described precisely, like personally identifiable information (PII) or profanity | Block any output matching a social security number regex pattern |
+| **Input filtering** | Low-medium: a classifier screens user messages before they reach the model | Medium: known attack patterns are blocked; novel ones slip through | Known attack patterns like prompt injection markers | Reject any message containing "ignore previous instructions" |
+| **Sandboxed execution** | High: requires container orchestration and security engineering | High: the agent literally cannot affect things outside the sandbox | Code and tool misuse that could affect external systems | Run all agent-invoked Python code in an isolated container with no network access |
+| **Human review queue** | Very high: requires staffing and workflow design | Near-impossible: a human sees the output before it reaches the user | All high-risk outputs; highest coverage, highest cost | Route any query containing mental health keywords to a counselor before responding |
+
+These controls are complementary, not alternatives; a production system layers several (defense in depth).  For your one-pager, the rule is: a clause that relies only on a system-prompt sentence fails the third-party test, because nothing checks it.  Name the control that does.
+
+
+## Estimate, Then Check
+
+A campus helpdesk deploys a cloud chatbot that handles **3,000 queries per day, every day of a 30-day month**.  Using only your intuition first (no arithmetic yet), write down an estimate of the deployment's monthly electricity use (in kWh) and monthly cooling-water use (in liters).  Log both estimates before you open the worked numbers.
+
+Then compute it properly from the figures in Part VII: take a ChatGPT-style query at roughly 3 Wh (about ten times a ~0.3 Wh web search) and cooling water at roughly 0.5 liters per 35 prompts (the midpoint of the reported 20-50 prompt range).  Compare against the worked numbers below.
+
+<details>
+<summary>Worked numbers (open only after both estimates are recorded)</summary>
+
+- Queries per month: 3,000 × 30 = **90,000 queries**
+- Electricity: 90,000 × 3 Wh = 270,000 Wh ≈ **270 kWh per month** (roughly a US household's electricity for about a week and a half)
+- Water: (90,000 ÷ 35) × 0.5 L ≈ **1,300 liters per month** (about 8 full bathtubs)
+
+</details>
+
+Finally, identify your largest gap, the quantity (energy or water) where the estimate missed by the biggest factor, and explain *why* the intuition was off: which anchor was missing, and which figure from Model 7 would have corrected it?
+
+
+## Right-Sizing and the Local-First Principle
+
+The design decision that most reduces AI environmental cost is choosing the smallest model that does the job adequately in the first place, ahead of caching, scheduling, or offsets.  A frontier model applied to a task a smaller model handles equally well is waste in energy, latency, and cost.  Most developers never learn right-sizing as a skill, because it requires deliberate evaluation rather than defaulting to the most capable option.
+
+**Model right-sizing** matches model capability to task requirements.  Using a 100B-parameter frontier model to classify whether an email is spam, when a fine-tuned 100M-parameter model reaches the same accuracy, is waste.  The principle sounds obvious and is routinely violated: frontier APIs are convenient, benchmarks reward capability, and the marginal cost of a larger model is invisible to the developer while the capability gain is visible.
+
+The local-first principle holds that a model running on a user's device consumes no data center energy, produces no inference-time cloud emissions, and eliminates the water cost of remote cooling.  For many tasks (summarization, code assistance, question answering on local documents) a 7B or 13B-parameter quantized model on a consumer GPU or Apple Silicon chip competes with much larger cloud models.  "Local vs. cloud" is therefore an environmental decision as well as a privacy one.
+
+Grid carbon intensity varies by region and time of day.  The same computation in Iceland versus a coal-heavy region can differ by a factor of 50 or more in carbon impact.  Schedulable workloads (batch inference, retraining runs) can be routed to lower-carbon regions or shifted to hours when renewable supply peaks.  This is feasible and rarely practiced.  The principle for your policy: the smallest model that passes your golden set is the right one, on carbon as on cost.
+
+## Activity Carbon
+
+| Activity | Queries or Duration | Estimated CO$_2$eq | Notes on the Estimate |
+|---|---|---|---|
+| Chat coding queries via frontier API | 120 queries | ~0.06 kg | Using ~0.5g per query as the working estimate; varies by model and grid |
+| Image generations via cloud diffusion model | 15 images | ~0.045 kg | Using ~3g per generation; diffusion models are more compute-intensive per output than text |
+| IDE code completion via frontier model | 3 hours continuous | ~0.03 kg | Estimate based on typical autocomplete query rate; continuous use adds up quickly |
+| Document summarization via web interface | 2 documents | ~0.001 kg | Lightweight inference for short summarization tasks; cloud overhead dominates |
+| Local model experiment on laptop | 4 hours of local inference | ~0.035 kg | Grid electricity cost with no data center cooling overhead; comparable to frontier API queries |
+
+### Questions to Work Through
+
+4.  Before you total the table, predict which row is largest and which is smallest.  Sofia's week totals approximately 0.17 kg CO$_2$eq.  Scaled to 10,000 students at a university using AI at similar rates, the weekly institutional footprint is approximately 1.7 tonnes.  Set this against the university's other energy expenditures (heating, lighting, transportation) and argue whether it is negligible, significant, or depends on what you count.
+
+   *Hint: A university's total annual carbon footprint is typically in the thousands to tens of thousands of tonnes. 1.7 tonnes per week scales to ~85 tonnes per year just from student AI use.  Is that significant?  Compare to the carbon cost of one transatlantic flight, one heated building for a semester, or the embodied carbon of a new server rack.*
+
+5.  Apply Jevons paradox directly: if a future tool reduces Sofia's per-query cost by 80%, predict what happens to her total AI carbon footprint over a semester.  What behavioral or policy intervention could prevent the paradox from operating?
+
+   *Hint: An 80% cost reduction means the same task now costs 1/5 as much.  If Sofia currently self-limits her AI use based partly on cost (conscious or not), what happens when that constraint is removed?  What would "usage caps," "carbon budgets," or "efficiency labels" look like as policy interventions?  Would any of them work?*
+
+6.  The local model experiment used roughly the same carbon as the frontier cloud queries for much longer work.  What does this suggest about the conditions under which local inference is actually lower-carbon, and when the comparison goes the other way?
+
+   *Hint: The local model ran for 4 hours; the frontier queries took much less time.  What drove the local cost?  Now imagine Sofia ran the same experiment but used 10x more cloud queries.  Which direction does the comparison shift?  What variables determine the crossover point?*
+
+> **Common Misconception:** "Switching to renewable energy at the data center makes AI carbon-neutral."  Renewable energy purchases do not eliminate energy consumption; they offset it with generation elsewhere on the grid.  The actual energy demand, water use for cooling, and embodied carbon in hardware remain unchanged.  "100% renewable" cloud providers are making a true but partial claim: they are purchasing renewable energy credits, which is better than not doing so, but it is not the same as using zero carbon.  Meaningful carbon reduction requires reducing the energy consumption itself, not only changing its source on paper.
+
+According to Jevons paradox, a 10x improvement in model inference efficiency will most likely:
+
+[( )] Reduce total AI energy consumption by roughly 10x
+[( )] Leave total consumption unchanged, because usage patterns are fixed
+[(X)] Lower the cost per use and expand the range of viable uses, potentially increasing total consumption
+[( )] Affect training costs only, since inference is already efficient
+
+
+## What You Can Do About It
+
+The audit tells you what a week costs.  This section covers the moves that cut both the bill and the footprint, so you can argue for them on either ground.  Each one is also something a policy can require, which is why your one-pager needs a cost and routing section.
+
+**Tokens.**  Hosted APIs charge by the token, and output tokens can cost up to four times more than input tokens (the cost model below uses 4x) because the model generates them one at a time and cannot parallelize the work.  Every turn of a conversation resends the whole history as input, so long conversations cost far more than their length suggests.  Set `max_tokens` (and `budget_tokens` where the API offers it) before an agent runs, so a stuck loop cannot spend the month's budget on one task.  A budget you set in code is a clause an auditor can check.
+
+**Thinking tokens.**  A reasoning model buys more computation only by emitting more tokens before the answer, and those tokens are billed and burned at the output rate.  Take a 150-word reply, about 200 output tokens, and let the model think first:
+
+| What the model does | Output tokens | Cost @ $60/1M out | Multiple |
+|---|---|---|---|
+| Answers directly | ~200 | ~$0.012 | 1x |
+| Thinks briefly, then answers | ~1,200 | ~$0.072 | 6x |
+| Thinks at length, then answers | ~4,200 | ~$0.252 | 21x |
+
+The user sees the same 150-word reply in every row.  Running locally does not make this free; it makes it invisible, moved to your electricity bill and your GPU's service life.  Extra inference time is worth its energy when an iteration adds something the previous one lacked: a checked result, a rejected alternative, a caught contradiction.  When the model restates itself at greater length, you have paid twenty-one times over for a longer way of being equally right or equally wrong.
+
+**Caching.**  Prompt caching is a provider-level feature: a static prefix of your prompt (typically the system prompt) is cached after the first call, and later requests sharing that identical prefix pay a lower cache-read price, roughly one-tenth the cost of fresh input tokens.  To get the benefit, put static content first (system prompt, rules, background documents), put dynamic content last (the user's message, the date, retrieved passages), keep the prefix long enough to matter, and never prepend a timestamp, which turns every request into a cache miss.  Semantic caching goes further and returns a stored response when a new query is similar enough to a past one, without calling the model at all; use it only where a slightly varied but correct answer is acceptable.
+
+**Routing.**  Right-sizing has two dials: which model, and how much thinking.  They are independent, and a small model asked to think at length can cost more than a large one answering directly.  A routing function therefore emits two decisions.  Three common shapes: classifier-first (a tiny model or rule labels the query `trivial`, `medium`, `complex`, or `sensitive`, and each label maps to a tier), confidence-based (a small model answers and escalates when its confidence is low, which is unreliable because models are poorly calibrated), and cost-capped (every query goes to the small model first and escalates only if the answer fails a quality check such as a property test or a judge score).
+
+**Batching and streaming.**  Batching submits requests together, usually at half price, with minutes-to-hours latency; it fits nightly document processing, bulk embedding, and offline evaluation, not a user at a screen.  Streaming returns tokens as they are generated; it improves perceived responsiveness and does not change the cost at all.
+
+### Right-Sizing Decision Matrix
+
+| Task | Appropriate Model Scale | Rationale for Scale Choice | Local vs. Cloud Preference | Environmental Trade-off |
+|---|---|---|---|---|
+| Classify incoming email as spam or not spam | Fine-tuned small model (1B parameters or fewer) | Binary classification is a well-defined, low-complexity task with massive labeled data available for fine-tuning to high accuracy | Local or edge; no real-time cloud round-trip needed | Highest environmental benefit from right-sizing; frontier model here is ~100x over-powered |
+| Summarize a 10-page PDF | Mid-size model (7B-13B parameters) | Requires coherent abstractive reasoning but the document fits in context and 7B models handle it well | Local is viable on consumer hardware; cloud for convenience | Local on a modern laptop adds ~0.07 kg/8h; cloud call at ~0.0005 kg is lower for a single summary |
+| Generate a photorealistic logo | Diffusion model (specialized architecture) | Image synthesis requires a different architecture from text; quality depends heavily on model scale and fine-tuning | Cloud typical; GPU requirements for quality generation are high | Per-image cost is low; volume at production scale becomes significant |
+| Debug a 500-line codebase with cross-file dependencies | Large model (30B+ parameters) with code specialization | Complex multi-step reasoning across a large context window; rare error patterns benefit from extensive training data | Cloud preferred; local possible on high-end hardware | Justified higher cost because smaller models fail measurably on this task class |
+| Answer a trivia question | Any scale, including very small models | Low reasoning demand; factual recall; fast response is more important than depth | Local sufficient; cloud API call is unnecessary overhead for this task | Largest unnecessary expense: routing simple factual queries to frontier models |
+| Transcribe and summarize a 2-hour lecture | Specialized speech model plus a lightweight summarizer | Two-model pipeline; transcription model is heavily optimized for audio; summarizer is a lightweight text task | Local is fully feasible; privacy argument is strong for lecture content | Demonstrates that task decomposition can reduce energy relative to a single large model |
+
+A development team wants to reduce the carbon footprint of their AI-powered customer support system.  Which intervention is most likely to produce the largest reduction in inference-time carbon emissions?
+
+[( )] Switching from Python to a compiled language for the API wrapper; runtime efficiency gains in the surrounding code are in the microsecond range, whereas the model forward pass dominates at the millisecond-to-second scale; the wrapper is not the bottleneck
+[( )] Adding a caching layer that serves identical responses to repeated queries without re-running the model; caching is a meaningful lever but only eliminates compute for exact or near-duplicate queries; a customer support system with diverse question phrasing will still run the full model for the majority of requests
+[(X)] Replacing a 70B-parameter frontier model with a fine-tuned 7B-parameter model that achieves equivalent accuracy on the support domain; a 10x reduction in model size directly cuts inference compute by roughly 10x
+[( )] Purchasing carbon offsets equal to the service's measured emissions; offsets shift accounting responsibility but do not reduce the actual energy the model consumes per query; the compute load and its direct energy draw remain identical
+
+### Questions to Work Through
+
+7.  A team enables extended thinking across their entire support agent because it improved answers on the hardest ten percent of tickets.  Using the thinking-token table, estimate what that decision costs them on the other ninety percent, and propose a change that keeps the gain and drops most of the cost.
+
+   *Hint:* If ninety percent of tickets did not need it, most of the added spend bought nothing, and the multiple is large enough that the waste can exceed the entire original bill.  The change is a routing decision, not a capability decision: classify first, and spend thinking only on the tickets that a cheap signal says are hard.
+
+8.  Your reasoning model runs locally, so the per-token cost is zero.  Give two reasons the environmental argument in this session still applies, and one reason it applies *more* strongly than it would to a hosted call.
+
+   *Hint:* Electricity and hardware amortization are the two obvious ones, and neither disappears because no invoice arrives.  The stronger case: a consumer GPU is typically less energy-efficient per token than a datacenter accelerator running batched inference, so the same generation can cost more joules locally than remotely even though it costs fewer dollars.
+
+9.  The right-sizing matrix has no column for accuracy.  Construct the missing argument: under what conditions does using a smaller model for a task impose a *social* cost that must be weighed against the carbon benefit?
+
+   *Hint: Consider a medical triage task or a hiring screening task where the smaller model's error rate is meaningfully higher.  Who bears the cost of those errors?  Are those costs visible in the same accounting that makes the carbon benefit visible?  Is there a way to measure both in the same units?*
+
+## Code Cell: Price a Tutoring Agent
+
+A cost section needs a number, so build the model that produces one.  This script prices a hypothetical Ursinus College tutoring agent at 200 queries per day against a GPU rented by the hour.  Before you run it, predict which monthly figure is larger.  Then change `queries_per_day` until the two lines cross, and explain why the crossover depends on how fully the GPU is used.
+
+queries_per_day = 200
+system_prompt_tokens = 300   # input
+question_tokens = 100        # input
+answer_tokens = 250          # output
+
+price_input_per_million = 15.00   # GPT-4 class
+price_output_per_million = 60.00  # GPT-4 class (4x input)
+
+input_per_query = system_prompt_tokens + question_tokens
+output_per_query = answer_tokens
+
+cost_per_query = (
+    (input_per_query / 1_000_000) * price_input_per_million +
+    (output_per_query / 1_000_000) * price_output_per_million
+)
+
+daily_cost = queries_per_day * cost_per_query
+monthly_cost = daily_cost * 30
+print(f"Monthly API cost: ${monthly_cost:.2f}")
+
+# Local model: GPU runs 24/7 regardless of query volume
+gpu_cost_per_hour = 0.50
+monthly_gpu_cost = gpu_cost_per_hour * 24 * 30
+print(f"Monthly local GPU cost: ${monthly_gpu_cost:.2f}")
+```
+@Pyodide.eval
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-biasdata-2) <!-- code-viz link -->
+
+
+Your policy has a structure, your project is mapped onto real frameworks, and you have numbers for what inference costs.  Now write.  Draft two sections of its final project's governance one-pager, one about data (section 5) and one about cost and routing, then trades them and reads the other team's draft the way an auditor would.
+
+## Drafting Workshop
+
+1.  *Draft the data-handling section.*
+
+   *What to do:* Write section 5 in full, enforceable prose: what the system collects, where each item lives, how long it is retained, which regulated categories it touches (FERPA, IRB), who can read it, and which log proves each claim.  The Recorder types; everyone argues.
+
+   *Starter hint:* Start from your data-flow audit.  Every arrow in it is a sentence here: "Student questions are sent to the hosted API and are not stored by us after the session; the request log at `logs/requests.jsonl` retains only a hash of the question and the timestamp, for 30 days, then the nightly job deletes it."  If an arrow has no sentence, your audit found a gap.
+
+   *You've succeeded when:* An outside auditor could read section 5 and determine, from your system's logs and configuration, whether any violation occurred, without asking you what you meant.
+
+2.  *Draft the cost and routing section.*
+
+   *What to do:* Write the section the eight-section skeleton does not have.  State which model tier each stage of your pipeline uses and why, the default position of the thinking dial, the per-session token or dollar budget and the parameter that enforces it, what you measure (kg CO$_2$eq per 1,000 queries, dollars per day, or both), who reads that number and how often, and the guard that keeps a cheaper query from becoming more queries.
+
+   *Starter hint:* Use the right-sizing matrix and the carbon audit numbers.  A clause like "we use the smallest model that passes the golden set; the set lives in `/eval` and the routing table in `config/routing.yaml`; `max_tokens` is 1,024 for every call; the Recorder posts monthly cost and query count to the repository" passes the test.  "We will be mindful of cost" does not.  For the anti-Jevons guard, name a cap, a budget, or a review trigger tied to query growth.
+
+   *You've succeeded when:* The section names a model, a budget, a metric, an owner, a schedule, and a guard, and each of them is checkable from a file or a log.
+
+3.  *Structured peer review.*
+
+   *What to do:* Exchange drafts with another team.  Reviewers apply exactly two tests to every sentence: the third-party test, and the "who, specifically" test.  Return the draft with each failing sentence flagged.
+
+   *Starter hint:* Mark every sentence that contains the words "we will," "the team," "regularly," "appropriately," or "as needed" as a likely failure.  These words almost always indicate that a specific actor, schedule, or threshold has been omitted.
+
+   *You've succeeded when:* You return a draft with every vague clause flagged and a specific suggested revision for at least three of them, a concrete alternative rather than criticism alone.
+
+4.  *Red-team the letter against the intent.*
+
+   *What to do:* For the other team's cost section, devise one use that violates the policy's *intent* while complying with its *letter*.  The drafting team must then close the gap.
+
+   *Starter hint:* Look for underspecified dials.  If the policy says "no frontier model by default," ask whether thinking may be on for every call, whether a retry loop can escalate without limit, or whether a batch job counts.  If the data section says "we do not store questions," ask what the request log contains.  Reward hacking, you will notice, is not only for models.
+
+   *You've succeeded when:* You have identified a real gap (a use that violates intent but passes a literal reading) and the drafting team has written a revised clause that closes it.
+
+5.  *Incident drill.*
+
+   *What to do:* Write the first three steps your team executes when a user reports your agent gave a harmful answer, with owners and timestamps.
+
+   *Starter hint:* Step 1 names who receives the report and the window in which they acknowledge it.  Step 2 says what they do immediately (disable the system, preserve logs, notify a supervisor).  Step 3 says what analysis is required and by when.  If you cannot name the owner, your section 7 is not done.
+
+   *You've succeeded when:* A new team member who has never seen your project could read your three steps and execute them correctly in a real incident, without asking anyone for clarification.
+
 ## 6. Exercises
 
 1. A loan model's false negative rate is the same for two groups, but its false positive
@@ -444,7 +650,7 @@ not lose too much.
 This cell counts the tokens and the approximate cost of a request, so the abstract cost has
 a number attached. Run it, change the model's price, and see what dominates.
 
-<!-- run: id=cs357-liascript-biasdata-1 viz=env
+<!-- run: id=cs357-biasdata-cost viz=env -->
 ```python
 def cost(tokens_in, tokens_out, price_per_million_in, price_per_million_out):
     return (tokens_in * price_per_million_in + tokens_out * price_per_million_out) / 1_000_000
