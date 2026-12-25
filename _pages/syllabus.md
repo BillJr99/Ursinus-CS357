@@ -461,6 +461,15 @@ schedule:
   title: "RAG Knowledge Base: Parts III and IV"
   link: "Activities/liascript-rag.md"
   liapage: true
+  deliverables:
+  - dtitle: "Project: Intra-Team Check-In (Storming into Norming) Due"
+    dlink: "Projects/PBLThread"
+    points: "3"
+    rubricpath: "_pages/Projects/proj-pblthread.md"
+  - dtitle: "Project: Stakeholder Brief Due"
+    dlink: "Assignments/StakeholderBrief"
+    points: "100"
+    rubricpath: "_pages/Assignments/asmt-stakeholderbrief.md"
 - week: "8"
   date: "0"
   title: "How I AI: A Vault, a Charter, and Agents That Talk Through GitHub and Dropbox"
@@ -471,14 +480,6 @@ schedule:
     dlink: "Assignments/ToolsMCP"
     points: "100"
     rubricpath: "_pages/Assignments/lab-toolsmcp.md"
-  - dtitle: "Project: Intra-Team Check-In (Storming into Norming) Due"
-    dlink: "Projects/PBLThread"
-    points: "3"
-    rubricpath: "_pages/Projects/proj-pblthread.md"
-  - dtitle: "Project: Stakeholder Brief Due"
-    dlink: "Assignments/StakeholderBrief"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-stakeholderbrief.md"
   - dtitle: "Project: Final Project Handed Out"
     dlink: "Projects/FinalProject"
     points: "100"
@@ -511,11 +512,6 @@ schedule:
   title: "Orchestration and Multi-Agent Patterns"
   link: "Activities/liascript-orchestrationworkshop.md"
   liapage: true
-  deliverables:
-  - dtitle: "Project: Intra-Team Check-In (Norming into Performing) Due"
-    dlink: "Projects/PBLThread"
-    points: "3"
-    rubricpath: "_pages/Projects/proj-pblthread.md"
   readings:
   - rtitle: "Agent Frameworks"
     rlink: "Tutorials/AgentFrameworks"
@@ -538,7 +534,7 @@ schedule:
   date: "0"
   title: "Project Groups: Team Meetings and Proposal Planning"
   deliverables:
-  - dtitle: "Project: Intra-Team Check-In (Storming into Norming) Due"
+  - dtitle: "Project: Intra-Team Check-In (Norming into Performing) Due"
     dlink: "Projects/PBLThread"
     points: "3"
     rubricpath: "_pages/Projects/proj-pblthread.md"
