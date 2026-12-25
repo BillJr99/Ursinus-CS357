@@ -530,7 +530,7 @@ While you write, I circulate and answer line 2 on the spot.  Before you leave, p
 
 ---
 
--> Coming Up Next: *Agents That Talk, Observability, and Handoff Protocols* puts two agents on either end of a shared channel, a GitHub issue thread and a shared folder, and then asks how anyone can see what each one did: logs, traces, and a written handoff protocol.  The trace you write there is the observability version of today's measurement: identifiers and numbers, kept for every run.
+-> Coming Up Next: *Agents That Talk: Multi-Agent Communication* puts two agents on either end of a shared channel, a GitHub issue thread and a shared folder; then *Observability, Traceability, and Handoff Protocols* asks how anyone can see what each one did: logs, traces, and a written handoff protocol.  The record you write there is the observability version of today's measurement: identifiers and numbers, kept for every run.
 
 ## Further Reading
 
@@ -539,4 +539,4 @@ While you write, I circulate and answer line 2 on the spot.  Before you leave, p
 - The [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/RAGKnowledgeBase), whose steps this session followed in order.
 - *Offline RAG and LoRA, End to End*, Section B: the same ingest-and-ask pipeline with a persistent index, stable chunk IDs, content hashes that make re-ingesting safe, and a distance cutoff, plus a worked case of a retrieval success and a generation failure on the same question: https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OfflineRAGFineTuning
 - [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/PydanticAI), for the agent and tool calls in `rag_agent.py`, and [Visual Agents](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/VisualAgents), for the Langflow wiring.
-- [RAG: Building and Measuring a Knowledge Base](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-rag.md), for chunking strategies, recall@k, and the self-paced Extensions on rerankers and vector indexes.
+- [RAG: Building and Measuring a Knowledge Base](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-rag.md), for chunking strategies, recall@k, and rerankers.

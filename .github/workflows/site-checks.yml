@@ -88,6 +88,11 @@ jobs:
       # jekyll build exits 0 even when it warns, so the warnings have to be
       # read out of the output. A missing layout is only ever a warning, and it
       # silently strips the site template off the page.
+      # As in build-pages.yml: these working notes of an outside lesson hold text that Jekyll reads as a
+      # broken template, which stops the whole build. No course page links to them.
+      - name: Leave out the working notes of an outside lesson
+        run: rm -rf files/ai-engineering-from-scratch/manuals
+
       - name: Build with Jekyll
         run: |
           set -o pipefail
