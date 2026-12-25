@@ -295,7 +295,7 @@ def call_model(messages, config):
     ...
 ```
 
-POST the full message history to `config["provider_url"]` with temperature and seed from the config.  If `config["api_key"]` is set, send it as a Bearer token.  If the URL ends in `/chat/completions`, use the OpenAI request and reply shape; otherwise use Ollama's.  Wrap the call in a handler that prints a located message and the traceback, then re-raises.
+POST the full message history to `config["provider_url"]` with temperature and seed from the config.  If `config["api_key"]` is set, send it as a Bearer token.  If the URL ends in `/chat/completions`, use the OpenAI request and reply shape; otherwise use Ollama's.  [RESTful LLM Access]({{ site.baseurl }}/Tutorials/RESTLLMAPI) shows the request and the reply for each.  Set `"stream": False` and a 60-second timeout.  Wrap the call in a handler that prints a located message and the traceback, then re-raises.
 
 > **You should see.**  Calling `call_model([{"role": "user", "content": "Say hello."}], config)` from a Python prompt returns a one-line greeting such as `Hello! How can I help you today?`.
 
@@ -357,6 +357,8 @@ Then do the part the agent cannot do for you.  Feed the parser a reply with a mi
 Each pass asks the model what to do, parses the reply, runs any tool requested, and records the result in the message history.
 
 > **Do this.**  Add `run_agent` to `agent.py`.  `build_system_prompt` does not exist yet; you write it in Part 2.  Implement the five behaviors the top of Part 1 lists: bounded steps, history, the Thought/Action/Final Answer protocol, tool execution with observations appended, and a reported stopping reason.  Print each step, the reply, and each observation, in the shape the smoke test below shows.
+>
+> The loop must keep going when something goes wrong.  An unknown tool name, a tool that raises an error, and a reply the parser does not recognize each go back to the model as a message that says what happened.  The termination reason is `final_answer` or `budget_exhausted`; Part 3 uses both names.
 
 ```python
 def run_agent(goal, config, tools):
@@ -737,7 +739,7 @@ This section is the whole lab for the no-code path.  Its four parts mirror Parts
 
 Here the system prompt becomes a **custom Model** and the tools become **Tools** entries that OpenWebUI runs on the server when the model calls them.
 
-**Design the persona first.**  Draft the system prompt in your notes file before you touch the UI.  It must specify ROLE, GOAL, and GUARDRAILS (at least three concrete limits).  TOOLS and FORMAT live elsewhere here: tool descriptions come from each tool's schema, and Part 3a's JSON Model enforces the format.  Say in your writeup where each of the five elements lives.
+**Design the persona first.**  Draft the system prompt in your notes file before you touch the UI.  It must specify ROLE, GOAL, and GUARDRAILS (at least three concrete limits: topics it declines, how it declines them, and an instruction not to reveal the system prompt).  TOOLS and FORMAT live elsewhere here: tool descriptions come from each tool's schema, and Part 3a's JSON Model enforces the format.  Say in your writeup where each of the five elements lives.
 
 > **Do this.**
 > 1. **Create the custom Model.**  **Workspace**, **Models**, **+ Create a model**.  Name it after your persona (for example `study-coach`), set the base model to `llama3.2:latest`, and paste your prompt into **System Prompt**.  Under **Advanced Params**, set **temperature** to `0.2` and, if the field exists, a fixed **seed** (for example `42`).  Record every parameter in your config notes.  Save.
