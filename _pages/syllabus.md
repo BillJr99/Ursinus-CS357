@@ -524,7 +524,7 @@ schedule:
   liapage: true
   deliverables:
   - dtitle: "Project: Sprint Check Handed Out"
-    dlink: "Projects/PBLThread#sprint-checks"
+    dlink: "Projects/Teams#7-sprint-check"
     points: "3"
     submission_types: "written"
   readings:
@@ -623,7 +623,7 @@ schedule:
   liapage: true
   deliverables:
   - dtitle: "Project: Sprint Check Due"
-    dlink: "Projects/PBLThread#sprint-checks"
+    dlink: "Projects/Teams#7-sprint-check"
     points: "3"
     submission_types: "written"
   readings:

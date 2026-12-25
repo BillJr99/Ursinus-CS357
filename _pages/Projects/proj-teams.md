@@ -92,9 +92,11 @@ The prompts change with the stage your team is in:
 - **Check-In 1:** (a) Name one place where two members' working styles or standards differed, and what ground rule you set or reset. (b) Which charter norm has been hardest to keep, and what will you change? (c) Name one thing a teammate did that made it safer to speak up.
 - **Check-In 2:** (a) List who has held each role so far, and where the team has quietly specialized. (b) Where is effort unbalanced, and what is the rebalancing plan for the sprints? (c) What shorthand or rhythm should be codified in the charter revision?
 
-**Your private part, five minutes, individual, in Canvas.** Three parts: what you finished, with a link; one thing each teammate did, with evidence; and a rating from 1 to 5 for yourself and each teammate on did what they owned, kept the team informed, checked others' work, and is on time. Any 1 or 2 needs one sentence of evidence.
+**Your private part, five minutes, individual, in Canvas.** Write what you finished, with a link, and one thing each teammate did, with evidence.
 
-At Check-In 2 I also add the peer-evaluation section: the same five CATME dimensions, rated for yourself and each teammate. Three promises govern how I use the private part. Only I read it. I never quote it back. It is never averaged into anyone's grade; it informs the individual-contribution component of your project grade. You earn points for handing it in, never for the numbers.
+At Check-In 2 and at the Sprint Check, also rate yourself and each teammate from 1 to 5 on five points, adapted from CATME: contributing to the team's work, interacting with teammates, keeping the team on track, expecting quality, and having relevant knowledge and skills. Any 1 or 2 needs one sentence of evidence.
+
+Three promises govern how I use the private part. Only I read it. I never quote it back. It is never averaged into anyone's grade; it informs the individual-contribution component of your project grade. You earn points for handing it in, never for the numbers.
 
 ## 6. When Something Is Wrong
 
