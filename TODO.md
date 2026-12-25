@@ -11,6 +11,18 @@
 - [ ] Have a separate dev docker container that runs as the root user and runs opencode in auto mode, but that is isolated to a workspace subdirectory of the current directory
 - [ ] Simplify software environment setup to OpenCode and a docker container with the required software including TUI OpencCode
 - [ ] Consider continued use of Jetstream2 (added 2026-10-19)
+- [ ] Investigate NAIRR Classroom and apply for the next offering of the course: free GPUs, Jupyter notebooks, and hosted language models for students, from the National Science Foundation's National AI Research Resource. (added 2026-12-25)
+  - **When:** apply at least two to three months before the first class (by May or June for a fall course). Review takes about a month, and setup about a week more. The call listed no deadline in December 2026, so check it first: https://nairrpilot.org/opportunities/education-call
+  - **Eligibility:** instructors at US two- and four-year colleges; no grant needed. The course must include AI, and every participant must be US based. Coursework only, not research or software development.
+  - **Resources to compare:** Jetstream2 (JupyterHub, A100, H100, and L40S GPUs, and a hosted model service: https://docs.jetstream-cloud.org/tutorial/classroom/overview/) and CloudBank Classroom (JupyterHub with VS Code, and limited GPUs: https://www.cloudbank.org/training/access-cloudbank-classroom).
+  - **Steps:**
+    1. Create an ACCESS ID, or confirm the current one: https://operations.access-ci.org/identity/new-user
+    2. List the labs that need a GPU or a hosted model, and estimate the use for each student (hours, GPU type, memory, and storage). The program's slides name a missing estimate for each student, and a request for GPUs that classrooms cannot get, as the most common problems. Jetstream2 has a calculator: https://docs.jetstream-cloud.org/alloc/estimator/
+    3. Write the main document, a PDF of at most three pages: course description (length, number of students, plan, and website), estimate of storage and compute, support needs, and team preparedness.
+    4. Add an NSF-style CV or biosketch as a PDF.
+    5. Submit through the call page, with the course start and end dates.
+    6. Ask how students sign in, and which privacy rules apply (FERPA); the pages do not say. Keep grades and personal data off the system. Help: https://nairrpilot.org/open-support-request
+  - **Afterward:** submit a progress report at mid-term and a final report within 30 days of the end of the course, and acknowledge NAIRR on the course site. To continue in a later semester, request an extension.
 - [ ] Make sure we talk about specific skills at the project level: name the skills (the SKILL.md files, how they are scoped and triggered) that each team's final project uses, and discuss them explicitly when the project is introduced and at its checkpoints, not only in the Skills unit. (added 2026-10-22)
 - [ ] Improve student accountability through firm deliverable schedules: publish a deliverable calendar students can plan against. (added 2026-10-22)
 
