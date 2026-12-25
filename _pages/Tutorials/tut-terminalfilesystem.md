@@ -164,7 +164,7 @@ docker run --rm \
 ### Questions to Work Through
 
 4.  The writer gets `researcher/workspace` read-only, not the researcher's whole identity directory.  Which files in `config/` and `memory/` should the writer never reach, and why?
-5.  The researchers' `logs/` record every run.  What makes them an audit trail, and what two things could you learn from them after a suspicious run?
+5.  The researcher's `logs/` record every run.  What makes them an audit trail, and what two things could you learn from them after a suspicious run?
 
 ---
 
@@ -235,7 +235,7 @@ docker run --rm \
 
 ## A Worked Example: pi.dev in a Container, Talking to Your Own Models
 
-This section builds one end to end with a real agent, so you can see what the boundary costs and what it does not.  The agent is [pi](https://pi.dev); the models come from your own machine, so no key leaves your laptop.
+This section builds a bounded container end to end with a real agent, so you can see what the boundary costs and what it does not.  The agent is [pi](https://pi.dev); the models come from your own machine, so no key leaves your laptop.
 
 ### The localhost problem, first
 
@@ -516,6 +516,17 @@ unzip -q smo.skill -d .agents/skills/ && rm smo.skill
 ls .agents/skills/small-model-orchestrator/SKILL.md
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-12) <!-- code-viz link -->
+
+<!-- run: id=cs357-tut-terminalfilesystem-13 viz=show -->
+```powershell
+New-Item -ItemType Directory -Force -Path .agents\skills | Out-Null
+curl.exe -fsSL -o smo.zip https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/small-model-orchestrator.skill
+Expand-Archive -Path smo.zip -DestinationPath .agents\skills -Force; Remove-Item smo.zip
+Get-Item .agents\skills\small-model-orchestrator\SKILL.md
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-13) <!-- code-viz link -->
+
+The PowerShell version downloads under a `.zip` name because `Expand-Archive` insists on that extension.  The bytes are identical either way.
 
 Check the shape, not just that something arrived: `SKILL.md` must sit at `.agents/skills/small-model-orchestrator/SKILL.md`.  Some unzip tools add a folder named after the archive, and the launcher will not find it.
 
