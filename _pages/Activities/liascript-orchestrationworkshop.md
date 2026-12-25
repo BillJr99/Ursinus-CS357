@@ -90,8 +90,8 @@ input --> split +--> [ Agent 2 ] --+--> [ Aggregate ] --> output
               '--> [ Agent N ] --'
 ```
 
-- **Critique-refine:** a bounded generator/critic loop.  [Critique, Consensus, and the LLM Judge]({{ site.baseurl }}/Activities/CritiqueConsensusJudge)
-- **Debate / consensus:** many agents, a fixed vote or clustering rule.  [Critique, Consensus, and the LLM Judge]({{ site.baseurl }}/Activities/CritiqueConsensusJudge) and [Stochastic Consensus]({{ site.baseurl }}/Assignments/MultiAgentDebate)
+- **Critique-refine:** a bounded generator/critic loop.  [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md)
+- **Debate / consensus:** many agents, a fixed vote or clustering rule.  [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md) and [Stochastic Consensus]({{ site.baseurl }}/Assignments/MultiAgentDebate)
 
 
 
