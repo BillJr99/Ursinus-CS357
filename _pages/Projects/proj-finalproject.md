@@ -139,7 +139,7 @@ The milestones run in the sequence below, and the [course schedule]({{ site.base
 | Proposal | The proposal, with direction declared, stakeholder grounding, and an AI-use disclosure | **25 / 100** |
 | Literature Review handed out | Handed out at the *RAG Worked Example* session, before the proposal is due; it reads against the committed plan and states what the evidence changes | *graded on its own page* |
 | Sprints 1, 2, and 3 | Rotating roles, a runnable increment (or evidenced stage checkpoint) at every sprint boundary, and a **partner feedback pass** during the final sprint | - |
-| Sprint check | One combined ten-minute check at the start of class at the *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* session: a member I pick at random shows one thing running (Direction B: one cited finding), and the Coordinator says what is next and what is blocking.  Marked shown or not yet.  See [Sprint Check]({{ site.baseurl }}/Projects/Teams#sprint-check) | 3 points, all or nothing, within Final Project and Project Thread Milestones |
+| Sprint check | One combined ten-minute check at the start of class at the *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* session: a member I pick at random shows one thing running (Direction B: one cited finding), and the Coordinator says what is next and what is blocking.  Marked shown or not yet.  See [Sprint Check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) | 3 points, all or nothing, within Final Project and Project Thread Milestones |
 | Cross-team proposal critique | At the *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* session, the boundary between Sprint 1 and Sprint 2 | - |
 | Gallery walk and peer review (SQR cards) | The gallery walk at *Project Studio and Gallery Walk* | - |
 | Final submission | Your direction's deliverables, the partner-facing artifact, the Responsible AI Report, contribution statements, reflections, and the final AI-use disclosure, all due on the last day of class | **75 / 100**, with Demo Day |
@@ -302,7 +302,7 @@ The proposal has its own page and its own rubric: see [Final Project Proposal]({
 
 Build in three sprints between the proposal and the last day of class.  The [course schedule]({{ site.baseurl }}/) has the sprint boundaries and the class sessions that support them: the sprint check, the *Project Sprint* session, and the two *Project Studio* sessions.  Your direction's section below lists what each sprint builds and how you know it is done.
 
-Sprint 1 is the longest and spans the Thanksgiving break, so the [sprint check]({{ site.baseurl }}/Projects/Teams#sprint-check) at the start of the *Project Sprint* session marks its end.
+Sprint 1 is the longest and spans the Thanksgiving break, so the [sprint check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) at the start of the *Project Sprint* session marks its end.
 
 The [Literature Review]({{ site.baseurl }}/Assignments/LitReview) runs across Sprints 1 and 2.  Its synthesis states what the evidence confirms, complicates, or changes about your proposal, and any scope change that follows belongs in your decision log and your next check-in.
 

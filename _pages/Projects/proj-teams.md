@@ -116,7 +116,7 @@ Bands, as a percent of that person's team-project grade:
 
 Illness and accommodations are handled separately and privately. Teammates' grades do not suffer for work a silent member owed, if they raised it early.
 
-## 7. Sprint Check {#sprint-check}
+## 7. Sprint Check
 
 One combined check, **ten minutes at the start of class**, for all teams, after the Thanksgiving break. No slides.
 
