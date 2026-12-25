@@ -112,15 +112,12 @@ All of this leads to one design rule: **choose the least dynamic pattern that so
 
 1.  Assign a pattern (pipeline, router, or planner) to each task, and justify each choice in one sentence using the design rule above.
 
-   > *Hint: Ask whether you know the sequence before the task starts (pipeline), whether it is one classification (router), or whether it must change at runtime (planner).*
 
 2.  In the triage task, the router sometimes invents a fourth category that is not on its list.  Give two different fixes: one that changes only the system prompt, and one that changes only the surrounding Python code and leaves the prompt alone.
 
-   > *Hint: The prompt fix makes the closed set explicit; the code fix intercepts a stray label and keeps it out.*
 
 3.  In the digest pipeline, name the intermediate output that passes from the Extract stage to the Draft stage.  Explain how inspecting it helps you find where a quality bug came from, compared with debugging one large prompt that does everything at once.
 
-   > *Hint: A pipeline lets you check whether the facts were wrong or the draft misused them; a single prompt hides the stage.*
 
 ---
 
@@ -248,15 +245,12 @@ for ticket in [
 
 4.  Each `llm` call in the pipeline has a one-sentence system prompt and sees only its own input.  Connect that choice to the "lost in the middle" finding from the memory module: models fail to use information that sits in the middle of a long context.
 
-   > *Hint: A single prompt would hold all three jobs; where would the polish instruction sit, and what does lost-in-the-middle predict?*
 
 5.  The router's guard, `label if label in SPECIALISTS else "software"`, quietly picks a default when the model returns an unexpected label.  Argue for or against that silent default.  Then describe what a louder failure would look like, and when you would prefer it.
 
-   > *Hint: A silent default sends a ticket to the wrong queue and hides the failure; a louder failure logs, alerts, or raises.*
 
 6.  The polish stage can introduce errors the extract stage never made, for example by changing "Thursday at 7" to "Friday at 7" while editing for concision.  Where in the pipeline would you add a verification step, and which tool or pattern from earlier in the course would you reuse for it?
 
-   > *Hint: Add a verify stage after polish that checks the final output against the extracted facts.*
 
 By the design rule in this deck, a team should reach for a planner agent only when:
 
@@ -621,7 +615,7 @@ STATUS: stopped: budget of 6 turns reached (turns: 6, model calls: 9)
 ANSWER (newest text that passed the check): Chess club is on Thursday at 7pm (Olin 107). ...
 ```
 
-Read the transcript as the loop's log.  At turn 4 the supervisor tried to stop with the broken digest and the check refused it; it asked twice more, and the budget ended the run.  An early stop returns the newest *checked* text and reports that it stopped early.
+Read the transcript as the loop's log.  At turn 4 the supervisor tried to stop with the broken digest and the check refused it; the budget ended the run.  An early stop returns the newest *checked* text and reports that it stopped early.
 
 Now make the other two stop conditions fire.
 
@@ -687,15 +681,12 @@ The six-pattern table is in Part I.  These questions test whether you can choose
 
 7.  A hospital wants an agent system to draft discharge summaries, and it must show a regulator that the process is auditable and treats comparable patients the same way.  Argue why a **fixed** pipeline is easier to certify than a supervisor loop, and name the property of each that a regulator would ask about.
 
-    > *Hint: A fixed pipeline takes the same path every time and can be inspected at each seam; a supervisor's path is a model output.  Which makes "we tested this exact flow" true?*
 
 8.  A supervisor loop gets a vague task, and on each turn it decides to start "one more researcher to be thorough."  Describe the runaway failure this invites, and explain exactly how the `SPAWN_BUDGET` in the Code Cell caps it, including what should happen at the moment the budget runs out.
 
-    > *Hint: The budget turns an open-ended loop into a bounded one.  Look at the final `return`: why does it put `[stopped: ...]` in front?*
 
 9.  You are handed a new task and have to pick a family before you write any code.  Give one concrete question about the task whose answer decides between a **fixed** shape and a **dynamic supervisor**, and explain why Part I's rule about the least dynamic pattern still applies one level up.
 
-    > *Hint: Can you list the sequence (or set) of sub-agents before it starts?  If so, a fixed shape is cheaper and easier to debug.  A supervisor earns its unpredictability only when the answer is no.*
 
 Which single property most distinguishes a supervisor (dynamic) orchestrator from a router (fixed)?
 
@@ -710,13 +701,13 @@ Answer one prompt at each level in your notebook.
 
 **Personal:**
 
-- Think of a team project where unclear roles caused confusion.  How does the pipeline/router/planner framework describe what went wrong, and what was the "seam" between two teammates?
-- Think of a group project where someone declared a task done before it was.  What check would have caught it, and who should have owned it?
+- Think of a team project where unclear roles caused confusion.  How does the pipeline/router/planner framework describe what went wrong, and what was the "seam"?
+- Think of a group project where someone declared a task done before it was.  What check would have caught it?
 
 **Technical:**
 
 - Describe one place where information lost at a seam could lead to a bad outcome, and the mechanism that would detect it.
-- The supervisor reached the same checked draft at three times the cost.  Describe a task whose order you could not write down in advance, and which stop condition from Step 3 you would need first.
+- The supervisor reached the same checked draft at three times the cost.  Describe a task whose order you could not write down in advance.
 
 **Societal:**
 
