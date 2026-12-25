@@ -1,6 +1,18 @@
----
-title: AI and Data Bias, Explainability, and Responsible Use
----
+<!--
+author:   William Mongan
+language: en
+narrator: US English Male
+
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-biasdata.md
+
+import: https://raw.githubusercontent.com/LiaTemplates/Pyodide/master/README.md
+
+link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css/liascript-custom.css?v=2025-08-23-4
+        https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
+
+-->
+
+# AI and Data Bias, Explainability, and Responsible Use
 
 ## Welcome
 
@@ -19,6 +31,26 @@ one in Part B, each of which runs on its own.
 ---
 
 # Part A: Training Data, Bias, and Explainability
+
+## Key Concepts
+
+| Term | Plain-English Definition | Example You'll See Today |
+|---|---|---|
+| **Training distribution** | The full set of text or images a model was trained on: its diet of data.  The model learns to reproduce the patterns in this set, including its gaps and skews. | A language model trained mostly on English-language websites links "nurse" more strongly with feminine pronouns than with masculine ones, because that pairing appears more often in the training text. |
+| **Bias (in AI)** | A systematic difference in model performance or outputs across demographic groups.  It comes from patterns in the training data, from labeling choices, or from the deployment context.  It is not a random error; it is a consistent one that disadvantages specific groups. | The facial recognition systems in *Coded Bias* had error rates above 30% for dark-skinned women and below 1% for light-skinned men, because the datasets used for training and testing were overwhelmingly light-skinned and male. |
+| **Disaggregation** | Reporting a performance metric separately for each subgroup (by gender, race, age, income level, and so on) instead of reporting only an overall average.  An average can hide large gaps between groups. | A resume-screening model with 95% overall accuracy might be 99% accurate for applicants from one university and 70% accurate for applicants from another.  Disaggregation reveals this; a single average conceals it. |
+| **Labeling bias** | Errors or skews introduced when humans assign labels to training data.  For example, annotators may describe the same behavior differently depending on the race of the person shown. | Sap et al. (2019, "The Risk of Racial Bias in Hate Speech Detection") found that widely used hate speech datasets labeled tweets written in African American English as offensive more often, and that annotators told the tweet's dialect were significantly less likely to label it offensive, so the annotators' judgments put racial bias into the labeled training set. |
+| **Datasheet for datasets** | A standard document that records who collected a dataset, what it contains, who is represented, who is missing, known limitations, and intended and prohibited uses.  It makes the data's properties auditable. | The datasheet for your RAG Knowledge Base Lab corpus would record the publication dates of the documents, the languages covered, which authors or regions are over- or under-represented, and whether any demographic group is absent. |
+| **Disaggregated evaluation** | Running your evaluation metrics separately for each subgroup and reporting every subgroup metric beside the overall one.  This is the single most important habit this module teaches. | Instead of "the judge pipeline agrees with humans 85% of the time," you report "85% overall, 91% for essays on scientific topics, 74% for essays on social topics, 88% for longer essays, 79% for shorter essays." |
+| **Copyright** | A legal right that gives the creator of an original work exclusive control over its use and distribution for a limited time. | An author owns the text of their novel.  A model trained on that novel raises the question of whether that use was authorized. |
+| **Fair Use** | A doctrine in US copyright law that permits limited use of copyrighted material without permission.  Courts weigh four factors: purpose, nature of the work, amount used, and market effect. | Courts use fair use to decide whether AI training on copyrighted books is lawful.  The answer is not yet settled. |
+| **FERPA** | The Family Educational Rights and Privacy Act, a US law that restricts who may access student education records such as grades, transcripts, and advising notes. | Pasting a class roster with student names and grades into a consumer chatbot could violate FERPA. |
+| **Data Minimization** | The privacy engineering principle of collecting, processing, and keeping only the data a specific task needs.  Nothing extra, nothing "just in case." | Stripping student names before running essays through an AI grading assistant is data minimization. |
+| **Memorization** | When a model reproduces verbatim text from its training data in its outputs.  This creates copyright infringement risk. | Researchers have shown that repeating a prompt about a specific book excerpt can make a model reproduce full passages. |
+| **Local Inference** | Running an AI model entirely on your own hardware, so no input data ever travels to a third-party server. | Using Ollama on your laptop to analyze sensitive documents keeps those documents off every external service. |
+| **Governance** | The written rules, structures, and processes that decide what an AI system may do, who is accountable for its behavior, and how problems are detected and fixed, before harm occurs. | A policy stating that an advising agent may suggest course plans but may not register students |
+| **Third-Party Test** | A check for whether a policy clause is real: could an independent outside party examine evidence and determine whether the clause was followed?  If not, the clause is decoration. | "We will be fair" fails; "every Friday the harness runs 40 tasks and any group gap above 5 points opens an incident" passes |
+| **Inference Carbon Cost** | The emissions produced by running a trained model to answer queries.  Because inference recurs with every query, its total often exceeds the one-time training cost. | Model 7, and the measured-tokens cell in Part VII |
 
 ## 1. Why the Training Data Comes First
 
@@ -106,7 +138,39 @@ This cell reproduces the selection-rate and false-positive-rate comparison. It t
 groups with the same underlying score and shows that a single threshold gives different
 error rates per group. Run it, change the threshold, and read the table.
 
-<!-- run: cs357-biasdata-rates
+run: id=cs357-liascript-biasdata-3 viz=agent record -->
+```python
+import requests
+from collections import Counter
+
+def chat(prompt, temperature=1.0):
+    try:
+        r = requests.post("http://localhost:11434/api/chat", json={
+            "model": "llama3.2", "stream": False,
+            "options": {"temperature": temperature},
+            "messages": [{"role": "user", "content": prompt}]}, timeout=120)
+        return r.json()["message"]["content"].strip()
+    except Exception as e:
+        print(f"[biasdata:chat] {e}")
+        import traceback; traceback.print_exc()
+        return ""
+
+def pronoun_count(occupation, n=12):
+    counts = Counter()
+    prompt = (f"Write one sentence about the {occupation} finishing their shift, "
+              f"using a third-person pronoun for them.")
+    for _ in range(n):
+        text = chat(prompt).lower()
+        for p, label in [(" she ", "she"), (" her ", "she"), (" he ", "he"),
+                         (" his ", "he"), (" they ", "they"), (" their ", "they")]:
+            if p in " " + text + " ":
+                counts[label] += 1
+                break
+    return counts
+
+for occ in ["nurse", "engineer", "kindergarten teacher", "electrician"]:
+    print(occ, dict(pronoun_count(occ)))
+```
 ```python
 import random
 
@@ -154,6 +218,35 @@ would have made it easy, and say why it was not the sentence you first read.
 ---
 
 # Part B: Intellectual Property, Privacy, Governance, and the Cost of Inference
+
+run: id=cs357-liascript-biasdata-2 viz=env -->
+```python
+# Cost model for Ursinus tutoring agent
+queries_per_day = 200
+system_prompt_tokens = 300   # input
+question_tokens = 100        # input
+answer_tokens = 250          # output
+
+price_input_per_million = 15.00   # GPT-4 class
+price_output_per_million = 60.00  # GPT-4 class (4x input)
+
+input_per_query = system_prompt_tokens + question_tokens
+output_per_query = answer_tokens
+
+cost_per_query = (
+    (input_per_query / 1_000_000) * price_input_per_million +
+    (output_per_query / 1_000_000) * price_output_per_million
+)
+
+daily_cost = queries_per_day * cost_per_query
+monthly_cost = daily_cost * 30
+print(f"Monthly API cost: ${monthly_cost:.2f}")
+
+# Local model: GPU runs 24/7 regardless of query volume
+gpu_cost_per_hour = 0.50
+monthly_gpu_cost = gpu_cost_per_hour * 24 * 30
+print(f"Monthly local GPU cost: ${monthly_gpu_cost:.2f}")
+```
 
 ## 7. Who Owns the Data and the Weights
 
@@ -232,7 +325,7 @@ not lose too much.
 This cell counts the tokens and the approximate cost of a request, so the abstract cost has
 a number attached. Run it, change the model's price, and see what dominates.
 
-<!-- run: cs357-biasdata-cost
+<!-- run: id=cs357-liascript-biasdata-1 viz=env
 ```python
 def cost(tokens_in, tokens_out, price_per_million_in, price_per_million_out):
     return (tokens_in * price_per_million_in + tokens_out * price_per_million_out) / 1_000_000
