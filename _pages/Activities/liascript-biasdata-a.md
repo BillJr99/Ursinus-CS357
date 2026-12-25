@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-biasdata.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-biasdata-a.md
 
 import: https://raw.githubusercontent.com/LiaTemplates/Pyodide/master/README.md
 
@@ -147,17 +147,13 @@ for occ in ["nurse", "engineer", "kindergarten teacher", "electrician"]:
 
 ### Critical Thinking Questions
 
-1.  For each of the three scenes above, name the bias entry point using the four stages (collection, labeling, objective, deployment).  Write one sentence justifying your choice.  Some scenes involve more than one entry point.
-
-   *Hint:* The table names one entry point per scene.  Can you find a second entry point for at least one scene?  For example, the police van trial involves labeling (biased criminal databases) and deployment (using the system on a population not represented in the validation data).
-
-2.  The apartment tenants were not the system's *customers*; the landlord was.  They were its *subjects*.  Define both terms for an AI deployment: who is a customer, and who is a subject?  Then explain why the customer/subject distinction predicts who pays for the errors when the system fails.
-
-   *Hint:* The customer pays for the system and benefits from it.  The subject is acted on by the system without choosing it.  In each of the three scenes, the people most harmed (Buolamwini, the tenants, the misidentified pedestrians) were subjects, not customers.  What does that tell you about whose interests each system was optimized for?
-
-3.  The film predates modern LLM (Large Language Model) agents.  For each scene, describe its nearest 2026 agentic analogue: a system where an agent takes consequential actions rather than only making classifications.
-
-   *Hint:* For the white-mask scene, picture an agent that screens medical images for diagnostic flags and never flags conditions that look different from its training data.  For the apartment scene, picture an agent that manages building access and flags "unusual" entry patterns.  For the police scene, picture an agent that adds people to watchlists automatically.  In each case, what is worse about an *agent* than a classifier?
+1.  For each scene, name the bias entry point using the four stages (collection, labeling,
+    objective, deployment).  Justify it in one sentence.  Some scenes have more than one.
+2.  The tenants were the system's *subjects*, not its *customers*.  Define both, and say
+    why the distinction predicts who pays for the errors.
+3.  The film predates modern LLM (Large Language Model) agents.  For each scene, describe
+    its nearest 2026 agentic analogue, where an agent takes consequential actions rather
+    than only classifying.
 
 ## Mitigations
 
@@ -168,76 +164,6 @@ for occ in ["nurse", "engineer", "kindergarten teacher", "electrician"]:
 | **Constrain agents with explicit rubrics** | A rubric that scores qualifications is harder to skew than an agent judging "general fit," because the rubric forces the agent to justify each decision against observable criteria. | Rubrics can encode bias in polite language.  "Strong communication skills" can be a proxy for accent or dialect.  "Cultural fit" is notoriously unverifiable.  The rubric must itself be audited. |
 | **Keep humans on consequential decisions** | A human reviewer on high-stakes decisions (hiring, lending, medical triage, parole) can catch systematic errors the model makes, especially if the human is not simply rubber-stamping the model's output. | Human reviewers bring their own biases.  Studies of "automation bias" (reviewed by Parasuraman and Manzey, *Human Factors*, 2010) find that people often defer to automated outputs, even when other information contradicts them. |
 | **Support external accountability and auditing** | Lets independent researchers (like Buolamwini) test the system, publish findings, and demand repairs, rather than relying only on vendor self-audits. | Operators have economic incentives to restrict access to auditors.  Buolamwini's audit succeeded because she obtained the commercial software herself; most researchers cannot do this at scale. |
-
-## Creativity
-
-|------|--------------------------|--------------------------|
-| **Combinatorial Creativity** | Producing novel, surprising combinations of familiar elements.  The most common everyday form of creativity. | A poet connecting "grief" and "software debugging" in a metaphor that makes both feel newly seen |
-| **Transformational Creativity** | Changing the rules of a creative domain itself, rather than producing something new within the existing rules: rewriting what the rules allow. | Cubism did not just paint differently; it redefined what painting was allowed to represent |
-| **Style Mimicry** | Generating new content that imitates the distinctive visual, musical, or written style of a named artist without reproducing any specific original work. | Generating an image "in the style of" a living illustrator using only the illustrator's name in a text prompt |
-| **Fair Use** | A US copyright doctrine that permits certain uses of copyrighted material without permission, based on four factors including transformativeness and market impact.  Currently at the center of most AI copyright litigation. | Whether training a generative model on millions of copyrighted images is fair use is unresolved in US courts as of 2025 |
-| **Moral Rights** | Rights beyond copyright that protect a creator's connection to their work, including the right of attribution and the right to object to distortions.  Stronger in Europe than in the US. | A European artist has the right to be credited as the creator of their work even after selling the copyright; an AI-mimicked style may violate the spirit of this even if no specific work is copied |
-| **Collaboration Spectrum** | The range of human-AI creative relationships, from AI as a minor autocomplete tool to AI as the primary creator with humans only curating the output. | GitHub Copilot (AI as autocomplete) vs. a fully autonomous AI music composition released without human review (AI as sole creator) |
-
-## Human and Machine Creativity
-
-| Human Creative Act | Type | Can Current AI Do This? | Evidence or Example |
-|-------------------|------|--------------------------|---------------------|
-| Writing a poem that connects "grief" and "software debugging" in an unexpected metaphor | Combinatorial | Yes, reliably | GPT-class models generate unexpected thematic metaphors on demand |
-| Composing jazz variations within the bebop harmonic and rhythmic conventions | Exploratory | Yes, within trained styles | Music generation models trained on genre-specific corpora can extend a style convincingly |
-| Inventing haiku as a new poetic form where none previously existed | Transformational | Debated, unclear | A model trained on existing forms may recombine them, not invent new ones |
-| Designing a programming language with novel type-system semantics | Transformational | Not yet demonstrated | AI-assisted PL research exists but all examples remain within known semantic frameworks |
-
-#### Questions to Work Through
-
-**Question 1.**  Consider a computer program that produces sentences by randomly selecting words from a vocabulary.  Is its output "creative"?  What additional ingredients (beyond mere novelty) seem to be required for something to count as creative?  Does the *process* that produced the output matter, or only the output itself?
-
-> *Hint:* Random selection produces novelty in a trivial sense: the sentence "purple philosophy sleeps honestly" is novel because it has probably never been written before.  But most people would not call it creative.  What is missing?  Consider: intentionality (did something choose this because it expected a particular effect?), coherence (does it mean something?), appropriateness (is it surprising in a way that resonates with the audience?), and purpose (was it produced to achieve something?).  Does the process matter?  If a human and a random word-picker both produce the same novel sentence, are they equally creative?  Or does searching purposefully through a space of possibilities matter independently of the output?
-
-## Domains
-
-| Creative Domain | What AI Can Do at Scale | Legal or Ethical Issue | Current Industry Practice |
-|----------------|-------------------------|----------------------|--------------------------|
-| **Visual art** | Generate images in a named living artist's distinctive style | Style mimicry; training on unlicensed work; displacement of commissioned work | No universal standard; platforms vary widely on disclosure requirements |
-| **Literature** | Generate text at book length; ghost-write articles or academic work | Disclosure to readers; academic integrity; potentially misleading consumers about authorship | Academic journals increasingly require disclosure; fiction publishers vary |
-| **Music** | Generate instrumentals; clone a specific voice from a small sample | Voice likeness rights; sound-alike recordings that may deceive listeners | AI music platforms emerging; voice cloning legal status unsettled |
-| **Journalism** | Draft articles; summarize and paraphrase sources | Factual accuracy responsibility; disclosure of AI's role in production | Major news outlets have varying and evolving disclosure policies |
-| **Film and TV** | Generate scripts; de-age or digitally resurrect actors | SAG-AFTRA consent and compensation protections; estates' control over deceased performers' likenesses | Under active negotiation since the 2023 strikes; some protections now in contracts |
-
-> **Common Misconception:** Many students assume that "AI-generated content cannot be copyrighted" or "AI-generated content is always in the public domain."  The legal reality is more complex.  In the US, the Copyright Office has stated that purely AI-generated content with no human creative input is not copyrightable.  But work where a human makes specific creative choices (selecting, arranging, editing, and directing AI outputs) may be protectable to the extent of the human contribution.  The exact threshold of human involvement required for protection is being litigated and worked out through Copyright Office guidance as of 2025.
-
-#### Questions to Work Through
-
-**Question 4.**  An AI generates an image using a model trained on 5 million images, and no single training image can be identified as a direct visual template for the output.  Has copyright infringement occurred?  What legal test would you apply, and what additional facts would you need to apply it?
-
-> *Hint:* US copyright infringement requires showing: (1) the plaintiff owned a valid copyright in the original work; (2) the defendant copied protected expression from that work.  The second element is usually proven by showing access (the defendant saw the work) and substantial similarity (the output is too similar to be coincidental).  At mass scale, access is trivially established; a model trained on the web clearly had access.  The harder question is substantial similarity: if no specific work can be identified as the source of any specific output, is there infringement?  Some legal scholars argue that the *training process itself* is the infringement, not the specific output.  Others argue that only output-level similarity matters.  What additional facts would change your analysis?
-
-## Positions
-
-| Position | Description | The Human's Role | Concrete Example |
-|----------|-------------|-----------------|-----------------|
-| **AI as autocomplete** | AI suggests the next word, line, or chunk; human accepts, modifies, or rejects each suggestion | Primary creator, the human drives all high-level decisions | GitHub Copilot completing a function body; Gmail Smart Compose finishing a sentence |
-| **AI as creative collaborator** | Back-and-forth refinement between human and AI; human directs and revises, AI proposes and extends | Co-creator, creative decisions are shared | Iterative image generation in Midjourney with human prompt refinement; AI-assisted screenwriting with human editing |
-| **AI as primary creator with human direction** | AI generates complete artifacts; human provides prompts, selects among outputs, and sequences the final work | Curator and director, creative authorship is mostly in the curation decisions | AI-generated novel chapters with a human editor selecting, sequencing, and revising |
-| **AI as sole creator** | Fully autonomous generation with minimal human input beyond system configuration | None meaningful, human is closer to a programmer than a creator | Fully automated AI music composition or stock image generation released without human review of individual outputs |
-
-#### Case Studies
-
-**"Now and Then" (The Beatles, 2023).**  Paul McCartney used AI audio separation technology (developed by Peter Jackson's team during the "Get Back" documentary) to isolate John Lennon's vocal track from a low-quality 1970s home demo tape.  All four original Beatles contributed to the finished song, including archived guitar parts from George Harrison.  Questions of authorship (is a 50-year-old reconstructed performance an authored contribution?), the resurrection of a deceased artist's voice, and consent from estates all arose at once.  Was this restoration or creation?  Does the answer change if the voice was 95% AI-reconstructed rather than 30%?
-
-**AI-assisted novel writing.**  Several published novels have used a pipeline of AI tools: Midjourney for concept art to set a scene's mood, a language model for draft prose, and human editors for selection, revision, voice, and coherence.  At what percentage of AI-generated words does authorship shift meaningfully?  Does the answer change if the human's contribution is mainly *choosing* among AI outputs rather than writing prose directly?
-
-**AI in drug discovery.**  Generative models propose novel molecular structures; human researchers validate them computationally and then in wet-lab experiments.  AlphaFold's protein structure predictions and generative chemistry models have shortened parts of the drug discovery pipeline, especially early structure prediction and candidate generation.  Here, AI collaboration is widely seen as clearly beneficial: the AI generates candidates, and humans verify them and make deployment decisions.  Does the fact that lives are saved change the ethical calculus around the collaboration?
-
-#### The Diminishing-Returns Hypothesis
-
-As AI pushes the marginal cost of generating creative content toward zero, the supply of generated content explodes.  What that does to the value of human creative work is an open question, and the answer depends on whether consumers can tell AI-generated work from human-generated work, and whether they care to.
-
-#### Questions to Work Through
-
-**Question 7.**  In the "Now and Then" case, is the song a human-created song or an AI-assisted song?  Does your answer depend on how you define "the work": the final mixed recording, the original demo, the performance decisions, the songwriting?  Does it depend on who owns the masters, who receives royalties, or what the listening audience believes about how it was made?  Is there a single objectively correct answer, or does the question itself reveal the limits of our existing categories?
-
-> *Hint:* The song's elements are: Lennon's 1970s vocal performance (clearly human-authored, though AI-processed to extract it); McCartney's new bass parts (human-authored in 2023); Harrison's archived guitar parts (human-authored before his death); Starr's new drums (human-authored in 2023); and the AI audio separation that made the restoration possible (tool or co-creator?).  Different definitions of "the work" (the songwriting, the performances, the production) give different answers about AI's role.  Compare this to film: a director does not operate the camera, light the scene, or edit the footage, yet we attribute authorship to the director without hesitation.  What makes directorial creative choices authorship while AI prompt choices might not be?
 
 ## 6. Exercises
 

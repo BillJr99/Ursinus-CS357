@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-biasdata.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-biasdata-b.md
 
 import: https://raw.githubusercontent.com/LiaTemplates/Pyodide/master/README.md
 
@@ -17,7 +17,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 Part B covers intellectual property, privacy, governance, and the cost of inference.  Read
 it on its own; Part A covers training data, bias, and explainability.
 
-## 7. Who Owns the Data and the Weights
+## 1. Who Owns the Data and the Weights
 
 Three questions, usually asked as one:
 
@@ -30,7 +30,7 @@ A **permissive** licence, such as MIT or Apache, allows use with attribution.  A
 **copyleft** licence, such as GPL, requires that derivative works carry the same licence.
 A model's licence and its training data's licence are different things, and both bind you.
 
-## 8. What a Model Can Leak
+## 2. What a Model Can Leak
 
 - **Memorization.** A model reproduces a passage it was trained on, including a name or a
   key.
@@ -118,7 +118,7 @@ Three approaches remove PII from text before training or inference:
 
 > *Hint:* ε = 0.1 adds so much noise that the model may be unable to learn patterns for rare diseases; if only 5 patients in the dataset have the rare condition, the noise swamps the signal.  ε = 10 provides a formal guarantee that is technically valid but practically loose.  Are there better alternatives?  Consider training on high-quality synthetic patient data generated from a separately privacy-protected model, using federated learning without DP on already-aggregated statistics, or carefully limiting what the model is allowed to output even if training is less private.
 
-## 9. Governance
+## 3. Governance
 
 Governance is the set of decisions outside the model:
 
@@ -131,7 +131,7 @@ Governance is the set of decisions outside the model:
 A **model card** states what a model was trained on, how it was evaluated, and where it
 should not be used.  A **data sheet** does the same for a dataset.
 
-## 10. The Cost of Inference
+## 4. The Cost of Inference
 
 Three things move together:
 
@@ -143,13 +143,13 @@ Three levers reduce the cost: **quantisation** (fewer bits per weight), **distil
 small model trained to imitate a large one), and **caching** (answering a repeated query from
 memory).
 
-## 11. A Code Cell
+## 5. A Code Cell
 
 This cell counts the tokens and the approximate cost of a request.
 
-run: id=cs357-liascript-biasdata-2 viz=env -->
+<!-- run: id=cs357-liascript-biasdata-2 viz=env -->
 ```python
-# Cost model for Ursinus tutoring agent
+# cost model for the Ursinus tutoring agent
 queries_per_day = 200
 system_prompt_tokens = 300   # input
 question_tokens = 100        # input
@@ -170,13 +170,13 @@ daily_cost = queries_per_day * cost_per_query
 monthly_cost = daily_cost * 30
 print(f"Monthly API cost: ${monthly_cost:.2f}")
 
-# Local model: GPU runs 24/7 regardless of query volume
+# local model: the GPU runs 24/7 regardless of query volume
 gpu_cost_per_hour = 0.50
 monthly_gpu_cost = gpu_cost_per_hour * 24 * 30
 print(f"Monthly local GPU cost: ${monthly_gpu_cost:.2f}")
 ```
 
-## 12. Exercises
+## 6. Exercises
 
 1. A dataset carries a copyleft licence and a model is trained on it.  What does the licence
    require of the model's distribution?
