@@ -734,6 +734,31 @@ for name, tin, tout in (("short answer", 200, 100), ("long answer", 200, 800),
 ```
 -->
 
+## Creativity
+
+|------|--------------------------|--------------------------|
+| **Combinatorial Creativity** | Producing novel, surprising combinations of familiar elements.  The most common everyday form of creativity. | A poet connecting "grief" and "software debugging" in a metaphor that makes both feel newly seen |
+| **Transformational Creativity** | Changing the rules of a creative domain itself, rather than producing something new within the existing rules: rewriting what the rules allow. | Cubism did not just paint differently; it redefined what painting was allowed to represent |
+| **Style Mimicry** | Generating new content that imitates the distinctive visual, musical, or written style of a named artist without reproducing any specific original work. | Generating an image "in the style of" a living illustrator using only the illustrator's name in a text prompt |
+| **Fair Use** | A US copyright doctrine that permits certain uses of copyrighted material without permission, based on four factors including transformativeness and market impact.  Currently at the center of most AI copyright litigation. | Whether training a generative model on millions of copyrighted images is fair use is unresolved in US courts as of 2025 |
+| **Moral Rights** | Rights beyond copyright that protect a creator's connection to their work, including the right of attribution and the right to object to distortions.  Stronger in Europe than in the US. | A European artist has the right to be credited as the creator of their work even after selling the copyright; an AI-mimicked style may violate the spirit of this even if no specific work is copied |
+| **Collaboration Spectrum** | The range of human-AI creative relationships, from AI as a minor autocomplete tool to AI as the primary creator with humans only curating the output. | GitHub Copilot (AI as autocomplete) vs. a fully autonomous AI music composition released without human review (AI as sole creator) |
+
+## Human and Machine Creativity
+
+| Human Creative Act | Type | Can Current AI Do This? | Evidence or Example |
+|-------------------|------|--------------------------|---------------------|
+| Writing a poem that connects "grief" and "software debugging" in an unexpected metaphor | Combinatorial | Yes, reliably | GPT-class models generate unexpected thematic metaphors on demand |
+| Composing jazz variations within the bebop harmonic and rhythmic conventions | Exploratory | Yes, within trained styles | Music generation models trained on genre-specific corpora can extend a style convincingly |
+| Inventing haiku as a new poetic form where none previously existed | Transformational | Debated, unclear | A model trained on existing forms may recombine them, not invent new ones |
+| Designing a programming language with novel type-system semantics | Transformational | Not yet demonstrated | AI-assisted PL research exists but all examples remain within known semantic frameworks |
+
+#### Questions to Work Through
+
+**Question 1.**  Consider a computer program that produces sentences by randomly selecting words from a vocabulary.  Is its output "creative"?  What additional ingredients (beyond mere novelty) seem to be required for something to count as creative?  Does the *process* that produced the output matter, or only the output itself?
+
+> *Hint:* Random selection produces novelty in a trivial sense: the sentence "purple philosophy sleeps honestly" is novel because it has probably never been written before.  But most people would not call it creative.  What is missing?  Consider: intentionality (did something choose this because it expected a particular effect?), coherence (does it mean something?), appropriateness (is it surprising in a way that resonates with the audience?), and purpose (was it produced to achieve something?).  Does the process matter?  If a human and a random word-picker both produce the same novel sentence, are they equally creative?  Or does searching purposefully through a space of possibilities matter independently of the output?
+
 ## 12. Exercises
 
 1. A dataset carries a copyleft licence and a model is trained on it. What does the licence
