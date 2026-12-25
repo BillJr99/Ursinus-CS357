@@ -199,6 +199,125 @@ for threshold in (0.5, 0.6, 0.7):
 ```
 -->
 
+## Case Table
+
+| Scene | Setting | Who was harmed | What the system got wrong | Bias entry point |
+|---|---|---|---|---|
+| **White-mask discovery** | MIT Media Lab research study | Dark-skinned women, most severely | Facial analysis systems failed to detect Buolamwini's face until she wore a white mask.  Error rates for dark-skinned women were more than 10x higher than for light-skinned men. | Collection: the benchmark datasets used for training and testing were overwhelmingly light-skinned and male, so the system was never validated on the group it failed. |
+| **Brooklyn apartment complex** | Residential building, New York | Tenants, without their consent | The landlord installed a facial recognition entry system.  Tenants (disproportionately people of color) became subjects of a surveillance system they did not choose and could not opt out of. | Deployment: the system was used on a population (low-income renters) who were absent from the decisions about its use.  They bore the risk while the landlord captured the benefit. |
+| **UK police van trials** | Public streets, London | Pedestrians misidentified as suspects | Real-time facial recognition run from police vans misidentified innocent people as wanted individuals at high rates, particularly people of color. | Labeling: the criminal databases used as "ground truth" for suspect identification reflect historical over-policing of certain communities, which writes those inequities into the model's definition of a suspect. |
+
+### Critical Thinking Questions
+
+1.  For each of the three scenes above, name the bias entry point using the four stages (collection, labeling, objective, deployment).  Write one sentence justifying your choice.  Some scenes involve more than one entry point.
+
+   *Hint:* The table names one entry point per scene.  Can you find a second entry point for at least one scene?  For example, the police van trial involves labeling (biased criminal databases) and deployment (using the system on a population not represented in the validation data).
+
+2.  The apartment tenants were not the system's *customers*; the landlord was.  They were its *subjects*.  Define both terms for an AI deployment: who is a customer, and who is a subject?  Then explain why the customer/subject distinction predicts who pays for the errors when the system fails.
+
+   *Hint:* The customer pays for the system and benefits from it.  The subject is acted on by the system without choosing it.  In each of the three scenes, the people most harmed (Buolamwini, the tenants, the misidentified pedestrians) were subjects, not customers.  What does that tell you about whose interests each system was optimized for?
+
+3.  The film predates modern LLM (Large Language Model) agents.  For each scene, describe its nearest 2026 agentic analogue: a system where an agent takes consequential actions rather than only making classifications.
+
+   *Hint:* For the white-mask scene, picture an agent that screens medical images for diagnostic flags and never flags conditions that look different from its training data.  For the apartment scene, picture an agent that manages building access and flags "unusual" entry patterns.  For the police scene, picture an agent that adds people to watchlists automatically.  In each case, what is worse about an *agent* than a classifier?
+
+## Mitigations
+
+| Mitigation | What it does | Its limit |
+|---|---|---|
+| **Curate and document training data (datasheets, model cards)** | Records who is in the data, who is absent, and what the known limitations are.  This makes bias auditable rather than hidden. | Documentation can be ignored, falsified, or written after the fact.  A datasheet does not reduce bias in the data; it only makes the bias visible to those who read it. |
+| **Disaggregate evaluation by default** | Reports model performance for each demographic subgroup rather than only the overall average.  This practice would have revealed the facial recognition failures before deployment. | Disaggregation requires knowing which subgroups matter, which requires thinking in advance about who the system will be used on.  Systems are often evaluated on a convenient test set, not a representative one. |
+| **Constrain agents with explicit rubrics** | A rubric that scores qualifications is harder to skew than an agent judging "general fit," because the rubric forces the agent to justify each decision against observable criteria. | Rubrics can encode bias in polite language.  "Strong communication skills" can be a proxy for accent or dialect.  "Cultural fit" is notoriously unverifiable.  The rubric must itself be audited. |
+| **Keep humans on consequential decisions** | A human reviewer on high-stakes decisions (hiring, lending, medical triage, parole) can catch systematic errors the model makes, especially if the human is not simply rubber-stamping the model's output. | Human reviewers bring their own biases.  Studies of "automation bias" (reviewed by Parasuraman and Manzey, *Human Factors*, 2010) find that people often defer to automated outputs, even when other information contradicts them. |
+| **Support external accountability and auditing** | Lets independent researchers (like Buolamwini) test the system, publish findings, and demand repairs, rather than relying only on vendor self-audits. | Operators have economic incentives to restrict access to auditors.  Buolamwini's audit succeeded because she obtained the commercial software herself; most researchers cannot do this at scale. |
+
+## Carbon
+
+| Action | Estimated CO$_2$ equivalent | Approximate real-world equivalent | Engineering implication |
+|---|---|---|---|
+| Training a GPT-3-scale model | ~500 tonnes | Lifetime emissions of ~5 American passenger cars | Training runs are high-stakes, one-time costs; fine-tuning existing models is far cheaper |
+| Training a GPT-4-scale model | ~1,000-10,000 tonnes (estimated) | 250-2,500 transatlantic flights | Undisclosed costs from frontier labs mean independent accountability is not possible |
+| 1 million ChatGPT-style queries | ~0.5 tonnes | Driving a gasoline car ~2,000 km | At scale, inference dominates; caching repeated queries is a significant lever |
+| 1 AI image generation (diffusion model) | ~0.003 kg | Charging a smartphone once | Individually small, but frequency and user base scale this rapidly |
+| 1 standard email (no attachment) | ~0.000004 kg | 1 second of a 60W light bulb | Baseline for comparison; at the table's per-query figure, an AI query is roughly 125 times more expensive |
+| A laptop running for 8 hours | ~0.07 kg | ~17,500 emails or ~23 AI image generations | Local inference shares the laptop's base consumption; no additional cooling overhead |
+| 1 hour of video streaming | ~0.036 kg | Comparable to a laptop at moderate load | Streaming infrastructure is already at data-center scale; AI inference is an additional load |
+
+*Note: All figures are order-of-magnitude estimates that vary by grid carbon intensity, hardware generation, and methodology.  Treat them as rough anchors for proportional reasoning, not precise measurements.*
+
+### Critical Thinking Questions
+
+16.  Before reading the table closely, rank the five most expensive items from memory.  Then check your ranking against the figures.  Which comparison surprised you most, and what does the surprise reveal about your prior mental model of AI energy costs?
+
+17.  A company argues that switching from a 70B-parameter model to a 7B-parameter model for a customer service chatbot running 10 million queries per month has a larger carbon impact than switching its data center to renewable energy.  Construct a rough quantitative argument for or against this claim using the proportional reasoning the table supports.
+
+   *Hint: A 70B model uses roughly 10x the compute of a 7B model at inference.  Use the per-query estimate from the table to compute monthly carbon for each model.  Then compare to what "switching to renewable energy" would actually change; it changes the carbon intensity of the same electricity, not the amount used.*
+
+The central proportional insight of Model 7 is that:
+
+[( )] Training is always the dominant carbon cost of a deployed model, so one-time training decisions matter most
+[(X)] Inference, repeated millions or billions of times, often exceeds the one-time training cost in total impact
+[( )] A single AI query and a single email have roughly comparable carbon costs
+[( )] Embodied carbon is negligible compared to the electricity a model consumes
+
+## From Measured Tokens to Energy, Carbon, and Cost
+
+Your final project prices tokens you measured: Area 1 of the [Responsible AI Report](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProject#the-responsible-ai-report-required-in-every-direction) requires input and output token counts for every evaluation run, converted to an energy, carbon, and dollar estimate whose assumptions are stated and sourced.  The counts come from OpenCode's token display or `opencode stats`, or from Ollama's `prompt_eval_count` and `eval_count`, as the *Agents That Talk, Observability, and Handoff Protocols* session and its [tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Observability#token-accounting-counting-what-every-call-spends) showed; the tutorial's `token_usage.csv` already holds tokens and seconds per call.  This step turns those columns into the three numbers.
+
+Each conversion is one multiplication, and each multiplies by an assumption.  That is fine.  A hidden assumption is not.
+
+- **Energy** is measured time times power: the seconds your machine spent generating (the sum of Ollama's `total_duration`, or `total_s` in the CSV) times its power draw under load.
+- **Carbon** can be reached two ways, and you should do both.  Energy times your grid's carbon intensity is one.  Tokens times a per-token rate is the other, and the course already has rates: the deliberation harness's [`energy-profiles.json`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/deliberation-harness/config/energy-profiles.json) derives them from commonly cited per-query carbon bands, with its sources named in the file, and adds a share of the model's one-time training emissions whose denominator the file itself calls an assumption.  Its [`token_meter.py`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/deliberation-harness/tools/token_meter.py) does this arithmetic from an Ollama response.
+- **Cost** is the same tokens priced at a comparable hosted model's published rate, the bill you avoided by running locally, plus the kilowatt-hours times the rate on your electricity bill.
+
+Here is a two-agent run over ten tasks, as `summarize()` would report it.  Before you run the cell, predict whether the two carbon methods agree to within a factor of two.
+
+<!-- run: id=cs357-liascript-biasdata-1 viz=env -->
+```python
+# One evaluation run, from token_usage.csv
+calls = 40
+input_tokens = 48_200
+output_tokens = 6_900
+generation_seconds = 410
+
+# ---- Assumptions: every one is labeled, and every one is yours to replace ----
+machine_watts = 30          # ASSUMPTION, no published source: measure yours (plug-in meter, nvidia-smi, or powermetrics on a Mac)
+grid_g_per_kwh = 350        # SOURCE: EPA eGRID2023 U.S. total output rate, 770.9 lb CO2e/MWh; look up your region at epa.gov/egrid/power-profiler
+g_per_input_token = 5.3e-7  # SOURCE: energy-profiles.json, offline profile (0.0005 g per local query midpoint)
+g_per_output_token = 1.6e-6 # SOURCE: energy-profiles.json, offline profile (output costs 3x input)
+training_g_per_request = 3.9e8 / 1.0e11   # energy-profiles.json: Llama 3 8B training total / ASSUMED lifetime requests
+price_in_per_million = 15.00   # a GPT-4-class hosted price per million input tokens
+price_out_per_million = 60.00  # and per million output tokens (4x input)
+
+# ---- Conversions ----
+kwh = machine_watts * generation_seconds / 3600 / 1000
+carbon_from_time = kwh * grid_g_per_kwh
+carbon_from_tokens = input_tokens * g_per_input_token + output_tokens * g_per_output_token
+training_share = calls * training_g_per_request
+hosted_cost = (input_tokens / 1e6) * price_in_per_million + (output_tokens / 1e6) * price_out_per_million
+
+print(f"Energy:  {kwh * 1000:.2f} Wh")
+print(f"Carbon from measured time:  {carbon_from_time:.3f} g CO2e")
+print(f"Carbon from per-token rates: {carbon_from_tokens:.3f} g CO2e, plus {training_share:.3f} g training share")
+print(f"Hosted price avoided: ${hosted_cost:.2f}, plus {kwh:.4f} kWh at your electricity rate")
+```
+@Pyodide.eval
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-biasdata-1) <!-- code-viz link -->
+
+The two carbon figures disagree by more than an order of magnitude.  That is a finding, not a bug: one is your laptop's measured time at an assumed wattage, and the other is a published band's midpoint for a typical local query.  Report both, say which assumption drives the gap, and say which number you would defend to an auditor.  Then multiply by your evaluation set and your expected users, because a gram per run is not the number a policy governs.
+
+### Critical Thinking Questions
+
+18.  Change `machine_watts` until the two carbon methods agree.  Is that wattage plausible for your machine?  If it is not, which of the two methods do you trust for your project, and what one measurement would settle it?
+
+   *Hint:* The per-token rate was derived from a per-query band, not from a machine.  Your wattage can be read off a meter.  Which number has fewer assumptions between it and the thing it describes?
+
+19.  Write the one clause of a cost section for your one-pager that names a model tier, a per-session token budget and the parameter that enforces it, and who reads the cost number and how often.  Apply the third-party test to your own sentence.
+
+   *Hint:* "We use the smallest model that passes the golden set; `max_tokens` is 1,024 for every call; the Recorder posts monthly cost and query count to the repository" passes the test.  "We will be mindful of cost" does not.
+
+> **Common Misconception:** "Switching to renewable energy at the data center makes AI carbon-neutral."  Renewable energy purchases do not eliminate energy consumption; they offset it with generation elsewhere on the grid.  The actual energy demand, water use for cooling, and embodied carbon in hardware remain unchanged.  Meaningful carbon reduction requires reducing the energy consumption itself, not only changing its source on paper.
+
 ## 6. Exercises
 
 1. A loan model's false negative rate is the same for two groups, but its false positive
