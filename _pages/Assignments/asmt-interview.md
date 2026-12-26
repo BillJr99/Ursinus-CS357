@@ -22,6 +22,8 @@ tags:
 
 This is a short one-on-one conversation about your work and your progress. It is not graded, and nothing you say affects your grade. I use it to learn what is going well, what is hard, and what I can change.
 
+> **Time budget.** About twenty to thirty minutes: five minutes to sign up for a slot, ten minutes to think through the three questions, and the ten-minute conversation itself.
+
 ## What to Do
 
 1. Sign up for a time slot using the sign-up link I post on Canvas for this week.

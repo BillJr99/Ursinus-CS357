@@ -45,6 +45,8 @@ tags:
 
 You cannot debug an agent you have only read about, and you cannot discuss a paper you have only skimmed.  A reading response is a short note, three sentences, that you write *before* a discussion day or a classmate's Reading Group session.  It means you arrive with something to say, and the conversation starts from real engagement instead of a cold open.  This page explains how to write one, how they earn participation, and gives a bank of reading-linked prompts for each unit.
 
+> **Time budget.** About two to three hours across the term: fifteen to twenty minutes for each of the eight marked responses.  A response that takes an hour means you are writing the wrong thing.
+
 ## Purpose
 
 Reading responses do two things.  They make you an active reader (turning a passive skim into a takeaway, a question, and a connection) and they make you a good audience, which is half of what a seminar-style discussion needs.  When a classmate leads a Reading Group session, their session is only as good as the room; your response is how you hold up your end, and it is part of your participation grade.

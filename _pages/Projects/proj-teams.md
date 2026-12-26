@@ -20,6 +20,8 @@ Your project roles are **Coordinator**, **Builder**, **Evaluator**, and **Scribe
 
 Tuckman (1965) found that teams pass through forming, storming, norming, and performing. Storming is a stage, not a malfunction. Edmondson (1999) found that psychological safety, the belief that you can speak up without punishment, is what lets a team surface problems early.
 
+> **Time budget.** About two hours for the formation block: thirty minutes for the first meeting, an hour to complete and sign the one-page charter, and half an hour to set up the ownership table.  After that, budget about an hour at each of the two check-ins and ten minutes for the sprint check.
+
 ## 1. Formation
 
 Fill in the [Team Formation Survey]({{ site.baseurl }}/Assignments/TeamSurvey), which holds all ten questions, the free-times grid, and the six project domains. Ten minutes, confidential to me.

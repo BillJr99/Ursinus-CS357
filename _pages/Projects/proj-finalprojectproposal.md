@@ -80,6 +80,8 @@ With your standing team, you will write a 2-3 page proposal that commits you to 
 
 The sprint window is short.  A team that arrives at Sprint 1 with a declared direction, an argued architecture, named owners, and a written list of what could go wrong spends the sprints building.  A team that arrives still deciding spends the sprints deciding, and demos an apology.  Most of what the proposal asks for already exists in your team's work: the stakeholder you interviewed, the agent systems you designed in the labs, and the check-ins you have filed.  Read this page as an assembly plan, not a new assignment.
 
+> **Time budget.** About six to seven hours for the team, roughly two hours per person: an hour to read the Final Project page and choose a direction, three to four hours to draft the eight sections, an hour for the GANTT-style timeline and role rotation, and an hour to review, sign, and write the disclosure.
+
 ---
 
 ## Before You Start

@@ -61,6 +61,8 @@ The session is a **ten-minute presentation and discussion**:
 
 After your session, you submit a 300-500 word reflection write-up within one week.
 
+> **Time budget.** About four to five hours for the session leader: one and a half to two hours to read the source properly, an hour to frame it and write the three to five questions, half an hour for slides and logistics, ten minutes in the room, and forty-five minutes to an hour for the reflection write-up.
+
 ---
 
 ## For the Audience: Your Participation Counts

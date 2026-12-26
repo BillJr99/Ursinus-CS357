@@ -55,6 +55,8 @@ There are no wrong answers in the reflection.  This is a starting point, and I a
 
 Two administrative notes.  Your team charter is **not** part of this assignment; it is handed out separately once teams are announced (see [Working as a Team]({{ site.baseurl }}/Projects/Teams#3-charter-one-page)).  And see the course schedule for this onboarding assignment's due date; it is assessed within the Class Activities and Participation category.
 
+> **Time budget.** About five to six and a half hours: three to three and a half hours for the tool setup (Ollama, the model pull, the REST API check, the Python call, and the coding agent), one to one and a half hours for the command-line, git, and uv checkpoint, and one to one and a half hours for the baseline reflection.  The model pull and the container build are the downloads that can eat time, so start them first and write the reflection while they run.
+
 ---
 
 ## Before You Start

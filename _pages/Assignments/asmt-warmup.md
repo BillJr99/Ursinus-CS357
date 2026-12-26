@@ -21,6 +21,8 @@ tags:
 
 The purpose of this assignment is to get us set up for the course, both by getting to know each other better and by getting you connected to the tools we will use all semester.  This onboarding assignment is assessed within the Class Activities and Participation category.
 
+> **Time budget.** About one to one and a half hours: thirty to forty minutes for the personal survey and headshot, fifteen to twenty minutes for the syllabus questions and quiz, ten minutes for the office-hours poll and the class notebook, and five minutes to post your introduction.
+
 ## Before You Start
 
 **This one is short.**  There is nothing to install and nothing to write up.  You submit everything in Canvas, and a message to me on Microsoft Teams is optional.

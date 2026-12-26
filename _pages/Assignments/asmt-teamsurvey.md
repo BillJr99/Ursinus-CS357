@@ -41,6 +41,8 @@ tags:
 
 This short survey, which you submit individually, is the first milestone of the [Project Thread]({{ site.baseurl }}/Projects/PBLThread).  Your answers are what I use to form the standing teams you'll work with all semester.  See the [course schedule]({{ site.baseurl }}/) for the assigned and due dates, and for when teams are announced.
 
+> **Time budget.** About twenty minutes: ten minutes for the ten survey questions, five minutes for the reflection prompt, and five minutes to submit.
+
 **How teams are formed, full transparency.**  I form teams from this survey using the practice supported by the CATME Smarter Teamwork research program ([catme.org](https://www.catme.org/)).
 
 Teams are *homogenized* on logistics.  Members are grouped so that meeting availability windows overlap and deadline styles are compatible, because mismatches there are the most common cause of avoidable team conflict.  Interests and perspectives are allowed to vary.

@@ -28,6 +28,8 @@ tags:
 
 This is the **code route** through the [Tools and MCP lab]({{ site.baseurl }}/Assignments/ToolsMCP): you write a short Python client that connects to an existing MCP server, lists its tools, and calls one. The purpose, the route choice, [Step 1: Pick a Server]({{ site.baseurl }}/Assignments/ToolsMCP#step-1-pick-a-server), the writeup, the deliverables, and the rubric are on the main page. Do Step 1 there first, then work through Part A below. Troubleshooting for both routes is on the main page.
 
+> **Time budget.** The main page's about two hours holds for this route, plus up to half an hour for the virtual environment and the `mcp` SDK install.  That install is the step that can eat time: if `pip` refuses with `externally-managed-environment`, the virtual environment above is the fix.
+
 ---
 
 ## Before You Start

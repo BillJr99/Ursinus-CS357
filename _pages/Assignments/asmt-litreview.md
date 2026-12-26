@@ -58,6 +58,8 @@ tags:
 
 In this Project Thread milestone, your team finds out what the world already knows about your stakeholder's problem, and whether that knowledge agrees with the plan you are proposing.  The review runs in two phases.  In **Phase 1**, each team member works alone and builds an annotated bibliography of 2-3 sources.  In **Phase 2**, the team writes one page that connects everyone's sources to the problem statement, names the gap your project will address, and says what the evidence changes about the plan.  The assignment goes out before your [Final Project Proposal]({{ site.baseurl }}/Projects/FinalProjectProposal) is due, and the [course schedule]({{ site.baseurl }}/) has the due date for each phase.
 
+> **Time budget.** About four to five hours per person across the window: two to three hours for your Phase 1 annotated bibliography, and one and a half to two hours of team meeting, drafting, and review for the Phase 2 synthesis.  Phase 2 falls across the Thanksgiving break, so schedule the team meeting now.
+
 A literature review is an argument: *here is what is known, here is who knows it, here is the hole in it, and here is why that hole matters to our stakeholder.*  This assignment is a survey paper: it surveys what is published on your stakeholder's problem and what that evidence means for your plan, rather than testing one hypothesis.
 
 | Phase | Who submits | What you submit | How it is graded |

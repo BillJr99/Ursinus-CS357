@@ -63,6 +63,8 @@ tags:
 
 **Criteria:** Every milestone is evaluated on three dimensions, approach (was the work deliberate and grounded?), professionalism and process (did the team follow its playbook?), and product (does the artifact serve its audience?); see the rubric below for the full breakdown.
 
+> **Time budget.** About two to three hours per person each week whenever a milestone is open.  The survey and the charter are under an hour each, the stakeholder brief and the proposal run several hours, and the sprints are the largest block; each milestone page carries its own budget.
+
 ## Assignment Goals
 
 The goals of this assignment are:
