@@ -86,7 +86,7 @@ The sprint window is short.  A team that arrives at Sprint 1 with a declared dir
 
 ## Before You Start
 
-- **Read the [Final Project]({{ site.baseurl }}/Projects/FinalProject) page in full**, including all three directions.  That page is the complete reference for the project.  This page describes the proposal deliverable and its rubric.
+- **Read the [Final Project]({{ site.baseurl }}/Projects/FinalProject) page in full**, and read the page for each direction you are weighing ([A]({{ site.baseurl }}/Projects/FinalProjectA), [B]({{ site.baseurl }}/Projects/FinalProjectB), [C]({{ site.baseurl }}/Projects/FinalProjectC)).  Those pages are the complete reference for the project.  This page describes the proposal deliverable and its rubric.
 - **Know where this sits in the Project Thread.**  The proposal comes before the [Literature Review]({{ site.baseurl }}/Assignments/LitReview), on purpose.  You commit to a plan first, then you read against it.  The review will confirm parts of this document, complicate others, and occasionally kill one, and your team synthesis has to say which.  So propose the plan you believe in, not the plan that will be easiest to defend later.
 - **Submit the second intra-team check-in.**  It is due before this proposal (see the [course schedule]({{ site.baseurl }}/) for the date).  It is private, it goes to me, and it exists so that scope disagreements surface now rather than in week 14.  A check-in that says "everything is fine" from a team that is not fine wastes the instrument.
 - **Length:** 2-3 pages, excluding the timeline, tables, and appendices.
@@ -177,7 +177,7 @@ course's measurements show that a pipeline pays for every agent on every questio
 
 ### Section 6: Direction-Specific Elements
 
-Include only the block for your direction.  The elements match those listed under each direction on the [Final Project]({{ site.baseurl }}/Projects/FinalProject) page, which carries the full build requirements and final deliverables.
+Include only the block for your direction.  The elements match those listed for each direction on its own page: [Direction A]({{ site.baseurl }}/Projects/FinalProjectA), [Direction B]({{ site.baseurl }}/Projects/FinalProjectB), or [Direction C]({{ site.baseurl }}/Projects/FinalProjectC).  Those pages carry the full build requirements and final deliverables.
 
 #### Direction A: Custom Agent Team
 
@@ -252,7 +252,7 @@ Only four of AAC&U's six problem-solving criteria appear here, on purpose.  *Imp
 
 - **Incomplete proposals are returned ungraded.**  Complete means every shared element and every direction-specific element is present.  It does not mean every one is perfect.
 - **Proposals whose scope is too generic, inaccessible, or infeasible in three sprints are redirected**, with specific guidance on what to cut or change.  A redirect is not a penalty.  It is much cheaper here than in week 14.
-- **Sprint 1 begins from the approved proposal** and runs to the cross-team proposal critique at the *Project Sprint* session.  Your Sprint 1 milestone depends on your direction; see the sprint table on the [Final Project]({{ site.baseurl }}/Projects/FinalProject) page.
+- **Sprint 1 begins from the approved proposal** and runs to the cross-team proposal critique at the *Project Sprint* session.  Your Sprint 1 milestone depends on your direction; see the sprint table on your direction's page: [A]({{ site.baseurl }}/Projects/FinalProjectA), [B]({{ site.baseurl }}/Projects/FinalProjectB), or [C]({{ site.baseurl }}/Projects/FinalProjectC).
 - **The [Literature Review]({{ site.baseurl }}/Assignments/LitReview) is handed out at the *RAG Worked Example* session, before this is due**, and it reads against the plan you are committing to.  Its team synthesis must state what the evidence confirms, complicates, or changes about this proposal.  A synthesis that changes nothing is a warning sign, not a clean bill of health.
 - Some proposal artifacts are **living documents**.  The pre-mortem, the decision log, the timeline, and the Responsible AI measurement plan are maintained through the sprints and resubmitted with the final artifacts folder.  They are not frozen here.
 

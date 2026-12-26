@@ -120,11 +120,13 @@ The Final Project is **one required project with three directions**.  Every team
 
 | Direction | What you build | What you need | Pick this if |
 |---|---|---|---|
-| **A: Custom Agent Team** | A system of at least three cooperating, specialized agents that accomplishes a real goal-oriented task end to end on your local stack, benchmarked against a monolithic baseline and governed by a document you can defend | Your local AI stack, a public repository with continuous integration (CI), and a task a multi-agent system actually fits | Your team wants to build, and has people who enjoy making things run |
-| **B: Responsible AI Audit** | A structured, evidenced responsible-AI audit of a specific deployed system: a risk analysis with mechanistic failure modes, a governance document a real organization could adopt, and a presentation a real board could act on | Public documentation, news coverage, academic studies, and regulatory filings; no code and no access to the system's internals | Your team wants to investigate.  This is a **fully non-programming** direction and it is not the lesser one; a good audit is harder than a mediocre build |
-| **C: Build and Publish an Open-Source Agent** | A verified gap in the agent tooling ecosystem filled by an open-source agent that is built, tested, documented, and published to a public registry, with a real community engaged and its governance and limitations disclosed.  As a variant, reviewed pull requests to an existing open-source agent project (see Direction C below) | A public repository with CI, a registry account (npm, PyPI, Docker Hub, or the MCP marketplace), and a community to post in | Your team wants what you make to outlive the semester, and will take documentation, packaging, and licensing as seriously as the code |
+| [**A: Custom Agent Team**]({{ site.baseurl }}/Projects/FinalProjectA) | A system of at least three cooperating, specialized agents that accomplishes a real goal-oriented task end to end on your local stack, benchmarked against a monolithic baseline and governed by a document you can defend | Your local AI stack, a public repository with continuous integration (CI), and a task a multi-agent system actually fits | Your team wants to build, and has people who enjoy making things run |
+| [**B: Responsible AI Audit**]({{ site.baseurl }}/Projects/FinalProjectB) | A structured, evidenced responsible-AI audit of a specific deployed system: a risk analysis with mechanistic failure modes, a governance document a real organization could adopt, and a presentation a real board could act on | Public documentation, news coverage, academic studies, and regulatory filings; no code and no access to the system's internals | Your team wants to investigate.  This is a **fully non-programming** direction and it is not the lesser one; a good audit is harder than a mediocre build |
+| [**C: Build and Publish an Open-Source Agent**]({{ site.baseurl }}/Projects/FinalProjectC) | A verified gap in the agent tooling ecosystem filled by an open-source agent that is built, tested, documented, and published to a public registry, with a real community engaged and its governance and limitations disclosed.  As a variant, reviewed pull requests to an existing open-source agent project (see [Direction C]({{ site.baseurl }}/Projects/FinalProjectC)) | A public repository with CI, a registry account (npm, PyPI, Docker Hub, or the MCP marketplace), and a community to post in | Your team wants what you make to outlive the semester, and will take documentation, packaging, and licensing as seriously as the code |
 
 The rubric is the same on every direction.  These are directions within the one project, not separate assignments.
+
+Each direction has its own page with its requirements, sprints, build requirements, and final deliverables: [Direction A]({{ site.baseurl }}/Projects/FinalProjectA), [Direction B]({{ site.baseurl }}/Projects/FinalProjectB), and [Direction C]({{ site.baseurl }}/Projects/FinalProjectC).
 
 ---
 
@@ -265,9 +267,7 @@ Run a **counterfactual or perturbation probe**: send inputs that are identical e
 
 ### How the Report Relates to Your Direction
 
-- **Direction A.**  Run all four areas on the frozen 10-task evaluation set, for both the monolith baseline and the multi-agent system, so the token and cost comparison sits beside the accuracy comparison.  Your evaluation already covers much of Area 3.  Reuse it, and add the judge-to-human agreement.  Anything the report finds that changes how the system should be run belongs in GOVERNANCE.md as well.
-- **Direction B.**  The audit and the report look at different systems, so they do not conflict.  The audit examines someone else's deployed system from public evidence.  The report examines your team's own AI use: the model you probed during adversarial probing, and any AI tools you used in the research (for example, an agent that summarized sources or extracted claims).  Count the tokens those sessions used.  Log every probe (prompt, model and version, response, and timestamp) so someone else could reproduce your findings, as the Red-Teaming tutorial's reporting standard already asks.  Check every AI-assisted summary or extracted claim against its cited source before it reaches the risk analysis; that set of verified claims is your golden set.  Your counterfactual probes on the reachable model may serve as evidence for both the audit and Area 4.  Present them once, and say which claims they support about the audited system and which about your own tooling.
-- **Direction C.**  Run all four areas on the published artifact, using its worked examples and property-test inputs.  Publish the token-use figures and the bias probe result in the README or in GOVERNANCE.md's known limitations, so that users see them before they install.  In the contribution variant, measure the feature you contributed.
+How the four areas apply to your chosen direction is on that direction's page: [A]({{ site.baseurl }}/Projects/FinalProjectA), [B]({{ site.baseurl }}/Projects/FinalProjectB), or [C]({{ site.baseurl }}/Projects/FinalProjectC).
 
 ### On Demo Day
 
@@ -284,7 +284,7 @@ For each of the four areas, also name at least one change your team made, or del
 Between the hand-out and the proposal, your team weighs the three directions against the stakeholder problem and surfaces disagreements before they become a proposal problem.
 
 > **Do this.**
-> 1. Read all three directions below, and reread your [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief).
+> 1. Read all three directions on their pages, and reread your [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief).
 > 2. Record in your decision log which directions you weighed and why you chose one (this is the *Identify Strategies* criterion).
 > 3. Submit intra-team check-in 2 privately to me at the *Project Groups* session.
 
@@ -300,7 +300,7 @@ The proposal has its own page and its own rubric: see [Final Project Proposal]({
 
 > **Reference.**  Each sprint ends with a retrospective, and [Coordinating a Team Project]({{ site.baseurl }}/Tutorials/ProjectCoordination#a-retrospective) shows a short one.
 
-Build in three sprints between the proposal and the last day of class.  The [course schedule]({{ site.baseurl }}/) has the sprint boundaries and the class sessions that support them: the sprint check, the *Project Sprint* session, and the two *Project Studio* sessions.  Your direction's section below lists what each sprint builds and how you know it is done.
+Build in three sprints between the proposal and the last day of class.  The [course schedule]({{ site.baseurl }}/) has the sprint boundaries and the class sessions that support them: the sprint check, the *Project Sprint* session, and the two *Project Studio* sessions.  Your direction's page ([A]({{ site.baseurl }}/Projects/FinalProjectA), [B]({{ site.baseurl }}/Projects/FinalProjectB), or [C]({{ site.baseurl }}/Projects/FinalProjectC)) lists what each sprint builds and how you know it is done.
 
 Sprint 1 is the longest and spans the Thanksgiving break, so the [sprint check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) at the start of the *Project Sprint* session marks its end.
 
@@ -308,7 +308,7 @@ The [Literature Review]({{ site.baseurl }}/Assignments/LitReview) runs across Sp
 
 > **Do this.** At every sprint boundary:
 > 1. Rotate roles, and record the new assignments in the meeting notes.
-> 2. Ship the sprint's step from your direction's section, and update your evaluation or evidence table with a number or a citation, not an adjective.
+> 2. Ship the sprint's step from your direction's page, and update your evaluation or evidence table with a number or a citation, not an adjective.
 > 3. Update the decision log and the GANTT-style timeline, including any scope change.
 > 4. Add the sprint's token counts, traces, audit results, and probe results to the Responsible AI evidence folder.
 > 5. Hold the sprint retrospective, and file the Scribe notes in your team note.  Each member adds three to five sentences: what I built, what I learned, and what I would do differently, keyed to one of the Open Questions.
@@ -346,7 +346,7 @@ Every team, regardless of direction, delivers at Demo Day:
 - Q&A with the instructor, peers, and partners: this is where individual understanding is assessed.  I ask each member at least one question about a part of the work they did not build.  Prepare with the [Demo Day Guide]({{ site.baseurl }}/Tutorials/DemoDay); the final Project Studio includes a cross-team mock-interview rehearsal, credited as class participation.
 
 > **Do this.**
-> 1. Assemble the final submission: your direction's deliverables below, the Responsible AI Report, individual contribution statements documenting the role rotation, individual reflections (see Reflection Prompts), and the **final AI-use disclosure**.
+> 1. Assemble the final submission: your direction's deliverables (on your direction's page), the Responsible AI Report, individual contribution statements documenting the role rotation, individual reflections (see Reflection Prompts), and the **final AI-use disclosure**.
 > 2. Submit everything on the last day of class.  Nothing is accepted after it.
 > 3. Rehearse the whole demo on the clock, on the machine you will use, on the network you will have, with every teammate able to cover any part.
 
@@ -355,107 +355,10 @@ Every team, regardless of direction, delivers at Demo Day:
 - [ ] The Demo Day presentation, with the technical segment, the stakeholder-facing segment, and the rehearsed limitation disclosure
 - [ ] The partner-facing artifact, presented and included in the submission
 - [ ] The public portfolio artifact (repository or write-up), past the publish gate
-- [ ] Your direction's final deliverables (below)
+- [ ] Your direction's final deliverables (on your direction's page)
 - [ ] The Responsible AI Report, with its evidence in the artifacts folder
 - [ ] Individual contribution statements documenting the role rotation, and individual reflections
 - [ ] The final AI-use disclosure and all-member signatures
-
----
-
-## Direction A: Custom Agent Team
-
-> **What this direction requires.** Your local AI stack, a public repository with CI on every push, a task that needs at least three meaningfully distinct agent roles, at least one retrieval or tool capability, and at least one evaluation or critique stage.  Tasks touching sensitive data require instructor approval, must run fully locally with de-identification, and your governance document must say so explicitly.
-
-Design, build, evaluate, and present a **custom agent team**: cooperating, specialized agents accomplishing a real goal-oriented task end to end on your local AI stack.  The agent loop, prompting, retrieval, memory, tools, orchestration, critique, judging, explainability, and governance all have a place here, and your report must show that each architectural choice was a *decision*, not a default.  Choose a task that matters to your partner's community.
-
-### Direction A sprints
-
-- **Sprint 1 (proposal to cross-team critique).**  Build the monolith baseline first: by the sprint check it answers one evaluation task end to end, with the evaluation set drafted.  By the end of the sprint, finalize and freeze the 10-task evaluation set, draft the agent design table, and set up the repository with a CI placeholder.  *You are done when* the baseline has a result for all 10 tasks.
-- **Sprint 2 (critique to gallery walk).**  Implement all the agents, and commit a first draft of GOVERNANCE.md.  *You are done when* each agent passes a test on its own, and at least 5 evaluation tasks have run.
-- **Sprint 3 (gallery walk to the last day of class).**  Run the full evaluation against the baseline, document at least 3 failure modes with transcripts, and re-measure one mitigation.  *You are done when* the baseline and multi-agent numbers sit side by side, and the mitigation has a before and an after.
-
-### Direction A build requirements
-
-- Build the monolith baseline *first* and evaluate against it; freeze the 10-task evaluation set at Sprint 1
-- Document at least three failure modes with agent transcripts; implement and re-measure at least one mitigation with before-and-after numbers
-- Surface evidence to the user following the evidence hierarchy (direct retrieval citation over generated summary), with a **human confirmation gate** on every consequential action and a demonstrated **abstention behavior** (the system declines rather than hallucinating when evidence is absent)
-- Commit a **GOVERNANCE.md** that matches the deployed system's behavior (data handling, human gates, incident response), updated at each sprint boundary, not written at the end
-
-### Direction A final deliverables
-
-- [ ] **The system:** a repository that runs from a fresh start following the README in under 3 minutes on a machine the team has not configured; configuration externalized to `config.json`, model versions and seeds pinned, exceptions handled with located messages, a test suite with at least one end-to-end test, CI on every push, and a publish step (triggered by the `submission` tag) pushing the artifact to GitHub Container Registry (GHCR), Docker Hub, or npm
-- [ ] **The report** (6-8 pages): design rationale tied to named course patterns; evaluation results with the baseline comparison table, failure analysis with transcripts, and re-measurement after mitigation; explainability design; limitations (your "disclose" bucket from the gallery walk, verbatim); a governance summary referencing the committed GOVERNANCE.md; the Responsible AI Report; and individual contribution statements documenting the role rotation
-- [ ] **The presentation** (12 minutes, leaving 3 minutes of questions in your 15-minute window), meeting the shared Demo Day requirements, plus: the evaluation table (baseline vs. multi-agent, side by side) and the 90-second explainability story (what does a user see when the system makes a decision?)
-- [ ] **The artifacts folder:** final agent design table, final pre-mortem with binding governance clauses noted, all sprint notes, gallery-walk cards received with your triage, and a release-readiness checklist signed by the Evaluator confirming CI passes on the submission SHA (the commit hash of the version you submit), the artifact is live at its published URL, and the README was tested by a stranger
-
----
-
-## Direction B: Responsible AI Audit
-
-> **What this direction requires.** A **specific** system: a named, deployed product with a defined purpose and identifiable affected populations, in the domain your community partner cares about.  Not "AI in hiring," but a named tool as deployed by a named operator.  You are not expected to have access to the system's internals.  Base the analysis on public documentation, news coverage, academic studies, and regulatory filings, and cite every claim.  Documented absence of information is itself a finding.
-
-Perform a structured **responsible AI audit** of a publicly available, deployed AI system.  This is the kind of analysis that regulatory frameworks such as the EU AI Act and the NIST AI RMF call for, and that the communities a system touches have reason to ask for.  The deliverable is not an opinion piece.  It is evidenced, structured, and written for people who will make decisions based on it.  Strong candidates: a hiring screening tool, a medical imaging AI, a content moderation system, a predictive risk tool in criminal justice or benefits eligibility, or an educational AI that grades or places students.  Avoid general-purpose chatbots unless scoped to a specific deployment context.
-
-### Direction B sprints
-
-- **Sprint 1 (proposal to cross-team critique).**  Build an evidence folder with at least 5 sources, begin the framework mapping, and identify your first failure-mode candidates.  *You are done when* each candidate cites at least one source in the folder.
-- **Sprint 2 (critique to gallery walk).**  Draft the risk analysis (4-6 pages, at least 8 citations, 3 mechanistic failure modes), and outline the governance document.  *You are done when* every major framework step has a specific finding with a citation.
-- **Sprint 3 (gallery walk to the last day of class).**  Complete the governance document (monitoring plan, incident response, communication plan, appeal process), and rehearse the board presentation.  *You are done when* every recommendation traces to a specific risk finding.
-
-### Direction B build requirements (the audit)
-
-- **Systematic risk analysis** (4-6 pages, at least 8 citations): apply the chosen framework in full: all four NIST functions (GOVERN, MAP, MEASURE, MANAGE), an argued EU AI Act risk-tier classification with applicable obligations, or all ten Montreal Declaration principles each with an evidentiary basis.  Every major framework step produces a specific, evidenced finding
-- At least **three failure modes with named mechanisms**: each naming the affected group or input type, the specific erroneous output, and the mechanism, distinguishing risks that have materialized from risks that are foreseeable, and naming accountability gaps specifically (what role is absent, and what decision cannot be made without it)
-- **Adversarial probing** of the system or a comparable one you can reach: the [Red-Teaming LLMs]({{ site.baseurl }}/Tutorials/RedTeaming) tutorial gives you the method, including how to write a scoped brief and how to report a failure so someone else can reproduce it.  Where the audited system is not reachable, probe the nearest model you can run and say plainly what that substitution does and does not license you to claim
-- **Governance document** (3-5 pages) a real organization could adopt, passing the third-party test (could an outside auditor verify compliance from evidence?): a **monitoring plan** (each metric with data source, frequency, review threshold, and named owner), an **incident response procedure** (specific incident definition, notification order and timeframes, suspension authority), a **stakeholder communication table** (general public, affected individuals, regulators), and an **appeal process** a person can follow without a lawyer (initiation, reviewer, evidence, remedies, timeline).  Every recommendation must trace to a specific risk finding
-
-### Direction B final deliverables
-
-- [ ] **The artifact package**, organized so it could be handed to a regulator without modification: the approved proposal, the risk analysis report, the governance document, the presentation materials, and the Responsible AI Report on your team's own AI use and probing
-- [ ] **The board presentation** (your full 15-minute window, questions included, timing graded): the class role-plays the operator's board: intelligent, busy, skeptical, and mixed technical/non-technical.  Required arc: what the system does and who uses it (2 min, plain English); who is at risk and how (3 min, including at least one concrete individual harm example); what you found, by severity (5 min, most serious first, sources on request); what you recommend, in priority order (3 min, each with estimated effort and timeline); questions (remaining).  Prepare evidence-based responses to the three standard board objections: "these risks are theoretical," "the vendor tested it for fairness," and "we lack the resources"
-- [ ] **Demo Day additions:** the shared requirements above; the technically grounded evidence walkthrough serves as this direction's technical segment, and the partner-facing artifact presents the stakeholder context, the top findings by severity, and the priority recommendations
-- [ ] Individual contribution statements and reflections
-
----
-
-## Direction C: Build and Publish an Open-Source Agent
-
-> **What this direction requires.** A public GitHub repository with GitHub Actions CI, an account on at least one public registry (npm, PyPI, Docker Hub, or the MCP marketplace), a real community to post in, and a gap that serves the community your partner belongs to.  Artifacts touching sensitive data or making outbound API calls on behalf of users require instructor approval and a governance statement addressing those risks.
-
-Build something that outlasts the semester: a published, documented, reusable agent or agent component that real users can discover, install, and run.  The deliverable is a **software artifact with a community presence**: a package on a public registry, a README a stranger can follow, a CI badge, a governance statement, and at least one authentic exchange with a real community member.
-
-### Direction C variant: Contribute to an Existing Open-Source Project
-
-Instead of publishing a new artifact, your team may make substantive, reviewed contributions to an existing project in the agent ecosystem.  An MCP server, the Ollama or OpenWebUI ecosystem, promptfoo, or Inspect AI are strong candidates.  The same rubric applies with these equivalences:
-
-- *Gap verification* becomes issue selection: a triaged open issue or feature request, with linked evidence that a maintainer or real user wants it.
-- *Publication* becomes one or more submitted pull requests with tests and documentation, carried through maintainer review.  A merge is ideal but not required; a substantive review exchange is required, because maintainer response times are outside your control.
-- *Community engagement* is intrinsic to the PR thread and documented from it.
-- The CONTRIBUTING.md and GOVERNANCE.md requirements are met by following the upstream project's own documents and stating in your report what they required of you.
-- Scope must be approved in the proposal, whose "what the artifact does / who would use it / how they would install it" elements describe the upstream feature you are adding.
-
-A contribution reviewed by the maintainers of a real project is a strong portfolio line, and one that many graduates do not have.
-
-### Direction C sprints
-
-- **Sprint 1 (proposal to cross-team critique).**  Build a running minimum viable product (MVP) with the core feature only, and add at least 3 tests (1 unit and 2 property).  *You are done when* CI is green on the MVP.
-- **Sprint 2 (critique to gallery walk).**  Implement a non-trivial feature, add a third property test, and draft the README quickstart.  *You are done when* a classmate has cold-tested the quickstart and you have written down what they hit.
-- **Sprint 3 (gallery walk to the last day of class).**  Publish to a registry, tag v1.0.0, make your community post, and complete CONTRIBUTING.md and GOVERNANCE.md.  *You are done when* the package installs from the registry on a clean machine.
-
-### Direction C build requirements
-
-- Core functionality works on a clean machine by following the README, with at least one **non-trivial feature** fully implemented (streaming responses, token-level authentication, persistent memory across sessions, or multiple integrated tools with error recovery)
-- **Unit tests** for all deterministic components with meaningful assertions, and at least **three property tests** for LLM-dependent components, each naming a clearly stated behavioral contract (e.g., "every response includes a source citation," "the output is valid JSON matching the named schema"), no trivially passing properties
-- **GitHub Actions CI** running the full suite on every push, green on the submission SHA; configuration externalized with documented defaults; no credentials anywhere in the git history; model versions and seeds pinned
-- **Documentation:** a README whose quickstart works in 5 commands or fewer on a clean machine (verified by a classmate cold-following it, result documented), with a configuration reference, two worked examples, the registry link, and the CI badge; a **CONTRIBUTING.md** covering bug reporting, PR submission, local test execution, and a code of conduct; a **GOVERNANCE.md** covering scope, prohibited uses with reasons, responsibility and contact, harm reporting, and known limitations that could cause harm; and a **LICENSE** (MIT, Apache 2.0, or AGPL) justified in one paragraph naming what the choice means for users
-- **Publication:** installable from at least one public registry (npm, PyPI, Docker Hub, or the MCP marketplace); submission commit tagged `v1.0.0` and matching the published version
-- **Community engagement:** a post in a relevant community (r/LocalLLaMA, r/MachineLearning, a relevant Discord, or Show HN); respond substantively to feedback (acknowledge its substance and incorporate it, explain why not, or file an issue) and document the exchange with a screenshot or link.  If no response arrives within a week, post to a second community and document the attempt
-
-### Direction C final deliverables
-
-- [ ] **The repository and the published package**: public GitHub repo running from a fresh start, CI green on the submission SHA, and a live registry URL where the artifact is installable
-- [ ] **The report** (3-5 pages): the gap and how it was verified; key design decisions and tradeoffs; property-test results; documentation strategy and the classmate quickstart-test result; license justification; governance rationale; the community engagement summary with evidence; the Responsible AI Report; and individual contribution statements
-- [ ] **The presentation** (8 minutes, leaving 7 minutes of questions in your 15-minute window), meeting the shared Demo Day requirements, plus: property-test results and a 60-second governance statement addressed to the audience as potential users; the partner-facing artifact may be a well-crafted public project page presenting the stakeholder context, what the artifact does, its limits, and how to get it
 
 ---
 
