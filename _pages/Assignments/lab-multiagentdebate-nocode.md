@@ -50,7 +50,7 @@ On the no-code path you are the loop.  Every reply you paste is one model call, 
 
 One call writes, a second call checks the draft against a written rubric, and a loop hands the second call's complaints back to the first.  Three rules keep the loop honest.  The critic runs at temperature 0 with a fixed seed, so the same draft gets the same verdict every time.  A critic reply that is not valid JSON **fails closed**: the loop treats it as "revise" and logs it, so it never accepts something it could not read.  When the round budget runs out, the loop returns the last draft with the outstanding critique attached, so whoever called it knows it did not finish.
 
-`generate_draft` and `critique_draft` below are complete, so read them first.  You write the loop that connects them.  Here is what it does:
+The `generate_draft` and `critique_draft` functions are on the [code route page]({{ site.baseurl }}/Assignments/MultiAgentDebateCode); here you make the same two calls by hand.  You write the loop that connects them.  Here is what it does:
 
 ```text
 loop(task):
@@ -64,8 +64,6 @@ loop(task):
 ```
 
 The budget is what guarantees the loop ends.  A critic can keep finding issues forever, and every round costs two model calls.
-
-The `generate_draft` and `critique_draft` functions and the loop code are on the [code route page]({{ site.baseurl }}/Assignments/MultiAgentDebateCode); on this route you run the same loop by hand below.
 
 ### Practice
 
