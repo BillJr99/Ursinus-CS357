@@ -108,7 +108,7 @@ ollama pull nomic-embed-text
 ollama pull llama3.2
 ```
 
-If `pip` answers `externally-managed-environment`, use a virtual environment, as the lab's [Before You Start](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/RAGKnowledgeBase#before-you-start) section shows.
+If `pip` answers `externally-managed-environment`, use a virtual environment, as the lab's [Before You Start](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/RAGKnowledgeBaseCode#before-you-start) section shows.
 
 ---
 
