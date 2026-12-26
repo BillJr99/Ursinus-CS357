@@ -32,7 +32,7 @@ tags:
 
 # Lab: Multi-Agent Patterns, No-code Route
 
-This is the **no-code route** through the [Multi-Agent Patterns lab]({{ site.baseurl }}/Assignments/MultiAgentDebate): you run the same three patterns as Open WebUI presets, move text between chats, and keep the record in a spreadsheet.  The purpose, the route choice, the shared [Before You Start]({{ site.baseurl }}/Assignments/MultiAgentDebate#before-you-start) and its `config.json`, the troubleshooting table, the deliverables, the self-check, and the rubric are on the main page.  Work through the Parts below in order.
+This is the **no-code route** through the [Multi-Agent Patterns lab]({{ site.baseurl }}/Assignments/MultiAgentDebate): you run the same three patterns as Open WebUI presets, move text between chats, and keep the record in a spreadsheet.  The purpose, the route choice, the shared [Before You Start]({{ site.baseurl }}/Assignments/MultiAgentDebate#before-you-start) and its `config.json`, the troubleshooting table, the deliverables, the self-check, and the rubric are on the main page.  The code behind each pattern is on the [code route page]({{ site.baseurl }}/Assignments/MultiAgentDebateCode).  Work through the Parts below in order.
 
 > **Time budget.** Plan on roughly an hour and a half for each Part plus an hour for the readme, from the main page.  Add up to half an hour for the Open WebUI install and your first presets.
 
@@ -50,9 +50,22 @@ On the no-code path you are the loop.  Every reply you paste is one model call, 
 
 One call writes, a second call checks the draft against a written rubric, and a loop hands the second call's complaints back to the first.  Three rules keep the loop honest.  The critic runs at temperature 0 with a fixed seed, so the same draft gets the same verdict every time.  A critic reply that is not valid JSON **fails closed**: the loop treats it as "revise" and logs it, so it never accepts something it could not read.  When the round budget runs out, the loop returns the last draft with the outstanding critique attached, so whoever called it knows it did not finish.
 
-`generate_draft` and `critique_draft` below are complete, so read them first.  You write the loop that connects them.
+`generate_draft` and `critique_draft` below are complete, so read them first.  You write the loop that connects them.  Here is what it does:
+
+```text
+loop(task):
+    draft = nothing, critique = nothing
+    for each round, up to the round budget:
+        draft = generate(task, draft, critique)    # the first round writes; later rounds revise
+        critique = critic(draft)
+        if the verdict is accept:
+            return the draft, marked accepted
+    return the last draft with its outstanding critique, marked budget exhausted
+```
 
 The budget is what guarantees the loop ends.  A critic can keep finding issues forever, and every round costs two model calls.
+
+The `generate_draft` and `critique_draft` functions and the loop code are on the [code route page]({{ site.baseurl }}/Assignments/MultiAgentDebateCode); on this route you run the same loop by hand below.
 
 ### Practice
 
@@ -82,7 +95,7 @@ ACCEPT THRESHOLD: All four criteria must be met for a verdict of 'accept'.
 ```
 
 > **Do this.**
-> 1. In a Generator chat, send: `Generate a draft for the following task:` followed by a blank line and the `merge_sorted_lists` task from the code above.
+> 1. In a Generator chat, send: `Generate a draft for the following task:` followed by a blank line and the `merge_sorted_lists` task: write a Python docstring for a function called `merge_sorted_lists` that takes two sorted lists of integers and returns a single sorted list.
 > 2. In a fresh Critic chat, send `DRAFT TO EVALUATE:`, a blank line, and the draft.
 > 3. If the verdict is "revise", open a fresh Reviser chat and send the message below, with a blank line between its parts, then take the new draft back to step 2:
 >
