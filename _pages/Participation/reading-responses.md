@@ -45,7 +45,7 @@ tags:
 
 You cannot debug an agent you have only read about, and you cannot discuss a paper you have only skimmed.  A reading response is a short note, three sentences, that you write *before* a discussion day or a classmate's Reading Group session.  It means you arrive with something to say, and the conversation starts from real engagement instead of a cold open.  This page explains how to write one, how they earn participation, and gives a bank of reading-linked prompts for each unit.
 
-> **Time budget.** About two to three hours across the term: fifteen to twenty minutes for each of the eight marked responses.  A response that takes an hour means you are writing the wrong thing.
+> **Time budget.** About two to three hours across the term: fifteen to twenty minutes for each of the eight marked responses.
 
 ## Purpose
 

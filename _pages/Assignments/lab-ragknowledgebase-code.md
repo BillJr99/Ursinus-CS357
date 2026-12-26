@@ -32,7 +32,7 @@ tags:
 
 This is the **code route** through the [RAG Knowledge Base lab]({{ site.baseurl }}/Assignments/RAGKnowledgeBase): you write `index.py` to store your corpus in Chroma and `rag_agent.py` to give a Pydantic AI agent a search tool over it.  The purpose, the route choice, [Step 1: Gather a Small Corpus]({{ site.baseurl }}/Assignments/RAGKnowledgeBase#step-1-gather-a-small-corpus), [Step 4]({{ site.baseurl }}/Assignments/RAGKnowledgeBase#step-4-ask-your-three-golden-questions), the writeup, the deliverables, and the rubric are on the main page.  Do Step 1 there first, then work through Steps 2 and 3 below.  Troubleshooting for both routes is on the main page.
 
-> **Time budget.** The main page's about two hours holds for this route, plus up to half an hour for the virtual environment and the two packages.  That install is the step that can eat time: if `pip` refuses with `externally-managed-environment`, the virtual environment below is the fix.
+> **Time budget.** Plan on the two hours from the main page, plus up to half an hour for the virtual environment and the two packages.  That install is the step that can eat time: if `pip` refuses with `externally-managed-environment`, the virtual environment below is the fix.
 
 ---
 

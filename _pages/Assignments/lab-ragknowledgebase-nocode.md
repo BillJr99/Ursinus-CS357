@@ -32,7 +32,7 @@ tags:
 
 This is the **no-code route** through the [RAG Knowledge Base lab]({{ site.baseurl }}/Assignments/RAGKnowledgeBase): you build the same index and query path as one Langflow flow, and check its answers against your files.  The purpose, the route choice, [Step 1: Gather a Small Corpus]({{ site.baseurl }}/Assignments/RAGKnowledgeBase#step-1-gather-a-small-corpus), [Step 4]({{ site.baseurl }}/Assignments/RAGKnowledgeBase#step-4-ask-your-three-golden-questions), the writeup, the deliverables, and the rubric are on the main page.  Do Step 1 there first, then work through the No-code Path below.  Troubleshooting for both routes is on the main page.
 
-> **Time budget.** The main page's about two hours holds for this route, plus up to half an hour for Docker and the two Ollama models.  The first `docker compose up` downloads the Langflow image once, which can take a few minutes.
+> **Time budget.** Plan on the two hours from the main page, plus up to half an hour for Docker and the two Ollama models.  The first `docker compose up` downloads the Langflow image once, which can take a few minutes.
 
 ---
 

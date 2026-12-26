@@ -28,7 +28,7 @@ tags:
 
 This is the **no-code route** through the [Tools and MCP lab]({{ site.baseurl }}/Assignments/ToolsMCP): opencode writes the MCP configuration, you review it, sign in outside the chat, and use the server's tools from a conversation. The purpose, the route choice, [Step 1: Pick a Server]({{ site.baseurl }}/Assignments/ToolsMCP#step-1-pick-a-server), the writeup, the deliverables, and the rubric are on the main page. Do Step 1 there first, then work through Part B below. Troubleshooting for both routes is on the main page.
 
-> **Time budget.** The main page's about two hours holds for this route, plus up to half an hour if you use a browser sign-in server and the device-code flow takes a few tries.
+> **Time budget.** Plan on the two hours from the main page, plus up to half an hour if you use a browser sign-in server and the device-code flow takes a few tries.
 
 ---
 
