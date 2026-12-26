@@ -333,7 +333,7 @@ The gallery walk and peer review happen during the final sprint.  They are manda
 
 The final submission is due on the last day of class, and teams present on final exam day.
 
-**Demo Day logistics:** all teams present in the final exam period, splitting the time evenly, so each team's window is short and fixed: **15 minutes per team, including Q&A**, with the rest of the period held for setup and changeovers.  Each direction's presentation length below is set to fit inside that window, and whatever your presentation does not use is Q&A.  Rehearse to time.  Teams present in order of team name, so the presentation schedule is fixed before the day.  Demo Day is **external-facing**: alumni, industry guests, and faculty from other departments may join the audience and Q&A, as available; your grade never depends on who attends.
+**Demo Day logistics:** all teams present in the final exam period, splitting the time evenly, so each team's window is short and fixed: **15 minutes per team, including Q&A**, with the rest of the period held for setup and changeovers.  Each direction's presentation length on its page is set to fit inside that window, and whatever your presentation does not use is Q&A.  Rehearse to time.  Teams present in order of team name, so the presentation schedule is fixed before the day.  Demo Day is **external-facing**: alumni, industry guests, and faculty from other departments may join the audience and Q&A, as available; your grade never depends on who attends.
 
 Every team, regardless of direction, delivers at Demo Day:
 
