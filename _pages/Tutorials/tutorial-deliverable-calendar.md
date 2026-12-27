@@ -48,7 +48,7 @@ The [course schedule in the syllabus]({{ site.baseurl }}) remains the authoritat
 
 ### How to Use This Calendar
 
-- **Start a lab the week it goes out.**  The two OpenCode Studio halves together are worth 100 points (35 and 65), and the other three labs (Local Agent, Tools and MCP, RAG Knowledge Base, Multi-Agent Patterns) are 100 each.  Every lab builds the capability a later project milestone asks you to show.  Treat the lab due date as the real deadline, not the day before.
+- **Start a lab the week it goes out.**  The two OpenCode Studio halves together are worth 100 points (35 and 65), and the other four labs (Local Agent, Tools and MCP, RAG Knowledge Base, Multi-Agent Patterns) are 100 each.  Every lab builds the capability a later project milestone asks you to show.  Treat the lab due date as the real deadline, not the day before.
 - **The Project Thread rows are small but load-bearing.**  The charter, stakeholder brief, check-ins, proposal, sprint check, and literature review are worth 3 to 25 points each, and together they carry the 100-point Final Project.  Missing one does not just cost its own points; it removes the evidence the proposal, gallery walk, and Demo Day are graded on.
 - **Two written assignments are individual.**  The Skill Design Study and the literature review's annotated bibliographies are yours alone, even though the team synthesis that follows is a team deliverable.
 - **The participation rows cluster at the start and the end.**  The Warmup, Overview, and Team Formation Survey open the term, and the Reading Group and Reading Responses close it, so the last weeks are lighter on new technical work and heavier on the project.
