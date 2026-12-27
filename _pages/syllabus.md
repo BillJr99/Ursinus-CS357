@@ -196,15 +196,14 @@ textbooks:
   link: "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
   isrequired: false
   freelyavailable: "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
-objectives:
-- objective: "Analyze the ethical implications of AI agents acting on behalf of people, using case studies, governance frameworks, and design justice principles."
-- objective: "Design agentic AI systems, including prompts, retrieval pipelines, tools, and multi-agent orchestrations, that augment human capabilities while adhering to ethical guidelines."
-- objective: "Evaluate the reliability of AI agents across tasks and disciplines, identifying best practices, failure modes, and risks associated with their use."
-- objective: "Create documentation, evaluations, and governance plans for the responsible deployment of agentic AI technologies."
-- objective: "Evaluate the environmental impact of AI deployments and propose design choices that reduce energy and carbon costs without sacrificing core capability."
-- objective: "Engage with the philosophical and psychological dimensions of artificial intelligence, analyzing questions of understanding, responsibility, anthropomorphism, and the ethics of machine agency."
-
 goals:
+- goal: "Analyze the ethical implications of AI agents acting on behalf of people, using case studies, governance frameworks, and design justice principles."
+- goal: "Design agentic AI systems, including prompts, retrieval pipelines, tools, and multi-agent orchestrations, that augment human capabilities while adhering to ethical guidelines."
+- goal: "Evaluate the reliability of AI agents across tasks and disciplines, identifying best practices, failure modes, and risks associated with their use."
+- goal: "Create documentation, evaluations, and governance plans for the responsible deployment of agentic AI technologies."
+- goal: "Evaluate the environmental impact of AI deployments and propose design choices that reduce energy and carbon costs without sacrificing core capability."
+- goal: "Engage with the philosophical and psychological dimensions of artificial intelligence, analyzing questions of understanding, responsibility, anthropomorphism, and the ethics of machine agency."
+
 - goal: "Implement the perceive, plan, act loop of an agent using a locally hosted language model."
 - goal: "Explain how tokens, embeddings, attention, and sampling parameters shape the behavior of generative models, and verify these explanations with by-hand calculations."
 - goal: "Construct a retrieval-augmented generation pipeline over a personal knowledge base, and evaluate its retrieval and grounding quality."
