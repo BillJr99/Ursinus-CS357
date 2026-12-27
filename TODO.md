@@ -23,7 +23,6 @@
     5. Submit through the call page, with the course start and end dates.
     6. Ask how students sign in, and which privacy rules apply (FERPA); the pages do not say. Keep grades and personal data off the system. Help: https://nairrpilot.org/open-support-request
   - **Afterward:** submit a progress report at mid-term and a final report within 30 days of the end of the course, and acknowledge NAIRR on the course site. To continue in a later semester, request an extension.
-- [ ] Improve student accountability through firm deliverable schedules: publish a deliverable calendar students can plan against. (added 2026-10-22)
 
 - [ ] Simplify the language across the course so each page is concise and easy to scan:
   - **Syllabus table:** shorten the wording in the schedule table (titles, reading entries, and deliverable descriptions) to the minimum a student needs; move any longer explanation to the linked page instead of the table.
