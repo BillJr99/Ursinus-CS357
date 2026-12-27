@@ -675,6 +675,8 @@ additional_links:
 - name: "Tutorials"
   description: "Every tool and technique in this course has a tutorial you can work through at your own pace.  Each session's slide deck links that day's tutorials under Further Reading, and this section lists them all.  The first list follows the order of the course.  The second holds the tutorials that no session links to, for when a project or a question takes you there."
   items:
+  - title: "Deliverable Calendar"
+    link: "Tutorials/DeliverableCalendar"
   - title: "The Shell, in Full"
     link: "Tutorials/Shell"
   - title: "Introduction to Docker"
@@ -852,6 +854,8 @@ This course is **project-based** on purpose.  The semester-long team project is 
 This semester the section runs as **4 teams of 4 students**.  That is large enough to rotate roles and small enough that everyone has to carry real work.
 
 I form the teams; you do not have to find each other.  I build project teams from the Team Formation Survey, balancing schedules, work styles, and deadline habits, and every team writes and signs a charter with rotating roles, psychological-safety ground rules, and a conflict repair process.  The intra-team check-ins are where we keep that charter honest.  If your team is struggling, please say so early, either in the confidential pulse of any check-in or in office hours, and we'll work through it together.
+
+Use the [deliverable calendar]({{ site.baseurl }}/Tutorials/DeliverableCalendar) to check due dates and point values against the course schedule. Your final project and presentation materials are due Tuesday, December 8.
 
 There is no midterm or final exam.  Demo Day is held in our final exam period (Wednesday, December 16, 8:00-11:00 AM, Pfahler 107) and hosts the final presentations; the project, labs, written assignment, and participation carry the grade.  Our four teams present for about fifteen minutes each.  Teams present in order of team name, so the presentation schedule is fixed before the day.
 

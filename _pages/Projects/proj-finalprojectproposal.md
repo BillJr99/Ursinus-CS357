@@ -19,7 +19,7 @@ info:
     - To practice visible, professional team process at the first milestone of the project, with per-section primary authorship, all-member signatures, and an honest AI-use disclosure (Goal 13)
   rubric:
     - weight: 22
-      description: Approach, a defended direction and argued design decisions
+      description: Approach, a defended direction and argued design decisions, including the purpose and scope of any agent skills you use
       preemerging: No direction is declared, or a direction is named with no reasoning; design decisions are absent or are unexplained defaults; the direction-specific proposal elements are missing
       beginning: A direction is declared but the justification is generic ("it seemed most interesting") rather than tied to the team's stakeholder problem or capabilities; design choices are asserted rather than argued; several direction-specific elements are missing or filled in with placeholders
       progressing: The direction is declared and reasonably defended, most major design decisions are justified with reference to course patterns or evidence, and the direction-specific elements are present and substantially complete, with minor gaps in how the alternatives were weighed or in the specificity of one or more elements
@@ -110,7 +110,7 @@ Write these sections in this order.  Section 6 is the one block that matches you
 > 2. Direction defense
 > 3. Stakeholder grounding
 > 4. Implementation-and-assessment sketch, with the GANTT-style timeline and the Responsible AI measurement plan
-> 5. Design decisions
+> 5. Design decisions, including any agent skills you use
 > 6. Direction-specific elements (A, B, or C)
 > 7. AI-use disclosure
 > 8. Signatures and per-section primary authors
@@ -165,6 +165,7 @@ This is the section that most distinguishes a proposal from a summary.  A decisi
 > **Paste into your submission.**
 > - Each major design decision.
 > - For each one: the alternative you rejected, and the course pattern, principle, or evidence that motivated the choice.
+> - If your team uses an agent skill, give its name, the path to its `SKILL.md` file, and an example of a task that triggers it. Explain why you chose it.
 
 Here is one entry, constructed for this page:
 
