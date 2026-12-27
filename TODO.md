@@ -23,7 +23,6 @@
     5. Submit through the call page, with the course start and end dates.
     6. Ask how students sign in, and which privacy rules apply (FERPA); the pages do not say. Keep grades and personal data off the system. Help: https://nairrpilot.org/open-support-request
   - **Afterward:** submit a progress report at mid-term and a final report within 30 days of the end of the course, and acknowledge NAIRR on the course site. To continue in a later semester, request an extension.
-- [ ] Make sure we talk about specific skills at the project level: name the skills (the SKILL.md files, how they are scoped and triggered) that each team's final project uses, and discuss them explicitly when the project is introduced and at its checkpoints, not only in the Skills unit. (added 2026-10-22)
 - [ ] Improve student accountability through firm deliverable schedules: publish a deliverable calendar students can plan against. (added 2026-10-22)
 
 - [ ] Simplify the language across the course so each page is concise and easy to scan:

@@ -159,6 +159,8 @@ This is not a new assignment.  It is the point every Project Thread milestone ha
 
 > **Watch out.** Whatever you build, it must run at the start of the *Final Integration and Demo Rehearsal* studio.  That studio is a rehearsal, not a work session, and it falls on the last day of class, when the final project is due.
 
+> **If your team uses an agent skill, name it.**  A skill is a `SKILL.md` file an agent loads when its description matches the task, scoped to the folder it sits in.  If a direction's work is cleaner with one (a testing workflow for Direction A, a citation check for Direction B, a release checklist for Direction C), write its name, where it lives, and what triggered it into the proposal, and bring it up again at each sprint check.  You practiced this in [Skills: Design One, Then Measure It](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-skills.md) and the [Skill Design Study]({{ site.baseurl }}/Assignments/SkillDesignStudy); this is where it becomes part of your project rather than a separate exercise.
+
 ---
 
 ## How the Grade Works
