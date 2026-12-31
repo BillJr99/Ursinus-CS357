@@ -1,5 +1,5 @@
 {
- "code": "cd ~/cs357-work/.devcontainer\ncurl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/devcontainer/Dockerfile\ngit add Dockerfile && git commit -m \"Update course container\"\ndocker compose build\ndocker compose run --rm cs357",
+ "code": "cd ~/cs357-work/.devcontainer\ncurl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/Dockerfile\ngit add Dockerfile && git commit -m \"Update course container\"\ndocker compose build\ndocker compose run --rm cs357",
  "description": "Fetch updated Dockerfile, commit it, and rebuild to ensure the course container stays current when dependencies change.",
  "example": "cs357-tut-coursecontainer-6",
  "lang": "shell",

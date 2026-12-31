@@ -121,7 +121,7 @@ header lines **and** any link from a deck to a course page name the repository
 literally. Retarget both with:
 
 ```bash
-sed -i -e 's|BillJr99/Ursinus-CS357-Fall2026/|BillJr99/<new-repo>/|g' \
+sed -i -e 's|BillJr99/Ursinus-CS357/|BillJr99/<new-repo>/|g' \
        -e 's|billmongan.com/Ursinus-CS357/|billmongan.com/<new-repo>/|g' \
        _pages/Activities/liascript-*.md
 

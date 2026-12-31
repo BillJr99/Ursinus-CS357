@@ -77,14 +77,14 @@ From the root of the project you want the agent to work on:
 
 ```bash
 mkdir -p .agents/skills
-curl -fsSL -o smo.skill https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/small-model-orchestrator.skill
+curl -fsSL -o smo.skill https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/small-model-orchestrator.skill
 unzip -q smo.skill -d .agents/skills/ && rm smo.skill
 ls .agents/skills/small-model-orchestrator/SKILL.md
 ```
 
 ```powershell
 New-Item -ItemType Directory -Force -Path .agents\skills | Out-Null
-curl.exe -fsSL -o smo.zip https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/small-model-orchestrator.skill
+curl.exe -fsSL -o smo.zip https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/small-model-orchestrator.skill
 Expand-Archive -Path smo.zip -DestinationPath .agents\skills -Force; Remove-Item smo.zip
 Get-Item .agents\skills\small-model-orchestrator\SKILL.md
 ```

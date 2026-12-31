@@ -15,7 +15,7 @@ model performance; code inside the container reaches it at
 
 The full walk-through (Ollama first, then Docker, then GitHub setup,
 credential options, practice steps, and troubleshooting) is the
-[Development Environment activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-devenvironment.md).
+[Development Environment activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-devenvironment.md).
 This README is the quickstart version.
 
 ## Files
@@ -126,4 +126,4 @@ and use `http://localhost:11434` instead of `host.docker.internal` in every URL.
 - Slow first build: normal (the ML libraries are large); later builds reuse
   cached layers.
 - Push rejected / authentication failures: see the credential section of the
-  [Development Environment activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-devenvironment.md).
+  [Development Environment activity](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-devenvironment.md).
