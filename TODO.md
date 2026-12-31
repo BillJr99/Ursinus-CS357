@@ -5,7 +5,6 @@
 - [ ] Break each assignment down the way the OpenCode Studio and Local Agent labs need to be broken down: into smaller pieces, each completed and checked in one iteration, so that students take one small step at a time rather than working through a large part before seeing any result. (added 2026-09-24)
 - [x] Eliminate "bring with you" items from the readings
 - [ ] Slow down the first half of the course: spread the early units (workbench and coding agents, local AI, skills, prompt engineering, the Karpathy and Gauntlet loops, tool use, and MCP) across more meetings, and shift the first-half deliverable dates to match, so each concept gets its own small, runnable step before the next begins. (added 2026-09-30)
-- [ ] Consider an assignment in which students fine-tune a small model with LoRA or build a RAG system over a corpus of their own, then compare the two on held-out questions (the Offline RAG and LoRA tutorial is a possible starting point). (added 2026-10-07)
 - [ ] Consider an opencode only environment possibly with Docker for isolation; look into Docker Sandbox
 - [ ] Restructure lecture and assignment topics to be more focused; consolidate material to "do less and be awesome"
 - [ ] Have a separate dev docker container that runs as the root user and runs opencode in auto mode, but that is isolated to a workspace subdirectory of the current directory
@@ -37,23 +36,7 @@
 
 - [ ] Investigate GitHub Codespaces as the course development environment (setup, devcontainer, cost and student quotas, fit with the OpenCode and Docker workflow). (added 2026-10-29)
 
-- [ ] Consider LangChain Managed Deep Agents (LangSmith) for the course: https://docs.langchain.com/langsmith/python/managed-deep-agents-overview (added 2026-10-30)
-
-- [ ] Consider building a tutoring agent for the course, from the session "Building AI Agents for Teaching and Learning: Purpose, Design, and Human Judgment" by Sen and Khodarahmi (2026 AAC&U Conference on AI and Higher Education), slide "How do we ensure effective learning and guardrails?": a tutor (Claude Code in the assignment repo, following a tutor's-rules CLAUDE.md that I write) talks with a simulated student (Claude playing a student from a persona sheet of who they are and what they get wrong); a grader (Claude reading the transcript against a rubric of what the tutor must and must not do) produces a scorecard, and I revise the tutor's rules and repeat. (added 2026-10-30)
-
-- [ ] Grade the sprint boundaries: move points from the 75-point Demo Day submission onto the three sprint boundaries, or grade each boundary complete or not yet, in step with the accountability entries above. (added 2026-10-31)
-
 - [x] Let a team marked not yet at a sprint check show the item by the next class meeting for credit. (added 2026-10-31)
-
-- [ ] Put a recurring 20-minute project studio block on Thursdays in weeks 11 to 13, so the sprints have class time between the sprint checks. (added 2026-10-31)
-
-- [ ] Rebalance the sprint boundaries: Sprint 2 runs only from the Project Sprint session to the gallery walk (two class days), yet it carries all agents implemented (Direction A) and a 4-6 page risk analysis (Direction B). (added 2026-10-31)
-
-- [ ] Run the CATME-style peer pulse at every sprint boundary, not only at check-ins 2 and 3. (added 2026-10-31)
-
-- [ ] Consider meeting minutes with attendance, and with one owner and a date on every action item, as an individual-participation record. (added 2026-10-31)
-
-- [ ] Consider issue and pull-request ownership for project teams: every task an issue assigned to one person, and every pull request reviewed by a named teammate, so the repository history shows who did what (fits Directions A and C better than B). (added 2026-10-31)
 
 - [ ] Align the lectures, tutorials, and activities with the assignments and labs, so that each one prepares students for the assignment it leads to.
 
@@ -74,8 +57,6 @@
 - [ ] Look at my own AI setups and structure the class lectures, labs, and assignments around them: the multi-agent workbench of terminal panes (several coding-agent harnesses side by side, each with its own model and quota), a shared rule book (AGENTS.md) that every agent reads, permission policies and hooks that ask before deleting, sudo, or touching secrets, a shared job board (kanban cards) that any agent can resume from, native subagents briefed with fresh context and a model chosen for each job, planned context resets with written handoffs, scheduled no-model checks (crons) that nudge agents, cross-model code reviews, and throwaway Docker containers for builds and tests. Map each piece to a unit (coding agents, skills, hooks and permissions, MCP and tool use, multi-agent orchestration, evaluation and evidence) and build a lab in which students assemble a small version of it step by step, one piece at a time. (added 2026-11-29)
 - [ ] Consider consolidating the tutorial pages, including the ones the syllabus does not link, so that the course keeps only the tutorials that correspond to the course schedule.  Merge or retire the rest, and update the links to any page that moves, with a redirect from its old address. (added 2026-11-29)
 - [ ] Break up assignment and project deliverables into smaller pieces, each with its own deadline, so students submit and get feedback on each piece in turn. (added 2026-11-29)
-- [ ] Engage external partners (industry, nonprofit, campus offices or community organizations) as project clients, guest reviewers or sources of real problems and data for the course. (added 2026-11-29)
-
 - [ ] Organize and streamline the project process and team organization (added 2026-12-02). Things to tackle:
   - **Team formation and size:** settle how teams form and the team size (this semester is 4 teams of 4 per the syllabus), and whether the team survey (`asmt-teamsurvey.md`) drives formation.
   - **Roles:** collapse the two role sets into one (see the earlier entry) and write it once.
@@ -86,4 +67,3 @@
 - [ ] Make the LiaScript decks flow more like the teaching briefs (the order and pacing used in class), and move the other material into tutorials linked from the decks; add a speaker view in LiaScript if it supports one. (added 2026-12-07)
 
 - [ ] Assignments: add a first-draft due date before each final due date. Grade the first draft all-or-nothing on submission, with heavy written feedback. Grade the final draft partly on how well the student incorporated that feedback and reflected on it, including a short reflection on the changes.
-- [ ] Decide whether to provide a first draft for the literature review. (added 2026-12-15)
