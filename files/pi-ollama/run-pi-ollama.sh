@@ -24,7 +24,7 @@ set -euo pipefail
 # Container root is UID 0 on your host too, so the agent can then leave
 # root-owned files in your project that you need sudo to edit, and a container
 # escape is an escape from a root process.  See the tutorial:
-# https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/FilesystemIsolation
+# https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation
 #
 # Before the first run, give Ollama a context window this script can work with:
 #

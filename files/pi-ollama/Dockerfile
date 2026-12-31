@@ -24,7 +24,7 @@ FROM node:24-bookworm
 
 LABEL org.opencontainers.image.title="CS357 pi coding agent (rootless)" \
       org.opencontainers.image.description="The pi coding agent with the small-model-orchestrator launcher, prebuilt so nothing runs as root at runtime; talks to host Ollama via host.docker.internal" \
-      org.opencontainers.image.url="https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/FilesystemIsolation"
+      org.opencontainers.image.url="https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation"
 
 # System packages, installed as root at BUILD time -- the whole point of this file.
 #   git            -- pi shows you diffs before it writes anything

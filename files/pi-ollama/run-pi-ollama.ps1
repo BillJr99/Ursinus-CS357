@@ -26,7 +26,7 @@
   problem rather than yours. The other half of the warning is still yours: the
   agent would hold full privileges inside the container, and a container escape
   is an escape from a root process. The tutorial explains the difference:
-  https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/FilesystemIsolation
+  https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation
 
   Before the first run, give Ollama a context window this script can work with.
   In PowerShell:

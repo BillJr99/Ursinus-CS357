@@ -121,8 +121,8 @@ header lines **and** any link from a deck to a course page name the repository
 literally. Retarget both with:
 
 ```bash
-sed -i -e 's|BillJr99/Ursinus-CS357-Fall2026/|BillJr99/<new-repo>/|g' \
-       -e 's|billmongan.com/Ursinus-CS357-Fall2026/|billmongan.com/<new-repo>/|g' \
+sed -i -e 's|BillJr99/Ursinus-CS357/|BillJr99/<new-repo>/|g' \
+       -e 's|billmongan.com/Ursinus-CS357/|billmongan.com/<new-repo>/|g' \
        _pages/Activities/liascript-*.md
 
 # Then check nothing still points at a previous term's site, which the sweep above
@@ -133,7 +133,7 @@ grep -rn 'billmongan.com/Ursinus-CS357[/-]' _pages/Activities/ | grep -v '<new-r
 Inside a deck, a link to a course page must be the absolute URL for that reason:
 
 ```
-[Introduction to Docker](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Docker)
+[Introduction to Docker](https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker)
 ```
 
 Pages are Jekyll-processed and use `{{ site.baseurl }}` in their bodies as usual.
