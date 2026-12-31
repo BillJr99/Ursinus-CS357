@@ -98,7 +98,7 @@ The prompts change with the stage your team is in:
 
 At Check-In 2 and at the Sprint Check, also rate yourself and each teammate from 1 to 5 on five points, adapted from CATME: contributing to the team's work, interacting with teammates, keeping the team on track, expecting quality, and having relevant knowledge and skills. Any 1 or 2 needs one sentence of evidence.
 
-Three promises govern how I use the private part. Only I read it. I never quote it back. It is never averaged into anyone's grade; it informs the individual-contribution component of your project grade. You earn points for handing it in, never for the numbers.
+Only I read the private pulse. I never quote it back. It guides our conversation about individual contributions. The ratings never enter your grade. The pulse itself carries no points. The two scheduled check-ins earn credit for submission.
 
 ## 6. When Something Is Wrong
 
@@ -138,6 +138,91 @@ I mark each team **shown** or **not yet**, based on the running piece alone. The
 ## 8. Close
 
 Each person names what they did and one thing to do differently, with links. Put it in the final submission.
+
+## 9. Meeting Minutes and Templates
+
+Copy these into your team note or repository. Square brackets are role placeholders, not names: write the role that holds the work, and rotate it at the sprint boundary. Every task has exactly one owner and one reviewer, and the reviewer is never the owner.
+
+### Meeting Minutes
+
+One block per meeting, kept in the weekly team note.
+
+```text
+Date: YYYY-MM-DD
+Team: [team name]
+Facilitator: [role]
+
+Decisions
+| Decision | Alternatives | Why | Revisit when |
+| --- | --- | --- | --- |
+| | | | |
+
+Action Items
+| Action | Owner (role) | Due Date | Link to Result |
+| --- | --- | --- | --- |
+| | [role] | YYYY-MM-DD | |
+```
+
+### Issue Template (Directions A and C)
+
+One issue per task in the public repository, with one owner and one reviewer. Save the following Markdown as `.github/ISSUE_TEMPLATE/task.md` on the default branch. Choose Task when opening an issue.
+
+```markdown
+---
+name: Task
+about: Assign a project task to one owner and one reviewer
+title: "[area] Short description"
+---
+
+## Goal
+What the task delivers, in one or two sentences.
+
+## Owner
+[Coordinator / Builder / Evaluator / Scribe]
+
+## Reviewer
+[role, not the owner]
+
+## Due Date
+YYYY-MM-DD
+
+## Done When
+- [ ] The change works end to end
+- [ ] Tests pass locally and in CI
+- [ ] Evidence is updated: [evaluation result / property test / report row]
+
+## Link
+Decision-log row or team-note entry: [link]
+```
+
+Use this template on the public repositories for [Direction A]({{ site.baseurl }}/Projects/FinalProjectA) and [Direction C]({{ site.baseurl }}/Projects/FinalProjectC).
+
+### Pull Request Template (Directions A and C)
+
+Every pull request names one owner and one reviewer, and links the issue it closes. Store it as `PULL_REQUEST_TEMPLATE.md` in the repository root or under `.github/`, or paste it into each new pull request.
+
+```text
+## What
+What changed and why, in a few sentences.
+
+## Linked Issue
+Closes #[issue number]
+
+## Owner and Reviewer
+Owner (role): [role]
+Reviewer (role, not the owner): [role]
+
+## Checks
+- [ ] CI is green on this commit
+- [ ] Tests were added or updated, and pass locally
+- [ ] The evaluation or property-test result is recorded
+- [ ] The Responsible AI evidence is updated
+- [ ] Update README and GOVERNANCE.md for behavior changes. For Direction C, check CONTRIBUTING.md too.
+```
+
+For [Direction C]({{ site.baseurl }}/Projects/FinalProjectC), link to the upstream governance policy in your `GOVERNANCE.md` when contributing to another project.
+
+Direction B teams use the minutes template for every meeting; their deliverables stay in the evidence folder rather than a code repository.
 
 ## Where the Detail Lives
 
