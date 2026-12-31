@@ -5,7 +5,7 @@ its model from the Ollama server on your own machine. No API key, no cloud, and
 a blast radius you chose on purpose.
 
 The full walk-through, with every line of the launcher explained, is the
-[Terminal and Filesystem Isolation tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/FilesystemIsolation).
+[Terminal and Filesystem Isolation tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation).
 This README is the quickstart.
 
 ## Files
