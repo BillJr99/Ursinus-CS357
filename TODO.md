@@ -49,8 +49,6 @@
 
 - [ ] Rebalance the sprint boundaries: Sprint 2 runs only from the Project Sprint session to the gallery walk (two class days), yet it carries all agents implemented (Direction A) and a 4-6 page risk analysis (Direction B). (added 2026-10-31)
 
-- [ ] Collapse the two role sets (Manager, Recorder, Presenter, Reflector in class; Coordinator, Builder, Evaluator, Scribe on the project) into one, and keep standups, decisions, and roles on one team board or PROJECT.md. (added 2026-10-31)
-
 - [ ] Run the CATME-style peer pulse at every sprint boundary, not only at check-ins 2 and 3. (added 2026-10-31)
 
 - [ ] Consider meeting minutes with attendance, and with one owner and a date on every action item, as an individual-participation record. (added 2026-10-31)
@@ -58,8 +56,6 @@
 - [ ] Consider issue and pull-request ownership for project teams: every task an issue assigned to one person, and every pull request reviewed by a named teammate, so the repository history shows who did what (fits Directions A and C better than B). (added 2026-10-31)
 
 - [ ] Align the lectures, tutorials, and activities with the assignments and labs, so that each one prepares students for the assignment it leads to.
-
-- [ ] Simplify the assignments and cover both the code and no-code routes in the notes for each topic.
 
 - [ ] Make the project more defined and project-based, and more practical for groups to execute: clearer coordination (who does what, by when) and a focus on group accountability.
 
