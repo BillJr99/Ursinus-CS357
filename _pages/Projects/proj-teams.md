@@ -34,7 +34,7 @@ I assign teams of four from it. Order matters:
 
 ## 2. First Meeting, 30 Minutes, Outside Class
 
-Book it in your overlapping survey windows. One step at a time:
+This first meeting is for teammates only. Book it after the September 8 kickoff and sign the charter by September 15, even if the partner has not replied. Confirm the partner by September 22, then interview them September 22 to 29. I hand out the [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) on September 29.
 
 | Minutes | Step |
 |---|---|

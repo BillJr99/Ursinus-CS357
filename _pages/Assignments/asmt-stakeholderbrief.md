@@ -77,11 +77,11 @@ This is a team assignment, and the order matters more here than in anything else
 
 | Phase | What happens | When |
 |-------|--------------|------|
-| 1. Kickoff | When teams form, generate candidate problems and record them in the charter. | September 8. |
-| 2. Partner contact | Your team confirms its roster partner (or an approved self-identified one) and sends a first message. | September 8; see the course schedule. |
-| 3. Interview | A prepared, listen-and-learn conversation with consent recorded and a follow-up message sent. | In the September 22 to 29 interview window; see the course schedule. |
-| 4. Team brief draft | The team writes the 2-3 page brief and the interview packet, with any tools and with disclosure. | Before the peer exchange; see the course schedule. |
-| 5. Peer exchange and revision | Teams swap drafts in class using SQR cards, then revise and submit. | In class on October 6; the revised brief is due by the date in the course schedule. |
+| 1. Team kickoff | Name a liaison in the charter, identify two possible partners and send one invitation. | September 8 |
+| 2. Partner confirmation | Sign the charter by September 15. If needed, ask me for an introduction that day. Confirm the partner and update the charter before interviewing them. | By September 22 |
+| 3. Partner interview | Record consent, listen to the partner and send a follow-up message. | September 22 to 29 |
+| 4. Brief handout and draft | I hand out the brief September 29. Use your interview to prepare the 2-3 page brief and interview packet. Disclose any tools you used. | September 29 to October 6 |
+| 5. Peer exchange and revision | Exchange SQR cards October 6, then revise and submit. | October 6 to 15 |
 
 > **Plan ahead.** Confirm a partner by September 22 and interview them by September 29. The one-on-one course interview is separate. Write your individual problem statement before drafting as a team. Exchange drafts October 6 and revise by October 15.
 
@@ -103,9 +103,9 @@ This is a team assignment, and the order matters more here than in anything else
 
 ## Before You Start
 
-You need these in place before the kickoff:
+Use this checklist as your team gets started.
 
-- Your draft charter and roles from the [Project Thread]({{ site.baseurl }}/Projects/PBLThread), including a Scribe and a decision log. The kickoff and the stakeholder choice both get logged there.
+- At the September 8 kickoff, start the [team charter]({{ site.baseurl }}/Projects/Teams). Have your Scribe record your liaison and invitation. Your first team meeting is for teammates. Interview the partner separately after confirmation.
 - The partner roster, which I share in class. It is not on the website.
 - A way to reach me quickly (a one-sentence message on Teams is enough) to confirm a stakeholder choice or ask for an introduction.
 - The [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview), read before the exchange session, so you know how SQR cards (Strength / Question / Risk) work.
@@ -191,7 +191,7 @@ Good interviews are researched before they happen. Read the stakeholder's contex
 In the meeting, your job is to understand. Do not pitch. Three ground rules:
 
 1. The stakeholder does most of the talking. Follow-up questions ("can you say more about...?") beat new questions.
-2. Propose no solutions in the first meeting. A premature "we could just build an app that..." teaches the stakeholder to stop describing the problem.
+2. Propose no solutions in the partner interview. A premature "we could just build an app that..." teaches the stakeholder to stop describing the problem.
 3. Listen for the problem behind the stated problem. The first framing a stakeholder offers is often a symptom or an already-imagined fix ("we need a better spreadsheet"). Keep probing until you can hear the constraint underneath it ("no one can see who changed what, so nobody trusts the numbers").
 
 Quoted-with-permission language is what lets your brief present the issue in the stakeholder's own terms rather than yours.
