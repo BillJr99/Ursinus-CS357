@@ -896,7 +896,7 @@ One way we will hold to that is by using AI systems to enhance and elevate our c
 
 So, to avoid the risk of AI replacing the creative pursuits it should be extending, I ask that you **not use AI tools or systems to simply generate the work you do in this class**.  Use them instead to execute plans that you thoughtfully designed.  That distinction is most of what this course teaches.  The design-first discipline running through the labs and the final project, and the AI-use disclosure that every assignment asks for, both exist to keep the thinking yours.  We will discuss and debate these questions as a class throughout the semester, and you are not expected to arrive at my answer.
 
-## A Project-Based Course: Process, Teams, and Community Partners
+## A Project-Based Course: Process, Teams, and Outside Partners
 
 This course is **project-based** on purpose.  The semester-long team project is how the learning happens, and it is not the destination.  I put as much graded emphasis on the *process*, meaning how your team frames a problem, works with stakeholders, manages itself, and communicates, as on the product you demo.  Five process goals run through every Project-Thread milestone:
 
@@ -904,11 +904,11 @@ This course is **project-based** on purpose.  The semester-long team project is 
 - **Problem framing and scoping:** defining an ill-structured problem, identifying its stakeholders, and iterating on the question.
 - **Evidence-based communication:** synthesizing sources and tailoring your argument to technical and non-technical audiences.
 - **Structured reflection:** metacognitive awareness of your own learning and your team's dynamics.
-- **Stakeholder engagement:** grounding the work in a real community partner's needs and translating your system for them.
+- **Stakeholder engagement:** grounding the work in an outside partner's needs and translating your system for them.
 
-**Community partners.**  Each team anchors its project in the needs of a real community stakeholder.  Your Stakeholder Brief, proposal, gallery-walk feedback pass, and Demo Day partner-facing artifact all build on that relationship.  Demo Day itself is a multi-audience presentation, for your technical peers and for the stakeholders your project serves.
+**Outside partners.** Every team needs a partner outside the course. Confirm your partner by September 22 and interview them by September 29. The September 24 instructor interview is separate. Ask for feedback at each sprint deadline and complete the final partner review December 1.  Demo Day itself is a multi-audience presentation, for your technical peers and for the stakeholders your project serves.
 
-**Community partner roster.**  Partners are confirmed each semester and shared in class before the Stakeholder Brief kickoff (week 2), rather than published on this page.  If no partner fits your team's interests, ask: I will broker an introduction within one week of the request.  No team's Stakeholder Brief is blocked by the roster.
+**Outside partner roster.**  Partners are confirmed each semester and shared in class before the Stakeholder Brief kickoff (week 2), rather than published on this page.  If no partner fits your team's interests, ask: I will broker an introduction within one week of the request.  No team's Stakeholder Brief is blocked by the roster.
 
 This semester the section runs as **4 teams of 4 students**.  That is large enough to rotate roles and small enough that everyone has to carry real work.
 

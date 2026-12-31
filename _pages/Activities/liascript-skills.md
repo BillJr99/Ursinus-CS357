@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 In *Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log*, you drove opencode against a specification and read the action log it produced.  Today we work on the instructions the agent reads before it produces anything.  A **skill** is a small file of instructions that the agent loads when your request matches the skill's description, and the OpenCode Studio lab asks you to write two of them.  The question this session answers is the one that lab leaves open: after you write a skill, how do you know it changed anything?
 
-We do three things.  First we read a skill and decide when it fires.  Then we design one together, spec-first: job, trigger, instructions, test.  Then we measure it, by running the same task with and without the skill on two local models and scoring every run against a six-item rubric.  The written assignment *Skill Design Study* then has you write, run, and refine a skill of your own at home, one change at a time.
+We do three things.  First we read a skill and decide when it fires.  Then we design one together, spec-first: job, trigger, instructions, test.  Then we measure it, by running the same task with and without the skill on two local models and scoring every run against a six-item rubric.  In the *Skill Design Study* you changed one rule by hand. Today we test what happens when a model follows the rules.
 
 ---
 
@@ -213,7 +213,7 @@ A classmate says: "I wrote a safety-check skill, so now the agent will always as
 
 Section 2b gave you three routes by which a skill body reaches the model, and all three end the same way: the text arrives, and the model decides.  Section 1 said why in one column of a table.  A system prompt, a project file, and a skill are enforced by the model reading them, and only the hook row is enforced by code.  The fourth route is the harness putting the text there and then checking what came of it, and it is worth being precise about what that buys you, because a hook does two quite different jobs for a skill and they are easy to run together.
 
-The first job is **load-time**.  A skill loads only when the agent matches your request against its `description`, which is exactly the failure the *Skill Design Study* has you troubleshoot when a skill never fires.  A `SessionStart` hook sidesteps the match: whatever the hook prints on standard output is placed in the context at the start of the session, so the rules are present whether or not the model would have chosen to load them.  `UserPromptSubmit` does the same once per turn, which matters in a long session where the opening context has since been compacted away.
+The first job is **load-time**.  A skill loads only when the agent matches your request against its `description`.  A `SessionStart` hook sidesteps the match: whatever the hook prints on standard output is placed in the context at the start of the session, so the rules are present whether or not the model would have chosen to load them.  `UserPromptSubmit` does the same once per turn, which matters in a long session where the opening context has since been compacted away.
 
 The second job is **exit-time**.  Injection guarantees that the text arrived, and it guarantees nothing about compliance, because a rule in the context window is still a rule the model reads.  A `Stop` hook runs when the agent wants to end its turn, and it may refuse: exit 2, and whatever the hook wrote to standard error goes back to the model as the reason it has to keep working.  That refusal is a gate in the sense of *Coding Agents*, because the check runs in code and looks at the state of the filesystem rather than at the model's account of itself.
 
@@ -387,7 +387,7 @@ In this part you find out whether the skill did anything.  The method is a golde
 
 ## 4.  The Protocol
 
-A measurement is only as good as what it holds still.  Here is everything the harness pins.  Keep it in mind for the *Skill Design Study*, where you change one thing at a time as you refine your own skill.
+A measurement is only as good as what it holds still.  Here is everything the harness pins.  Recall how you kept the input fixed in the *Skill Design Study*.
 
 | What | Fixed value | Why it is fixed |
 |---|---|---|
@@ -496,7 +496,7 @@ for model in MODELS:
 
 ## Model 3: The Results Table
 
-The Recorder fills this in from the printed output.  The *Skill Design Study* asks for a lighter version of the same habit: a log of each run of your own skill and the one change you made in response.
+The Recorder fills this in from the printed output.  Compare these notes with the two runs you recorded for the *Skill Design Study*.
 
 | Model | Condition | Run 1 | Run 2 | Run 3 | Mean (of 6) | Items that failed |
 |---|---|---|---|---|---|---|
@@ -643,7 +643,7 @@ metadata:
 
 Compare it with your own `description`.  Yours probably names what the skill does.  This one names **when it should fire**: the task types, then a condition (*when correctness matters more than latency or token cost*), then the behaviors it imposes.  A model decides whether to load a skill from this block alone, so a description that reads like a title gets loaded at the wrong times, or never.
 
-A `.skill` file is a zip archive of one skill directory, which is also how you would share your own skill from the Skill Design Study if you chose to.  Installing it by hand is the whole procedure: extract it into one of the discovery paths from Section 2, at the top of the project you want the agent to work in.  Use `.agents/skills/`, the same path this deck has used throughout.
+A `.skill` file is a zip archive of one skill directory.  Installing it by hand is the whole procedure: extract it into one of the discovery paths from Section 2, at the top of the project you want the agent to work in.  Use `.agents/skills/`, the same path this deck has used throughout.
 
 ```bash
 mkdir -p .agents/skills
@@ -704,7 +704,7 @@ Two other things to notice as an author, both of which are today's lessons arriv
 
 Run the same with-and-without comparison from Part III, but on a task long enough that memory becomes the bottleneck: something with six or seven steps rather than one.  Watch specifically for whether the model checks its own work when nobody asked it to.
 
-Expect `llama3.2` to struggle.  The most useful observations are the steps the small model drops: each reveals where the instruction relied on good intentions instead of structure.  Rewriting one of those steps so that it is hard to skip rather than merely requested is exactly the move the Skill Design Study is asking you to make.
+Expect `llama3.2` to struggle.  The most useful observations are the steps the small model drops: each reveals where the instruction relied on good intentions instead of structure.  Rewriting one of those steps so that it is hard to skip rather than merely requested is exactly the move you practiced in the Skill Design Study.
 
 ## Where to go next
 

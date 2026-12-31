@@ -59,11 +59,11 @@ tags:
 
 In this Project Thread milestone, your team interviews its outside partner, learns their problem, and writes a 2-3 page Stakeholder Brief that states it in the partner's own words.  Your team names that partner in its charter; every team works with a real outside partner.
 
-A **stakeholder** (your team's outside partner) is a person or office who owns the problem: they experience it, they would benefit from progress on it, and they can tell you when you have misunderstood it.
+A **stakeholder** (your outside partner) is the person or office that owns the problem: they experience it and can tell you when you have misunderstood it.
 
 The brief ends in a problem statement: one paragraph, traceable to the interview, that names a problem an agent system could address without committing to a design. Along the way you describe the disciplines the problem lives in. A **discipline** is a field of study or practice, such as education, accounting, ecology, or public health, with its own way of deciding what counts as evidence and what "solved" means.
 
-I identify the community partners: campus offices and local organizations who have agreed to talk with student teams. I share the roster in class before the kickoff rather than publishing it on the website. Your team anchors its brief in one partner from that roster or in a concrete stakeholder group your team identifies and I approve. Every team works with a real outside partner; if a partner falls through, I arrange a replacement.
+I identify the outside partners: campus offices and local organizations who have agreed to talk with student teams. I share the roster in class before the kickoff rather than publishing it on the website. Your team anchors its brief in one partner from that roster or in a concrete stakeholder group your team identifies and I approve. Every team works with a real outside partner; if a partner falls through, I arrange a replacement.
 
 Compare the partner’s answers with the literature review. Explain how that comparison shapes the problem you will address in your proposal.
 
@@ -91,7 +91,7 @@ This is a team assignment, and the order matters more here than in anything else
 
 | Term | Plain-English Definition | Where It Appears |
 |------|--------------------------|------------------|
-| **Stakeholder** | A person or office, outside computer science, who owns the problem: they experience it, they would benefit from progress on it, and they can tell you when you have misunderstood it. Often a community partner from the course roster shared in class. | Phase 2 |
+| **Stakeholder** | A person or office, outside computer science, who owns the problem: they experience it and can tell you when you have misunderstood it. Often an outside partner from the course roster shared in class. | Phase 2 |
 | **Listen-and-learn stance** | An interview posture in which your goal is to understand, not to pitch. You ask probing questions, you follow up, you listen for the problem behind the stated problem, and you do not propose solutions in the first meeting. | Phase 3 |
 | **The problem in the stakeholder's own terms** | The issue as the stakeholder describes it, in their vocabulary, before any translation into CS language. Captured with quotes. | Brief section 2 (Phase 4) |
 | **Disciplinary perspective** | A field's characteristic way of framing the problem: what it notices, what it measures, what counts as evidence, what "solved" means. | Brief section 3 (Phase 4) |
@@ -152,7 +152,7 @@ Whether from the roster or self-identified, the stakeholder must be real and out
 
 Not acceptable: another CS student or CS faculty member's tooling problem, or "students in general." If your team is unsure whether a candidate qualifies, ask me before the interview.
 
-**If your partner falls through.** Tell me within two working days. I will arrange a replacement outside partner and agree on a revised timeline with you; preserve the original brief and your contact log, give the replacement a short handoff, and ask them to review the next result.
+**If your partner falls through.** Tell me within two working days. I will arrange a replacement outside partner; the full handoff process is in the [Final Project outside partner section]({{ site.baseurl }}/Projects/FinalProject#outside-partner-engagement).
 
 > **Do this.**
 > 1. Pick your stakeholder from the roster, the standing list, or your own approved candidate, and log the choice in your decision log.

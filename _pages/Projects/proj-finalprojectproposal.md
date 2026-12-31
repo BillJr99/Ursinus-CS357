@@ -23,7 +23,7 @@ info:
       preemerging: No direction is declared, or a direction is named with no reasoning; design decisions are absent or are unexplained defaults; the direction-specific proposal elements are missing
       beginning: A direction is declared but the justification is generic ("it seemed most interesting") rather than tied to the team's stakeholder problem or capabilities; design choices are asserted rather than argued; several direction-specific elements are missing or filled in with placeholders
       progressing: The direction is declared and reasonably defended, most major design decisions are justified with reference to course patterns or evidence, and the direction-specific elements are present and substantially complete, with minor gaps in how the alternatives were weighed or in the specificity of one or more elements
-      proficient: The direction is declared and defended against the two rejected alternatives in terms of the team's stakeholder problem and capabilities; every major design decision names the alternative that was rejected and the course pattern, principle, or evidence that motivated the choice; and all direction-specific elements are complete and specific (Direction A - an agent design table with per-agent temperature justification and isolated evaluations, a defended topology, a memory and context plan, a 5-row pre-mortem each with its owning checker or gate, and an evaluation plan naming the baseline and numeric metrics; Direction B - a named deployed system with an identified operator, affected populations traced to decisions, a framework choice defended against the two alternatives, a written-in-advance risk hypothesis, and two independent sources evidencing sufficient public information; Direction C - a stranger-legible artifact description, two to three specific personas, an exact install sequence, a gap verified against the closest existing alternative with linked evidence, a one-sentence minimum viable scope with stretch goals, and a governance sketch naming prohibited uses)
+      proficient: The direction is declared and defended against the two rejected alternatives in terms of the team's stakeholder problem and capabilities; every major design decision names the alternative that was rejected and the course pattern, principle, or evidence that motivated the choice; and all direction-specific elements are complete and specific (Direction A - an agent design table with per-agent temperature justification and isolated evaluations, a defended topology, a memory and context plan, a 5-row pre-mortem each with its owning checker or gate, and an evaluation plan naming the baseline and numeric metrics; Direction B - a named deployed system with an identified operator, affected populations traced to decisions, a framework choice defended against the two alternatives, a written-in-advance risk hypothesis, and two independent sources evidencing sufficient public information; Direction C - a stranger-legible artifact description, two to three specific user types, an exact install sequence, a gap verified against the closest existing alternative with linked evidence, a one-sentence minimum viable scope with stretch goals, and a governance sketch naming prohibited uses)
     - weight: 18
       description: Process and Professionalism, authorship, timeline, signatures, check-in, and disclosure
       preemerging: The proposal shows no evidence of team process, no per-section primary authors, no timeline, and no signatures
@@ -210,7 +210,7 @@ The system you audit must be specific: not "AI in hiring" but a named tool as de
 
 > **Paste into your submission.**
 > - **What the artifact does**, in one paragraph a stranger can understand.
-> - **Who would use it**: two to three user personas with realistic, specific use cases.
+> - **Who would use it**: two to three specific user types with realistic, specific use cases.
 > - **How they would install it**: the exact command sequence from a clean machine to a working demo.
 > - **Gap verification**: the closest existing alternative, the specific gap it does not fill, and linked evidence the gap is real (a community post, GitHub issue, or unanswered Stack Overflow question where a real person asked for this).
 > - **Minimum viable scope** in one sentence, plus two to three stretch goals.
@@ -281,7 +281,7 @@ Answer these honestly as a team.  Every "no" is cheaper to fix now than at any l
 
 - [ ] Could a classmate outside your team read the problem statement and say who is affected and what success would look like?
 - [ ] Does the proposal name at least one alternative you rejected, and say why?
-- [ ] Would your community partner recognize their problem in your description of it, in their own words?
+- [ ] Would your outside partner recognize their problem in your description of it, in their own words?
 - [ ] Does the timeline have a named owner on every task, and does each sprint boundary produce something runnable or evidenced?
 - [ ] Is there anything on the timeline that only one person on the team knows how to do?
 - [ ] Have you written down what you are *not* doing?
