@@ -56,7 +56,7 @@ python3 -m pip install "pydantic-ai-slim[openai,mcp]==2.54.0" "fastmcp==4.0.11" 
 ollama pull qwen2.5:3b     # this tutorial's default: a reliable tool caller (3B, about 1.9 GB)
 ollama pull llama3.2       # the course's general chat model, for the comparisons (3B, about 2 GB)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-pydanticai-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-1) <!-- code-viz link -->
 
 > **If `pip` says `externally-managed-environment`.**  Your operating system manages its own Python and refuses packages installed directly into it, so use the virtual environment above.  The MCP lab's [Troubleshooting]({{ site.baseurl }}/Assignments/ToolsMCP#troubleshooting) section explains this error and the `ensurepip` error.
 
@@ -101,7 +101,7 @@ def show_trace(messages):
             elif hasattr(part, "content"):
                 print(f"  [{kind}] {str(part.content)[:120]!r}")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-pydanticai-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-2) <!-- code-viz link -->
 
 `MODEL=llama3.2 python step1_paired.py` switches models without editing code.  To go through OpenWebUI instead, set `BASE_URL=http://localhost:3000/api` and `API_KEY` to your OpenWebUI key.
 
@@ -159,7 +159,7 @@ print(result.output)
 show_trace(result.all_messages())
 print(result.usage)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-pydanticai-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-3) <!-- code-viz link -->
 
 ```text
 $ python step1_paired.py
@@ -225,7 +225,7 @@ try:
 except ValidationError as e:
     print("rejected:", e.errors()[0]["msg"])
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-pydanticai-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-4) <!-- code-viz link -->
 
 ```text
 {
@@ -315,7 +315,7 @@ def save_deadline(ctx: RunContext[Deps], course: str, due: date, title: str) -> 
         f.write(f"- {due.isoformat()}: {title}\n")
     return f"saved to {path.name}"
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-pydanticai-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-5) <!-- code-viz link -->
 
 Three different checks happen in `save_deadline`, in this order:
 
@@ -356,7 +356,7 @@ for _ in range(2):                                  # bounded: at most two round
 print(result.output)
 show_trace(result.all_messages())
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-pydanticai-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-6) <!-- code-viz link -->
 
 ```text
 $ python step3_run.py
@@ -433,7 +433,7 @@ except Exception as e:
     print(f"[step4_output:main] {e}")
     traceback.print_exc()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-pydanticai-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-7) <!-- code-viz link -->
 
 ```text
 $ python step4_output.py
@@ -511,7 +511,7 @@ async def main():
 
 asyncio.run(main())
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-pydanticai-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-8) <!-- code-viz link -->
 
 ```text
 $ python step5_loop.py
@@ -572,7 +572,7 @@ print("agent>", result.output)
 HISTORY.write_bytes(ModelMessagesTypeAdapter.dump_json(result.all_messages(), indent=2))
 print(f"saved {len(result.all_messages())} messages to {HISTORY}")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-pydanticai-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-9) <!-- code-viz link -->
 
 ```text
 $ rm -f history.json; echo "" | python step6_memory.py
@@ -661,7 +661,7 @@ result = agent.run_sync(f"My calculus exam is on {exam} and covers series, integ
 print(result.output)
 show_trace(result.all_messages())
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-pydanticai-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-10) <!-- code-viz link -->
 
 `SkillCard` is core Pydantic again, checking the front matter.  `load_skill` refuses any name that is not in `SKILLS` and lists the valid ones; the registry, not the model's string, decides what can be read.  That is the same lesson as the deck's `REGISTRY[name]`, and the same lesson as a path-traversal check.
 
@@ -715,7 +715,7 @@ def days_until(target: date) -> int:
 if __name__ == "__main__":
     mcp.run(show_banner=False)          # stdio by default: the client starts this process
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-pydanticai-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-11) <!-- code-viz link -->
 
 The client starts the server as a separate process and talks to it over stdio (standard input and output), asks what it offers, and calls a tool, first by hand and then through an agent:
 
@@ -753,7 +753,7 @@ result = agent.run_sync("How many days until 2026-12-07?", usage_limits=UsageLim
 print(result.output)
 show_trace(result.all_messages())
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-pydanticai-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-12) <!-- code-viz link -->
 
 ```text
 $ python step8_mcp.py
@@ -855,7 +855,7 @@ def test_request_limit_and_tool_call_limit_are_different(tmp_path):
         with pytest.raises(UsageLimitExceeded, match="tool_calls_limit"):
             deadline_agent.run_sync("q", deps=deps(tmp_path), usage_limits=UsageLimits(tool_calls_limit=2))
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-pydanticai-13) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-13) <!-- code-viz link -->
 
 ```text
 $ python -m pytest -q test_agents.py
@@ -884,7 +884,7 @@ agent = Agent(
 # then register save_deadline (Part 3), skill_menu and load_skill (Part 7) on this agent,
 # and call it with deps=..., message_history=..., and usage_limits=UsageLimits(...)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-pydanticai-14) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-14) <!-- code-viz link -->
 
 Building that file is Exercise 1.
 

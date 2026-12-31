@@ -47,7 +47,6 @@ tags:
 
 ---
 
-# Lab: Local Agent, Code Route
 
 This is the **code route** through the [Local Agent lab]({{ site.baseurl }}/Assignments/LocalAgent): you write a Python perceive-plan-act loop against Ollama, with a config file, an action parser, two tools, and a five-task evaluation.  The purpose, the route choice, the shared setup and health check, the self-check, the deliverables, and the rubric are on the main page.  Do Part 0 first, then work through Parts 1 to 3 below.
 

@@ -150,7 +150,7 @@ for word in ["lowest", "strawberry", "Collegeville", "CS357", "internationalizat
     pieces = [enc.decode([i]) for i in ids]
     print(f"{word:22s} -> {len(ids)} tokens  {pieces}")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-tokensembeddings-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-tokensembeddings-2) <!-- code-viz link -->
 
 Run it and compare against the `lowest` trace above.  Two things to notice: common words are single tokens while rare ones shatter, and the split points frequently land mid-morpheme.  The tokenizer optimizes for frequency, not for meaning.  That gap is where a surprising share of model weirdness lives.
 
@@ -800,7 +800,7 @@ def loss_at(w):
 num = (loss_at(W_U[target,0]+eps) - loss_at(W_U[target,0]-eps)) / (2*eps)
 print("numerical grad = %.4f   analytic grad = %.4f  (match!)" % (num, grad))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-tokensembeddings-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-tokensembeddings-1) <!-- code-viz link -->
 {% include pyrun.html %}
 
 ---

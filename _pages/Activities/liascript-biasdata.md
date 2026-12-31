@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-biasdata.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-biasdata.md
 
 import: https://raw.githubusercontent.com/LiaTemplates/Pyodide/master/README.md
 
@@ -166,7 +166,7 @@ def pronoun_count(occupation, n=12):
 for occ in ["nurse", "engineer", "kindergarten teacher", "electrician"]:
     print(occ, dict(pronoun_count(occ)))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-biasdata-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-biasdata-3) <!-- code-viz link -->
 
 ---
 
@@ -407,12 +407,12 @@ The central proportional insight of Model 7 is that:
 
 ## From Measured Tokens to Energy, Carbon, and Cost
 
-Your final project prices tokens you measured: Area 1 of the [Responsible AI Report](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProject#the-responsible-ai-report-required-in-every-direction) requires input and output token counts for every evaluation run, converted to an energy, carbon, and dollar estimate whose assumptions are stated and sourced.  The counts come from OpenCode's token display or `opencode stats`, or from Ollama's `prompt_eval_count` and `eval_count`, as the *Agents That Talk, Observability, and Handoff Protocols* session and its [tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Observability#token-accounting-counting-what-every-call-spends) showed; the tutorial's `token_usage.csv` already holds tokens and seconds per call.  This step turns those columns into the three numbers.
+Your final project prices tokens you measured: Area 1 of the [Responsible AI Report](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProject#the-responsible-ai-report-required-in-every-direction) requires input and output token counts for every evaluation run, converted to an energy, carbon, and dollar estimate whose assumptions are stated and sourced.  The counts come from OpenCode's token display or `opencode stats`, or from Ollama's `prompt_eval_count` and `eval_count`, as the *Agents That Talk, Observability, and Handoff Protocols* session and its [tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability#token-accounting-counting-what-every-call-spends) showed; the tutorial's `token_usage.csv` already holds tokens and seconds per call.  This step turns those columns into the three numbers.
 
 Each conversion is one multiplication, and each multiplies by an assumption.  That is fine.  A hidden assumption is not.
 
 - **Energy** is measured time times power: the seconds your machine spent generating (the sum of Ollama's `total_duration`, or `total_s` in the CSV) times its power draw under load.
-- **Carbon** can be reached two ways, and you should do both.  Energy times your grid's carbon intensity is one.  Tokens times a per-token rate is the other, and the course already has rates: the deliberation harness's [`energy-profiles.json`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/deliberation-harness/config/energy-profiles.json) derives them from commonly cited per-query carbon bands, with its sources named in the file, and adds a share of the model's one-time training emissions whose denominator the file itself calls an assumption.  Its [`token_meter.py`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/deliberation-harness/tools/token_meter.py) does this arithmetic from an Ollama response.
+- **Carbon** can be reached two ways, and you should do both.  Energy times your grid's carbon intensity is one.  Tokens times a per-token rate is the other, and the course already has rates: the deliberation harness's [`energy-profiles.json`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/deliberation-harness/config/energy-profiles.json) derives them from commonly cited per-query carbon bands, with its sources named in the file, and adds a share of the model's one-time training emissions whose denominator the file itself calls an assumption.  Its [`token_meter.py`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/deliberation-harness/tools/token_meter.py) does this arithmetic from an Ollama response.
 - **Cost** is the same tokens priced at a comparable hosted model's published rate, the bill you avoided by running locally, plus the kilowatt-hours times the rate on your electricity bill.
 
 Here is a two-agent run over ten tasks, as `summarize()` would report it.  Before you run the cell, predict whether the two carbon methods agree to within a factor of two.
@@ -447,7 +447,7 @@ print(f"Carbon from per-token rates: {carbon_from_tokens:.3f} g CO2e, plus {trai
 print(f"Hosted price avoided: ${hosted_cost:.2f}, plus {kwh:.4f} kWh at your electricity rate")
 ```
 @Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-biasdata-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-biasdata-1) <!-- code-viz link -->
 
 The two carbon figures disagree by more than an order of magnitude.  That is a finding, not a bug: one is your laptop's measured time at an assumed wattage, and the other is a published band's midpoint for a typical local query.  Report both, say which assumption drives the gap, and say which number you would defend to an auditor.  Then multiply by your evaluation set and your expected users, because a gram per run is not the number a policy governs.
 
@@ -545,8 +545,8 @@ The first three exercises extend the bias measurements from Parts I to III; the 
 
 ## Further Reading
 
-- [Tokens, Energy, and Cost: counting what your agent spends and turning it into an estimate with every assumption named, Area 1 of your Responsible AI Report](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/TokensEnergyCost)
-- [Bias Probes on Your Own System: vary one thing, hold the rest, and report the result honestly, Area 4 of your Responsible AI Report](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/BiasProbes)
+- [Tokens, Energy, and Cost: counting what your agent spends and turning it into an estimate with every assumption named, Area 1 of your Responsible AI Report](https://www.billmongan.com/Ursinus-CS357/Tutorials/TokensEnergyCost)
+- [Bias Probes on Your Own System: vary one thing, hold the rest, and report the result honestly, Area 4 of your Responsible AI Report](https://www.billmongan.com/Ursinus-CS357/Tutorials/BiasProbes)
 - *Coded Bias* (2020), dir. Shalini Kantayya, and Buolamwini and Gebru, "Gender Shades."  *FAT\** (2018) (now FAccT).
 - Gebru et al. "Datasheets for Datasets."  *CACM* (2021); Mitchell et al. "Model Cards for Model Reporting."  *FAT\** (2019) (now FAccT).
 - Bender, Gebru, McMillan-Major, and Mitchell.  "On the Dangers of Stochastic Parrots."  *FAccT* (2021).
@@ -559,7 +559,7 @@ The first three exercises extend the bias measurements from Parts I to III; the 
 - Schwartz, R. et al. "Green AI." *Communications of the ACM* 63(12): 54-63 (2020).
 - Strubell, E., Ganesh, A., and McCallum, A. "Energy and Policy Considerations for Deep Learning in NLP." *ACL* (2019).
 - Jevons, W.S. *The Coal Question.*  Macmillan (1865), Chapter 7.
-- [AI for Accessibility](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AIAccessibility), a self-paced tutorial: if your project touches a community partner with access needs, your data and oversight sections have another audience.
+- [AI for Accessibility](https://www.billmongan.com/Ursinus-CS357/Tutorials/AIAccessibility), a self-paced tutorial: if your project touches a community partner with access needs, your data and oversight sections have another audience.
 
 ---
 
@@ -770,7 +770,7 @@ monthly_gpu_cost = gpu_cost_per_hour * 24 * 30
 print(f"Monthly local GPU cost: ${monthly_gpu_cost:.2f}")
 ```
 @Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-biasdata-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-biasdata-2) <!-- code-viz link -->
 
 
 Your policy has a structure, your project is mapped onto real frameworks, and you have numbers for what inference costs.  Now write.  Draft two sections of its final project's governance one-pager, one about data (section 5) and one about cost and routing, then trades them and reads the other team's draft the way an auditor would.

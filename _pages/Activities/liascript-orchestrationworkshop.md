@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-orchestrationworkshop.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-orchestrationworkshop.md
 
 import: https://raw.githubusercontent.com/LiaTemplates/Pyodide/master/README.md
 
@@ -16,7 +16,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 Unit 3 starts here.  In *How I AI* and *Design First*, you wrote the charter and the design for a system of more than one agent, and you decided who may touch what.  Now, instead of making one agent smarter, we have several simple agents work together.  This works for the reason we saw in *Memory and the Small Context Window Principle*: a model with one narrow job and a short prompt does better than the same model juggling five jobs in a long one.  We go from **why we decompose → the pipeline → the router → the planner → loops that recover → the supervisor loop**, and then we build three of those patterns on **one task**, end to end, printing every intermediate output.
 
-That task is a nightly club digest: five raw messages in, one short digest out, with every day and time intact.  Running one task through all three patterns lets you compare them on the two things the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate) grades: whether the loop stopped for a stated reason, and how many model calls it spent getting there.  The worked example first runs in this page with a scripted stand-in for the model, so every run repeats exactly and you can make every stop condition fire on purpose.  Then you swap in Ollama by changing one function and run the same code on your machine, or you run the same protocol by hand on the lab's no-code route.
+That task is a nightly club digest: five raw messages in, one short digest out, with every day and time intact.  Running one task through all three patterns lets you compare them on the two things the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate) grades: whether the loop stopped for a stated reason, and how many model calls it spent getting there.  The worked example first runs in this page with a scripted stand-in for the model, so every run repeats exactly and you can make every stop condition fire on purpose.  Then you swap in Ollama by changing one function and run the same code on your machine, or you run the same protocol by hand on the lab's no-code route.
 
 ---
 
@@ -107,7 +107,7 @@ All of this leads to one design rule: **choose the least dynamic pattern that so
 >
 > So this is not your first pipeline, but carry one difference forward.  There, you wrote the order as a list before the run.  Here, and above all in the planner, something else decides the order.  Everything this deck adds lives in that gap.
 >
-> The program is in [persona-pipeline-starter.zip](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/persona-pipeline-starter.zip), and the reasoning behind each decision in it is in the [Persona Pipeline tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/PersonaPipeline).
+> The program is in [persona-pipeline-starter.zip](https://www.billmongan.com/Ursinus-CS357/files/persona-pipeline-starter.zip), and the reasoning behind each decision in it is in the [Persona Pipeline tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/PersonaPipeline).
 
 ---
 
@@ -245,7 +245,7 @@ for ticket in [
     label, response = route(ticket)
     print(f"\n[Category: {label}]\nTicket: {ticket}\nResponse: {response}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-orchestrationworkshop-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-orchestrationworkshop-2) <!-- code-viz link -->
 
 ---
 
@@ -445,7 +445,7 @@ This takes Part I's rule (**choose the least dynamic pattern that solves the pro
 
 ## 3.  Dynamic Orchestration: the Supervisor Loop
 
-When you *cannot* draw the diagram in advance, because the task is open-ended and the sub-agents it needs depend on what earlier ones find, you make the orchestrator itself an LLM.  This is the pattern behind LangGraph's **supervisor** and LangChain's **DeepAgents**, which you use hands-on in the [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentFrameworks) activity.
+When you *cannot* draw the diagram in advance, because the task is open-ended and the sub-agents it needs depend on what earlier ones find, you make the orchestrator itself an LLM.  This is the pattern behind LangGraph's **supervisor** and LangChain's **DeepAgents**, which you use hands-on in the [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks) activity.
 
 The mechanism is a loop.  You give the supervisor the task and a **roster**: a menu of sub-agents, and the tools each one may use.  On each turn, the supervisor model reads the task, the roster, and the transcript so far, and emits one *action*: "call sub-agent X on this input," "start a new researcher for this subtask I just found," or "STOP, here is the answer."  Your code carries out the chosen action, appends the result to the transcript, and asks the supervisor again.  DeepAgents adds machinery around this loop (a planning tool that writes a to-do list, sub-agents that run in *isolated context windows* so their scratch work never reaches the main thread, and a synthesis step at the end), but underneath it is the same loop in which the model decides the next move.
 
@@ -522,7 +522,7 @@ def supervise(task):
 
 print(supervise("Write one tight paragraph on why local models matter, then have it reviewed."))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-orchestrationworkshop-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-orchestrationworkshop-3) <!-- code-viz link -->
 
 **What you still own.**  Handing the control flow to a model does *not* hand it your responsibilities.  Three levers stay in your code, and they are the reason a dynamic system is safe to ship:
 
@@ -542,9 +542,9 @@ The Code Cell's supervisor is about ten lines of Python, and its sub-agents are 
 
 **HerdrDroid puts the person in the loop.**  [HerdrDroid](https://www.billmongan.com/software/herdrdroid/) is an Android app I wrote that signs in to that server over SSH and shows every tab as a card with its state, its model, and how much of its usage allowance is left.  When an agent stops to ask for approval, the question becomes a card with one button per answer, so I can approve, refuse, or redirect the work from my phone.
 
-!?[A 44-second screen recording of HerdrDroid: an orchestrating Claude agent splits a task and sends parts to Codex, Muse and Grok; their cards turn to Working; Grok stops at Needs you, and its approval is answered from the phone; all three finish and Claude collects the results](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/media/herdrdroid-orchestration.mp4)
+!?[A 44-second screen recording of HerdrDroid: an orchestrating Claude agent splits a task and sends parts to Codex, Muse and Grok; their cards turn to Working; Grok stops at Needs you, and its approval is answered from the phone; all three finish and Claude collects the results](https://www.billmongan.com/Ursinus-CS357/files/media/herdrdroid-orchestration.mp4)
 
-*A mock-up: the computer, the agents' tasks and the usage figures are made up, but the app is the real HerdrDroid, recorded on an Android emulator.  [Poster frame](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/media/herdrdroid-orchestration-poster.png).*
+*A mock-up: the computer, the agents' tasks and the usage figures are made up, but the app is the real HerdrDroid, recorded on an Android emulator.  [Poster frame](https://www.billmongan.com/Ursinus-CS357/files/media/herdrdroid-orchestration-poster.png).*
 
 Each piece of the setup has a counterpart in the Code Cell.
 
@@ -669,7 +669,7 @@ print(repr(llm(CLASSIFY, MESSAGES[0])), repr(llm(EXTRACT, MESSAGES[0])))
 CALLS.clear()
 ```
 @Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-orchestrationworkshop-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-orchestrationworkshop-1) <!-- code-viz link -->
 
 **You should see:**
 
@@ -713,7 +713,7 @@ digest, problems = digest_pipeline(MESSAGES)
 print(f"\nRESULT: {digest}\nmodel calls: {len(CALLS)}")
 ```
 @Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-orchestrationworkshop-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-orchestrationworkshop-4) <!-- code-viz link -->
 
 **You should see:**
 
@@ -760,7 +760,7 @@ for message in MESSAGES:
 print(f"\nmodel calls: {len(CALLS)}; {len(for_digest)} of {len(MESSAGES)} messages go on to the pipeline")
 ```
 @Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-orchestrationworkshop-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-orchestrationworkshop-5) <!-- code-viz link -->
 
 **You should see:**
 
@@ -851,7 +851,7 @@ print(f"\nSTATUS: {outcome['status']} (turns: {outcome['turns']}, model calls: {
 print(f"ANSWER (newest text that passed the check): {outcome['answer']}")
 ```
 @Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-orchestrationworkshop-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-orchestrationworkshop-6) <!-- code-viz link -->
 
 **You should see:**
 
@@ -891,7 +891,7 @@ for name, decide in [("stubborn", stubborn), ("chatty", chatty)]:
     print(f"-> {name}: {result['status']} (turns: {result['turns']}, model calls: {len(CALLS)})\n")
 ```
 @Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-orchestrationworkshop-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-orchestrationworkshop-7) <!-- code-viz link -->
 
 **You should see:**
 
@@ -1014,10 +1014,10 @@ The lab's no-code route runs each role as a saved Open WebUI preset, or as a pro
 | The malformed-decision stop | Invalid critic JSON fails closed: the loop treats it as "revise" and logs it (Part A) |
 | The newest checked text returned on an early stop, flagged | On budget exhaustion, the loop returns the final draft with its outstanding critique attached (Part A, Practice) |
 | `check_times`, a check in code at a seam | Answer extraction anchored on a required `ANSWER:` line, with a located warning when it is missing (Part B, Practice) |
-| `CALLS`, counted per pattern | Each Try It counts the pattern's model calls against a single call (Parts A to C); the matched-budget shootout is in the [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MultiAgentMeasurement) tutorial |
+| `CALLS`, counted per pattern | Each Try It counts the pattern's model calls against a single call (Parts A to C); the matched-budget shootout is in the [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement) tutorial |
 | Located error messages such as `[orchestrate:chat_once]` | Every model call wrapped in a handler that prints a located message and a traceback (the proficient level of each Part's rubric row) |
 
-The supervisor's writer, check, and refused stop already make a critique-and-refine loop, with a program as the critic instead of a model.  Part A of the lab replaces that program with a critic model and a written rubric.  Measuring when that critic is wrong is the first part of the [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MultiAgentMeasurement) tutorial.
+The supervisor's writer, check, and refused stop already make a critique-and-refine loop, with a program as the critic instead of a model.  Part A of the lab replaces that program with a critic model and a written rubric.  Measuring when that critic is wrong is the first part of the [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement) tutorial.
 
 ---
 
@@ -1182,13 +1182,13 @@ Answer one prompt at each level in your notebook.
 
 ## Further Reading
 
-- [Orchestration Patterns](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OrchestrationPatterns): a pipeline, a router, and a supervisor, each on its own, in Python and by hand with presets.
-- [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MultiAgentMeasurement): the measurement the lab leaves out.
-- The [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate), where the budget, the fail-closed parse, and the call counts are graded.
-- [Agent Teams](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentTeams): a monolith versus a team, topology and shared state, ending with a sketch of your own project's team.
-- [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/PydanticAI): the RAG lab's agent caps its loop with `UsageLimits(request_limit=4)`, the same budget idea enforced by a framework instead of your own `range()`.  Read it before Agent Frameworks if you have not yet seen a framework take over the hand-written loop.
-- [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentFrameworks), for frameworks that build the supervisor pattern for you, and what they move into their own prompts when they do.
-- [From Second Brain to Chief of Staff: one personal agent followed into production](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/ProductionAssistant)
+- [Orchestration Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/OrchestrationPatterns): a pipeline, a router, and a supervisor, each on its own, in Python and by hand with presets.
+- [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement): the measurement the lab leaves out.
+- The [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate), where the budget, the fail-closed parse, and the call counts are graded.
+- [Agent Teams](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentTeams): a monolith versus a team, topology and shared state, ending with a sketch of your own project's team.
+- [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI): the RAG lab's agent caps its loop with `UsageLimits(request_limit=4)`, the same budget idea enforced by a framework instead of your own `range()`.  Read it before Agent Frameworks if you have not yet seen a framework take over the hand-written loop.
+- [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks), for frameworks that build the supervisor pattern for you, and what they move into their own prompts when they do.
+- [From Second Brain to Chief of Staff: one personal agent followed into production](https://www.billmongan.com/Ursinus-CS357/Tutorials/ProductionAssistant)
 - Anthropic engineering blog.  "Building Effective Agents" (2024, online).  The workflow patterns in this deck.
 - Wu et al. "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation."  (2023).
 
@@ -1247,7 +1247,7 @@ The subtasks share no context, which is what lets them run in parallel, and a fi
 input --> [ Generate ] --> draft <==> [ Critique ] --> (revise until pass OR budget) --> output
 ```
 
-The loop is bounded (it stops when the critic is satisfied or the revision budget runs out), so the control flow is still fixed, even though it repeats.  Step 3's writer, check, and refused stop are a small version of this shape.  It gets its own activity: [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md).
+The loop is bounded (it stops when the critic is satisfied or the revision budget runs out), so the control flow is still fixed, even though it repeats.  Step 3's writer, check, and refused stop are a small version of this shape.  It gets its own activity: [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md).
 
 ### 5e.  Debate / Stochastic Consensus (many agents, vote or cluster)
 
@@ -1259,7 +1259,7 @@ input --> +--> [ Agent B ] --+--> [ Vote / Cluster ] --> consensus
           '--> [ Agent C ] --'
 ```
 
-The agents argue or answer independently, and a fixed aggregation rule (majority vote, or clustering the answers) produces the result.  Two activities develop this shape: [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md) and [Stochastic Consensus](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate).
+The agents argue or answer independently, and a fixed aggregation rule (majority vote, or clustering the answers) produces the result.  Two activities develop this shape: [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md) and [Stochastic Consensus](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate).
 
 Every shape above is *fixed*.  Even the critique loop and the debate vote follow a control flow you wrote and could draw on a whiteboard before a run.  Part IV covered who draws the diagram when it is not you.
 
@@ -1274,4 +1274,4 @@ Every shape above is *fixed*.  Even the critique loop and the debate vote follow
 | Debate / consensus | You (a fixed voting or clustering rule) | Uncertain or subjective answers needing robustness | Correlated agents "agree" on the same wrong answer | Going Deeper, 5e |
 | Supervisor (dynamic) | An orchestrator LLM, each turn | The workflow cannot be enumerated in advance | Runaway spawning and unpredictable, hard-to-audit paths | Part IV, Step 3 |
 
-For frameworks that build the supervisor pattern for you, see [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentFrameworks).  They supply sub-agents in isolated context windows and a built-in planning tool, and they pick up where Part IV's Code Cell and Step 3 leave off.
+For frameworks that build the supervisor pattern for you, see [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks).  They supply sub-agents in isolated context windows and a built-in planning tool, and they pick up where Part IV's Code Cell and Step 3 leave off.

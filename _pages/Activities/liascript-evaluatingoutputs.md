@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-evaluatingoutputs.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-evaluatingoutputs.md
 
 link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css/liascript-custom.css?v=2025-08-23-4
         https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
@@ -12,7 +12,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Hallucinations and Evaluating Agent Outputs
 
-A model that writes fluently can be fluently wrong.  In *The Karpathy Loop and the Gauntlet Loop: Iterating With an Agent*, you scored each round of an agent's work against a rubric you wrote first.  Today you take up the case that defeats a rubric: an output whose criteria all pass and whose content is still false.  You build the first tool that catches it.  A **hallucination** is a model output that is confident and fluent but false.  This module explains why next-token prediction produces hallucinations, sorts them into three types that need three different fixes, and builds your first evaluation harness: a program that scores a model on questions with known answers.  An agent you cannot measure is an agent you cannot trust or improve.  For background, the *Why Different Answers Every Time?  Sampling, Temperature, and Generation* tutorial (https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/SamplingAndTemperature) showed that a model samples plausible continuations, and plausible is not the same as true.
+A model that writes fluently can be fluently wrong.  In *The Karpathy Loop and the Gauntlet Loop: Iterating With an Agent*, you scored each round of an agent's work against a rubric you wrote first.  Today you take up the case that defeats a rubric: an output whose criteria all pass and whose content is still false.  You build the first tool that catches it.  A **hallucination** is a model output that is confident and fluent but false.  This module explains why next-token prediction produces hallucinations, sorts them into three types that need three different fixes, and builds your first evaluation harness: a program that scores a model on questions with known answers.  An agent you cannot measure is an agent you cannot trust or improve.  For background, the *Why Different Answers Every Time?  Sampling, Temperature, and Generation* tutorial (https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature) showed that a model samples plausible continuations, and plausible is not the same as true.
 
 ---
 
@@ -148,7 +148,7 @@ for q, gold in tasks:
 
 print(f"\naccuracy = {correct}/{len(tasks)} = {correct/len(tasks):.2f}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-evaluatingoutputs-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-evaluatingoutputs-1) <!-- code-viz link -->
 
 ---
 
@@ -369,7 +369,7 @@ In this part you build your own benchmark: a task set for a domain your team kno
 
 ## 5.  Further Reading
 
-- [AI by Hand: Tokens, Cosine, Attention, Softmax, and a Forward Pass](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AIByHand)
+- [AI by Hand: Tokens, Cosine, Attention, Softmax, and a Forward Pass](https://www.billmongan.com/Ursinus-CS357/Tutorials/AIByHand)
 - Ziwei Ji et al. "Survey of Hallucination in Natural Language Generation."  *ACM Computing Surveys* (2023).
 - Melanie Mitchell.  *AI: A Guide for Thinking Humans*, Chapter 3.
 - Lin, Hilton, and Evans.  "TruthfulQA: Measuring How Models Mimic Human Falsehoods."  *ACL* (2022).

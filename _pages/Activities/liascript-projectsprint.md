@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-projectsprint.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-projectsprint.md
 
 link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css/liascript-custom.css?v=2025-08-23-4
         https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 Today is a working session on your own project, built around one review and two hard questions.  The review is the cross-team proposal critique that closes Sprint 1: another team reads your proposal with the SQR card and you read theirs.  The first hard question is whether the judge you built in the Judge Pipeline Workshop deserves your trust on real outputs: you point it at three artifacts your final project produced this week, compare it with two blind human scorers, trace one disagreement back to its evidence, and repair the right thing.  The second hard question is what an outsider could write that your agent will read, and what you would do in the first hour after it went wrong: you walk the OWASP LLM Top 10 against the channels your system reads, then run the incident simulation from the case-studies material against your own system instead of a fictional one.  We take today in this order: **stand-up, proposal critique, run the judge, audit and repair, threat model, report out**.
 
-The Part A critic in the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate) checks a draft against a rubric the same way this judge does, so what you learn from today's repairs carries into that lab.
+The Part A critic in the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate) checks a draft against a rubric the same way this judge does, so what you learn from today's repairs carries into that lab.
 
 ---
 
@@ -48,7 +48,7 @@ Project roles are in effect today: **Coordinator**, **Builder(s)**, **Evaluator*
 
 ### Before You Start
 
-**You need:** the judge from the Judge Pipeline Workshop (code route: `judge.py`, its `RUBRIC`, and a `grades.csv` from a working run; no-code route: your `promptfooconfig-rubric.yaml` and `grades_promptfoo.csv`), Ollama running with the model the judge was validated against, the rubric your judge reads adapted to your project's outputs, and three artifacts your project produced this week (answers, summaries, plans, report sections: whatever the rubric is written to score).  Put the three artifacts in one folder before class.  You also need your system running or runnable on one laptop, your proposal, and a written list of every tool your agent can call and every source it reads (files, web pages, databases, other agents' messages).  The list is the input to Model 5; if it does not exist, writing it is the Scribe's first job while the scorers work in Model 2.  Have the SQR protocol card from the [Structured Peer Review activity](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/PeerReview) ready for Model 1.  If you drafted the evaluation and monitoring section of your governance one-pager in the *Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference* session, have it ready too; today tests whether its measurements are ones you can actually take.
+**You need:** the judge from the Judge Pipeline Workshop (code route: `judge.py`, its `RUBRIC`, and a `grades.csv` from a working run; no-code route: your `promptfooconfig-rubric.yaml` and `grades_promptfoo.csv`), Ollama running with the model the judge was validated against, the rubric your judge reads adapted to your project's outputs, and three artifacts your project produced this week (answers, summaries, plans, report sections: whatever the rubric is written to score).  Put the three artifacts in one folder before class.  You also need your system running or runnable on one laptop, your proposal, and a written list of every tool your agent can call and every source it reads (files, web pages, databases, other agents' messages).  The list is the input to Model 5; if it does not exist, writing it is the Scribe's first job while the scorers work in Model 2.  Have the SQR protocol card from the [Structured Peer Review activity](https://www.billmongan.com/Ursinus-CS357/Tutorials/PeerReview) ready for Model 1.  If you drafted the evaluation and monitoring section of your governance one-pager in the *Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference* session, have it ready too; today tests whether its measurements are ones you can actually take.
 
 **What you will have at the end:** a logged response to one SQR card, a filled disagreement table, one documented repair, and a one-page threat-model worksheet for your own system.
 
@@ -103,7 +103,7 @@ The third line is the one that matters: it is the psychological-safety line.  A 
 
 ## Model 1: Cross-Team Proposal Critique
 
-Pair with the team I name.  Swap proposals, as they stand today: the living parts (the pre-mortem, the decision log, and the timeline) in their current form, not as submitted.  Each team reads the other's and writes one SQR card; the protocol is the card from the [Structured Peer Review activity](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/PeerReview), in a shorter form.
+Pair with the team I name.  Swap proposals, as they stand today: the living parts (the pre-mortem, the decision log, and the timeline) in their current form, not as submitted.  Each team reads the other's and writes one SQR card; the protocol is the card from the [Structured Peer Review activity](https://www.billmongan.com/Ursinus-CS357/Tutorials/PeerReview), in a shorter form.
 
 1. Swap proposals; each team names the section it most wants read (the design decisions are the usual answer)
 2. Read silently.  Reviewers read for three things: the direction declaration, each design decision's rejected alternative, and what the team has decided *not* to do
@@ -288,7 +288,7 @@ There is a second-order effect to watch for.  A long, fluent, confident trace is
 
 # Part III: Threat Model
 
-*Your judge now has a track record on your own outputs.  Part III asks how the system it grades breaks.  First you see why an agent's channels are an attack surface at all, and walk the OWASP rows against your own; then you run the five-step incident simulation from the case-studies material, which walked a fictional customer service agent from detection to post-mortem (the full article is at [Agent Case Studies](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentCaseStudies)).  Today the five steps are one page, and the system is yours.*
+*Your judge now has a track record on your own outputs.  Part III asks how the system it grades breaks.  First you see why an agent's channels are an attack surface at all, and walk the OWASP rows against your own; then you run the five-step incident simulation from the case-studies material, which walked a fictional customer service agent from detection to post-mortem (the full article is at [Agent Case Studies](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCaseStudies)).  Today the five steps are one page, and the system is yours.*
 
 ## 2.  The Collapsed Boundary
 
@@ -497,17 +497,17 @@ Write a combined reflection of 150-200 words addressing at least two of the thre
 
 ## 5.  Further Reading
 
-- [Testing Agents: test types, a small test suite, and prompt regression, for the checks your project's CI runs](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/TestingAgents)
-- [Red-Teaming LLMs: how attacks on a model work, for the threat-modeling half of today's session](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/RedTeaming)
-- [Terminal and Filesystem Isolation for Agent Safety: what an agent can reach on disk, and how to narrow it](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/FilesystemIsolation)
-- [Agent Case Studies](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentCaseStudies), the article behind Model 5, with the full incident simulation and the prompt-injection extension.
-- The [Project Thread](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/PBLThread), for the stand-up, decision log, and check-in protocols used today.
+- [Testing Agents: test types, a small test suite, and prompt regression, for the checks your project's CI runs](https://www.billmongan.com/Ursinus-CS357/Tutorials/TestingAgents)
+- [Red-Teaming LLMs: how attacks on a model work, for the threat-modeling half of today's session](https://www.billmongan.com/Ursinus-CS357/Tutorials/RedTeaming)
+- [Terminal and Filesystem Isolation for Agent Safety: what an agent can reach on disk, and how to narrow it](https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation)
+- [Agent Case Studies](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCaseStudies), the article behind Model 5, with the full incident simulation and the prompt-injection extension.
+- The [Project Thread](https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread), for the stand-up, decision log, and check-in protocols used today.
 - The [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) (2023, v1.1), the source of the LLM labels in Models 3 and 4.
 - Amershi et al. "Guidelines for Human-AI Interaction."  *CHI* (2019), for last-mile demo polish.
 - Zheng et al. "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena."  *NeurIPS* (2023).  Pathologies and agreement rates.
 - Hashemi et al. "LLM-Rubric: A Multidimensional, Calibrated Approach to Automated Evaluation."  *ACL* (2024).
-- [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md), Part IV and its Judge Pipeline Workshop (the code route, agreement, and the padding probe) and the no-code promptfoo extension, which today's Models 1 and 2 reuse.
-- The [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate), Part A, where the same judge can serve as the critic, and the [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MultiAgentMeasurement) tutorial, where it drives a judge-and-refine loop.
+- [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md), Part IV and its Judge Pipeline Workshop (the code route, agreement, and the padding probe) and the no-code promptfoo extension, which today's Models 1 and 2 reuse.
+- The [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate), Part A, where the same judge can serve as the critic, and the [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement) tutorial, where it drives a judge-and-refine loop.
 - [promptfoo](https://www.promptfoo.dev/) and [Inspect AI](https://inspect.aisi.org.uk/), the two harnesses the regression-check extension accepts.
 
 ---
@@ -654,7 +654,7 @@ A workflow file in `.github/workflows/` runs your tests on GitHub's machines on 
 
 If your project deploys anywhere, deploy from a workflow that only starts when someone runs it by hand and then waits on a GitHub **environment** with a required reviewer.  The credentials live in the repository's secret store, never in a file or a chat, and the approval is recorded with a name on it.  Pair it with a written teardown, so the deployment ends when the project does.
 
-[From Requirements to Deployment with a Coding Agent](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/FullStackWithAgents) has both workflows in full, a deploy skill and a teardown skill an agent can follow, and the permission files that keep the agent from deploying on its own.
+[From Requirements to Deployment with a Coding Agent](https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents) has both workflows in full, a deploy skill and a teardown skill an agent can follow, and the permission files that keep the agent from deploying on its own.
 
 [[___ Your CI run's result, and who on your team approves a deploy ___]]
 

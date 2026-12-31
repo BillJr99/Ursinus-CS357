@@ -16,12 +16,12 @@ tags:
 
 ## About This Tutorial
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain&tour=walkthrough#cs357-tut-tokensenergycost-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain&tour=walkthrough#cs357-tut-tokensenergycost-1) <!-- code-viz walkthrough link -->
 
 Your teammate writes "our agent use had no cost" because the OpenCode sidebar said `$0.00`.  No one can check that sentence, and it is not true.  A local model still reads and writes every token, and each token costs your machine seconds and draws watts from the wall.  This tutorial shows you how to replace that sentence with numbers that someone else can check against your logs.
 {: .tb-lede}
 
-This tutorial is also the how-to guide for **Area 1 of the Responsible AI Report**, which every final-project team submits.  Area 1 is "Environmental Tracking and Token Use" on the [Final Project page](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProject#the-responsible-ai-report-required-in-every-direction).  Part I counts the tokens in one recorded model response by itself, so you can see where every number comes from.  Part II builds trace lines from those measured numbers and adds them up per run, per task, and per agent.  Part III turns the totals into energy, carbon, and cost, with every assumption written down as a named parameter.  Part IV maps all of it onto the report.
+This tutorial is also the how-to guide for **Area 1 of the Responsible AI Report**, which every final-project team submits.  Area 1 is "Environmental Tracking and Token Use" on the [Final Project page](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProject#the-responsible-ai-report-required-in-every-direction).  Part I counts the tokens in one recorded model response by itself, so you can see where every number comes from.  Part II builds trace lines from those measured numbers and adds them up per run, per task, and per agent.  Part III turns the totals into energy, carbon, and cost, with every assumption written down as a named parameter.  Part IV maps all of it onto the report.
 
 Each part has two paths, and either one is enough:
 
@@ -49,7 +49,7 @@ Once the practice numbers make sense, try the same steps on runs of a system you
 
 ## 1.  Where the Counts Come From
 
-You never have to compute a token count.  The model server counts every token it reads and writes, and it hands you the number.  Your job is to read that number, keep it, and add it up.  This semester you can read it in the places below, taken from the [token accounting section of the Observability tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Observability#token-accounting-counting-what-every-call-spends):
+You never have to compute a token count.  The model server counts every token it reads and writes, and it hands you the number.  Your job is to read that number, keep it, and add it up.  This semester you can read it in the places below, taken from the [token accounting section of the Observability tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability#token-accounting-counting-what-every-call-spends):
 
 | Where | Input tokens | Output tokens | Also there |
 |:--|:--|:--|:--|
@@ -72,7 +72,7 @@ curl -s http://localhost:11434/api/chat -d '{
   "stream": false
 }' > response.json
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-tokensenergycost-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-tokensenergycost-3) <!-- code-viz link -->
 
 Keep `"stream": false`.  With streaming on, the counts arrive only in the last chunk (the one with `"done": true`).  A helper that keeps only the text loses them.
 
@@ -199,7 +199,7 @@ avg_in = sum(t["in"] for t in tasks.values()) / len(tasks)
 avg_out = sum(t["out"] for t in tasks.values()) / len(tasks)
 print(f"\naverage per task: {avg_in:.0f} input, {avg_out:.0f} output tokens")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-tokensenergycost-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-tokensenergycost-1) <!-- code-viz link -->
 
 The run totals 9,392 input and 701 output tokens over 17.7 seconds.  The cell also prints the per-task and per-agent tables and the average per task.  To use your own system, point the `open` call at your own `trace.jsonl` (or at the `token_usage.csv` that the Observability tutorial's `metered` decorator writes) and delete the lines that write the practice file.  If your trace has more than one run, the `run_id` table gets one row per run.
 
@@ -220,7 +220,7 @@ OpenCode's sidebar and `opencode stats` give you totals per session, not per age
 
     *Hint:* Question 11 of the Observability tutorial asks the same thing about a critic that uses 70% of the input tokens.  Does a critic need the whole transcript, or only the draft it is judging?
 
-5.  Task T2 cost far more than task T1.  Using the [Memory and Context tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MemoryAndContext), say where you would expect the extra input tokens to come from, and which column of your table would show a fix working.
+5.  Task T2 cost far more than task T1.  Using the [Memory and Context tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext), say where you would expect the extra input tokens to come from, and which column of your table would show a fix working.
 
 6.  One teammate's rows come from OpenCode and another's from a characters-divided-by-four estimate.  What should the report's token table say about those rows, and why does the `measured` field exist?
 {: start="4"}
@@ -231,7 +231,7 @@ OpenCode's sidebar and `opencode stats` give you totals per session, not per age
 
 ## 6.  Every Assumption Gets a Name
 
-Each conversion is one multiplication by an assumption.  That is fine, but a hidden assumption is not.  The method comes from Part VII of the [Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-biasdata.md) session, which Area 1 points to:
+Each conversion is one multiplication by an assumption.  That is fine, but a hidden assumption is not.  The method comes from Part VII of the [Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-biasdata.md) session, which Area 1 points to:
 
 - **Energy** is measured generation time multiplied by your machine's power draw under load.
 - **Carbon** is that energy multiplied by your region's grid carbon intensity.  The Cost of Inference session also asks you to compute it a second way, as tokens multiplied by a per-token rate, and to report both.
@@ -243,7 +243,7 @@ Here is where each parameter's value comes from, and which ones you must find yo
 |:--|:--|:--|:--|
 | `machine_watts` | watts | **blank, you fill it** | No course source.  Measure your machine under load (a plug-in meter, `nvidia-smi`, or `powermetrics` on a Mac) and say how |
 | `grid_g_per_kwh` | g CO2e per kWh | 770.9 lb per MWh, converted | EPA eGRID2023 U.S. total output rate, as cited in Part VII of the Cost of Inference session.  Replace it with your region's rate from the EPA Power Profiler (epa.gov/egrid/power-profiler) |
-| `g_per_input_token`, `g_per_output_token` | g CO2e per token | 5.3e-7 and 1.6e-6 | The offline profile in the course's [`energy-profiles.json`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/deliberation-harness/config/energy-profiles.json), derived from a 0.0005 g per local query midpoint; the file names its sources |
+| `g_per_input_token`, `g_per_output_token` | g CO2e per token | 5.3e-7 and 1.6e-6 | The offline profile in the course's [`energy-profiles.json`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/deliberation-harness/config/energy-profiles.json), derived from a 0.0005 g per local query midpoint; the file names its sources |
 | `price_in_per_million`, `price_out_per_million` | dollars per million tokens | **blank, you fill it** | Look up a comparable hosted model's published price.  Write down the model, the page, and the date you read it |
 | `dollars_per_kwh` | dollars per kWh | **blank, you fill it** | The rate on your electricity bill |
 {: .tb-full}
@@ -303,11 +303,11 @@ if kwh is not None and need("dollars_per_kwh"):
 print(f"grid intensity in use: {P['grid_g_per_kwh']:.1f} g CO2e per kWh")
 print("still to fill and source:", ", ".join(missing) if missing else "nothing")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-tokensenergycost-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-tokensenergycost-2) <!-- code-viz link -->
 
 As shipped, the cell can compute only the per-token carbon line.  It prints that line and then names the four parameters you still have to fill and source.  Fill in your measured wattage, and the energy and time-based carbon lines appear.  Fill in a price, and the hosted price line appears.  Change nothing else.  If the two carbon figures disagree, that is a finding, not a bug.  Report both, and say which assumption drives the gap.
 
-The course's [`token_meter.py`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/deliberation-harness/tools/token_meter.py) computes the per-token part from an Ollama response.  It also adds a share of the model's one-time training emissions.  That share is optional for Area 1.  If you include it, say in your report that `energy-profiles.json` itself calls its lifetime-request denominator an assumption.
+The course's [`token_meter.py`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/deliberation-harness/tools/token_meter.py) computes the per-token part from an Ollama response.  It also adds a share of the model's one-time training emissions.  That share is optional for Area 1.  If you include it, say in your report that `energy-profiles.json` itself calls its lifetime-request denominator an assumption.
 
 ## 8.  No-Code Path: An Assumptions Tab
 
@@ -594,12 +594,12 @@ Everything below is optional.  This is a tutorial, so nothing here is collected 
 
 ## Further Reading
 
-- This course: [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Observability), especially its [token accounting section](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Observability#token-accounting-counting-what-every-call-spends), with `token_usage.py`, the `metered` decorator, and the `opencode export` script.
-- This course: [Agents That Talk, Observability, and Handoff Protocols](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-observability.md), whose Extension "Counting Tokens, the Number Under Every Cost" is where the response in Part I comes from.
-- This course: [Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-biasdata.md), Part VII, for the method and the orders of magnitude behind it.
-- This course: [The Responsible AI Report](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProject#the-responsible-ai-report-required-in-every-direction) on the Final Project page, and the Responsible AI measurement plan on the [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProjectProposal) page.
-- This course: [Memory and the Small Context Window Principle](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MemoryAndContext), for why input tokens grow as an agent resends its history.
-- This course: the deliberation harness's [`energy-profiles.json`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/deliberation-harness/config/energy-profiles.json) and [`token_meter.py`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/deliberation-harness/tools/token_meter.py).
+- This course: [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability), especially its [token accounting section](https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability#token-accounting-counting-what-every-call-spends), with `token_usage.py`, the `metered` decorator, and the `opencode export` script.
+- This course: [Agents That Talk, Observability, and Handoff Protocols](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-observability.md), whose Extension "Counting Tokens, the Number Under Every Cost" is where the response in Part I comes from.
+- This course: [Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-biasdata.md), Part VII, for the method and the orders of magnitude behind it.
+- This course: [The Responsible AI Report](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProject#the-responsible-ai-report-required-in-every-direction) on the Final Project page, and the Responsible AI measurement plan on the [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProjectProposal) page.
+- This course: [Memory and the Small Context Window Principle](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext), for why input tokens grow as an agent resends its history.
+- This course: the deliberation harness's [`energy-profiles.json`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/deliberation-harness/config/energy-profiles.json) and [`token_meter.py`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/deliberation-harness/tools/token_meter.py).
 - Ollama API, usage fields: https://docs.ollama.com/api/usage
 - opencode CLI reference, including `stats`, `export`, and `session list`: https://opencode.ai/docs/cli/
 - Patterson, D. et al. "Carbon Emissions and Large Neural Network Training."  *arXiv* 2104.10350 (2021).

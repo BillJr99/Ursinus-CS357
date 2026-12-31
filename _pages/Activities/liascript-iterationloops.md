@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-iterationloops.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-iterationloops.md
 
 import: https://raw.githubusercontent.com/LiaTemplates/Pyodide/master/README.md
 
@@ -553,7 +553,7 @@ bash ../apply_reference_fix.sh    # stands in for Step 6, tags candidate-1
 python3 artifact/test_search.py   # 5 tests, OK
 ```
 
-Download them from [setup_gauntlet_sample.sh](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/gauntlet-sample/setup_gauntlet_sample.sh) and [apply_reference_fix.sh](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/gauntlet-sample/apply_reference_fix.sh).  Every criterion above has a command beside it, so you can check the table rather than believe it.
+Download them from [setup_gauntlet_sample.sh](https://www.billmongan.com/Ursinus-CS357/files/gauntlet-sample/setup_gauntlet_sample.sh) and [apply_reference_fix.sh](https://www.billmongan.com/Ursinus-CS357/files/gauntlet-sample/apply_reference_fix.sh).  Every criterion above has a command beside it, so you can check the table rather than believe it.
 
 ### Critical Thinking Questions
 
@@ -636,7 +636,7 @@ def score(candidate, rubric):
 score(candidate, RUBRIC)
 ```
 @Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-iterationloops-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-iterationloops-1) <!-- code-viz link -->
 
 Read the last branch carefully.  A material failure blocks convergence no matter how high the score climbs, and the threshold only decides cases where everything material already passes.  That ordering is the whole reason the rubric records materiality per criterion instead of leaving it to whoever is reading the output.
 
@@ -664,7 +664,7 @@ The same habit scales from one function to a whole app.  Wrap the Karpathy loop 
 6.  **A clean run and CI.**  The committed code is tested from scratch, in a throwaway container and again on every push.
 7.  **A gated deploy, and a teardown.**  Nothing reaches the internet until you approve the run.
 
-[From Requirements to Deployment with a Coding Agent](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/FullStackWithAgents) walks through all seven with a small Cloudflare app.  One moment from building it is worth carrying into any loop: with the upvote route missing, four of five tests passed, and one of the four was "answers 404 for a question that does not exist."  It passed because every unknown path already answered 404.
+[From Requirements to Deployment with a Coding Agent](https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents) walks through all seven with a small Cloudflare app.  One moment from building it is worth carrying into any loop: with the upvote route missing, four of five tests passed, and one of the four was "answers 404 for a question that does not exist."  It passed because every unknown path already answered 404.
 
 Why does the loop insist on watching each new test fail before writing the code?
 
@@ -784,7 +784,7 @@ python3 eval/score.py             # 0.667, the baseline
 python3 eval/score.py -v          # the rank of every query, which is where the ideas come from
 ```
 
-Download it from [setup_autoresearch_eval.sh](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/gauntlet-sample/setup_autoresearch_eval.sh).
+Download it from [setup_autoresearch_eval.sh](https://www.billmongan.com/Ursinus-CS357/files/gauntlet-sample/setup_autoresearch_eval.sh).
 
 Two hazards are worth stating plainly before you run one of these.  The first is that the metric has to be held out and unwritable.  If the agent can edit `eval/queries.json`, the fastest path to 0.80 is to delete the queries it gets wrong, and it will find that path.  This is Model 2 line [5] again, where the agent rewrote a failing test to match its code, except that a metric fails more quietly: a rewritten test still has to sit in the suite where somebody may read it, while a deleted query leaves nothing behind but a better number.
 
@@ -830,7 +830,7 @@ bash ../apply_reference_fix.sh     # the refine turn from Model 3, tagged candid
 bash ../setup_autoresearch_eval.sh # the held-out metric from Model 4
 ```
 
-The three files are [setup_gauntlet_sample.sh](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/gauntlet-sample/setup_gauntlet_sample.sh), [apply_reference_fix.sh](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/gauntlet-sample/apply_reference_fix.sh), and [setup_autoresearch_eval.sh](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/gauntlet-sample/setup_autoresearch_eval.sh).  Every number in Model 3 and Model 4 came from running exactly these, so any row you cannot reproduce is a row worth asking about.
+The three files are [setup_gauntlet_sample.sh](https://www.billmongan.com/Ursinus-CS357/files/gauntlet-sample/setup_gauntlet_sample.sh), [apply_reference_fix.sh](https://www.billmongan.com/Ursinus-CS357/files/gauntlet-sample/apply_reference_fix.sh), and [setup_autoresearch_eval.sh](https://www.billmongan.com/Ursinus-CS357/files/gauntlet-sample/setup_autoresearch_eval.sh).  Every number in Model 3 and Model 4 came from running exactly these, so any row you cannot reproduce is a row worth asking about.
 
 ## B.  Scripting the gauntlet round
 
@@ -941,7 +941,7 @@ for name, score in variants:
 print(f"\nbest {best:.3f}, target 0.80")
 ```
 @Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-iterationloops-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-iterationloops-2) <!-- code-viz link -->
 
 The `kept` line inside the loop is the discard rule from Model 4, so the cell decides rather than printing four numbers and leaving the judgment to you.  That is the difference between measuring and looping: the loop has a rule about what to do with the measurement, decided before the measurement arrives.
 
@@ -961,14 +961,14 @@ The `kept` line inside the loop is the discard rule from Model 4, so the cell de
 
 ## Further Reading
 
-- [Tokens, Embeddings, and Attention: How Models Represent Meaning, Part I](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/TokensEmbeddingsAttention)
-- This course: [AI-Assisted Development and Vibe Coding](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/VibeCoding), the three supervision levels and the spec-first development this deck builds on.
-- This course: [Governing Coding Agents: Charters, Handoffs, and Durable Memory](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentGovernance), the Karpathy rules beside a production charter, and the `.ai/` handoff directory in full.
-- This course: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-codingagents.md), Section 2c on plan mode and Part IIb on the permission block and plugin hooks.
+- [Tokens, Embeddings, and Attention: How Models Represent Meaning, Part I](https://www.billmongan.com/Ursinus-CS357/Tutorials/TokensEmbeddingsAttention)
+- This course: [AI-Assisted Development and Vibe Coding](https://www.billmongan.com/Ursinus-CS357/Tutorials/VibeCoding), the three supervision levels and the spec-first development this deck builds on.
+- This course: [Governing Coding Agents: Charters, Handoffs, and Durable Memory](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentGovernance), the Karpathy rules beside a production charter, and the `.ai/` handoff directory in full.
+- This course: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Section 2c on plan mode and Part IIb on the permission block and plugin hooks.
 - This course: [Lab: OpenCode Studio 2](https://www.billmongan.com/Ursinus-CS357/Assignments/OpenCodeStudioRun), the `spec.md`, `system_prompt.txt`, and rubric that Model 3 runs against.
 - opencode permissions and CLI: https://opencode.ai/docs/permissions/ and https://opencode.ai/docs/cli/, the source for the `permission` block, the pattern rules, and the `--auto` flag.
 - Andrej Karpathy, [`llm-wiki.md`](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (gist, April 2026): the pattern behind keeping the agent's memory in files it maintains and you curate.
-- The practice kit this deck runs on, three scripts under `files/gauntlet-sample/`: [setup_gauntlet_sample.sh](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/gauntlet-sample/setup_gauntlet_sample.sh) builds the repo, [apply_reference_fix.sh](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/gauntlet-sample/apply_reference_fix.sh) runs the refine turn, and [setup_autoresearch_eval.sh](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/gauntlet-sample/setup_autoresearch_eval.sh) writes the held-out metric.
+- The practice kit this deck runs on, three scripts under `files/gauntlet-sample/`: [setup_gauntlet_sample.sh](https://www.billmongan.com/Ursinus-CS357/files/gauntlet-sample/setup_gauntlet_sample.sh) builds the repo, [apply_reference_fix.sh](https://www.billmongan.com/Ursinus-CS357/files/gauntlet-sample/apply_reference_fix.sh) runs the refine turn, and [setup_autoresearch_eval.sh](https://www.billmongan.com/Ursinus-CS357/files/gauntlet-sample/setup_autoresearch_eval.sh) writes the held-out metric.
 - Andrej Karpathy.  "[Software 2.0](https://karpathy.medium.com/software-2-0-a64152b37c35)."  *Medium* (2017).
 - Geoffrey Huntley.  "everything is a ralph loop." https://ghuntley.com/loop/, the origin and rationale of the fresh-context brute-force loop; see also https://ralph-wiggum.ai/.
 - **gnhf** ("good night, have fun"), overnight autonomous orchestrator: https://github.com/kunchenguid/gnhf.

@@ -19,7 +19,7 @@ Run the examples with `python3`.  Type them into the interactive prompt, or save
 
 ## Keeping a Project's Packages Together: `venv`
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain&tour=walkthrough#cs357-tut-pythonessentials-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain&tour=walkthrough#cs357-tut-pythonessentials-1) <!-- code-viz walkthrough link -->
 
 A **virtual environment** gives one project its own Python and its own packages, so that installing something for one lab cannot break another.  It is a folder, usually named `.venv`.
 
@@ -30,7 +30,7 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 python3 -m pip install requests
 python3 -c "import requests; print('requests ok')"
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-pythonessentials-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pythonessentials-9) <!-- code-viz link -->
 
 You should see `requests ok`.  Run the `source` line again in each new terminal, because activating lasts only as long as the terminal does.
 
@@ -60,7 +60,7 @@ print(messages[-1]["content"])      # the last item, then one of its keys
 for m in messages:
     print(m["role"], "said", m["content"])
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-pythonessentials-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-pythonessentials-1) <!-- code-viz link -->
 
 You should see:
 
@@ -120,7 +120,7 @@ folder.mkdir(exist_ok=True)
 for doc in sorted(folder.glob("*.txt")):
     print(doc.name, doc.stem, doc.read_text(encoding="utf-8").strip())
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-pythonessentials-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-pythonessentials-2) <!-- code-viz link -->
 
 You should see:
 
@@ -144,7 +144,7 @@ data = json.loads(reply)
 print(data["action"], data["args"]["term"])
 print(json.dumps({"ok": True, "n": 3}))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-pythonessentials-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-pythonessentials-3) <!-- code-viz link -->
 
 You should see:
 
@@ -171,7 +171,7 @@ def parse_reply(text):
 print(parse_reply('{"ok": 1}'))
 print(parse_reply("Sure! Here is the JSON"))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-pythonessentials-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-pythonessentials-4) <!-- code-viz link -->
 
 You should see:
 
@@ -213,7 +213,7 @@ import re
 text = "SCORE: 3\nsome reasoning\nSCORE: 5"
 print(re.findall(r"SCORE:\s*(\d+)", text))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-pythonessentials-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-pythonessentials-5) <!-- code-viz link -->
 
 You should see `['3', '5']`.  `\s*` means any amount of space, `\d+` means one or more digits, and the parentheses mark the part you want returned.  The last match is `matches[-1]`, which is the one you want when a model states an answer more than once, and an empty list means there was no match.
 
@@ -228,7 +228,7 @@ print(votes)
 print(votes.most_common(1))
 print(votes.most_common(1)[0][0])
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-pythonessentials-6) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-pythonessentials-6) <!-- code-viz link -->
 
 You should see:
 
@@ -259,7 +259,7 @@ print(average)
 print(round(float(normed[0] @ normed[1]), 2))
 print(int(np.argmax([0.2, 0.9, 0.5])))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-pythonessentials-7) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-pythonessentials-7) <!-- code-viz link -->
 
 You should see:
 
@@ -291,6 +291,6 @@ async def main():
 
 asyncio.run(main())
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-pythonessentials-8) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-pythonessentials-8) <!-- code-viz link -->
 
 You should see `got tools`.  Three rules cover it.  You define such a function with `async def`.  You call it with `await`, which works only inside another `async def`.  And you start the outermost one with `asyncio.run`.  `async with` is the same idea applied to `with`: it opens something over the network, and it closes it again when the block ends.

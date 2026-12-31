@@ -82,7 +82,7 @@ The pair worth internalizing is **run versus exec**: `run` creates a *new* conta
 
 ## The Disappearing File
 
-[Simulate this session](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=simulate#cs357-tut-docker-disappearing-file) <!-- code-viz simulate link -->
+[Simulate this session](https://billjr99.github.io/Ursinus-CS357/viz/?mode=simulate#cs357-tut-docker-disappearing-file) <!-- code-viz simulate link -->
 
 
 > Remember the apartment analogy: each time you call `docker run` you are moving into a **brand-new, empty apartment** cloned from the master floor plan, not returning to the one you previously lived in.  Any notes you left in the old apartment stay there, in that stopped container, untouched but unreachable until you go back to it explicitly.
@@ -146,7 +146,7 @@ docker run -d --name webui \
   -v "$HOME/agents/openwebui/data:/app/backend/data" \
   ghcr.io/open-webui/open-webui:main
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-docker-1) <!-- code-viz link -->
 
 Now the application's data directory lives on *your* disk; destroy and recreate the container and your chats, settings, and accounts persist.  Append `:ro` to make a mount **read-only** (`-v "$HOME/vault:/vault:ro"`), which is precisely how we hand an agent reference material it must not modify.  Our course stack uses a disciplined four-tier mount layout (identity, workspace, skills, tool data) that the agent stack module details; the principle to absorb today is that *the container is disposable and the mounts are not*.
 
@@ -209,7 +209,7 @@ CMD ["python", "server.py"]
 
 # The default command a container runs at start.
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-docker-2) <!-- code-viz link -->
 
 Build and run it:
 
@@ -219,7 +219,7 @@ docker build -t myagent:0.1 .          # -t names (tags) the image; . is the bui
 docker run -d -p 8000:8000 --name myagent myagent:0.1
 curl http://localhost:8000/health      # verify
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-docker-3) <!-- code-viz link -->
 
 The ordering rule (stable layers first, volatile layers last) is the single most useful Dockerfile habit: it turns five-minute rebuilds into five-second ones.
 
@@ -267,7 +267,7 @@ services:
     depends_on:
       - gateway
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-docker-4) <!-- code-viz link -->
 
 <!-- run: id=cs357-tut-docker-5 viz=show -->
 ```bash
@@ -276,7 +276,7 @@ docker compose ps           # status
 docker compose logs -f      # all logs, interleaved and labeled
 docker compose down         # stop and remove (volumes survive)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-docker-5) <!-- code-viz link -->
 
 Within a Compose file, services reach each other *by name* (`http://gateway:4000`), because Compose puts them on a private network together.  Reaching things *outside* that network, on your host machine, is the next section, and it is the key to our whole stack.
 
@@ -368,7 +368,7 @@ This is the single most common thing you will do all semester, and the single mo
 mkdir -p "$HOME/agents/work"
 ```
 
-[Simulate this session](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=simulate#cs357-tut-docker-bindmount) <!-- code-viz simulate link -->
+[Simulate this session](https://billjr99.github.io/Ursinus-CS357/viz/?mode=simulate#cs357-tut-docker-bindmount) <!-- code-viz simulate link -->
 
 **Step 2: use an absolute path.**  A relative path like `-v ./work:/work` works in Compose but is unreliable on the command line. `$HOME` and `$(pwd)` are your friends, and the quotes matter if any folder name contains a space:
 
@@ -455,7 +455,7 @@ USER agent
 WORKDIR /work
 CMD ["bash"]
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-docker-6) <!-- code-viz link -->
 
 ```bash
 docker build -f Dockerfile.agent -t course-agent .
@@ -477,7 +477,7 @@ docker run -it --rm \
   -e AGENT_API_KEY \
   course-agent
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-docker-7) <!-- code-viz link -->
 
 - `/work`: the project.  Read-write, because the agent's job is to change it.  This folder is a **git repository**, so every change the agent makes is listed by `git status` and revertible with `git checkout`.
 - `/reference:ro`: your notes, style guides, or corpus.  The agent reads them and physically cannot modify them.
@@ -516,7 +516,7 @@ docker run -it --rm \
   -e AGENT_API_KEY \
   course-agent opencode --auto
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-docker-8) <!-- code-viz link -->
 
 Read that command as a sentence: *the agent may act without asking, and the worst it can do is damage one git-tracked folder.*  Every clause earns the first one.
 
@@ -537,7 +537,7 @@ docker run -it --rm \
   -v "$HOME/notes/vault:/reference:ro" \
   course-agent
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-docker-9) <!-- code-viz link -->
 
 `--read-only` makes the entire container root filesystem immutable; the two `--tmpfs` mounts give back the scratch space that tools need, in memory, discarded on exit: `/tmp`, and the agent's home directory, where opencode keeps its settings and session history.  An agent under this configuration cannot install a background service, cannot modify its own tooling, and cannot leave anything behind outside `/work`.
 
@@ -572,7 +572,7 @@ docker run --rm --network none course-agent \
 # Should show only /work as a writable bind mount
 docker run --rm -v "$HOME/agents/project:/work" course-agent mount | grep ' /work '
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-docker-10) <!-- code-viz link -->
 
 Then `git status` in the project after a session, and open what it lists.  The agent's work should be entirely visible as tracked changes; if something appeared that git does not show, your mount layout is wider than you thought.
 
@@ -620,7 +620,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
       -v "$HOME/agents/openwebui/data:/app/backend/data" \
       ghcr.io/open-webui/open-webui:main
     ```
-    [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-11) <!-- code-viz link -->
+    [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-docker-11) <!-- code-viz link -->
 
     The second run command after `docker rm webui` is identical; that is the whole point.
 
@@ -660,7 +660,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
     curl http://localhost:8001          # should fail
     curl http://host.docker.internal:8001  # should succeed
     ```
-    [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-12) <!-- code-viz link -->
+    [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-docker-12) <!-- code-viz link -->
 
     On Linux, you must add the host flag when starting the container:
     ```bash
@@ -680,7 +680,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
     git -C ~/agents/project init
     docker build -f Dockerfile.agent -t course-agent .
     ```
-    [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-docker-13) <!-- code-viz link -->
+    [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-docker-13) <!-- code-viz link -->
 
     Then run the three checks from Section 9.5 in order: write to the `:ro` mount, resolve a hostname under `--network none`, and list the writable bind mounts.  Each is written to *fail loudly* when the fence is working, so a failure is your evidence, not your bug.
 

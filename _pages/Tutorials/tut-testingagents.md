@@ -195,7 +195,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
    results = {prop.__name__: prop(output) for prop in [has_citation, ...]}
    pass_rate = sum(results.values()) / len(results)
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-testingagents-1) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-testingagents-1) <!-- code-viz link -->
 
    *You've succeeded when:* All five property functions run without errors, your script prints a summary table showing pass/fail for each property across all ten samples, and you can explain in writing why one failing property is a test design issue and another is an agent quality issue.
 
@@ -228,7 +228,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
    with open(f"eval_results_{timestamp}.json", "w") as f:
        json.dump(results, f, indent=2)
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-testingagents-2) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-testingagents-2) <!-- code-viz link -->
 
    *You've succeeded when:* Your harness runs all test cases end-to-end without crashing, produces a readable summary table in the terminal, and writes a JSON results file you can open and compare between runs.
 

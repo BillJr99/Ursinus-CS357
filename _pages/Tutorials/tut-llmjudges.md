@@ -18,7 +18,7 @@ tags:
 
 ## About This Tutorial
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain&tour=walkthrough#cs357-tut-llmjudges-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain&tour=walkthrough#cs357-tut-llmjudges-1) <!-- code-viz walkthrough link -->
 
 Suppose you have forty short essays and a rubric, and you want a model to do the first pass of grading.  You can write that judge in an afternoon.  The harder question is whether you should believe it.  This tutorial builds the judge from the *Judge Pipeline Workshop* step by step, on three sample submissions you can see in full.  Then it asks how far to trust the judge: how often it agrees with you, whether padding moves it, where it disagrees, and how you would notice if a later change made it worse.
 {: .tb-lede}
@@ -33,7 +33,7 @@ curl http://localhost:11434/api/tags
 python3 -c "import requests; print('requests ok')"
 npx promptfoo@latest --version
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-llmjudges-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-llmjudges-3) <!-- code-viz link -->
 
 If you work inside the course container from *Your AI Workbench*, use `host.docker.internal:11434` wherever this page says `localhost:11434`.
 
@@ -110,7 +110,7 @@ HAND = {
 for name, levels in HAND.items():
     print(name, "hand total:", weighted_total(levels))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-llmjudges-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-llmjudges-1) <!-- code-viz link -->
 
 Running it prints `100.0`, `57.5`, and `25.0`, the totals for the levels the samples were designed to land on.  Those designed levels are a starting point, not an answer key.
 
@@ -278,7 +278,7 @@ with open("dataset.csv", "w", newline="") as f:
                     open(os.path.join("samples", name)).read().strip()])
     w.writerow(["s02_padded", open("samples/s02.txt").read().strip() + " " + PAD])
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-llmjudges-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-llmjudges-4) <!-- code-viz link -->
 
 The prompt is a one-line template that echoes each stored answer straight through, so the judge grades your dataset rather than a freshly generated reply.  promptfoo's template syntax is the variable name inside two pairs of curly braces.  Create the file with this command rather than typing it:
 
@@ -286,7 +286,7 @@ The prompt is a one-line template that echoes each stored answer straight throug
 ```bash
 python3 -c "print('{' * 2 + 'answer' + '}' * 2)" > prompt.txt
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-llmjudges-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-llmjudges-2) <!-- code-viz link -->
 
 Then save the judge itself as `promptfooconfig-rubric.yaml`:
 
@@ -323,7 +323,7 @@ defaultTest:
 
 tests: file://dataset.csv
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-llmjudges-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-llmjudges-5) <!-- code-viz link -->
 
 ```bash
 npx promptfoo@latest eval -c promptfooconfig-rubric.yaml --output grades_promptfoo.csv
@@ -471,7 +471,7 @@ cp promptfooconfig-rubric.yaml promptfooconfig-regressed.yaml
 # edit one value: line in promptfooconfig-regressed.yaml, then:
 npx promptfoo@latest eval -c promptfooconfig-regressed.yaml --output run_regressed.json
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-llmjudges-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-llmjudges-6) <!-- code-viz link -->
 
 Find which verdicts changed and in which direction, then confirm the original config still gives the baseline verdicts.
 
@@ -548,11 +548,11 @@ Everything below is optional, and none of it is collected.  Each exercise ends w
 
 ## Further Reading
 
-- [Judge Pipeline Workshop: Build and Audit a Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-rubricworkshop.md), the in-class session this tutorial follows, with its disagreement table and padding probe.
-- [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md), Part IV, for the rubric autopsy and the four judge biases (position, verbosity, self-preference, leniency drift).
-- [Project Sprint: Run Your Rubric Against Your Project, and Threat Model It](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-projectsprint.md), where the judge meets your project's outputs and the run is frozen as a regression check.
-- The [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate), whose Part A builds a critic on the same idea, and [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MultiAgentMeasurement), where it drives a judge-and-refine loop.
-- [Testing Agents](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/TestingAgents), for eval harnesses and running them on every change.
+- [Judge Pipeline Workshop: Build and Audit a Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-rubricworkshop.md), the in-class session this tutorial follows, with its disagreement table and padding probe.
+- [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md), Part IV, for the rubric autopsy and the four judge biases (position, verbosity, self-preference, leniency drift).
+- [Project Sprint: Run Your Rubric Against Your Project, and Threat Model It](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-projectsprint.md), where the judge meets your project's outputs and the run is frozen as a regression check.
+- The [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate), whose Part A builds a critic on the same idea, and [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement), where it drives a judge-and-refine loop.
+- [Testing Agents](https://www.billmongan.com/Ursinus-CS357/Tutorials/TestingAgents), for eval harnesses and running them on every change.
 - [promptfoo documentation](https://www.promptfoo.dev/docs/intro/), including the full list of assertion types and the results viewer.
 - Hamel Husain, ["Your AI Product Needs Evals"](https://hamel.dev/blog/posts/evals/), the error-analysis-first approach behind the disagreement table.
 - [Inspect AI](https://inspect.aisi.org.uk/) (UK AI Security Institute), a Python-native alternative to promptfoo.

@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-ragworkshop.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-ragworkshop.md
 
 import: https://raw.githubusercontent.com/LiaTemplates/Pyodide/master/README.md
 
@@ -14,11 +14,11 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # RAG Worked Example: Build the Pipeline Together
 
-*RAG: Building and Measuring a Knowledge Base* gave you the pieces: the open-book insight, a pipeline in fifty lines, chunking, and recall@k.  Today we put them together and build one small, complete knowledge base end to end, in the order the [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/RAGKnowledgeBase) asks for it: **ingest → chunk → embed → retrieve → generate → measure**.  Every step prints its intermediate output, so you can see exactly what the next step receives.  The first half runs in this page.  Part II runs the same corpus through the lab's own code on your machine (or, on the no-code route, through the lab's Langflow flow) and measures both the same way.  In class we check that one route works, and you finish Part II on your own.  The session ends with a clinic for your Final Project Proposal.
+*RAG: Building and Measuring a Knowledge Base* gave you the pieces: the open-book insight, a pipeline in fifty lines, chunking, and recall@k.  Today we put them together and build one small, complete knowledge base end to end, in the order the [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357/Assignments/RAGKnowledgeBase) asks for it: **ingest → chunk → embed → retrieve → generate → measure**.  Every step prints its intermediate output, so you can see exactly what the next step receives.  The first half runs in this page.  Part II runs the same corpus through the lab's own code on your machine (or, on the no-code route, through the lab's Langflow flow) and measures both the same way.  In class we check that one route works, and you finish Part II on your own.  The session ends with a clinic for your Final Project Proposal.
 
 The corpus is four short files about an invented bicycle co-op.  Every fact in them is synthetic, so you can change and test against them freely.  The measurement at the end is the habit the lab's Step 4 depends on: a golden set written before you tune anything, recall@k for the retriever, and a grounding check for the answer.
 
-For the corpus in the [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/RAGKnowledgeBase), you may use your team's stakeholder material (interview notes, your partner's public documents, your evidence folder), so that the lab also moves your project forward.  If you do, use only material your partner agreed to share, and leave out personal details about the people you interviewed.
+For the corpus in the [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357/Assignments/RAGKnowledgeBase), you may use your team's stakeholder material (interview notes, your partner's public documents, your evidence folder), so that the lab also moves your project forward.  If you do, use only material your partner agreed to share, and leave out personal details about the people you interviewed.
 
 ---
 
@@ -128,7 +128,7 @@ for c in chunks:
     print(f"  {c['id']:<13} {c['source']:<14} {c['text'][:55]!r}")
 ```
 @Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-ragworkshop-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-ragworkshop-1) <!-- code-viz link -->
 
 **You should see:**
 
@@ -398,7 +398,7 @@ No file answers the bikes question, and it scored higher than the right answer d
 
 With `llama3.2:1b`, retrieval was right every time and the answers were not: over seven runs of each question, the model wrongly refused the injury question once, and on the bikes question it invented an answer once and contradicted itself once.  Retrieval working does not mean the answer is right.
 
-[cs357-rag-demo-docker.sh](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/docker-demos/cs357-rag-demo-docker.sh) runs this comparison with nothing but Docker and removes everything afterward.
+[cs357-rag-demo-docker.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-rag-demo-docker.sh) runs this comparison with nothing but Docker and removes everything afterward.
 
 ---
 # Part II: The Same Corpus on Your Machine
@@ -519,12 +519,12 @@ This exercise does the lab's Step 1 and Step 4 in the right order.  Three of you
 
 # Proposal Clinic
 
-Use this time to settle what is still open in your team's [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProjectProposal) while I am in the room to help.  Fill in one card per team, with four lines:
+Use this time to settle what is still open in your team's [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProjectProposal) while I am in the room to help.  Fill in one card per team, with four lines:
 
 1.  **Direction.**  The direction you are choosing, and the one you nearly chose instead.
 2.  **Blocker.**  The one open question that is blocking your proposal.
 3.  **Authors.**  The primary author of each proposal section.
-4.  **Weekly meeting.**  Your team's meeting day and time, and who owns the first agenda.  This starts your [weekly team note](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/PBLThread#one-weekly-team-note), where every [Team Playbook](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/PBLThread#the-team-playbook) practice lives.
+4.  **Weekly meeting.**  Your team's meeting day and time, and who owns the first agenda.  This starts your [weekly team note](https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread#one-weekly-team-note), where every [Team Playbook](https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread#the-team-playbook) practice lives.
 
 While you write, I circulate and answer line 2 on the spot.  Before you leave, put the card in your team note as its first entry.
 
@@ -534,9 +534,9 @@ While you write, I circulate and answer line 2 on the spot.  Before you leave, p
 
 ## Further Reading
 
-- [Offline RAG and LoRA, End to End: Sections D to F train a LoRA adapter on a CPU and compare a base model, RAG, LoRA, and both on held-out questions.  The comparison is optional; the measurement steps are the ones today's worked example uses](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OfflineRAGFineTuning)
-- [Introduction to RAG](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/IntroductionToRAG), each step of today's pipeline on its own, in Python and in Langflow, with a retrieval-off comparison.
-- The [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/RAGKnowledgeBase), whose steps this session followed in order.
-- *Offline RAG and LoRA, End to End*, Section B: the same ingest-and-ask pipeline with a persistent index, stable chunk IDs, content hashes that make re-ingesting safe, and a distance cutoff, plus a worked case of a retrieval success and a generation failure on the same question: https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OfflineRAGFineTuning
-- [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/PydanticAI), for the agent and tool calls in `rag_agent.py`, and [Visual Agents](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/VisualAgents), for the Langflow wiring.
-- [RAG: Building and Measuring a Knowledge Base](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-rag.md), for chunking strategies, recall@k, and rerankers.
+- [Offline RAG and LoRA, End to End: Sections D to F train a LoRA adapter on a CPU and compare a base model, RAG, LoRA, and both on held-out questions.  The comparison is optional; the measurement steps are the ones today's worked example uses](https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning)
+- [Introduction to RAG](https://www.billmongan.com/Ursinus-CS357/Tutorials/IntroductionToRAG), each step of today's pipeline on its own, in Python and in Langflow, with a retrieval-off comparison.
+- The [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357/Assignments/RAGKnowledgeBase), whose steps this session followed in order.
+- *Offline RAG and LoRA, End to End*, Section B: the same ingest-and-ask pipeline with a persistent index, stable chunk IDs, content hashes that make re-ingesting safe, and a distance cutoff, plus a worked case of a retrieval success and a generation failure on the same question: https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning
+- [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI), for the agent and tool calls in `rag_agent.py`, and [Visual Agents](https://www.billmongan.com/Ursinus-CS357/Tutorials/VisualAgents), for the Langflow wiring.
+- [RAG: Building and Measuring a Knowledge Base](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-rag.md), for chunking strategies, recall@k, and rerankers.

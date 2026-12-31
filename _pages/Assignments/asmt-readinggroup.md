@@ -5,6 +5,7 @@ type: written
 permalink: /Assignments/ReadingGroup
 description: "Lead a short (ten-minute) class discussion on a current event or assigned reading in AI. Leading a session earns a 10-point base grade plus up to 10 points of extra credit that decreases the later in the term you present, so sign up early."
 
+tags: [reading group, discussion]
 info:
   coursenum: CS357
   purpose: "To make you a leader and a critical consumer of the AI conversation by preparing, framing, and facilitating a real discussion for your peers."

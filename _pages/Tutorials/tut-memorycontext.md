@@ -97,11 +97,11 @@ Conversation so far:
 User's new message: {question}
 Answer:"""
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-memorycontext-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-memorycontext-1) <!-- code-viz link -->
 
 `{history}` is where prior turns get pasted; `{question}` is the current message.  The model sees only whatever ends up inside that filled-in string.  If `{history}` is blank, the model is a stranger meeting you for the first time, no matter how many times you have talked before.  Fill `{history}` and the "memory" appears.  Nothing changed on the server; the only thing that changed is the string you built.  The same mechanism makes RAG work (you paste *retrieved* facts into a blank), and the same mechanism is what the `SummarizingMemory` class in Part III improves (you paste a *compressed* history into the blank instead of the raw one).
 
-Long-term memory works the same way.  An agent that remembers your name next week keeps it in a file or a database, and the program reads that file and pastes it into the prompt before the call.  The system prompt, a skill, and a tool description travel the same road: each is text the program places in the context window, and the model has no other input.  Part V of the [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentFrameworks) tutorial shows this in Pydantic AI by printing exactly what each request contains.
+Long-term memory works the same way.  An agent that remembers your name next week keeps it in a file or a database, and the program reads that file and pastes it into the prompt before the call.  The system prompt, a skill, and a tool description travel the same road: each is text the program places in the context window, and the model has no other input.  Part V of the [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks) tutorial shows this in Pydantic AI by printing exactly what each request contains.
 
 $$
 \text{reply}_t = \text{model}(\underbrace{\text{TEMPLATE.format}(\text{history}=H_t,\ \text{question}=q_t)}_{\text{one string you assemble every turn}})

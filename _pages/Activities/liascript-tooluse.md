@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-tooluse.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-tooluse.md
 
 link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css/liascript-custom.css?v=2025-08-23-4
         https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 In *Hallucinations and Evaluating Agent Outputs*, you matched tool use to the hallucinations it fixes: facts the model should look up rather than recall.  Today you build that tool use.  Our agent from *The Agent Loop: Perceive, Plan, Act* activity pulled `calc(...)` out of free text with a regular expression, and that worked until it did not.  Today we upgrade to **structured function calling**, also called tool use.  The model emits a machine-readable request to run a function, and your program runs it.  We cover why structure beats parsing, how to write a tool schema, native function calling with Ollama, and safety boundaries for tools that change the world.
 
-This session connects to the [Local Agent lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/LocalAgent), and the [Tools and MCP lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/ToolsMCP) builds on it and on the MCP session.  Today's session covers the protocol and what it costs; the full build below is yours to run for practice.
+This session connects to the [Local Agent lab](https://www.billmongan.com/Ursinus-CS357/Assignments/LocalAgent), and the [Tools and MCP lab](https://www.billmongan.com/Ursinus-CS357/Assignments/ToolsMCP) builds on it and on the MCP session.  Today's session covers the protocol and what it costs; the full build below is yours to run for practice.
 
 ---
 
@@ -219,7 +219,7 @@ def agent(question, max_steps=4):
 
 print(agent("How many days until the last day of classes, December 7, 2026?"))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-tooluse-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-tooluse-1) <!-- code-viz link -->
 
 You should see one `[tool]` line followed by a one-sentence answer that states the number of days.  The `[tool]` line has this shape, with today's count in place of the placeholder:
 
@@ -258,7 +258,7 @@ In native function calling, the component that actually executes the function is
 [(X)] Your program, after reading the model's structured request
 [( )] The vector database
 
-> **From this loop to a framework.**  Every line of `agent()` above is something an agent framework would otherwise do for you: keep `msgs`, send `TOOLS`, look up `REGISTRY[name]`, append the `tool` message, and stop after `max_steps`.  Write it by hand first, so that you know what you are handing over.  Then read *Pydantic AI From the Loop Up* (https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/PydanticAI).  It runs this same `get_today` and `days_until` task in Pydantic AI and maps each line here onto what the framework took over.  It also lists what stays your job: the permission check from question 6, approval before a write, and checking that the answer is right.
+> **From this loop to a framework.**  Every line of `agent()` above is something an agent framework would otherwise do for you: keep `msgs`, send `TOOLS`, look up `REGISTRY[name]`, append the `tool` message, and stop after `max_steps`.  Write it by hand first, so that you know what you are handing over.  Then read *Pydantic AI From the Loop Up* (https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI).  It runs this same `get_today` and `days_until` task in Pydantic AI and maps each line here onto what the framework took over.  It also lists what stays your job: the permission check from question 6, approval before a write, and checking that the answer is right.
 
 ---
 
@@ -350,7 +350,7 @@ Two facts fall out of this ledger.  First, the two tool schemas cost about 150 t
 
    > *Hint: A result appended to history is re-sent on every later turn.  Multiply the result size by the remaining turns.  The request is small; the result is the heavy part that lingers.*
 
-9.  Connect this to cost and latency from *Cost Optimization for AI Systems* and [Serving LLMs in Production](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/LLMServing): if tool schemas and results inflate the input token count on every turn, which two user-facing quantities get worse, and why?
+9.  Connect this to cost and latency from *Cost Optimization for AI Systems* and [Serving LLMs in Production](https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMServing): if tool schemas and results inflate the input token count on every turn, which two user-facing quantities get worse, and why?
 
    > *Hint: More input tokens means more to bill for and more to prefill.  What happens to per-turn cost, and to time-to-first-token, as the prompt grows?*
 
@@ -396,7 +396,7 @@ With the protocol understood from Parts I and II, this hands-on section has you 
 
 ## Hands-On: Build and Call a Tool
 
-The full 30-minute build (three tool definitions in OpenAI function-calling schema, the executor pattern, and the agent loop that ties them together) is practice to do on your own after class, with [Local Agent From Scratch](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/LocalAgentFromScratch) and [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/PydanticAI) as worked references.  Today's session covers the *protocol* and its costs.
+The full 30-minute build (three tool definitions in OpenAI function-calling schema, the executor pattern, and the agent loop that ties them together) is practice to do on your own after class, with [Local Agent From Scratch](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch) and [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI) as worked references.  Today's session covers the *protocol* and its costs.
 
 If your team finishes the Models early, start the build above on your own machine.
 
@@ -440,12 +440,12 @@ If your team finishes the Models early, start the build above on your own machin
 
 ## -> Coming Up Next
 
-Your agents can now call tools reliably.  The wobble described in the *Why Different Answers Every Time?  Sampling, Temperature, and Generation* tutorial (https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/SamplingAndTemperature) is exactly what makes a tool call risky: a schema the model fills in a little differently on each run is a schema your parser has to survive, which is why we pinned the temperature.  Next session, in *MCP: Connecting Agents to Tools and Your Obsidian Vault*, we stop hand-wiring each tool and adopt the protocol that lets an agent discover tools on its own.  The tool schemas you wrote today feed directly into the Tools and MCP lab and the Local Agent lab.
+Your agents can now call tools reliably.  The wobble described in the *Why Different Answers Every Time?  Sampling, Temperature, and Generation* tutorial (https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature) is exactly what makes a tool call risky: a schema the model fills in a little differently on each run is a schema your parser has to survive, which is why we pinned the temperature.  Next session, in *MCP: Connecting Agents to Tools and Your Obsidian Vault*, we stop hand-wiring each tool and adopt the protocol that lets an agent discover tools on its own.  The tool schemas you wrote today feed directly into the Tools and MCP lab and the Local Agent lab.
 
 When you are ready to stop writing the loop yourself, follow this reading path:
 
-1. *Pydantic AI From the Loop Up* (https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/PydanticAI): the same two tools in a framework.  It goes on to permissions and approval, the agentic loop and its limits, memory, skills, and a real MCP server.
-2. Part V of *Agent Frameworks* (https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentFrameworks), which prints the context window that each framework feature produces.
+1. *Pydantic AI From the Loop Up* (https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI): the same two tools in a framework.  It goes on to permissions and approval, the agentic loop and its limits, memory, skills, and a real MCP server.
+2. Part V of *Agent Frameworks* (https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks), which prints the context window that each framework feature produces.
 
 The Pydantic extension below is core Pydantic: it validates data and knows nothing about agents.  Pydantic AI, the framework, uses the same validation for every tool argument.
 
@@ -456,7 +456,7 @@ The Pydantic extension below is core Pydantic: it validates data and knows nothi
 - Ollama tool-calling documentation: https://github.com/ollama/ollama/blob/main/docs/api.md
 - Schick et al. "Toolformer: Language Models Can Teach Themselves to Use Tools."  *NeurIPS* (2023).
 - Mialon et al. "Augmented Language Models: A Survey."  *TMLR* (2023).
-- [Monte Carlo retirement simulation notebook](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/notebooks/MonteCarloRetirement.ipynb), a complete tool-calling case study: the simulation is wrapped as a schema-described tool, and an agent chooses its parameters, invokes it, and interprets the resulting chart.  It runs as-is, including the full function-calling agent loop with offline sample responses.
+- [Monte Carlo retirement simulation notebook](https://www.billmongan.com/Ursinus-CS357/files/notebooks/MonteCarloRetirement.ipynb), a complete tool-calling case study: the simulation is wrapped as a schema-described tool, and an agent chooses its parameters, invokes it, and interprets the resulting chart.  It runs as-is, including the full function-calling agent loop with offline sample responses.
 
 ---
 

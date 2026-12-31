@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-localai.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-localai.md
 
 link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css/liascript-custom.css?v=2025-08-23-4
         https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
@@ -242,7 +242,7 @@ You have just run a model that is *yours*.  That means the settings that shape i
 
 Here is the whole idea in one sentence: at each step the model produces a ranked list of candidate next words, and temperature decides whether it always takes the top one or sometimes reaches further down the list.  **Near 0 it always takes the top candidate**, so the same prompt gives you very nearly the same answer every time.  **Near 1 it reaches down**, so the wording varies from run to run.  Nothing about the model changes; only how its output is picked.
 
-You will meet the mathematics of that pick in the *Why Different Answers Every Time?  Sampling, Temperature, and Generation* tutorial (https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/SamplingAndTemperature).  Today you just need to find the dial and feel what it does.
+You will meet the mathematics of that pick in the *Why Different Answers Every Time?  Sampling, Temperature, and Generation* tutorial (https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature).  Today you just need to find the dial and feel what it does.
 
 ### Where the dial lives
 
@@ -320,7 +320,7 @@ A provider key and a model key join with a slash, so the block above defines `ol
 
 Adding a provider is a file edit in every case.  The desktop application and the TUI both read this file, and neither offers a form for adding one: the TUI's `/models` selects among providers already defined, and `/connect` stores a credential for a service that needs one, which Ollama does not.  Restart opencode after editing, then type `/models` and look for your provider.
 
-The full walkthrough, with every platform and the rest of the file, is End-to-End OpenCode Setup at https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OpenCodeSetup, which is the reading for the OpenCode Studio lab.
+The full walkthrough, with every platform and the rest of the file, is End-to-End OpenCode Setup at https://www.billmongan.com/Ursinus-CS357/Tutorials/OpenCodeSetup, which is the reading for the OpenCode Studio lab.
 
 ---
 
@@ -835,7 +835,7 @@ When we tested this with `llama3.2`, the model's first proposal was `ls | grep p
 
    > *Hint: `rm -rf ~` needs no shell.  Compare an allowlist of programs with a prompt that says "be careful."  The tutorial below builds the allowlist.*
 
-> **Put it together.**  The tutorial *Building a Local Agent From Scratch* composes all five steps into one program, `tiny_agent.py`, with its settings in `config.json`, an allowlist in front of the `YES` prompt, and a limit on commands per turn: https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/LocalAgentFromScratch.  Part 0 of the Local Agent lab asks you to hand in your five step files.
+> **Put it together.**  The tutorial *Building a Local Agent From Scratch* composes all five steps into one program, `tiny_agent.py`, with its settings in `config.json`, an allowlist in front of the `YES` prompt, and a limit on commands per turn: https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch.  Part 0 of the Local Agent lab asks you to hand in your five step files.
 
 ---
 
@@ -881,14 +881,14 @@ In this part, you will probe your local model across five different task types t
 
 ## 6.  Further Reading
 
-- [The Local Model Landscape: Llama, Mistral, Phi, Gemma, and their relatives, for deciding what to pull next](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/LocalModels)
-- [The Hardware Behind AI: GPUs, quantization, and running models at the edge, which explains the inference speeds you see today](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Hardware)
-- [End-to-End OpenCode Setup: install, opencode.json at both scopes, providers and authentication, AGENTS.md, permissions, a skill, a plugin, and GitHub by CLI and MCP, on every platform.  The reference for today's lab handout](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OpenCodeSetup)
-- [Building a Local Agent From Scratch: Prompt, Remember, Iterate, Skill, Command](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/LocalAgentFromScratch)
+- [The Local Model Landscape: Llama, Mistral, Phi, Gemma, and their relatives, for deciding what to pull next](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalModels)
+- [The Hardware Behind AI: GPUs, quantization, and running models at the edge, which explains the inference speeds you see today](https://www.billmongan.com/Ursinus-CS357/Tutorials/Hardware)
+- [End-to-End OpenCode Setup: install, opencode.json at both scopes, providers and authentication, AGENTS.md, permissions, a skill, a plugin, and GitHub by CLI and MCP, on every platform.  The reference for today's lab handout](https://www.billmongan.com/Ursinus-CS357/Tutorials/OpenCodeSetup)
+- [Building a Local Agent From Scratch: Prompt, Remember, Iterate, Skill, Command](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch)
 - Ollama documentation: https://ollama.com and https://github.com/ollama/ollama/blob/main/docs/api.md (see the `/api/chat` `messages` array for multi-turn conversations)
 - OpenWebUI documentation: https://docs.openwebui.com
 - Melanie Mitchell.  *AI: A Guide for Thinking Humans*, Chapter 3.
-- Building a Local Agent From Scratch: Prompt, Remember, Iterate, Skill, Command, the five steps of Part IIb composed into one program: https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/LocalAgentFromScratch
+- Building a Local Agent From Scratch: Prompt, Remember, Iterate, Skill, Command, the five steps of Part IIb composed into one program: https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch
 - Python `subprocess` documentation, on why a list of arguments with no shell is the safe default: https://docs.python.org/3/library/subprocess.html#security-considerations
 
 ---
@@ -959,7 +959,7 @@ The setup also will not start without an instruction file called a *skill* sitti
 
 ```bash
 mkdir -p .agents/skills
-curl -fsSL -o smo.skill https://www.billmongan.com/Ursinus-CS357-Fall2026/files/small-model-orchestrator.skill
+curl -fsSL -o smo.skill https://www.billmongan.com/Ursinus-CS357/files/small-model-orchestrator.skill
 unzip -q smo.skill -d .agents/skills/ && rm smo.skill
 ls .agents/skills/small-model-orchestrator/SKILL.md
 ```
@@ -968,7 +968,7 @@ Or ask opencode to do it:
 
 ```text
 Create a .agents/skills folder here, download
-https://www.billmongan.com/Ursinus-CS357-Fall2026/files/small-model-orchestrator.skill,
+https://www.billmongan.com/Ursinus-CS357/files/small-model-orchestrator.skill,
 unzip it into .agents/skills, delete the archive, and then confirm that
 .agents/skills/small-model-orchestrator/SKILL.md exists.  Tell me the exact path you find.
 ```
@@ -981,11 +981,11 @@ That last line is the check that matters.  You are looking for `SKILL.md` exactl
 
 The full build, every flag explained, both the Windows and the macOS/Linux commands, and the honest accounting of what running as root costs you:
 
-- [One Script Instead of an Image, and What That Convenience Costs](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/FilesystemIsolation#one-script-instead-of-an-image-and-what-that-convenience-costs)
+- [One Script Instead of an Image, and What That Convenience Costs](https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation#one-script-instead-of-an-image-and-what-that-convenience-costs)
 
 The files, ready to download:
 
-- [run-pi-ollama.sh](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/pi-ollama/run-pi-ollama.sh), for macOS, Linux, and WSL
-- [run-pi-ollama.ps1](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/pi-ollama/run-pi-ollama.ps1), for Windows PowerShell
-- [Dockerfile](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/pi-ollama/Dockerfile), the version that never runs as root
-- [README.md](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/pi-ollama/README.md), the quickstart with a troubleshooting table
+- [run-pi-ollama.sh](https://www.billmongan.com/Ursinus-CS357/files/pi-ollama/run-pi-ollama.sh), for macOS, Linux, and WSL
+- [run-pi-ollama.ps1](https://www.billmongan.com/Ursinus-CS357/files/pi-ollama/run-pi-ollama.ps1), for Windows PowerShell
+- [Dockerfile](https://www.billmongan.com/Ursinus-CS357/files/pi-ollama/Dockerfile), the version that never runs as root
+- [README.md](https://www.billmongan.com/Ursinus-CS357/files/pi-ollama/README.md), the quickstart with a troubleshooting table

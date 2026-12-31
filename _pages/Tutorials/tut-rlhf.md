@@ -286,7 +286,7 @@ print("Edit ground_truth_preferred to flip one judgment (e.g., [1, 0, 1])")
 print("Then re-run. What does this mean for the training signal the reward model receives?")
 print("Which response in pair 2 is actually better? Do you agree with the annotation?")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-rlhf-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-rlhf-1) <!-- code-viz link -->
 {% include pyrun.html %}
 
 ---

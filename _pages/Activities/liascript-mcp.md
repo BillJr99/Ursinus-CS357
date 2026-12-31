@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-mcp.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-mcp.md
 
 link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css/liascript-custom.css?v=2025-08-23-4
         https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
@@ -60,7 +60,7 @@ For every service someone names, ask the question this whole unit turns on: coul
 
 - an **MCP server**, so an agent can discover and call its tools directly through the protocol we study today;
 - an **OAuth 2.0 / REST API**, so an agent can call it over HTTP with the user's delegated, revocable permission;
-- a **command-line program** the vendor ships, such as `gh` for GitHub or `aws` for Amazon Web Services, which an agent can run through its shell tool.  These usually wrap the same REST API and carry a credential you authorized once at a terminal, so where one exists it is often the quickest route in; what you trade is that your gate sees a command line rather than a named tool, a trade the [Coding Agents](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-codingagents.md) session works through in its Section 2a; or
+- a **command-line program** the vendor ships, such as `gh` for GitHub or `aws` for Amazon Web Services, which an agent can run through its shell tool.  These usually wrap the same REST API and carry a credential you authorized once at a terminal, so where one exists it is often the quickest route in; what you trade is that your gate sees a command line rather than a named tool, a trade the [Coding Agents](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md) session works through in its Section 2a; or
 - **neither**, no public programmatic access, so a human (or brittle screen-scraping) is the only way in.
 
 Look each service up rather than guessing; the answer keeps changing as vendors ship new APIs and MCP servers.  A few examples to start the conversation:
@@ -137,7 +137,7 @@ python3 server.py
 curl http://localhost:8765/tools/list
 ```
 
-> **If `pip` says `externally-managed-environment`.**  Your operating system manages its own Python and refuses packages installed directly into it, so use the virtual environment above.  The MCP lab's [Troubleshooting](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/ToolsMCP#troubleshooting) section explains this error and the `ensurepip` error.
+> **If `pip` says `externally-managed-environment`.**  Your operating system manages its own Python and refuses packages installed directly into it, so use the virtual environment above.  The MCP lab's [Troubleshooting](https://www.billmongan.com/Ursinus-CS357/Assignments/ToolsMCP#troubleshooting) section explains this error and the `ensurepip` error.
 
 ---
 
@@ -256,7 +256,7 @@ except Exception as e:
     print(f"[mcpclient:bad_calls] {e}")
     traceback.print_exc()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-mcp-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-mcp-2) <!-- code-viz link -->
 
 You should see:
 
@@ -301,13 +301,13 @@ The primary value MCP adds over each team writing custom tool integrations is:
 
 ---
 
-> **A no-code route to the same problem.**  Microsoft Power Automate wires services together without a line of code, and it is worth seeing next to MCP.  The optional activity [Agentic OpenWebUI and No-Code Integration](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgenticOpenWebUI) covers it.
+> **A no-code route to the same problem.**  Microsoft Power Automate wires services together without a line of code, and it is worth seeing next to MCP.  The optional activity [Agentic OpenWebUI and No-Code Integration](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgenticOpenWebUI) covers it.
 
 # Part IIb: A Vault Behind a Tool Server
 
 ## 2b.  Your Notes as Tools
 
-The two campus lookups in Part II were stand-ins.  The same server pattern works over something you care about: an Obsidian vault, which is a folder of Markdown files.  In this Part you give the server three vault tools and watch a client discover them, exactly as it discovered `hours`.  The three tools cover the read path and the write path from the [Obsidian Sync tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/ObsidianSync).  `search_notes` finds notes whose text contains a phrase.  `read_note` returns one note by its path.  `append_daily_note` adds a line to today's daily note, and it refuses to write unless the call includes `confirm` set to true.  Reading is cheap to allow; writing changes your files, so the write tool carries a gate.  Note that a real MCP server speaks JSON-RPC over stdio (standard input and output, for a server launched as a local process) or over HTTP.  This deck's Flask server uses two plain HTTP routes instead.  It is the *pattern*, list then call, not the *protocol*.  When you are ready for the real thing, Part 8 of *Pydantic AI From the Loop Up* (https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/PydanticAI) runs a complete MCP server written with FastMCP (a Python library for building MCP servers) over stdio, lists and calls its tools from a client, and connects it to an agent.  The Hugging Face MCP Course in Further Reading builds a compliant server step by step, and the [Tools and MCP lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/ToolsMCP) connects a client to an existing MCP server.
+The two campus lookups in Part II were stand-ins.  The same server pattern works over something you care about: an Obsidian vault, which is a folder of Markdown files.  In this Part you give the server three vault tools and watch a client discover them, exactly as it discovered `hours`.  The three tools cover the read path and the write path from the [Obsidian Sync tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/ObsidianSync).  `search_notes` finds notes whose text contains a phrase.  `read_note` returns one note by its path.  `append_daily_note` adds a line to today's daily note, and it refuses to write unless the call includes `confirm` set to true.  Reading is cheap to allow; writing changes your files, so the write tool carries a gate.  Note that a real MCP server speaks JSON-RPC over stdio (standard input and output, for a server launched as a local process) or over HTTP.  This deck's Flask server uses two plain HTTP routes instead.  It is the *pattern*, list then call, not the *protocol*.  When you are ready for the real thing, Part 8 of *Pydantic AI From the Loop Up* (https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI) runs a complete MCP server written with FastMCP (a Python library for building MCP servers) over stdio, lists and calls its tools from a client, and connects it to an agent.  The Hugging Face MCP Course in Further Reading builds a compliant server step by step, and the [Tools and MCP lab](https://www.billmongan.com/Ursinus-CS357/Assignments/ToolsMCP) connects a client to an existing MCP server.
 
 Set `VAULT` to your own vault path before you run the cell.  If you do not have a vault yet, make a folder with two or three `.md` files in it; the server does not care which editor made them.  Install Pydantic once with `pip install pydantic`, start the server with `python vault_server.py`, then confirm the three tools are advertised with `curl http://localhost:8766/tools/list` in a second terminal.
 
@@ -520,7 +520,7 @@ def search_notes(query: str, width: int = 80):
 
 # --- Safeguards 1 and 2: the secret stays here, and the checks run here. ----
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")          # read once, at startup, from the server's shell
-ALLOWED_REPOS = {"BillJr99/Ursinus-CS357-Fall2026"}    # an allowlist the model cannot edit
+ALLOWED_REPOS = {"BillJr99/Ursinus-CS357"}    # an allowlist the model cannot edit
 
 def github_issue(repo: str, number: int):
     # Fetch one issue. The model supplies repo and number; the server supplies everything else.
@@ -559,7 +559,7 @@ Restart the server and run these four calls from the Part II client with `SERVER
 
 ```python
 print(call_remote("search_notes", {"query": "office hours"}))
-print(call_remote("github_issue", {"repo": "BillJr99/Ursinus-CS357-Fall2026", "number": 1}))
+print(call_remote("github_issue", {"repo": "BillJr99/Ursinus-CS357", "number": 1}))
 print(call_remote("github_issue", {"repo": "someone-else/private-repo", "number": 1}))
 print(requests.get(f"{SERVER}/tools/list").json()[-1])   # what the model is told about github_issue
 ```
@@ -632,7 +632,7 @@ Most of the MCP servers your agent will use were written by someone else, and th
 
 Three practical notes before you copy either one.
 
-**There is no button for this.**  An MCP server is added by editing `opencode.json` and nothing else: the desktop application and the TUI both read that file, and neither has a form for adding a server.  The TUI's `/connect` stores a credential for a provider, not a tool server, and `/models` selects a model.  Expect to open an editor, and restart opencode afterwards so the new block is read.  End-to-End OpenCode Setup, at https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OpenCodeSetup, has the file locations for every platform.
+**There is no button for this.**  An MCP server is added by editing `opencode.json` and nothing else: the desktop application and the TUI both read that file, and neither has a form for adding a server.  The TUI's `/connect` stores a credential for a provider, not a tool server, and `/models` selects a model.  Expect to open an editor, and restart opencode afterwards so the new block is read.  End-to-End OpenCode Setup, at https://www.billmongan.com/Ursinus-CS357/Tutorials/OpenCodeSetup, has the file locations for every platform.
 
 **Which of those two you can run depends on where your agent is.**  The hosted server is an HTTPS endpoint, so it works from anywhere the network does, including the course container.  The local one is a `docker run`, so it needs a Docker command, and the course container does not have one: it is a container, not a machine that runs containers.  Configure the local server on your **host**, and use the hosted server from inside the container.  This is the same shape as the address rule from the Overview assignment, where `localhost` inside a container means the container; the question to ask before pasting any configuration is which side of the container wall the command in it has to run on.
 
@@ -667,13 +667,13 @@ Three practical notes before you copy either one.
 { "mcpServers": { "notion": { "type": "http", "url": "https://mcp.notion.com/mcp" } } }
 ```
 
-Two habits carry across all four.  A configuration file holds a reference and never a value, so a committed config cannot leak a token.  The reference can be a variable, `{env:GITHUB_SCRATCH_PAT}`, or a file, `{file:~/.secrets/github-scratch-pat}` with `chmod 600` on it, and the second is the friendlier one if editing a shell profile is a chore: either satisfies the rule, because neither puts the secret in the file you commit.  Making the token and setting the variable, on each operating system, is the *Making a token, and putting it in your environment* section of the [Overview assignment](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/Overview).  Name the variable after what the token can reach, so a scratchpad token is `GITHUB_SCRATCH_PAT` and not a second use of the one that reaches your coursework: share one name between two tokens and the wider one quietly satisfies the narrower use, which is the least-privilege argument arriving as a naming convention.
+Two habits carry across all four.  A configuration file holds a reference and never a value, so a committed config cannot leak a token.  The reference can be a variable, `{env:GITHUB_SCRATCH_PAT}`, or a file, `{file:~/.secrets/github-scratch-pat}` with `chmod 600` on it, and the second is the friendlier one if editing a shell profile is a chore: either satisfies the rule, because neither puts the secret in the file you commit.  Making the token and setting the variable, on each operating system, is the *Making a token, and putting it in your environment* section of the [Overview assignment](https://www.billmongan.com/Ursinus-CS357/Assignments/Overview).  Name the variable after what the token can reach, so a scratchpad token is `GITHUB_SCRATCH_PAT` and not a second use of the one that reaches your coursework: share one name between two tokens and the wider one quietly satisfies the narrower use, which is the least-privilege argument arriving as a naming convention.
 
 And a server you did not write still exposes only what you allow it to: toolsets, read-only flags, and directory arguments are the allowlists of Safeguard 2, set in the configuration instead of in code.
 
 ## One Task, Three Paths: Gmail Read-Only
 
-The [*Read Gmail with OpenCode or Oh My Pi* tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/GmailReadOnly) gives an agent one job, counting the test messages with a fixed subject, and three ways to reach Gmail.  Each path puts a different piece of software between the model and the mailbox, so it is a good place to ask this section's three questions of real code.
+The [*Read Gmail with OpenCode or Oh My Pi* tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/GmailReadOnly) gives an agent one job, counting the test messages with a fixed subject, and three ways to reach Gmail.  Each path puts a different piece of software between the model and the mailbox, so it is a good place to ask this section's three questions of real code.
 
 | Path | What the agent talks to | Where the secret lives | What comes back into the window |
 |---|---|---|---|
@@ -824,18 +824,18 @@ In your notebook, respond to all three levels:
 
 ---
 
--> **Coming Up Next:** Your agent can now reach tools, and it can reach your notes one at a time by search and path.  Next it needs to reach *documents* at scale.  In *RAG: Building and Measuring a Knowledge Base* we put the semantic search you built by hand in [Tokens, Embeddings, and Attention](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/TokensEmbeddingsAttention) to work over a whole corpus, so the model answers from your notes instead of from memory.  The vault server you built today shows the server side; the [Tools and MCP lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/ToolsMCP) has you connect a client to a server someone else wrote.
+-> **Coming Up Next:** Your agent can now reach tools, and it can reach your notes one at a time by search and path.  Next it needs to reach *documents* at scale.  In *RAG: Building and Measuring a Knowledge Base* we put the semantic search you built by hand in [Tokens, Embeddings, and Attention](https://www.billmongan.com/Ursinus-CS357/Tutorials/TokensEmbeddingsAttention) to work over a whole corpus, so the model answers from your notes instead of from memory.  The vault server you built today shows the server side; the [Tools and MCP lab](https://www.billmongan.com/Ursinus-CS357/Assignments/ToolsMCP) has you connect a client to a server someone else wrote.
 
 ---
 
 ## Further Reading
 
-- [MCP, REST, and OAuth 2.0, the background for what happens when the Tools and MCP Lab has you sign in to a server](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MCPOAuth)
-- [GitHub Superpowers for AI Developers: gitingest, getmcp.io, deepwiki, gdagram, and github.dev, for turning a repository into something an agent can read](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/GitHubPowerTools)
+- [MCP, REST, and OAuth 2.0, the background for what happens when the Tools and MCP Lab has you sign in to a server](https://www.billmongan.com/Ursinus-CS357/Tutorials/MCPOAuth)
+- [GitHub Superpowers for AI Developers: gitingest, getmcp.io, deepwiki, gdagram, and github.dev, for turning a repository into something an agent can read](https://www.billmongan.com/Ursinus-CS357/Tutorials/GitHubPowerTools)
 - Model Context Protocol specification and documentation: https://modelcontextprotocol.io
 - Hugging Face MCP Course (built with Anthropic), whose early units build and connect a compliant MCP server over JSON-RPC: https://huggingface.co/learn/mcp-course/
-- [Read Gmail with OpenCode or Oh My Pi](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/GmailReadOnly), a read-only Gmail tool three ways: the `gws` command line, a small MCP server you run yourself on `127.0.0.1:8795`, or Google's hosted Gmail MCP server
-- *Pydantic AI From the Loop Up*, Part 8, a real FastMCP server and an agent that discovers its tools over stdio: https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/PydanticAI
+- [Read Gmail with OpenCode or Oh My Pi](https://www.billmongan.com/Ursinus-CS357/Tutorials/GmailReadOnly), a read-only Gmail tool three ways: the `gws` command line, a small MCP server you run yourself on `127.0.0.1:8795`, or Google's hosted Gmail MCP server
+- *Pydantic AI From the Loop Up*, Part 8, a real FastMCP server and an agent that discovers its tools over stdio: https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI
 - Roy Fielding's REST dissertation, Chapter 5 (online), for the architectural style behind web APIs.
 - Anthropic.  "Introducing the Model Context Protocol" (2024, online).
 

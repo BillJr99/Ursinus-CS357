@@ -89,9 +89,9 @@ cd ..                # go UP one level to the parent folder
 cd ~                 # jump directly to your home directory, no matter where you are
 cd -                 # jump back to wherever you just were (like a browser Back button)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-shell-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-shell-2) <!-- code-viz link -->
 
-[Simulate this session](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=simulate#cs357-tut-shell-basics) <!-- code-viz simulate link -->
+[Simulate this session](https://billjr99.github.io/Ursinus-CS357/viz/?mode=simulate#cs357-tut-shell-basics) <!-- code-viz simulate link -->
 
 The filesystem is a tree.  Paths beginning with `/` are **absolute** (measured from the root of the entire tree); paths without a leading `/` are **relative** (measured from where you stand right now). `.` means "the current directory"; `..` means "the parent directory."  Press **Tab** to autocomplete names (the single biggest speed upgrade available), and the up arrow to recall previous commands. `history` shows everything you have typed, which is also how you will audit what an agent typed.
 
@@ -198,7 +198,7 @@ cat results.csv | grep "fail" | head -10
 
 # head -10 keeps only the first 10 of those; result is the first ten failures
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-shell-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-shell-1) <!-- code-viz link -->
 
 Redirection sends output to files instead of the screen.  Use `>` to overwrite, `>>` to append, and `2>` to capture error messages separately.  Read the comments in the block below carefully before running any of these; the difference between `>` and `>>` is one character but the consequences are very different, and the `2>` line is the one you will reach for every time a script crashes silently.
 
@@ -220,7 +220,7 @@ python run_eval.py > out.txt 2> err.txt
 
 # The "2>" targets file descriptor 2, which is the error stream
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-shell-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-shell-3) <!-- code-viz link -->
 
 The four workhorses worth memorizing by name are `grep` (search text for a pattern), `wc` (count lines, words, or characters), `sort` (sort lines), and `find` (search for files by name or type: `find . -name "*.json"` finds all JSON files under the current directory).  Everything else can be looked up as needed.
 
@@ -303,7 +303,7 @@ env | grep OLLAMA
 
 # Use this to confirm your variables are set correctly before launching a tool
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-shell-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-shell-4) <!-- code-viz link -->
 
 Variables set with `export` last only until the terminal closes; to make them permanent, append the export lines to `~/.bashrc` (or `~/.zshrc` on macOS) and run `source ~/.bashrc` to reload the file in the current session.  **Never paste a real secret into a file that might be committed to git**; we return to secret handling in the publishing module.
 
@@ -365,7 +365,7 @@ kill -9 12345
 
 # The process cannot clean up after itself, so use this as a last resort
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-shell-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-shell-5) <!-- code-viz link -->
 
 When a port is "already in use" (a constant companion in the Docker module), `lsof -i :3000` names the process holding port 3000, and now you know how to evict it.
 
@@ -422,7 +422,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
 
 2.  **Log triage.**
 
-   *What to do:* Download [`sample-agent.log`]({{ site.baseurl }}/files/sample-agent.log) from the course site (from a terminal, `curl -fsSL -o sample-agent.log https://www.billmongan.com/Ursinus-CS357-Fall2026/files/sample-agent.log`).  Using only `grep`, `wc`, `head`, `tail`, and pipes: (a) count the total number of ERROR lines, (b) show the last five WARN lines, and (c) save all ERROR lines to a file called `errors.txt`.  Use three commands or fewer.
+   *What to do:* Download [`sample-agent.log`]({{ site.baseurl }}/files/sample-agent.log) from the course site (from a terminal, `curl -fsSL -o sample-agent.log https://www.billmongan.com/Ursinus-CS357/files/sample-agent.log`).  Using only `grep`, `wc`, `head`, `tail`, and pipes: (a) count the total number of ERROR lines, (b) show the last five WARN lines, and (c) save all ERROR lines to a file called `errors.txt`.  Use three commands or fewer.
 
    *Starter hint:* For (a): `grep "ERROR" sample-agent.log | wc -l`.  For (b): `grep "WARN" sample-agent.log | tail -5`.  For (c): `grep "ERROR" sample-agent.log > errors.txt`.  If you want to do (a) and (c) in one command, try `grep "ERROR" sample-agent.log | tee errors.txt | wc -l`.
 

@@ -53,7 +53,7 @@ Take the sections in order, since each builds on the one before it.  Run the cod
 
 Before reading any code, **play the app** so the rest of the activity has something concrete to attach to.
 
-1.  Download or open [`chess-ai-coach.html`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/apps/chess-ai-coach.html).
+1.  Download or open [`chess-ai-coach.html`](https://www.billmongan.com/Ursinus-CS357/files/apps/chess-ai-coach.html).
 2.  Because browsers restrict `fetch` from `file://` pages, serve the folder with a tiny local web server and open it over `http://`:
 
 ## Code Cell
@@ -66,7 +66,7 @@ python -m http.server 8000
 
 # then open http://localhost:8000/chess-ai-coach.html
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-chessaicoach-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-chessaicoach-1) <!-- code-viz link -->
 
 {:start="3"}
 3.  Leave the provider set to **Local only** and play a few moves.  The board enforces full chess rules and a computer opponent replies, **with no AI and no API key at all.**  Keep that in mind: the language model is an *addition*, not the engine.
@@ -169,7 +169,7 @@ async function callTextModel(providerConfig, prompt, { maxTokens = 500, temperat
   throw new Error("Unsupported AI provider.");
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-chessaicoach-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-chessaicoach-2) <!-- code-viz link -->
 
 Notice the shape: **the rest of the app never knows or cares which provider is active.**  Adding a fourth provider later means adding one more branch here and nothing else changes.  The dispatcher keeps provider-specific changes in one place.
 
@@ -208,7 +208,7 @@ if (provider === "anthropic") {
   return data?.content?.map(block => block?.text || "").join("").trim() || "";
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-chessaicoach-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-chessaicoach-3) <!-- code-viz link -->
 
 Three things to note: the auth header is **`x-api-key`** (not `Authorization: Bearer`); a **version** header is mandatory; and the reply text lives at **`data.content[].text`**, an array of content blocks, not a single string.
 
@@ -244,7 +244,7 @@ if (provider === "openai") {
   return extractOpenAIText(data).trim(); // reads choices[0].message.content, defensively
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-chessaicoach-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-chessaicoach-4) <!-- code-viz link -->
 
 The reply lives at **`choices[0].message.content`**.  The app wraps that access in a small helper, `extractOpenAIText`, that tolerates a few response shapes instead of crashing on an unexpected one:
 
@@ -260,7 +260,7 @@ function extractOpenAIText(data) {
   return "";
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-chessaicoach-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-chessaicoach-5) <!-- code-viz link -->
 
 ## 6.  Open WebUI / Local: `POST <baseUrl>/api/chat/completions`
 
@@ -295,7 +295,7 @@ if (provider === "openwebui") {
   return extractOpenAIText(data).trim(); // same choices[0].message.content path as OpenAI
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-chessaicoach-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-chessaicoach-6) <!-- code-viz link -->
 
 The app can even **discover** which models a local server has, via a `GET /api/models` call in `fetchOpenWebUIModels`, the same "list models before you use one" pattern from the REST activity's `/v1/models`.
 
@@ -417,7 +417,7 @@ Be encouraging but honest.`;
   return callTextModel(providerConfig, prompt, { maxTokens: 350, temperature: 0.2 });
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-chessaicoach-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-chessaicoach-7) <!-- code-viz link -->
 
 Design decisions worth copying:
 
@@ -472,7 +472,7 @@ function safeJsonParse(text, fallback) {
   try { return JSON.parse(text); } catch { return fallback; }
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-chessaicoach-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-chessaicoach-8) <!-- code-viz link -->
 
 Three defenses stacked together make this reliable:
 
@@ -497,7 +497,7 @@ const [c, elo] = await Promise.all([
 setCommentary(c);
 setEloEstimate(elo);
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-chessaicoach-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-chessaicoach-9) <!-- code-viz link -->
 
 One subtlety specific to long-lived UI code: the move handler is an `async` function that may still be awaiting a slow API call when you change the provider dropdown.  If it read the provider from the React render that created it, it could use **stale** settings.  The app avoids this by reading the *current* config from a ref at call time:
 
@@ -509,7 +509,7 @@ const currentProviderConfig = providerConfigRef.current; // always the latest, e
 const currentAIEnabled = aiEnabledRef.current;
 // ...a useEffect keeps providerConfigRef.current in sync whenever the settings change.
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-chessaicoach-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-chessaicoach-10) <!-- code-viz link -->
 
 ---
 
@@ -633,7 +633,7 @@ def coach():
     data = r.json()
     return jsonify({"text": data["choices"][0]["message"]["content"]})
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-chessaicoach-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-chessaicoach-11) <!-- code-viz link -->
 
 The **local-model escape hatch** sidesteps the whole problem: point the app at Open WebUI / Ollama and there is *no cloud key to leak*.  That is a big reason this course leans on local models, and why the app supports them as a first-class provider.
 
@@ -717,7 +717,7 @@ if (currentAIEnabled) {
   setCommentary(`You played ${san}. Configure a provider for AI analysis.`);
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-chessaicoach-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-chessaicoach-12) <!-- code-viz link -->
 
 Notice the `try/catch/finally`: a failed API call turns into a **visible message** and the loading spinner always clears.  Silent failures are the worst failures in AI features, because the user can't tell "the model is thinking" from "the model is broken."
 

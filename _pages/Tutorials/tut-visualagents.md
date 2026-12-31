@@ -30,11 +30,11 @@ Every pattern coded by hand up through *Orchestration and Multi-Agent Patterns* 
 
 ---
 
-# Part I: When a Flow Beats Code
+## Part I: When a Flow Beats Code
 
 In this part, you will discover that every AI pipeline you've coded this semester can be expressed visually as a drag-and-drop flow, and you will learn *when* that matters and *when* it doesn't.
 
-## Translation Table
+### Translation Table
 
 Think of architectural blueprints versus a physical building.  Both represent the same structure, but blueprints are easier to share with a client who has never swung a hammer, while the physical building is what actually runs.  Langflow is the blueprint tool: it makes the architecture of your AI system visible and explainable to non-programmers, while the code you have been writing is the building.
 
@@ -56,7 +56,7 @@ You already know every component.  A Prompt node is your system-prompt string; a
 | Critique-refine loop | A cycle in the graph from checker node back to writer node | The same critique prompt logic | Loops in Langflow require special handling; some loops must stay in code |
 {: .tb-full}
 
-### Questions to Work Through
+#### Questions to Work Through
 
 1.  Complete the translation table.  For each artifact from our codebase (system prompt, `chat()` wrapper, chunker, embedder, vector query, critique loop), name the Langflow component or wiring pattern that plays its role.
 
@@ -72,23 +72,23 @@ You already know every component.  A Prompt node is your system-prompt string; a
 
 ---
 
-# Part II: Build Sessions
+## Part II: Build Sessions
 
 You now know what visual flows are and how they map to code.  Next you build three of them, starting simple and adding one layer at a time.
 
-## Build 1 - Chat with a Persona
+### Build 1 - Chat with a Persona
 
 Construct the minimal flow: **Chat Input -> Prompt (with your Local Agent Lab persona pasted in) -> Ollama -> Chat Output**.  Run it in the playground and confirm the persona holds across at least three exchanges.
 
 This is the visual equivalent of the four-line `llm()` call you have been writing since *The Agent Loop: Perceive, Plan, Act* activity.  Build it first because it has the fewest nodes; any wiring mistake is immediately visible.
 
-## Build 2 - RAG over Your RAG Knowledge Base Lab Corpus
+### Build 2 - RAG over Your RAG Knowledge Base Lab Corpus
 
 Recreate your RAG Knowledge Base Lab pipeline visually.  The ingest path is: **File Loader -> Text Splitter -> Ollama Embeddings -> Chroma (ingest mode)**.  The query path is: **Chat Input -> Chroma (query mode) -> Prompt (with your grounding-and-citation instructions) -> Ollama -> Chat Output**.  Use the same chunk size you shipped in the RAG Knowledge Base Lab so you can make a fair comparison.
 
 Note that "ingest" and "query" are the same Chroma node set to different modes, a design detail that is invisible in Python (you call different methods) but explicit on the canvas (you use different Chroma nodes or toggle a mode field).
 
-## Build 3 - Export and Reenter Code
+### Build 3 - Export and Reenter Code
 
 Visual flows don't have to stay visual; you can export them and call them from regular Python code, which means your existing test harnesses from earlier labs still work.  The snippet below shows exactly how: Langflow runs your flow as a local web service (a **REST API**, meaning a program you talk to over HTTP, just like your Ollama calls), and you send it a question and receive the answer.
 
@@ -106,7 +106,7 @@ print(response.json()["outputs"][0]["outputs"][0]["results"]["message"]["text"])
 
 The visual artifact and your code-world tooling (harnesses, batch evaluation) compose.  The endpoint you built with drag-and-drop is callable by your programmatic test harness.
 
-### Questions to Work Through
+#### Questions to Work Through
 
 {:start="4"}
 4.  Run your RAG Knowledge Base Lab evaluation question set through the Langflow endpoint with your harness from the *Hallucinations and Evaluating Agent Outputs* activity.  Do the two implementations score identically?  If not, hunt the delta: which knob (chunking, $k$ retrieved documents, prompt wording) silently differs between the Python implementation and the Langflow flow?
@@ -140,7 +140,7 @@ Both express the same underlying patterns; visual excels at communication and ra
 
 ---
 
-# Part III: Hands-On Langflow Build (30 minutes)
+## Part III: Hands-On Langflow Build (30 minutes)
 
 > **Before starting**: Make sure Langflow is running at `http://localhost:7860`.  If not installed, run `pip install langflow && langflow run` in your terminal.
 
@@ -148,7 +148,7 @@ Open `http://localhost:7860` and keep notes on what each component represents an
 
 ---
 
-## Step 1: Simple Chat (5 minutes)
+### Step 1: Simple Chat (5 minutes)
 
 1.  Click **New Flow** -> **Blank Canvas**
 2.  From the left sidebar, drag onto the canvas:
@@ -165,7 +165,7 @@ Open `http://localhost:7860` and keep notes on what each component represents an
 
 ---
 
-## Step 2: Add a System Prompt (5 minutes)
+### Step 2: Add a System Prompt (5 minutes)
 
 1.  Drag a **Prompt** component onto the canvas (under Prompts)
 2.  In the Prompt's template field, write a system prompt of your choice (use the ROLE/GOAL/TOOLS/FORMAT/GUARDRAILS framework from the Prompt Engineering activity)
@@ -190,7 +190,7 @@ The system message in the `messages` list (the dict with `"role": "system"`)
 
 ---
 
-## Step 3: Add RAG (15 minutes)
+### Step 3: Add RAG (15 minutes)
 
 This replicates your RAG Knowledge Base Lab RAG pipeline visually.
 
@@ -227,7 +227,7 @@ Context: {context}
 
 ---
 
-## Step 4: Export and Inspect the JSON (5 minutes)
+### Step 4: Export and Inspect the JSON (5 minutes)
 
 1.  Click the three-dot menu (⋯) at top right -> **Export Flow** -> save as `rag_flow.json`
 2.  Open the file and find:
@@ -239,7 +239,7 @@ Context: {context}
 
 ---
 
-## In-Activity Closing Reflection
+### In-Activity Closing Reflection
 
 Answer these in your notes before moving on:
 
@@ -249,7 +249,7 @@ Answer these in your notes before moving on:
 
 ---
 
-# Part IV: Synthesis and Practice
+## Part IV: Synthesis and Practice
 
 Now that you've built, tested, and exported flows, this part asks you to push those flows to their limits, and to practice explaining them to someone without a programming background.
 
@@ -257,7 +257,7 @@ Now that you've built, tested, and exported flows, this part asks you to push th
 
 **In-class work stops here.**  The exercises below are homework and going-deeper material; attempt them before the related lab.
 
-## Exercises
+### Exercises
 
 Everything below is optional.  Nothing here is collected and nothing here is graded; this is a tutorial, and the exercises exist so that you can wire the flows on the canvas and find where the canvas resists you rather than only read about them.  Each one ends with a check you apply yourself, so you can tell whether it worked.
 
@@ -287,7 +287,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
 
 ---
 
-## Reflection Prompt
+### Reflection Prompt
 
 *Personal:* Today you wired at least one component (a Text Splitter, a Chroma node, an Embeddings node) without fully reading its source code.  Identify that component and describe what you know about what it does, what you are uncertain about, and how you would find out.
 
@@ -297,18 +297,18 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
 
 ---
 
-## Where This Goes Next
+### Where This Goes Next
 
 In the *Judge Pipeline Workshop: Build and Audit a Judge*, we measure agent output quality at scale, which requires recruiting a model to act as the judge of other models' outputs.
 
-## Further Reading
+### Further Reading
 
 - Langflow documentation: https://docs.langflow.org
 - Ollama integration guide within the Langflow docs (component reference).
 - Victor, Bret.  "Learnable Programming" (2012, online essay), on representations that make systems visible and understandable.
 
 
-## Step Through an Example
+### Step Through an Example
 
 **Follow one value through the nodes of a toy workflow.** Step through a prompt node, a sample model result and the output node.
 

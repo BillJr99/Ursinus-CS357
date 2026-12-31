@@ -188,7 +188,7 @@ Every variable lives here: the endpoint, the model, the seed, and the four steps
   ]
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-personapipeline-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-personapipeline-1) <!-- code-viz link -->
 
 ### `persona_pipeline.py`
 
@@ -509,7 +509,7 @@ if __name__ == "__main__":
         traceback.print_exc()
         sys.exit(1)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-personapipeline-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-personapipeline-2) <!-- code-viz link -->
 
 ### `ollama_client.py`
 

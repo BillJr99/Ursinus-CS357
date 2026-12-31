@@ -109,7 +109,7 @@ RUN mkdir -p /work && chmod 777 /work
 WORKDIR /work
 CMD ["bash"]
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-1) <!-- code-viz link -->
 
 Save this as `devbox/devbox.sh`, and make it executable with `chmod +x devbox/devbox.sh`:
 
@@ -139,7 +139,7 @@ exec docker run --rm -it --read-only \
   "${pass[@]}" -p 127.0.0.1:8787:8787 \
   -v "$PWD:/work" -w /work cs357-devbox "$@"
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-2) <!-- code-viz link -->
 
 Then open a shell in the box and check what is installed:
 
@@ -214,7 +214,7 @@ Save this as `opencode.json`:
   }
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-3) <!-- code-viz link -->
 
 And this as `.omp/config.yml`:
 
@@ -240,7 +240,7 @@ bash:
     - { match: "npx vitest *", approval: allow }
     - { match: "npm ci", approval: allow }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-4) <!-- code-viz link -->
 
 **Predict, then try.** Start either agent in the box and ask it to delete a scratch file with `rm`, then with `git rm`. Which one runs without asking? What does the agent do when a command is refused?
 
@@ -398,7 +398,7 @@ for f in productivity/grilling/SKILL.md productivity/grill-me/SKILL.md \
 done
 curl -fsSL "$P/LICENSE" -o .agents/skills/LICENSE-mattpocock-skills.txt
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-5) <!-- code-viz link -->
 
 Pocock's own installer (`npx skills@latest add mattpocock/skills -a opencode`) does the same job and keeps the skills easy to update. The loop above gives up easy updates in exchange for knowing exactly what you installed. Some of his skills mention running `/setup-matt-pocock-skills` to choose an issue tracker. You don't need it here: `AGENTS.md` already tells them the tracker is `docs/issues/`.
 
@@ -468,7 +468,7 @@ fi
 echo "node $have"
 npx wrangler --version
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-6) <!-- code-viz link -->
 
 `.agents/skills/cloudflare-teardown/SKILL.md`:
 
@@ -519,7 +519,7 @@ cd "$(git rev-parse --show-toplevel)"
 git archive --format=tar HEAD | docker run --rm -i node:22-bookworm bash -c \
   'mkdir /app && cd /app && tar -x && npm ci --no-audit --no-fund >/dev/null && npm test'
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-7) <!-- code-viz link -->
 
 <!-- run: id=cs357-tut-fullstackwithagents-8 viz=show -->
 ```bash
@@ -532,7 +532,7 @@ trap 'cd /; chmod -R u+w "$dir"; command rm -rf "$dir"' EXIT
 git -C "$root" archive --format=tar HEAD | tar -x -C "$dir"
 cd "$dir" && npm ci --no-audit --no-fund >/dev/null && npm test
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-8) <!-- code-viz link -->
 
 Make the scripts executable (`chmod +x .agents/skills/*/scripts/*.sh`), then commit everything so far:
 
@@ -631,7 +631,7 @@ Some files are configuration, not behavior, and it is fine for you or the agent 
   }
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-9) <!-- code-viz link -->
 
 `wrangler.jsonc` describes the Worker, the page, and the database binding:
 
@@ -655,7 +655,7 @@ Some files are configuration, not behavior, and it is fine for you or the agent 
   ]
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-10) <!-- code-viz link -->
 
 `migrations/0001_create_questions.sql`, the schema, with the length rule enforced by the database too:
 
@@ -690,7 +690,7 @@ export default defineConfig(async () => {
   };
 });
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-11) <!-- code-viz link -->
 
 <!-- run: id=cs357-tut-fullstackwithagents-12 viz=show -->
 ```js
@@ -700,7 +700,7 @@ import { env } from "cloudflare:workers";
 // Safe to run more than once: only migrations not yet applied are run.
 await applyD1Migrations(env.DB, env.TEST_MIGRATIONS);
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-12) <!-- code-viz link -->
 
 `.gitignore`:
 
@@ -796,7 +796,7 @@ describe("questions board API", () => {
   });
 });
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-13) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-13) <!-- code-viz link -->
 
 <!-- run: id=cs357-tut-fullstackwithagents-14 viz=show -->
 ```js
@@ -857,7 +857,7 @@ export default {
   },
 };
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-14) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-14) <!-- code-viz link -->
 
 ```text
  Test Files  1 passed (1)
@@ -920,7 +920,7 @@ The page is one static file that calls the API. Ask the agent for it, or save it
 </body>
 </html>
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-15) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-15) <!-- code-viz link -->
 
 **Why does the page use `textContent` and never `innerHTML`** to show a question? (Think about what a student could type into the box.)
 
@@ -943,7 +943,7 @@ curl -s -X POST localhost:8787/api/questions/1/upvote
 curl -s -X POST -H 'content-type: application/json' -d '{"text":"   "}' localhost:8787/api/questions
 curl -s localhost:8787/api/nope
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-16) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-16) <!-- code-viz link -->
 
 > **You should see** `[]`; then the new question with `"votes":0`; then the same question with `"votes":1`; then `{"error":"text must be 1 to 280 characters"}`; then `{"error":"not found"}`.  The database lives in `.wrangler/` in your folder, which `.gitignore` keeps out of git.
 
@@ -998,7 +998,7 @@ jobs:
       - run: npm ci
       - run: npm test
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-17) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-17) <!-- code-viz link -->
 
 Push a branch and open a pull request:
 
@@ -1075,7 +1075,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-18) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-18) <!-- code-viz link -->
 
 {% endraw %}
 
@@ -1174,7 +1174,7 @@ git -C /tmp/cursor-plugins checkout -q "$PSTACK"
 for s in in-your-own-words how architect blast-radius principle-prove-it-works; do cp -R "/tmp/cursor-plugins/pstack/skills/$s" .agents/skills/; done
 cp /tmp/cursor-plugins/pstack/LICENSE .agents/skills/LICENSE-pstack.txt
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-19) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-19) <!-- code-viz link -->
 
 Each skill lands in its own folder, `.agents/skills/<name>/`, with any scripts and reference files it brought along (`babysit-pr/scripts/pr-wait`, for example).
 
@@ -1264,7 +1264,7 @@ Do not merge.
 "gh pr checks *": "allow",
 "gh pr merge *": "deny",
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-20) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-20) <!-- code-viz link -->
 
 In `.omp/config.yml` the first match wins, so put them at the top of `bash.patterns`:
 
@@ -1274,7 +1274,7 @@ In `.omp/config.yml` the first match wins, so put them at the top of `bash.patte
     - { match: "gh pr view *", approval: allow }
     - { match: "gh pr checks *", approval: allow }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-fullstackwithagents-21) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-21) <!-- code-viz link -->
 
 > A rule matches command text, so `gh api -X PUT repos/<you>/questions-board/pulls/1/merge` merges without ever typing `gh pr merge`.  What stops it is the same pair as before: the catch-all `ask` rule, and the branch protection rule from section 15 that requires a green `test` check.
 {: .tb-warning data-title="Watch out"}

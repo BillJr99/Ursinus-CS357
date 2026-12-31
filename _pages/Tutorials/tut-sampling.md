@@ -17,7 +17,7 @@ tags:
 
 ## About This Tutorial
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain&tour=walkthrough#cs357-tut-sampling-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain&tour=walkthrough#cs357-tut-sampling-1) <!-- code-viz walkthrough link -->
 
 You have already turned this dial twice.  In *Running Your Own AI* you set temperature to 0, then to 1, and watched six answers to the same prompt.  In the *Agent Loop* activity you pinned it to 0 so the loop's parser would find the same strings every run.  You know what the dial does.  This tutorial explains what it is.
 {: .tb-lede}
@@ -771,7 +771,7 @@ def add(a, b):
 # Always returns 5, no exceptions, no surprises.
 print(add(2, 3))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-sampling-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-sampling-1) <!-- code-viz link -->
 {% include pyrun.html %}
 
 Database queries, sorting algorithms, cryptographic hashes, and arithmetic are all deterministic.  This predictability is a feature: it makes these systems easy to test, debug, and trust because you can verify them exhaustively.
@@ -796,7 +796,7 @@ def flip_coin():
 # Could return either, by design.
 print(flip_coin())
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-sampling-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-sampling-2) <!-- code-viz link -->
 {% include pyrun.html %}
 
 Randomness is not a bug here; it is a feature.  Probabilistic systems are used when we want to explore a space of possibilities, when the real-world phenomenon being modeled is inherently uncertain, or when avoiding predictability is itself valuable (cryptography, game fairness).
@@ -932,7 +932,7 @@ User: Who won the 1987 Ursinus College intramural chess tournament?
 AI:   The 1987 Ursinus College intramural chess tournament was won by
       Michael Chen, a junior majoring in mathematics.
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-sampling-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-sampling-3) <!-- code-viz link -->
 
 The first answer is verifiable and correct.  The second is almost certainly fabricated, but the model delivers both in identical, authoritative prose with no hedging, no uncertainty signal, and no difference in tone.
 

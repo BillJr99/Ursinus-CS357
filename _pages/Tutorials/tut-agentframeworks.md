@@ -114,7 +114,7 @@ graph.add_conditional_edges("critic", should_revise, {"yes": "drafter", "no": EN
 app = graph.compile()
 result = app.invoke({"question": q})
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-1) <!-- code-viz link -->
 
 *What this makes easy:* Stateful loops, conditional branching, streaming intermediate results to LangSmith for monitoring.  Every node's input and output is a typed dictionary slice of `PipelineState`.
 
@@ -154,7 +154,7 @@ crew = Crew(agents=[researcher, drafter, critic],
             process=Process.sequential)
 crew.kickoff(inputs={"question": q})
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-2) <!-- code-viz link -->
 
 *What this makes easy:* Role semantics are human-readable: great for demos and for explaining agent behavior to non-technical stakeholders.  The `backstory`, `role`, and `goal` fields form the agent's identity in plain English.
 
@@ -197,7 +197,7 @@ groupchat = autogen.GroupChat(
 manager = autogen.GroupChatManager(groupchat=groupchat, llm_config=llm_config)
 researcher.initiate_chat(manager, message=q)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-3) <!-- code-viz link -->
 
 *What this makes easy:* Conversational handoffs between agents; code execution built in for the UserProxy pattern; native async support for parallel agent execution.
 
@@ -243,7 +243,7 @@ Choosing a framework before understanding the problem is like choosing a power t
 
 | Scenario | Recommended Approach | Why | Fastest Way to Start |
 |---|---|---|---|
-| Learning how agents work for the first time | Raw OpenAI / Ollama SDK | Abstraction hides exactly what you need to see when learning; understand the mechanism before the shortcut; bugs are immediately visible rather than hidden in framework internals | `pip install openai` then build the agent loop in the [Local Agent Lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/LocalAgent) |
+| Learning how agents work for the first time | Raw OpenAI / Ollama SDK | Abstraction hides exactly what you need to see when learning; understand the mechanism before the shortcut; bugs are immediately visible rather than hidden in framework internals | `pip install openai` then build the agent loop in the [Local Agent Lab](https://www.billmongan.com/Ursinus-CS357/Assignments/LocalAgent) |
 | Building a RAG system over company documents | LlamaIndex | Purpose-built for data connectors, retrieval pipelines, and query routing; has readers for 100+ document formats out of the box | `pip install llama-index` then `from llama_index.core import SimpleDirectoryReader, VectorStoreIndex` |
 | Creating a team of specialized agents for a long, complex task with loops | LangGraph or AutoGen | Both handle stateful, multi-turn, conditional workflows with explicit control over branching; LangGraph has better observability via LangSmith | LangGraph: `pip install langgraph langsmith`; AutoGen: `pip install pyautogen` |
 | Rapid prototype needed this afternoon | CrewAI or Agno | Minimal boilerplate; role semantics are clear; easy to demo to non-technical stakeholders; working agent in under 20 lines | CrewAI: `pip install crewai crewai-tools`; Agno: `pip install agno` |
@@ -303,7 +303,7 @@ from langchain_ollama import ChatOllama
 llm = ChatOllama(model="llama3.2", temperature=0)
 print(llm.invoke("In one sentence: what is an agent?").content)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-4) <!-- code-viz link -->
 
 **Step 2: a tool and an agent loop.**  The `@tool` decorator builds the JSON schema for you *from the function's type hints and docstring*, the same schema you wrote by hand in the Tool Use activity. `bind_tools` attaches the schemas to every request, and the loop below is deliberately written in the same shape as your Local Agent Lab loop so you can see what moved into the framework and what did not:
 
@@ -334,7 +334,7 @@ for _ in range(4):                          # perceive-plan-act, same as Local A
         print(f"[tool] {call['name']}({call['args']}) -> {result}")
         messages.append(ToolMessage(content=result, tool_call_id=call["id"]))
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-5) <!-- code-viz link -->
 
 Read the comments as a ledger: the framework absorbed the *plumbing* (schema generation, request formatting, `tool_calls` parsing into typed objects), while the *authority* (which functions exist, when to stop, whether a call needs human confirmation) stayed in your loop.  LangChain also ships prebuilt agent loops (e.g., LangGraph's `create_react_agent`) that absorb the loop itself; use them once you can say precisely what they took from you.
 
@@ -364,11 +364,11 @@ answer = executor.invoke([
 ]).content
 print(answer)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-6) <!-- code-viz link -->
 
 Notice what the handoff pattern controls that a shared group chat does not: the executor sees *only* the brief, not the original question, not the clarifier's system prompt.  In LangGraph terms, this is a two-node graph whose state carries a single `brief` field; in Part II's terms, it is the leak-proof version of AutoGen's shared message list.
 
-**The extended tutorial:** the course notebook [langchain_ollama_multiagent_tutorial.ipynb](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/notebooks/langchain_ollama_multiagent_tutorial.ipynb) develops this sequence end to end: environment setup, a first raw query, the multiply tool with a single tool-call roundtrip, retrieval over a directory of documents (RAG), a supervisor pattern that exposes sub-agents as tools, and the clarifier -> executor handoff above, with exercises after each stage.
+**The extended tutorial:** the course notebook [langchain_ollama_multiagent_tutorial.ipynb](https://www.billmongan.com/Ursinus-CS357/files/notebooks/langchain_ollama_multiagent_tutorial.ipynb) develops this sequence end to end: environment setup, a first raw query, the multiply tool with a single tool-call roundtrip, retrieval over a directory of documents (RAG), a supervisor pattern that exposes sub-agents as tools, and the clarifier -> executor handoff above, with exercises after each stage.
 
 ## Hands-On, Raising the Ceiling with a Deep Agent
 
@@ -409,7 +409,7 @@ result = agent.invoke({"messages": "How many days until the final on 2026-12-07,
                                    "and what should I study each week?"})
 print(result["messages"][-1].content)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-7) <!-- code-viz link -->
 
 **Step 4b: watch it plan.**  The harness gave the model a `write_todos` tool without you asking.  On a multi-part request the model calls it to lay out a plan, then works the list.  You can see the plan by walking the returned message list instead of only printing the last message:
 
@@ -489,7 +489,7 @@ from langchain_openai import ChatOpenAI
 llm = ChatOpenAI(base_url="http://localhost:3000/api", api_key="sk-...", model="llama3.2")
 agent = create_deep_agent(model=llm, tools=[days_between], system_prompt="...")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-8) <!-- code-viz link -->
 
 Two things decide whether this works.  First, **the provider must be reachable and its integration installed**: a `provider:model` string only resolves if the corresponding `langchain-<provider>` package is present.  Second, **the model must support tool calling**: DeepAgents' whole architecture (planning, sub-agent delegation) is built out of tool calls, so a model without tool training will stall.  You can also override the model *per sub-agent* (give a sub-agent its own `model` key) so a small, cheap model handles planning while a stronger one drafts, which is often the practical way to keep a deep agent affordable on local hardware.
 
@@ -560,7 +560,7 @@ ollama pull llama3.2               # any local model trained for tool calling wi
 ollama pull qwen2.5:3b             # recommended for the tool steps (4 to 6); export MODEL=qwen2.5:3b
 export PYDANTIC_AI_NO_BANNER=1     # hides a start-up banner that otherwise prints on every run
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-9) <!-- code-viz link -->
 
 The `[openai]` extra lets Pydantic AI talk to any OpenAI-compatible server, which includes Ollama's `/v1` endpoint; `[mcp]` brings the MCP client, and `fastmcp` lets you write the small MCP server in Step 5.  Save the helper below as `common.py` next to your scripts.  It does two things.  `make_model()` points Pydantic AI at your local Ollama server, the same server and model as the LangChain section above.  The `watch` hook runs just before every model request and records what is about to be sent, so `show_context()` can print it.  The sample output below comes from a tool-capable model; a reasoning model also prints `[thinking]` entries, which are its own earlier reasoning sent back to it as context.
 
@@ -607,7 +607,7 @@ def show_context(i=-1):
     for t in tools:
         print(f"[tool offered] {t.name}: {t.description}")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-10) <!-- code-viz link -->
 
 To route through OpenWebUI instead, set `BASE_URL=http://localhost:3000/api` and `API_KEY` to your OpenWebUI key before running; nothing else changes.
 
@@ -627,7 +627,7 @@ result = agent.run_sync("In one sentence: what is an agent?")
 print(result.output)
 show_context()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-11) <!-- code-viz link -->
 
 The printout is short:
 
@@ -664,7 +664,7 @@ second = agent.run_sync("Which of those has more programming?", message_history=
 print(second.output)
 show_context()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-12) <!-- code-viz link -->
 
 ```text
 --- request 2 of 2: the context window ---
@@ -688,7 +688,7 @@ topic first, and leave the last day for a full practice exam. Answer as a number
 list with one line per day.
 ```
 
-The agent sees a one-line menu of skills on every call and loads a skill's full text only when one fits, which is the same design the terminal coding agents opencode and pi use (see the [Agent CLIs tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentCLIs)):
+The agent sees a one-line menu of skills on every call and loads a skill's full text only when one fits, which is the same design the terminal coding agents opencode and pi use (see the [Agent CLIs tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs)):
 
 <!-- run: id=cs357-tut-agentframeworks-13 viz=show -->
 ```python
@@ -724,7 +724,7 @@ print(result.output)
 show_context(0)   # first request: the menu only
 show_context()    # last request: the skill body has arrived as a tool result
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-13) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-13) <!-- code-viz link -->
 
 Compare the first and last requests of the run:
 
@@ -763,7 +763,7 @@ result = agent.run_sync("How many days are there from 2026-10-05 to 2026-12-14?"
 print(result.output)
 show_context()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-14) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-14) <!-- code-viz link -->
 
 ```text
 --- request 2 of 2: the context window ---
@@ -794,7 +794,7 @@ def library_hours(day: str) -> str:
 if __name__ == "__main__":
     mcp.run(show_banner=False)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-15) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-15) <!-- code-viz link -->
 
 The agent connects to it as a toolset.  Pydantic AI starts the server, asks it what tools it has, and offers them to the model:
 
@@ -814,7 +814,7 @@ result = agent.run_sync("When is the library open on Saturday?")
 print(result.output)
 show_context()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-16) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-16) <!-- code-viz link -->
 
 ```text
 --- request 2 of 2: the context window ---
@@ -853,7 +853,7 @@ async def main():
 
 asyncio.run(main())
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-17) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-17) <!-- code-viz link -->
 
 ```text
 UserPromptNode
@@ -960,7 +960,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
    )
    agent.print_response("Who won the 2024 Tour de France?")
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentframeworks-18) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-18) <!-- code-viz link -->
 
    *You've succeeded when:* You have working code in both frameworks, a line count for each, and a written comparison table with the same columns as the Part I Framework Comparison table filled in based on your own experience.
 
@@ -1039,7 +1039,7 @@ You have now completed the core technical modules of this course.  The final act
 - LangChain Blog.  "Deep Agents."  (2025, online): https://blog.langchain.com/deep-agents/
 - Pydantic AI documentation.  "Agents," "Function Tools," "Message History," and "MCP."  (online): https://ai.pydantic.dev
 - FastMCP documentation.  "Servers and Tools."  (online): https://gofastmcp.com
-- Course notebook: LangChain + Ollama multi-agent tutorial: [/files/notebooks/langchain_ollama_multiagent_tutorial.ipynb](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/notebooks/langchain_ollama_multiagent_tutorial.ipynb)
+- Course notebook: LangChain + Ollama multi-agent tutorial: [/files/notebooks/langchain_ollama_multiagent_tutorial.ipynb](https://www.billmongan.com/Ursinus-CS357/files/notebooks/langchain_ollama_multiagent_tutorial.ipynb)
 
 
 ## Step Through an Example

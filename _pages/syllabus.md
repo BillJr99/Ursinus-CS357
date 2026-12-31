@@ -3,13 +3,14 @@ layout: syllabus
 permalink: /
 title: "CS357: Foundations of Artificial Intelligence"
 
+tags: [syllabus, artificial intelligence]
 info:
   course_number: CS357
   course_sections:
   - section: "A"
   course_title: "Foundations of Artificial Intelligence"
   credit_hours: "4 Semester Hours"
-  course_homepage: "https://www.billmongan.com/Ursinus-CS357-Fall2026/"
+  course_homepage: "https://www.billmongan.com/Ursinus-CS357/"
   teamshelproom: "https://teams.microsoft.com/l/team/19%3AwLG9HyqYOj7K3bd_6-rTi9L_ctuc35ppB9WK-ObSTpw1%40thread.tacv2/conversations?groupId=79df3988-c03f-46f1-b2fc-51e4539a7c94&tenantId=921f1c03-8689-4e60-a722-f5ea581e00fe"
   class_notebook: https://ursinuscollege365-my.sharepoint.com/personal/wmongan_ursinus_edu/Documents/Class%20Notebooks/CS357%20Fall%202026
   ical: files/CS357.ics

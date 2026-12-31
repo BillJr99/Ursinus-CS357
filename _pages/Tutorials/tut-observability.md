@@ -156,7 +156,7 @@ def handle_query(user_query: str, user_id: str) -> str:
 
         return response.text
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-observability-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-observability-1) <!-- code-viz link -->
 
 For **SLA tracking**, the attributes you instrument determine what you can measure.  A service level agreement (SLA) might specify: "95th-percentile latency under 2 seconds," "error rate below 0.1%," or "completion token usage under 500 per request."  Each of these requires a specific attribute to be present on spans.
 
@@ -221,7 +221,7 @@ opencode stats                        # everything, all time, all projects
 opencode stats --days 1 --project ""  # today, in the current project only
 opencode stats --days 7 --models      # the last week, broken down by model
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-observability-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-observability-2) <!-- code-viz link -->
 
 **Per message.**  `opencode session list` finds the session, and `opencode export` writes it as JSON.  Each assistant message in the export carries its own `tokens` block, and opencode reports cache reads separately from input, so the prompt the model actually saw on a call is `input` plus `cache.read`.  The script below totals one export.
 
@@ -231,7 +231,7 @@ opencode session list -n 5                           # newest five sessions, wit
 opencode export ses_XXXXXXXX > session.json          # the full session as JSON
 python opencode_tokens.py session.json
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-observability-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-observability-3) <!-- code-viz link -->
 
 ```python
 """Total the token counts in one `opencode export` file.  Usage: python opencode_tokens.py session.json"""
@@ -273,7 +273,7 @@ Every non-streaming response from Ollama's `/api/chat` and `/api/generate` carri
  "prompt_eval_count": 412, "prompt_eval_duration": 610000000,
  "eval_count": 41, "eval_duration": 2100000000}
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-observability-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-observability-4) <!-- code-viz link -->
 
 `prompt_eval_count` is input tokens and `eval_count` is output tokens.  Every duration is in nanoseconds, so generation speed is `eval_count / eval_duration * 10**9`: here 41 tokens in 2.1 seconds, about 19.5 tokens per second.  `prompt_eval_duration` is the time to read the prompt, which grows with the history you resend, and `load_duration` is the cost of loading the model, paid once when it is cold.
 
@@ -411,7 +411,7 @@ plan = chat([{"role": "user", "content": "In two sentences, plan how to find whe
 review = chat([{"role": "user", "content": "Critique this plan in one sentence: " + plan}], call=critic_call)
 summarize()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-observability-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-observability-5) <!-- code-viz link -->
 
 Each call prints a line such as `[planner] in=412 out=41 19.5 tok/s, 2.773 s`, appends a row to `token_usage.csv`, and `summarize()` ends the run with a per-agent table and a total.  Run the script three times and the CSV holds three runs, separated by `run_id`, which is exactly the token table the Responsible AI Report asks for.  Put the same `run_id` in your JSON-lines trace and a row in the CSV can be matched to the steps that spent it.
 
@@ -454,7 +454,7 @@ def ollama_chat_stream(messages, temperature=0.7):
         traceback.print_exc()
         return {}
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-observability-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-observability-6) <!-- code-viz link -->
 
 A helper that stops reading when the text looks finished, or keeps only the text, loses the counts for that call.  That is the most common reason a token table has zeros in it.
 
@@ -496,7 +496,7 @@ These attributes are still marked *Development* in the specification, and the Ge
 {:start="10"}
 10.  Run the same question through your agent twice, once with a fresh history and once after ten turns.  `eval_count` barely changes but `prompt_eval_count` and `prompt_eval_duration` grow.  Explain why, and say which of the two numbers an agent that resends its whole history is really paying for.
 
-     *Hint:* Every turn resends every earlier turn as input.  What does the Small Context Window Principle from the [Memory and Context tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MemoryAndContext) say to do about it, and which column of your CSV would show that it worked?
+     *Hint:* Every turn resends every earlier turn as input.  What does the Small Context Window Principle from the [Memory and Context tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext) say to do about it, and which column of your CSV would show that it worked?
 
 11.  Your multi-agent system's CSV shows the critic agent using 70% of all input tokens but only 10% of output tokens.  What does that pattern suggest the critic is being sent, and what one change would you test first?
 

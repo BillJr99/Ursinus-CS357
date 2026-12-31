@@ -144,7 +144,7 @@ cat > ~/.config/opencode/opencode.json <<'JSON'
 }
 JSON
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-1) <!-- code-viz link -->
 
 **Windows, PowerShell:**
 
@@ -157,7 +157,7 @@ Set-Content -Path "$env:USERPROFILE\.config\opencode\opencode.json" -Encoding ut
 }
 '@
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-2) <!-- code-viz link -->
 
 The `$schema` line is optional and worth keeping.  It tells an editor what keys are legal, so a typo in `permission` or `provider` is underlined while you type instead of discovered at runtime.
 
@@ -199,7 +199,7 @@ Append this to `opencode.json`, as a sibling of `$schema`:
   }
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-3) <!-- code-viz link -->
 
 **The address rule.**  Use `http://localhost:11434/v1` when opencode runs on the same machine as Ollama.  Use `http://host.docker.internal:11434/v1` when opencode runs **inside the course container**, because `localhost` inside a container means the container, where nothing is listening.  That substitution is the only difference between the two, and it is the same rule *Your AI Workbench* teaches for every other address.
 {: .tb-key data-title="Why this matters"}
@@ -235,7 +235,7 @@ Nothing in this course requires a paid provider, and you should not add one to c
   }
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-4) <!-- code-viz link -->
 
 Notice what the file holds: the **name** of a variable, never its value.  Set the value in your shell (`export ACME_API_KEY=...`, or `$env:ACME_API_KEY = "..."` in PowerShell), or write it to a file and reference that instead with `{file:~/.secrets/acme-key}` after `chmod 600`.  A configuration file that contains a key is a key you have committed, and a commit that contains a key has leaked it even if the next commit removes it.
 
@@ -304,7 +304,7 @@ If you are given access to a hosted, OpenAI-compatible endpoint (an address endi
       }
     }
     ```
-    [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-5) <!-- code-viz link -->
+    [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-5) <!-- code-viz link -->
 
     Merge this into your existing `provider` map rather than pasting a second one, check it with `python3 -m json.tool`, and then `/quit` and restart once more.  You may ask the agent to make this edit, too; give it the address, never the key.
 
@@ -343,7 +343,7 @@ Everything above uses the configuration format of the current stable opencode.  
   "model": "custom/cloudflare_ai_gateway.anthropic/claude-sonnet-5"
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-6) <!-- code-viz link -->
 
 Then give the opencode service the key and start it, from your terminal:
 
@@ -400,7 +400,7 @@ My CS357 lab workspace.
 - Small, readable functions with docstrings.
 MD
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-7) <!-- code-viz link -->
 
 **Windows, PowerShell:**
 
@@ -417,7 +417,7 @@ My CS357 lab workspace.
 - Small, readable functions with docstrings.
 '@
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-8) <!-- code-viz link -->
 
 **How opencode finds it, and how that differs from `instructions`.**  opencode reads `AGENTS.md` from the project root **on its own**; you never name it in the configuration.  The `instructions` key names *additional* files to load alongside it, and it accepts paths and globs:
 
@@ -427,7 +427,7 @@ My CS357 lab workspace.
   "instructions": ["CHARTER.md", ".ai/MEMORY.md"]
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-9) <!-- code-viz link -->
 
 So the two mechanisms are not alternatives.  `AGENTS.md` is discovered; everything else you want in context has to be listed.  The OpenCode Studio lab uses both, which is why the distinction is worth having straight before you start it.
 {: .tb-key data-title="Why this matters"}
@@ -455,7 +455,7 @@ If you open the **wrong folder** in the desktop application, the parent of your 
   }
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-10) <!-- code-viz link -->
 
 Values are `allow`, `ask`, or `deny`.  Keys are tool names: `bash`, `edit`, `read`, `webfetch`, `external_directory`, and `skill`.  A tool's value may itself be a map of command patterns using `*` and `?`.
 
@@ -527,7 +527,7 @@ seventy characters saying what changed and why, then a blank line, then the
 reasoning if it is not obvious.  Do not describe the change line by line.
 MD
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-11) <!-- code-viz link -->
 
 **Windows, PowerShell:**
 
@@ -545,7 +545,7 @@ seventy characters saying what changed and why, then a blank line, then the
 reasoning if it is not obvious.  Do not describe the change line by line.
 '@
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-12) <!-- code-viz link -->
 
 Two rules cause almost every failure.  **The directory name must match the `name:` field**, or the skill silently never loads.  And **the `description` is the trigger**: the model reads it to decide whether this situation is that situation, so a description naming the occasion works and one naming the topic does not.
 {: .tb-warning data-title="Watch out"}
@@ -560,7 +560,7 @@ Skills are read at startup, so restart opencode and ask it to list the skills it
   }
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-13) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-13) <!-- code-viz link -->
 
 `ask` prompts you before the skill loads.  While every skill on disk is one you wrote, `"*": "allow"` is reasonable and saves you a keystroke.  The moment you install one from someone else, switch the wildcard to `"ask"` and allow your own by name, as above: a skill is instructions the model will follow, and a `deny` you forgot to write is not a gate.  [Agent Skills and Plugins]({{ site.baseurl }}/Tutorials/AgentSkills) covers what to read before installing someone else's.
 
@@ -582,7 +582,7 @@ The simplest way to add one is the `plugin` array, which takes a package name or
   ]
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-14) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-14) <!-- code-viz link -->
 
 That URL is a fork of `vitkuz573/opencode-auto-models` (link no longer available), which is MIT licensed.
 
@@ -661,7 +661,7 @@ A tool server advertises each operation as its own named tool, so the agent call
   }
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-15) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-15) <!-- code-viz link -->
 
 The hosted server is an HTTPS endpoint, so it works anywhere the network does, **including inside the course container**.  There is also a local server that runs as a `docker run` command, and that one needs a Docker CLI, which the course container does not have.  Configure the local form on your host and use the hosted form from inside the container.
 {: .tb-pitfall data-title="Common Misconception"}
@@ -739,7 +739,7 @@ USER agent
 WORKDIR /workspace
 CMD ["opencode"]
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-16) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-16) <!-- code-viz link -->
 
 ```bash
 docker build -f Dockerfile.agent -t course-agent .
@@ -763,7 +763,7 @@ docker run -it --rm \
   --cap-drop ALL --security-opt no-new-privileges \
   course-agent
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-17) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-17) <!-- code-viz link -->
 
 In PowerShell the line continuations are backticks rather than backslashes, and `$PWD` works the same way:
 
@@ -776,7 +776,7 @@ docker run -it --rm `
   --cap-drop ALL --security-opt no-new-privileges `
   course-agent
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-18) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-18) <!-- code-viz link -->
 
 Each flag earns its place. `--rm` deletes the container on exit, so an experiment cleans up after itself and your files survive because they were never in the container to begin with. `-v "$PWD:/workspace"` is the only door. `-w /workspace` makes that directory the agent's world from the first keystroke. `--add-host` makes `host.docker.internal` resolve on Linux, where Docker Engine does not provide it for free. `--cap-drop ALL` and `--security-opt no-new-privileges` remove kernel capabilities the agent has no use for.
 
@@ -806,7 +806,7 @@ Or in the project's `opencode.json`, which is the route the desktop application 
   }
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-19) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-19) <!-- code-viz link -->
 
 **A `deny` still holds.** The flag approves what is not explicitly denied, so a `deny` rule survives it. That makes `deny` the right tool for anything you never want attempted, even in this mode, and it is worth keeping a short list of those even inside a container:
 
@@ -822,7 +822,7 @@ Or in the project's `opencode.json`, which is the route the desktop application 
   }
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-20) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-20) <!-- code-viz link -->
 
 The first protects the mount's contents from the one command that empties it faster than you can react. The second protects the history on GitHub, which is the copy the container cannot reach and therefore the one thing here that is genuinely irreversible.
 
@@ -839,7 +839,7 @@ opencode run "<the job>" --auto 2>&1 | tee agent-run.log   # inside the containe
 # ...agent works, you go and do something else...
 less agent-run.log              # the action log that run wrote
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-21) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-21) <!-- code-viz link -->
 
 Then review, commit, and push from the container or the host, whichever you prefer. The push is how the work leaves the blast radius.
 
@@ -911,7 +911,7 @@ The template it writes should look like this:
   }
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-opencodesetup-22) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-22) <!-- code-viz link -->
 
 Then open that file in your own editor, at the path opencode reported, and replace the three placeholders.  Add the file to `.gitignore` *before* the key goes in, so the key never reaches a commit.  Restart `opencode`, type `/models`, and confirm the new provider is listed.
 

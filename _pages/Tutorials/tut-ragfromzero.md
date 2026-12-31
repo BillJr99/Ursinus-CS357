@@ -22,7 +22,7 @@ tags:
 A language model only knows what it saw in training. Retrieval-augmented generation (RAG) lets it answer from your documents instead: find the few passages that match a question, hand them to the model, and ask it to answer only from those passages. In this tutorial you build each piece in plain Python, see what it prints, and then measure whether the whole thing works.
 {: .tb-lede}
 
-You need only Python 3, with no extra packages. Paste the five cells in order into one file, such as `rag_zero.py`, and run `python3 rag_zero.py`. Plan on about an hour. Nothing here is graded: the [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/RAGKnowledgeBase) is where you use it.
+You need only Python 3, with no extra packages. Paste the five cells in order into one file, such as `rag_zero.py`, and run `python3 rag_zero.py`. Plan on about an hour. Nothing here is graded: the [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357/Assignments/RAGKnowledgeBase) is where you use it.
 
 To keep everything on one machine, two labeled pieces are stand-ins: a word-count "embedding" in place of a real embedding model, and a sentence-copying "model" in place of a language model. The lab swaps in the real ones.
 
@@ -77,7 +77,7 @@ GOLDEN = [   # (question, a phrase only the right passage contains, the fact a r
 print(f"{len(CORPUS)} files, {len(GOLDEN)} golden questions, "
       f"{sum(1 for _, ev, _ in GOLDEN if ev is None)} the notes cannot answer")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-ragfromzero-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-ragfromzero-1) <!-- code-viz link -->
 
 You should see `4 files, 6 golden questions, 1 the notes cannot answer`.
 
@@ -308,11 +308,11 @@ Read it one row at a time. The membership answer is grounded and wrong: the bare
 
 ## Next: The RAG Knowledge Base Lab
 
-The [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/RAGKnowledgeBase) has you build the same pipeline with a real embedding model and a real language model, on the code path (Chroma and Pydantic AI) or the no-code path (Langflow), and check it with your own golden questions.
+The [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357/Assignments/RAGKnowledgeBase) has you build the same pipeline with a real embedding model and a real language model, on the code path (Chroma and Pydantic AI) or the no-code path (Langflow), and check it with your own golden questions.
 
 ## Further Reading
 
-- [RAG: Building and Measuring a Knowledge Base](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-rag.md), for chunking strategies and rerankers.
-- [RAG Worked Example: Build the Pipeline Together](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-ragworkshop.md), the in-class build of the same co-op corpus.
-- [Offline RAG and LoRA, End to End](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OfflineRAGFineTuning), for a persistent index and a comparison of RAG with fine-tuning.
+- [RAG: Building and Measuring a Knowledge Base](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-rag.md), for chunking strategies and rerankers.
+- [RAG Worked Example: Build the Pipeline Together](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-ragworkshop.md), the in-class build of the same co-op corpus.
+- [Offline RAG and LoRA, End to End](https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning), for a persistent index and a comparison of RAG with fine-tuning.
 - Patrick Lewis et al. "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks." *NeurIPS* (2020).

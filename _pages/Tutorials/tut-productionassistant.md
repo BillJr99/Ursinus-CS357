@@ -338,7 +338,7 @@ Two assistant instances from silently duplicating or disabling one another when 
 
 Everything below is optional.  Nothing here is collected and nothing here is graded; this is a tutorial, and the exercises exist so that you can write the gates and routines for your own accounts rather than only read about them.  Each one ends with a check you apply yourself, so you can tell whether it worked.
 
-Copy-paste starting points (the vault contract, standing prompt, memory file, and runbook) are in the course template set: [Agent Operating System Templates](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/README.md).
+Copy-paste starting points (the vault contract, standing prompt, memory file, and runbook) are in the course template set: [Agent Operating System Templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md).
 
 1.  *Write your own gates.*
 
@@ -378,8 +378,8 @@ You now have both halves of the governance story: charters and handoffs for agen
 
 ## 8.  Further Reading
 
-- The course template set: [Agent Operating System Templates](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/README.md).
-- This course: [The Second Brain]({{ site.baseurl }}/Tutorials/SecondBrain) (the foundation this tutorial builds on), [Human-in-the-Loop](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md) (the theory behind the gates), [Governing Coding Agents]({{ site.baseurl }}/Tutorials/AgentGovernance) (the companion case study), and [Agent Skills and Plugins]({{ site.baseurl }}/Tutorials/AgentSkills) (the skill format this system's inventory manages).
+- The course template set: [Agent Operating System Templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md).
+- This course: [The Second Brain]({{ site.baseurl }}/Tutorials/SecondBrain) (the foundation this tutorial builds on), [Human-in-the-Loop](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md) (the theory behind the gates), [Governing Coding Agents]({{ site.baseurl }}/Tutorials/AgentGovernance) (the companion case study), and [Agent Skills and Plugins]({{ site.baseurl }}/Tutorials/AgentSkills) (the skill format this system's inventory manages).
 - Model Context Protocol documentation. https://modelcontextprotocol.io, the integration layer behind the tool connections in Part III.
 - Atul Gawande.  *The Checklist Manifesto*.  Metropolitan Books (2009).  Why written procedure outperforms expert memory in high-stakes operations, the human-institutions version of everything in this activity.
 

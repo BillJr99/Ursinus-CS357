@@ -93,7 +93,7 @@ git clone https://github.com/YOURUSERNAME/cs357-work.git
 cd cs357-work
 git remote -v
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-coursecontainer-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-coursecontainer-1) <!-- code-viz link -->
 
 > **Watch out!**  Keep the clone under your home folder.  Docker Desktop shares that location with containers by default, and a clone on a second drive or a network share is the most common cause of an empty bind mount later.
 
@@ -138,13 +138,13 @@ The course container is defined by three small files, which you keep in a `.devc
 cd ~/cs357-work
 mkdir -p .devcontainer
 cd .devcontainer
-curl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/devcontainer/Dockerfile
-curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/devcontainer/docker-compose.yml
-curl -fsSL -o devcontainer.json https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/devcontainer/devcontainer.json
+curl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/Dockerfile
+curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/docker-compose.yml
+curl -fsSL -o devcontainer.json https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/devcontainer.json
 cd ..
 ls -la .devcontainer
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-coursecontainer-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-coursecontainer-2) <!-- code-viz link -->
 
 > **What you should see:** the three files, under exactly those names, so that your repository looks like this:
 > ```
@@ -197,7 +197,7 @@ cd ~/cs357-work/.devcontainer
 docker compose build
 docker compose run --rm cs357
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-coursecontainer-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-coursecontainer-3) <!-- code-viz link -->
 
 > **Budget note.**  The first build downloads the ML libraries and takes a while; start it and go do Step 1 in another terminal.  Rebuilds are nearly instant thanks to layer caching.
 
@@ -245,7 +245,7 @@ promptfoo --version
 python3 -c "import spacy; nlp = spacy.load('en_core_web_sm'); print('spacy OK:', nlp('Agents plan and act.')[0].pos_)"
 opencode --version
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-coursecontainer-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-coursecontainer-4) <!-- code-viz link -->
 
 **Paste.**  All three outputs, with the container prompt visible.
 
@@ -281,7 +281,7 @@ cd /workspace
 git config user.name "Your Name"
 git config user.email "you@example.com"
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-coursecontainer-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-coursecontainer-5) <!-- code-viz link -->
 
 > **Note.**  The VS Code route copies your host `~/.gitconfig` into the container automatically, so Option A students often find this already done.
 
@@ -344,12 +344,12 @@ Working in a container means your environment is a file rather than a machine.  
 <!-- run: id=cs357-tut-coursecontainer-6 viz=show -->
 ```bash
 cd ~/cs357-work/.devcontainer
-curl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/devcontainer/Dockerfile
+curl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/Dockerfile
 git add Dockerfile && git commit -m "Update course container"
 docker compose build
 docker compose run --rm cs357
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-coursecontainer-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-coursecontainer-6) <!-- code-viz link -->
 
 You need that first `curl` because the Dockerfile lives in *your* repository, not in a registry somewhere, so rebuilding without fetching the new one just rebuilds the image you already have.
 

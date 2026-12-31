@@ -16,7 +16,7 @@ tags:
 
 ## About This Tutorial
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain&tour=walkthrough#cs357-tut-handoffprotocols-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain&tour=walkthrough#cs357-tut-handoffprotocols-1) <!-- code-viz walkthrough link -->
 
 Two agents are pointed at the same task list.  Neither can see the other's context window.  Agent A starts a task, and an hour later Agent B looks at the same list.  How does B know the task is taken?  What if A crashed halfway through?  And when B finds a file in `done/`, how does it know the work was finished rather than abandoned?  This tutorial answers those questions on a small practice problem first.  Then you write the answers down as a handoff skill for a real repository.
 {: .tb-lede}
@@ -230,7 +230,7 @@ print("B takes the stale claim:", take_if_stale("agent-B", "task-7.md"))
 finish("agent-B", "task-7.md", "Lost message, crashed receiver, unparseable schema.")
 show()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-handoffprotocols-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-handoffprotocols-1) <!-- code-viz link -->
 
 It prints:
 
@@ -303,7 +303,7 @@ def race(claim_fn, rounds=100):
 print("rename:         rounds with two winners =", race(rename_claim))
 print("check then act: rounds with two winners =", race(check_then_act_claim))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-handoffprotocols-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-handoffprotocols-2) <!-- code-viz link -->
 
 The first line should print 0 every time you run it.  The second line prints how many of the hundred rounds ended with both agents believing they owned the task.  Run it a few times and write down what you see.  The second number can change from run to run, but the first should not.
 
@@ -390,7 +390,7 @@ The folder version teaches one thing the code does not.  Dragging a file between
 
 Now take what you practiced into a real repository.  Choose one project repository of your own.  Your team's final project repository is one option.  It is the natural choice if more than one agent works in it, because the Responsible AI Report asks for traces of agent actions and handoffs.  Your `cs357-work` repository, or any other repository you will keep working in, also works.
 
-Then choose the medium the agents will hand work through: GitHub issues and pull requests, a `handoff/` folder inside the repository, or an Obsidian vault folder (the *Agent Skills* tutorial lists all three).  If your repository does not have `START_HERE.md`, `CHARTER.md`, or the `.ai/` files yet, the [agent templates](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/README.md) have a starting copy of each.  That step is optional.  The skill works as long as rule 1 names files that exist.
+Then choose the medium the agents will hand work through: GitHub issues and pull requests, a `handoff/` folder inside the repository, or an Obsidian vault folder (the *Agent Skills* tutorial lists all three).  If your repository does not have `START_HERE.md`, `CHARTER.md`, or the `.ai/` files yet, the [agent templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md) have a starting copy of each.  That step is optional.  The skill works as long as rule 1 names files that exist.
 
 ## 8.  Write the `SKILL.md`
 
@@ -503,9 +503,9 @@ These are optional, and both use the repository and skill from Part IV.  Each on
 
 ## Further Reading
 
-- This course: [Agents That Talk, Observability, and Handoff Protocols](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-observability.md), Parts II and IV, where the claim race, the `SKILL.md` skeleton, and the checklist come from.
-- This course: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentSkills), for where skills live on disk, why every clause is a request, and the claim-protocol section this page practices.
-- This course: [Governing Coding Agents](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentGovernance), for the read-order funnel, the `.ai/` directory, and the mid-session swap.
-- This course: [Memory and the Small Context Window Principle](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MemoryAndContext), for why state has to leave the context window in the first place.
-- This course: [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Observability), for logs, traces, and metrics, and for what not to store in a trace.
-- This course: the [agent templates](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/README.md), including [`AGENT_HANDOFF_KICKOFF.md`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/ai/AGENT_HANDOFF_KICKOFF.md) and [`SESSION.md`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/ai/SESSION.md), and the [Final Project](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProject) Responsible AI Report, which asks for traces of agent actions and handoffs.
+- This course: [Agents That Talk, Observability, and Handoff Protocols](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-observability.md), Parts II and IV, where the claim race, the `SKILL.md` skeleton, and the checklist come from.
+- This course: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills), for where skills live on disk, why every clause is a request, and the claim-protocol section this page practices.
+- This course: [Governing Coding Agents](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentGovernance), for the read-order funnel, the `.ai/` directory, and the mid-session swap.
+- This course: [Memory and the Small Context Window Principle](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext), for why state has to leave the context window in the first place.
+- This course: [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability), for logs, traces, and metrics, and for what not to store in a trace.
+- This course: the [agent templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md), including [`AGENT_HANDOFF_KICKOFF.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/AGENT_HANDOFF_KICKOFF.md) and [`SESSION.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/SESSION.md), and the [Final Project](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProject) Responsible AI Report, which asks for traces of agent actions and handoffs.

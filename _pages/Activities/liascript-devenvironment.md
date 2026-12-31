@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-devenvironment.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-devenvironment.md
 
 link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css/liascript-custom.css?v=2025-08-23-4
         https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
@@ -18,7 +18,7 @@ The bench has four parts, and we build them in order: **the shell** (Step 0, the
 
 This tutorial builds **one environment that runs every CS357 lab**: a Docker container with the whole course Python stack preinstalled (retrieval, classical ML, NLP, explainability, plus Node.js with promptfoo for evaluation and opencode, the coding agent), bind-mounted onto a directory that is a **git repository with a GitHub remote**, so everything you write inside the container is versioned and pushed like normal work.
 
-One deliberate exception: **Ollama stays on your host.**  Model inference is the performance-critical piece, so it runs natively with direct access to your hardware, and your containerized code reaches it over the host bridge at `http://host.docker.internal:11434`.  That hostname is doing real work: inside a container, `localhost` means *the container*, so reaching your own machine needs a different name.  The [Introduction to Docker tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Docker) (Section 7, *host.docker.internal: Talking to the Host*) explains that and everything else here from the ground up; today we put it to work.  When a step below feels like magic, that is the page to read.
+One deliberate exception: **Ollama stays on your host.**  Model inference is the performance-critical piece, so it runs natively with direct access to your hardware, and your containerized code reaches it over the host bridge at `http://host.docker.internal:11434`.  That hostname is doing real work: inside a container, `localhost` means *the container*, so reaching your own machine needs a different name.  The [Introduction to Docker tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker) (Section 7, *host.docker.internal: Talking to the Host*) explains that and everything else here from the ground up; today we put it to work.  When a step below feels like magic, that is the page to read.
 
 Two ideas carry the whole design:
 
@@ -246,10 +246,10 @@ Either route leaves you in the same place.  Do whichever you have the tools for 
 
 Download the three course container files and place them in a `.devcontainer/` folder inside your clone:
 
-- [Dockerfile](https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/devcontainer/Dockerfile), the recipe for the course image; every package is commented with the lab that uses it
-- [docker-compose.yml](https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/devcontainer/docker-compose.yml), one-command build/run, the workspace bind mount, and the Linux `host.docker.internal` fix
-- [devcontainer.json](https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/devcontainer/devcontainer.json), VS Code Dev Containers configuration
-- (optional) [README.md](https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/devcontainer/README.md), the quickstart version of this activity
+- [Dockerfile](https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/Dockerfile), the recipe for the course image; every package is commented with the lab that uses it
+- [docker-compose.yml](https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/docker-compose.yml), one-command build/run, the workspace bind mount, and the Linux `host.docker.internal` fix
+- [devcontainer.json](https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/devcontainer.json), VS Code Dev Containers configuration
+- (optional) [README.md](https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/README.md), the quickstart version of this activity
 
 The commands below fetch all three into the right place.  Run them from your clone:
 
@@ -257,9 +257,9 @@ The commands below fetch all three into the right place.  Run them from your clo
 cd ~/cs357-work
 mkdir -p .devcontainer
 cd .devcontainer
-curl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/devcontainer/Dockerfile
-curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/devcontainer/docker-compose.yml
-curl -fsSL -o devcontainer.json https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/devcontainer/devcontainer.json
+curl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/Dockerfile
+curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/docker-compose.yml
+curl -fsSL -o devcontainer.json https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/devcontainer.json
 cd ..
 ls -la .devcontainer
 ```
@@ -397,7 +397,7 @@ git config user.email "you@example.com"
 
 Pushing needs credentials, and this is the one place in the course where your own machine and the container are set up **differently on purpose**.  Read the reason before you pick, because the reason is the lesson.
 
-**On your own machine, use an SSH key.**  Part 1.5 of the [Overview assignment](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/Overview) walks through checking for a key you already have, creating one with `ssh-keygen -t ed25519` if you do not, adding the public half under GitHub's *Settings -> SSH and GPG keys*, and confirming it with `ssh -T git@github.com`.  That is the right default there: the machine is yours, the key is yours, and it is the credential every later lab assumes once you are driving git from a terminal.
+**On your own machine, use an SSH key.**  Part 1.5 of the [Overview assignment](https://www.billmongan.com/Ursinus-CS357/Assignments/Overview) walks through checking for a key you already have, creating one with `ssh-keygen -t ed25519` if you do not, adding the public half under GitHub's *Settings -> SSH and GPG keys*, and confirming it with `ssh -T git@github.com`.  That is the right default there: the machine is yours, the key is yours, and it is the credential every later lab assumes once you are driving git from a terminal.
 
 **Inside the container, the default flips to a scoped token**, and the reason is not convenience.  The container is not only yours: it runs a course image, and from Step 8 onward it runs *agent code* that acts on your files on your behalf.  A credential you place inside it is a credential that code can use.  So choose deliberately, and if you are not sure, take Choice 1:
 
@@ -411,7 +411,7 @@ Pushing needs credentials, and this is the one place in the course where your ow
 git config credential.helper 'cache --timeout=7200'
 ```
 
-> **One rule that outlives this step.**  Never paste this token, or any other credential, into a chat with a model.  A hosted provider may retain, review, or train on what you send, and deleting the conversation does not reach it, so the only repair is to revoke the token and issue another.  Paste the variable name, never the value.  The Overview assignment's *Making a token, and putting it in your environment* section has the full rule at https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/Overview
+> **One rule that outlives this step.**  Never paste this token, or any other credential, into a chat with a model.  A hosted provider may retain, review, or train on what you send, and deleting the conversation does not reach it, so the only repair is to revoke the token and issue another.  Paste the variable name, never the value.  The Overview assignment's *Making a token, and putting it in your environment* section has the full rule at https://www.billmongan.com/Ursinus-CS357/Assignments/Overview
 
 **And the same token, for `gh`.**  The image carries `gh` as well, and it authenticates from an environment variable rather than from a sign-in.  Export it on your **host**, in the shell you start the container from:
 
@@ -596,7 +596,7 @@ JSON
 
 That file is everything the Overview assignment needs, and everything Steps 8.3 and 8.4 need.
 
-**Optional: register OpenWebUI as a second provider.**  The `provider` block is a map, so you do not have to choose: name two keys and you get two providers, both live, both listed in `/models`.  OpenWebUI is not part of today's build; the optional OpenWebUI section of the [Overview assignment](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/Overview) installs it on your host.  Add this second entry once it is running there, because until then the entry appears in `/models` but cannot answer.  The two-provider version of the file looks like this, again written for the container route:
+**Optional: register OpenWebUI as a second provider.**  The `provider` block is a map, so you do not have to choose: name two keys and you get two providers, both live, both listed in `/models`.  OpenWebUI is not part of today's build; the optional OpenWebUI section of the [Overview assignment](https://www.billmongan.com/Ursinus-CS357/Assignments/Overview) installs it on your host.  Add this second entry once it is running there, because until then the entry appears in `/models` but cannot answer.  The two-provider version of the file looks like this, again written for the container route:
 
 ```bash
 cat > /workspace/opencode.json <<'JSON'
@@ -629,11 +629,11 @@ Two clarifications about that key, because "API key" usually means "bill":
 
 Port 3000 is the OpenWebUI default this course uses.  One more thing if you are on Linux: `host.docker.internal` is provided automatically by Docker Desktop on macOS and Windows, but not by Docker Engine on Linux, where you add `--add-host=host.docker.internal:host-gateway` to your `docker run`.  And Ollama listens only on `127.0.0.1` unless you start it as `OLLAMA_HOST=0.0.0.0 ollama serve`, which a container needs and which also means anything that can route to your machine can use your models.
 
-> **Prefer a different agent?**  pi does the same two-provider trick through a plugin, and the instructions are in the [agentic CLI tools tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentCLIs).  If you want it running inside a container with the Dockerfile written out, that is in [terminal and filesystem isolation](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/FilesystemIsolation).
+> **Prefer a different agent?**  pi does the same two-provider trick through a plugin, and the instructions are in the [agentic CLI tools tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs).  If you want it running inside a container with the Dockerfile written out, that is in [terminal and filesystem isolation](https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation).
 
-> **Tired of editing the `models` map?**  Each model you pull from here on means another entry in these blocks by hand.  §7 of the [OpenCode setup tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OpenCodeSetup) names an optional plugin that queries each provider and fills the map for you.
+> **Tired of editing the `models` map?**  Each model you pull from here on means another entry in these blocks by hand.  §7 of the [OpenCode setup tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/OpenCodeSetup) names an optional plugin that queries each provider and fills the map for you.
 
-> **On OpenCode v2 with an AI gateway?**  v2 spells the provider block differently (`providers`, `package`, `settings`, and an `env` list for the key) and sets the key with `opencode service set env`.  The full configuration is in [OpenCode v2: a custom provider through an AI gateway](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OpenCodeSetup#opencode-v2-a-custom-provider-through-an-ai-gateway) in the OpenCode setup tutorial.
+> **On OpenCode v2 with an AI gateway?**  v2 spells the provider block differently (`providers`, `package`, `settings`, and an `env` list for the key) and sets the key with `opencode service set env`.  The full configuration is in [OpenCode v2: a custom provider through an AI gateway](https://www.billmongan.com/Ursinus-CS357/Tutorials/OpenCodeSetup#opencode-v2-a-custom-provider-through-an-ai-gateway) in the OpenCode setup tutorial.
 
 > **A candid expectation.** `llama3.2` is a 3-billion-parameter model running on your laptop.  It is a fine model to *learn the loop with* and a weak one to build with.  Expect it to be slow, to sometimes ignore your instructions, and to occasionally propose an edit that makes no sense.  That is not your setup failing; that is the honest capability of a small local model, and noticing where the ceiling sits is part of today's learning.  Later labs let you point the same tool at a larger model.
 
@@ -766,7 +766,7 @@ curl -fsSL https://herdr.dev/install.sh | sh
 
 The installer downloads one release binary, verifies its SHA-256, and drops it in `~/.local/bin`.  `brew install herdr` works on macOS, and Windows without WSL uses `powershell -ExecutionPolicy Bypass -c "irm https://herdr.dev/install.ps1 | iex"`.  The same read-before-you-run caution from 8.1 applies, and the same two defenses: it is the project's documented installer, and on the container route you are not running it at all.
 
-You do not need herdr today.  It is here so that it is on your bench before the session that assumes it.  The full treatment, including the "walk away and come back" discipline and why detaching is *not* the same as pausing, is Part IV of the [agentic CLI tools tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentCLIs).
+You do not need herdr today.  It is here so that it is on your bench before the session that assumes it.  The full treatment, including the "walk away and come back" discipline and why detaching is *not* the same as pausing, is Part IV of the [agentic CLI tools tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs).
 
 > **The governance point, early:** detaching does not pause an agent.  It keeps reading, editing, running commands, and spending tokens the entire time you are gone.  The three properties in 8.5 are what make that acceptable, and the less you are watching, the more the *environment* rather than your attention has to be the thing keeping the agent safe.
 
@@ -832,7 +832,7 @@ Everything after today is this loop:
 
 Now the *why*, in this course's own terms.  Later in the semester you will run **agent loops**: code that reads model output and then *does things*: writes files, renames, deletes, retries.  Agents fail in creative ways, and an agent that misparses a response and executes `rm` on the wrong path is not hypothetical; it is a lab week.  Inside the course container, the worst any runaway script can touch is `/workspace`; that is **isolation** from Step 8.5, enforced by the mount rather than by hope.  And because `/workspace` is a git repository pushed to GitHub, even a trashed workspace is one `git checkout` (worst case, one fresh `git clone`) from restored: that is **reversibility**, and it is the reason the daily loop above insists on committing at every working stopping point rather than at the end.  Your documents, your other courses, your credentials (if you took the PAT route): unreachable, by construction.
 
-The same property answers "did I break my environment or my code?": exit, rerun `docker compose run --rm cs357`, and you have a factory-fresh environment on the same workspace.  If the bug survives, it is yours.  For the mechanics underneath every claim in this paragraph (writable layers, bind mounts, network namespaces) see the [Introduction to Docker activity](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Docker).
+The same property answers "did I break my environment or my code?": exit, rerun `docker compose run --rm cs357`, and you have a factory-fresh environment on the same workspace.  If the bug survives, it is yours.  For the mechanics underneath every claim in this paragraph (writable layers, bind mounts, network namespaces) see the [Introduction to Docker activity](https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker).
 
 ---
 
@@ -903,11 +903,11 @@ The entries are in step order.  Find the step you are on, and work down its entr
 | Standing instructions for the agent | `AGENTS.md` in the repo root, committed |
 | Undo whatever the agent did | `git checkout .` (or `git checkout <file>`) |
 | Native fallback | each lab's Before-You-Start installs + `localhost:11434` instead of the bridge |
-| How it all works | [Introduction to Docker activity](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Docker) |
+| How it all works | [Introduction to Docker activity](https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker) |
 
 ---
 
 ## Further Reading
 
-- [The Shell, in Full: pipes, redirection, background jobs, signals, and the PATH mechanics behind "command not found".  Step 0 of today's activity is the short version of this](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Shell)
+- [The Shell, in Full: pipes, redirection, background jobs, signals, and the PATH mechanics behind "command not found".  Step 0 of today's activity is the short version of this](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell)
 
