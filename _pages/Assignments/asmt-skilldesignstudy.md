@@ -10,7 +10,7 @@ info:
     criteria: "Show what stayed the same, what changed and which outputs support your conclusion."
   points: 90
   goals:
-    - To trace a reusable set of instructions on a specific input
+    - To save a reusable skill and compare two versions in the course workbench
     - To isolate one change and test it on new inputs
     - To explain a limitation using the recorded results
   rubric:
@@ -22,10 +22,10 @@ info:
       proficient: "Show the original and revised line and predict an observable difference."
     - weight: 20
       description: "Baseline and comparison"
-      preemerging: "No run is recorded."
-      beginning: "Only one version has a recorded output."
-      progressing: "Both runs are present but the input changes between them."
-      proficient: "Record both outputs for the supplied input using the same method each time."
+      preemerging: "No runs or documented fallback are submitted."
+      beginning: "Only one version has saved results."
+      progressing: "Both versions have results, but a run is missing or the model or input differs between versions."
+      proficient: "Save both SKILL.md files and four outputs from the same workbench model on two matched inputs. If the tool fails, document the failure and supply the corresponding paper traces."
     - weight: 30
       description: "Tests you designed"
       preemerging: "No new input is tested."
@@ -45,7 +45,9 @@ tags:
 
 ## August 25 to September 1 | Individual draft, 10 points
 
-A skill is a set of instructions you can reuse. In this exercise you will act as the agent. Use paper or a text editor. You can complete every step without installing software or completing OpenCode Studio.
+A skill is a set of instructions you can reuse. For the draft, act as the agent using paper or a text editor. For the revision, use the workbench from September 1. You need no programming or OpenCode Studio lab experience.
+
+**Time budget.** Allow 20 minutes for the paper draft. After the workbench lesson, allow 15 minutes to save and check the files, 30 minutes for four runs and 15 minutes to compare the results.
 
 ### Run the starter
 
@@ -74,12 +76,37 @@ Submit your baseline, the old and new line, your prediction and the second resul
 
 ## September 1 to 8 | Individual revision, 90 points
 
-Invent two new requests with different tasks and time limits. Choose one where you expect your change to help and one that might expose a weakness. For example, what happens if the shorter task is also the less urgent one?
+### Save both versions
 
-For each request, predict the effect, run both versions and record your results. Copy this row for each test.
+1. Open your `cs357-work` folder in the editor you used in **Your AI Workbench**, Step 8. In the container this folder is `/workspace`. Create a folder named `study` and two folders inside it named `original` and `revised`.
+2. In `original`, create a plain text file called `SKILL.md`. Copy the four header lines below, then paste the entire starter from “Study planner” through rule 4 beneath them. Save the file.
 
-| Request and time limit | Prediction | Original plan | Revised plan | What changed? |
-|---|---|---|---|---|
-| | | | | |
+```text
+---
+name: study-planner
+description: Make a study plan for two tasks with a time limit.
+---
+```
 
-Submit your draft and both new tests in one document. Cite a result that helps you decide which rule to keep. Explain one limitation. I will give written feedback on your draft. Include a short note explaining what you revised and why. The usual ten-day late window does not move the September 8 deadline.
+3. Copy the file to `revised/SKILL.md`. Change only rule 1 as you did for the draft. Save it. Open both files side by side and check that only one line differs.
+
+### Run four tests in OpenCode
+
+Invent two new requests, A and B. Give each request two task names, the minutes each needs and the total minutes available. Choose one case where you expect the change to help and one that might expose a weakness. Record your predictions before running either version.
+
+1. Open OpenCode in `cs357-work` as you did in Step 8.3. Pick the same model you used in class and record its name. Select **Plan** so you can read the response without asking the agent to change files.
+2. Start a fresh conversation. Copy this request, replacing the bracketed text with your input A.
+
+   > Read `study/original/SKILL.md`. Quote rule 1 so I can check which version you read. Follow the file’s instructions for this request. [Paste input A here.] Show minutes scheduled and minutes still needed for each task. Do not change any files.
+
+3. Check the quoted rule against the file. If the agent cannot read it, paste the file contents into a fresh conversation with the same request. Save the request and complete response in `study/A-original.txt`, including any arithmetic mistakes.
+4. In another fresh conversation, use the identical input A and change only the path to `study/revised/SKILL.md`. Save the request and response in `study/A-revised.txt`.
+5. Repeat both runs with input B. Save `study/B-original.txt` and `study/B-revised.txt`. Keep the same model and start a new conversation for each run.
+
+**If the workbench fails**, record the step, the error and what you tried. Keep any successful runs. Trace only the missing runs on paper with the same files and inputs, label them as paper traces and include them for the same credit. An unexpected answer is a result to analyze, not a tool failure.
+
+### Submit your evidence
+
+Submit both versions of `SKILL.md` in their labeled folders, the four saved results and your comparison. You can put the files in one archive or copy them into a single document with the filenames as headings. Include the model name or your failure note. For each input, compare the time allocations with your prediction. Cite one output that helped you decide which rule to keep and identify one limitation.
+
+I will give written feedback on your draft. Include a short note explaining what you revised and why. The usual ten-day late window does not move the September 8 deadline.
