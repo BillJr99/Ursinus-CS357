@@ -25,31 +25,38 @@ The [course schedule in the syllabus]({{ site.baseurl }}) remains the authoritat
 |---|---|---|
 | Tuesday, September 1 | [Participation: Warmup Assignment]({{ site.baseurl }}/Assignments/Warmup) | 10 |
 | Tuesday, September 1 | [Project: Team Formation Survey]({{ site.baseurl }}/Assignments/TeamSurvey) | 10 |
+| Tuesday, September 1 | [Skill Design Project Milestone: Skill Design Study Draft]({{ site.baseurl }}/Assignments/SkillDesignStudy) | 10 |
 | Tuesday, September 8 | [Participation: Overview Assignment]({{ site.baseurl }}/Assignments/Overview) | 100 |
+| Tuesday, September 8 | [Skill Design Project Milestone: Skill Design Study]({{ site.baseurl }}/Assignments/SkillDesignStudy) | 90 |
 | Tuesday, September 15 | [Project: Signed Team Charter (Forming)]({{ site.baseurl }}/Projects/PBLThread) | 3 |
+| Tuesday, September 15 | [Project: Literature Review, Individual Annotated Bibliographies]({{ site.baseurl }}/Assignments/LitReview) | 3 |
 | Thursday, September 17 | [Lab: OpenCode Studio 1]({{ site.baseurl }}/Assignments/OpenCodeStudio) | 35 |
+| Tuesday, September 22 | [Project: Literature Review Draft]({{ site.baseurl }}/Assignments/LitReview) | 10 |
 | Thursday, September 24 | [Lab: OpenCode Studio 2]({{ site.baseurl }}/Assignments/OpenCodeStudioRun) | 65 |
 | Tuesday, September 29 | [Project: Stakeholder Brief, Individual Unassisted Problem Statement]({{ site.baseurl }}/Assignments/StakeholderBrief) | 3 |
-| Thursday, October 1 | [Written Assignment: Skill Design Study]({{ site.baseurl }}/Assignments/SkillDesignStudy) | 100 |
+| Tuesday, September 29 | [Project: Literature Review]({{ site.baseurl }}/Assignments/LitReview) | 90 |
 | Tuesday, October 6 | [Lab: Local Agent]({{ site.baseurl }}/Assignments/LocalAgent) | 100 |
+| Tuesday, October 6 | [Project: Stakeholder Brief Draft]({{ site.baseurl }}/Assignments/StakeholderBrief) | 10 |
 | Thursday, October 15 | [Project: Intra-Team Check-In (Storming into Norming)]({{ site.baseurl }}/Projects/PBLThread) | 3 |
-| Thursday, October 15 | [Project: Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) | 100 |
+| Thursday, October 15 | [Project: Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) | 90 |
 | Tuesday, October 20 | [Lab: Tools and MCP]({{ site.baseurl }}/Assignments/ToolsMCP) | 100 |
+| Thursday, October 29 | [Project: Final Project Proposal Draft]({{ site.baseurl }}/Projects/FinalProjectProposal) | 2.5 |
 | Tuesday, November 3 | [Project: Intra-Team Check-In (Norming into Performing)]({{ site.baseurl }}/Projects/PBLThread) | 3 |
-| Thursday, November 5 | [Project: Final Project Proposal]({{ site.baseurl }}/Projects/FinalProjectProposal) | 25 |
+| Thursday, November 5 | [Project: Final Project Proposal]({{ site.baseurl }}/Projects/FinalProjectProposal) | 22.5 |
 | Tuesday, November 10 | [Lab: RAG Knowledge Base]({{ site.baseurl }}/Assignments/RAGKnowledgeBase) | 100 |
-| Tuesday, November 24 | [Project: Literature Review, Individual Annotated Bibliographies]({{ site.baseurl }}/Assignments/LitReview) | 3 |
+| Thursday, November 12 | [Project: Sprint 1]({{ site.baseurl }}/Projects/FinalProject#sprint-checkpoints) | 10 |
+| Tuesday, November 24 | [Project: Sprint 2]({{ site.baseurl }}/Projects/FinalProject#sprint-checkpoints) | 10 |
 | Tuesday, December 1 | [Project: Sprint Check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) | 3 |
+| Tuesday, December 1 | [Project: Sprint 3]({{ site.baseurl }}/Projects/FinalProject#sprint-checkpoints) | 10 |
 | Thursday, December 3 | [Lab: Multi-Agent Patterns]({{ site.baseurl }}/Assignments/MultiAgentDebate) | 100 |
-| Thursday, December 3 | [Project: Literature Review, Team Synthesis]({{ site.baseurl }}/Assignments/LitReview) | 100 |
-| Tuesday, December 8 | [Participation: Reading Group]({{ site.baseurl }}/Assignments/ReadingGroup) | 10 |
 | Tuesday, December 8 | [Participation: Reading Responses]({{ site.baseurl }}/Participation/ReadingResponses) | 10 |
-| Tuesday, December 8 | [Project: Demo Day Presentations]({{ site.baseurl }}/Projects/FinalProject) | 75 |
+| Tuesday, December 8 | [Participation: Reading Group]({{ site.baseurl }}/Assignments/ReadingGroup) | 10 |
+| Tuesday, December 8 | [Project: Demo Day Materials]({{ site.baseurl }}/Projects/FinalProject) | 45 |
 
 ### How to Use This Calendar
 
 - **Start a lab the week it goes out.**  The two OpenCode Studio halves together are worth 100 points (35 and 65), and the other four labs (Local Agent, Tools and MCP, RAG Knowledge Base, Multi-Agent Patterns) are 100 each.  Every lab builds the capability a later project milestone asks you to show.  Treat the lab due date as the real deadline, not the day before.
-- **Plan for the larger project deadlines.** The stakeholder brief and the team literature synthesis are worth 100 points each. Demo Day is worth 75 points, and the proposal is worth 25. The charter, individual problem statement, team check-ins, sprint check and individual annotated bibliographies are worth 3 points each.
-- **Two written assignments are individual.**  The Skill Design Study and the literature review's annotated bibliographies are yours alone, even though the team synthesis that follows is a team deliverable.
+- **Plan for the larger project deadlines.** The stakeholder brief and the team literature synthesis are worth 100 points each. The proposal totals 25 points, three sprints earn 10 each and the final submission with Demo Day earns 45. The charter, individual problem statement, team check-ins, sprint check and individual annotated bibliographies are worth 3 points each.
+- **Two milestones are individual.**  The Skill Design Study and the literature review's annotated bibliographies are yours alone, even though the team synthesis that follows is a team deliverable.
 - **The participation rows cluster at the start and the end.**  The Warmup, Overview, and Team Formation Survey open the term, and the Reading Group and Reading Responses close it, so the last weeks are lighter on new technical work and heavier on the project.
 - **Submit your project before Demo Day.** Your final project and presentation materials are due Tuesday, December 8. Your team presents on Wednesday, December 16, during the scheduled final exam period.

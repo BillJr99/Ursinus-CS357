@@ -16,7 +16,7 @@ tags:
 
 ## About This Tutorial
 
-A skill is a named, reusable instruction set that an agent loads and follows.  This tutorial is the reference for writing one.  It covers the spectrum from a prompt to a packaged skill, where opencode and pi look for skills on disk, the authoring principles your skills are graded against, how to publish a skill repository, and the claim protocol two agents need when they hand work to each other through a shared medium.  You use all of it in the [Skill Design Study]({{ site.baseurl }}/Assignments/SkillDesignStudy), where you author, install, run, and refine a skill of your own, and in the Local Agent Lab's optional extension, where an AI tool generates one for you and you find where it is wrong.  The claim-protocol section at the end is also the reading behind the handoff protocol in *Agents That Talk, Observability, and Handoff Protocols*, and behind the handoff traces your Final Project's Responsible AI Report asks for.
+A skill is a named, reusable instruction set that an agent loads and follows.  This tutorial is the reference for writing one.  It covers the spectrum from a prompt to a packaged skill, where opencode and pi look for skills on disk, how to write clear rules, how to publish a skill repository, and the claim protocol two agents need when they hand work to each other through a shared medium.  In the [Skill Design Study]({{ site.baseurl }}/Assignments/SkillDesignStudy) you tested a rule by hand. The optional Local Agent Lab extension asks you to check a generated skill.  The claim-protocol section at the end is also the reading behind the handoff protocol in *Agents That Talk, Observability, and Handoff Protocols*, and behind the handoff traces your Final Project's Responsible AI Report asks for.
 {: .tb-lede}
 
 ---
@@ -308,7 +308,7 @@ Two details decide whether this works for someone else:
 - The directory name is the skill name, and it has to match `name:` in the front matter.  Rename the directory during install and the skill stops loading, with no error message saying so.
 - `README.md` at the repository root is for humans; `SKILL.md` inside each directory is for the agent.  Do not merge them.  A `README.md` that explains your design decisions is what a reviewer reads.  A `SKILL.md` that opens with a paragraph of rationale is a skill whose instructions the agent has to dig for.
 
-If you want to share a skill, such as the one you write in the Skill Design Study, package it as a `.skill` archive.  That archive is a zip of one skill directory with `SKILL.md` at its top level, which is exactly the layout above, one folder deep.
+If you want to share a skill, package it as a `.skill` archive.  That archive is a zip of one skill directory with `SKILL.md` at its top level, which is exactly the layout above, one folder deep.
 
 ### If a Skill Does Not Load
 
@@ -360,7 +360,7 @@ Both opencode and pi walk up from your working directory to the repository root,
 
 **On Windows.**  The same paths, with backslashes and `%USERPROFILE%` in place of `~`: `.opencode\skills\`, `.claude\skills\`, and `.agents\skills\` inside a project, and `%USERPROFILE%\.config\opencode\skills\`, `%USERPROFILE%\.claude\skills\`, and `%USERPROFILE%\.agents\skills\` globally.  Win+R and pasting a folder path opens any of them.  Because a skill is a directory rather than a registry entry, copying the folder there in File Explorer is a complete installation.
 
-Use `.agents/skills/`, which both read, so your skills are not welded to one tool.  Put it in the **project** path, at the root of the repository you are working in, which is what the Skill Design Study asks for and what the deliverable links to.  opencode also reads `~/.config/opencode/skills/` globally, and that is the right home for a skill you want in every project later; it is not what you submit here, because a project path is the one a reviewer can clone and check.
+Use `.agents/skills/`, which both read, so your skills are not welded to one tool.  Put it in the **project** path, at the root of the repository you are working in.  opencode also reads `~/.config/opencode/skills/` globally, and that is the right home for a skill you want in every project later; it is not what you submit here, because a project path is the one a reviewer can clone and check.
 
 Two rules about the front matter account for almost every failure you are likely to hit.
 

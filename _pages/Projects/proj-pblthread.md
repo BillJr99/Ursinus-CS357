@@ -6,7 +6,7 @@ info:
   coursenum: CS357
   purpose: To practice, over a full semester, the professional cycle of problem finding, multi-disciplinary research, collaborative intervention, and multi-audience communication, and to make your own learning visible along the way using the Ursinus Open Questions.
   tilt:
-    task: Complete the semester-long sequence of thread milestones with your standing POGIL team, from the formation survey and charter through the stakeholder brief, final-project proposal, literature review, sprints, and Demo Day.
+    task: Complete the semester-long sequence of thread milestones with your standing POGIL team, from the formation survey and charter through the literature review, stakeholder brief, final-project proposal, sprints, and Demo Day.
     criteria: Every milestone is evaluated on three dimensions, approach (was the work deliberate and grounded?), professionalism and process (did the team follow its playbook?), and product (does the artifact serve its audience?); see the rubric below for the full breakdown.
   goals:
   - To identify and research an issue, question, or practical problem in partnership with a real stakeholder outside computer science (Goal 11)
@@ -59,7 +59,7 @@ tags:
 
 **Purpose:** To practice, over a full semester, the professional cycle of problem finding, multi-disciplinary research, collaborative intervention, and multi-audience communication, and to make your own learning visible along the way using the Ursinus Open Questions.
 
-**Task:** Complete the semester-long sequence of thread milestones with your standing POGIL team, from the formation survey and charter through the stakeholder brief, final-project proposal, literature review, sprints, and Demo Day.
+**Task:** Complete the semester-long sequence of thread milestones with your standing POGIL team, from the formation survey and charter through the literature review, stakeholder brief, final-project proposal, sprints, and Demo Day.
 
 **Criteria:** Every milestone is evaluated on three dimensions, approach (was the work deliberate and grounded?), professionalism and process (did the team follow its playbook?), and product (does the artifact serve its audience?); see the rubric below for the full breakdown.
 
@@ -88,7 +88,7 @@ The goals of this assignment are:
 
 This page is the hub for the **Project Thread**, a semester-long, project-based learning arc that runs underneath everything else in CS357.  The thread carries no points of its own; every milestone is graded on its own assignment page.  This page is the map that shows how the pieces connect: how an opening survey becomes a team, how a team becomes a charter, how a conversation with a real stakeholder becomes a proposal and a literature review, and how all of it converges on your final project and Demo Day.
 
-The project is how the learning happens; it is not the point in itself.  What this course teaches through the thread is a *process*: how to find a problem worth solving, how to understand it from more than one discipline's point of view, how to work on a team that stays healthy under pressure, and how to communicate what you built to people who do not share your training.  Project-based learning of this kind is one of the most consistently effective educational experiences in the literature (Kuh, 2008, names it among the high-impact practices), because it makes you work on problems whose answers are not in the back of the book.  Shulman (2005) calls this the *pedagogies of uncertainty*.  The uncertainty is deliberate.  Your stakeholder's problem will be messy, your team will disagree, and your first plan will be wrong.  The thread exists so that none of those moments is a crisis.  You will not learn these practices by being told about them.  A team becomes a working community by doing real work together, at the edge of its competence, alongside people who are learning the same craft, which Lave and Wenger (1991) call *situated learning* in a community of practice.  The thread is that community's calendar.
+The project is how the learning happens; it is not the point in itself.  Project-based learning is one of the most consistently effective educational experiences in the literature (Kuh, 2008, names it among the high-impact practices), because it puts you on problems whose answers are not in the back of the book.  Shulman (2005) calls this the *pedagogies of uncertainty*: your stakeholder's problem will be messy, your team will disagree, and your first plan will be wrong, and the thread exists so that none of those moments is a crisis.  Lave and Wenger (1991) call the result *situated learning* in a community of practice; the thread is that community's calendar.
 
 ---
 
@@ -97,7 +97,7 @@ The project is how the learning happens; it is not the point in itself.  What th
 | Term | Plain-English Definition | Where You Will Meet It |
 |------|--------------------------|------------------------|
 | **Project Thread** | The semester-long sequence of connected team milestones that culminates in the final project. Each milestone feeds the next. | This page; every milestone links back here |
-| **Stakeholder** | A person or office outside computer science whose problem your project addresses: a campus office, a local organization, or faculty/students in another discipline.  When no real stakeholder can be interviewed, a researched stakeholder persona for your target audience stands in. | The Stakeholder Brief |
+| **Stakeholder** | A person or office outside computer science whose problem your project addresses: a campus office, a local organization, or faculty/students in another discipline. Every team confirms an outside partner in its charter. | The Stakeholder Brief |
 | **Team Charter** | A short, signed team contract stating your team's norms, roles, decision rules, conflict repair process, and accountability procedures. A living document: re-read at every check-in, revised at midterm. | The charter activity in the second week; every check-in; the midpoint revisit |
 | **Psychological Safety** | The shared belief that a team is safe for interpersonal risk-taking (asking a naive question, admitting a mistake, disagreeing with the group) without being punished or embarrassed (Edmondson, 1999). | The working norm for every team meeting |
 | **Tuckman Stages** | The observed sequence most teams pass through: forming, storming, norming, performing, adjourning (Tuckman, 1965). Storming is normal, expected, and survivable. | The stage map below; the charter activity |
@@ -126,7 +126,7 @@ You do not need all of this page today.  It describes a semester-long structure,
 | **Sprint Check** | Before the combined sprint check |
 | **Assessment Philosophy** and the **rubric** | Before your first milestone, then before each one |
 
-The graded emphasis in this thread falls on **process** as much as product.  How your team frames a problem, works with a stakeholder, manages itself, and communicates is part of the real work, not the soft part around it.  It is a substantial share of the grade, and a strong technical result cannot rescue it.
+The graded emphasis in this thread falls on **process** as much as product: it is a substantial share of the grade, and a strong technical result cannot rescue a weak process.
 
 > **If your team is struggling, say so early.**  The confidential pulse in any check-in works, and so does office hours.  Every team hits the storming stage.  The teams that come out of it well are the ones that named it while it was happening rather than at the post-mortem.
 
@@ -141,42 +141,41 @@ Every artifact below has its own assignment or activity page.  The table is the 
 | 1 | **Team Formation Survey** (individual) | You tell the instructor your availability, deadline style, energy patterns, and interests. Teams are formed from this data. | [On this page](#step-1-the-team-formation-survey); see also the [assignment page]({{ site.baseurl }}/Assignments/TeamSurvey) |
 | 2 | **Teams announced** | Standing POGIL teams for the semester are posted. | In class |
 | 3 | **Team Charter** | In-class charter activity (building on the Overview assignment's pre-draft), then the signed charter. All members sign. | [Team Charter and Norms activity]({{ site.baseurl }}/Tutorials/GroupCharter) |
-| 4 | **Stakeholder Brief kickoff** | Speed-dating topic-generation round in class; teams identify a stakeholder outside CS to interview, or decide to build a stakeholder persona. | [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) |
-| 5 | **Peer review round 1** | Brief drafts are exchanged across teams in class for SQR review. | [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview) |
-| 6 | **Stakeholder Brief due** | 2-3 page brief, revised after peer review: the issue in the stakeholder's own terms, the disciplines involved, a problem statement an agent system could address. The Final Project Proposal is handed out the same session, and the Final Project itself at the next class meeting. | [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) |
-| 7 | **Intra-team check-in 1** | Signed team progress report, plus the first confidential individual pulse to the instructor. | [check-ins]({{ site.baseurl }}/Projects/Teams#5-check-ins) |
-| 8 | **Final project directions handed out** | Choose one of three directions: [Custom Agent Team]({{ site.baseurl }}/Projects/FinalProjectA), [Responsible AI Audit]({{ site.baseurl }}/Projects/FinalProjectB), or [Open-Source Agent]({{ site.baseurl }}/Projects/FinalProjectC). | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
-| 9 | **Charter revisit** | Midpoint: the team re-reads its charter, discusses what held and what did not, and files a revision. | [Team Charter and Norms activity]({{ site.baseurl }}/Tutorials/GroupCharter) |
-| 10 | **Intra-team check-in 2** | Second signed progress report and confidential pulse, now with the peer-evaluation section (below). | [check-ins]({{ site.baseurl }}/Projects/Teams#5-check-ins) |
-| 11 | **Proposal due** | The proposal builds on the Stakeholder Brief; the Literature Review is handed out five days earlier, after check-in 2, and feeds the sprints. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
-| 12 | **Literature Review, Phase 1** (individual) | Each member builds an annotated bibliography of 2-3 sources, alone, before the team synthesizes anything. | [Literature Review]({{ site.baseurl }}/Assignments/LitReview) |
-| 13 | **Literature Review, Phase 2** (team) | One page connecting everyone's sources to the problem statement and naming the gap your project addresses. | [Literature Review]({{ site.baseurl }}/Assignments/LitReview) |
-| 14 | **Peer review round 2** | Cross-team SQR critique of the proposals, in class at the *Project Sprint* session. | [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview) |
-| 15 | **Sprints 1-3** | Three sprints between the proposal and the last day of class, with rotating roles, runnable increments, evaluation updates, and Responsible AI measurements (token counts, traces, correctness audits, and bias probes) logged at every boundary. Sprint 1 spans the Thanksgiving break; plan for it in your charter's cadence. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
-| 16 | **Sprint check** | One combined ten-minute check at the start of class: a member I pick at random shows one thing running (Direction B: one cited finding), and the Coordinator says what is next and what is blocking. The check is marked shown or not yet. Every member's linked standup line is their evidence line, and the check includes the peer pulse. The Coordinator also names any agent skill (`SKILL.md`) the team has adopted since the last check, where it lives, and what triggered it. | [Sprint Check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) |
+| 4 | **Annotated bibliography** | September 8 to 15. Annotate two or three sources individually. | [Bibliography]({{ site.baseurl }}/Assignments/LitReviewPhase1) |
+| 5 | **Literature review** | Submit five pages September 22. Revise by September 29. | [Review]({{ site.baseurl }}/Assignments/LitReview) |
+| 6 | **Stakeholder Brief kickoff** | Contact potential partners September 8, confirm one by September 22 and interview them by September 29. | [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) |
+| 7 | **Peer review round 1** | Brief drafts are exchanged across teams in class for SQR review. | [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview) |
+| 8 | **Stakeholder Brief due** | 2-3 page brief, revised after peer review: the issue in the stakeholder's own terms, the disciplines involved, a problem statement an agent system could address. Submit the brief October 15. The proposal and project directions open October 20. | [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) |
+| 9 | **Intra-team check-in 1** | Signed team progress report, plus the first confidential individual pulse to the instructor. | [check-ins]({{ site.baseurl }}/Projects/Teams#5-check-ins) |
+| 10 | **Final project directions handed out** | Choose one of three directions: [Custom Agent Team]({{ site.baseurl }}/Projects/FinalProjectA), [Responsible AI Audit]({{ site.baseurl }}/Projects/FinalProjectB), or [Open-Source Agent]({{ site.baseurl }}/Projects/FinalProjectC). | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
+| 11 | **Charter revisit** | Midpoint: the team re-reads its charter, discusses what held and what did not, and files a revision. | [Team Charter and Norms activity]({{ site.baseurl }}/Tutorials/GroupCharter) |
+| 12 | **Intra-team check-in 2** | Second signed progress report and confidential pulse, now with the peer-evaluation section (below). | [check-ins]({{ site.baseurl }}/Projects/Teams#5-check-ins) |
+| 13 | **Proposal** | Draft October 29, revision November 5. Use the literature review and stakeholder brief. | [Proposal]({{ site.baseurl }}/Projects/FinalProjectProposal) |
+| 14 | **Sprints 1-3** | Rotate roles, demonstrate progress, evaluate the result and ask the partner for feedback. | [Sprint checkpoints]({{ site.baseurl }}/Projects/FinalProject#sprint-checkpoints) |
+| 15 | **Peer review round 2** | Cross-team SQR critique of the proposals, in class at the *Project Sprint* session. | [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview) |
+| 16 | **Sprint check** | One combined ten-minute check at the start of class: a member I pick at random shows one thing running (Direction B: one cited finding), and the Coordinator says what is next and what is blocking. The check is marked shown or not yet. Every member's linked standup line is their evidence line, and the December 1 check includes the Sprint 3 pulse. The Coordinator also names any agent skill (`SKILL.md`) the team has adopted since the last check, where it lives, and what triggered it. | [Sprint Check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) |
 | 17 | **Gallery walk + peer review round 3** | Walk each other's work with SQR cards at the final studio. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 | 18 | **Final submission and Demo Day** | The final project is due on the last day of class, and teams present on final exam day: a technical demo, a non-technical stakeholder-facing segment, a disseminable artifact, and the Responsible AI Report on the team's own work. Demo Day is also the team's deliberate adjourning: the final reflection, contribution statements, and your professional portfolio artifact close the thread. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
+
+Sprint 1 runs November 5 to 12, Sprint 2 November 12 to 24 and Sprint 3 November 24 to December 1. Send a private pulse at each deadline.
 
 ---
 
 ## Step 1: The Team Formation Survey
 
-The survey is **not in the LMS**. It lives on [Working as a Team]({{ site.baseurl }}/Projects/Teams), which also carries what your instructor does with it: shared free times first, then mixed skills, then interests. Write your answers there and submit them **individually** to the [Team Formation Survey]({{ site.baseurl }}/Assignments/TeamSurvey) assignment in Canvas. Do not email your answers. The [course schedule]({{ site.baseurl }}/) carries the dates.
-
-Your individual responses are read only by the instructor and never shared. What your future team learns about how you work, it learns from you, at the first meeting.
-
+The survey is **not in the LMS**. It lives on [Working as a Team]({{ site.baseurl }}/Projects/Teams), which also carries how your instructor forms teams from it: shared free times first, then mixed skills, then interests. Write your answers there and submit them **individually** to the [Team Formation Survey]({{ site.baseurl }}/Assignments/TeamSurvey) assignment in Canvas; do not email them. Your responses are read only by the instructor and never shared. The [course schedule]({{ site.baseurl }}/) carries the dates.
 
 ## The Team Playbook
 
-The playbook is your team's operating system.  The structure is **deliberately heavier early** (the forming and storming stages, up through the midpoint charter revisit) **and lighter later** (norming and performing).  Scaffolding comes down as the team shows it no longer needs it.
+The playbook is your team's operating system, and its full detail lives on [Working as a Team]({{ site.baseurl }}/Projects/Teams). The structure is **deliberately heavier early** (the forming and storming stages, up through the midpoint charter revisit) **and lighter later** (norming and performing). Scaffolding comes down as the team shows it no longer needs it.
 
 ### One Weekly Team Note
 
-Keep the playbook in one running file, with one dated entry per team meeting.  The file can be `TEAM-NOTES.md` in your project repository or one shared document.  Each entry holds the agenda (posted before the meeting), every member's three-line standup, the notes (with action items, owners, and dates), and the week's decisions in the decision-log format below.  One team meeting a week is enough.  Every practice on this page still applies to every team.  The note is where they all live, so nothing gets written twice.  At the Proposal Clinic, start the note with your meeting day and time and the name of the member who owns the first agenda.
+Keep the playbook in one running file with one dated entry per team meeting: `TEAM-NOTES.md` in your project repository or one shared document. Each entry holds the agenda posted before the meeting, every member's three-line standup, the notes with action items, owners, and dates, and the week's decisions in the decision-log format below. One meeting a week is enough; the note is where the practices live, so nothing gets written twice. At the Proposal Clinic, start it with your meeting day and time and the name of the member who owns the first agenda.
 
 ### Standups
 
-Open every team meeting with the three-line standup, and post it in your team note (twice weekly until the midpoint revisit, then at least once a week).  Each member answers, in writing or out loud:
+Open every team meeting with the three-line standup, and post it in your team note (twice weekly until the midpoint revisit, then at least once a week). Each member answers, in writing or out loud:
 
 ```
 Since last time I: ...
@@ -184,44 +183,40 @@ Before next time I will: ...
 I am blocked by / worried about: ...
 ```
 
-The third line is the one that matters.  It is the psychological-safety line.  A standup where nobody is ever blocked is a standup where nobody is being honest.
-
-During the sprints, write the first line with a link to the commit, issue, or document that shows the work.  That linked line is your **evidence line** for the sprint check.  By Demo Day, these lines make up most of your contribution statement.
+The third line is the psychological-safety line; a standup where nobody is ever blocked is one where nobody is being honest. During the sprints, write the first line with a link to the commit, issue, or document that shows the work: that linked line is your **evidence line** for the [sprint check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) and most of your contribution statement by Demo Day.
 
 ### Decision Log
 
-Every non-trivial team decision gets one row in the running decision log, kept as a section of your weekly team note (or as its own `DECISIONS.md`).  Format:
+Every non-trivial team decision gets one row in the running decision log, kept as a section of your weekly team note (or as its own `DECISIONS.md`). Format:
 
 | Date | Decision | Alternatives Considered | Why | Primary Author | Revisit When |
 |------|----------|------------------------|-----|----------------|--------------|
 | 2026-09-18 | Stakeholder: campus sustainability office | Local food bank; Bio dept lab group | Best access + clear agent-shaped problem | (member name) | If interview access falls through |
 
-The decision log is what the "approach" rubric dimension reads.  It also ends the late-semester "wait, why did we do it this way?" argument: you look it up.
+The decision log is what the approach rubric dimension reads, and it ends the late-semester "wait, why did we do it this way?" argument.
 
 ### Meeting Agenda and Notes Discipline
 
-- Until the midpoint revisit: every meeting has a written agenda posted **before** the meeting and notes posted **after** (the POGIL Recorder owns this).  Notes capture decisions, action items with owners and dates, and open questions.
-- After the revisit: agendas may be a single line, but decisions and action items are still logged.  Sprint retrospectives always get full notes.
+- Until the midpoint revisit: every meeting has a written agenda posted **before** the meeting and notes posted **after** (the POGIL Recorder owns this). Notes capture decisions, action items with owners and dates, and open questions.
+- After the revisit: agendas may be a single line, but decisions and action items are still logged. Sprint retrospectives always get full notes.
 
 ### POGIL Role Rotation Cadence
 
-Roles rotate.  There are two role sets, and they are deliberately different.  The activity roles (**Manager**, **Recorder**, **Presenter**, **Reflector**) rotate within POGIL class sessions.  The project roles (**Coordinator**, **Builder**, **Evaluator**, **Scribe**) rotate across the sprint weeks of the final project.
+Roles rotate. The activity roles (**Manager**, **Recorder**, **Presenter**, **Reflector**) rotate within POGIL class sessions, and the project roles (**Coordinator**, **Builder**, **Evaluator**, **Scribe**) rotate across the sprint weeks ([definitions]({{ site.baseurl }}/Projects/Teams)). Rotation is weekly until the midpoint revisit, so everyone holds every role before the final project begins, and per sprint from the proposal through Demo Day, documented in the contribution statements. Rotation is not optional and not tradeable: everyone practices every job, including the ones they would not volunteer for.
 
-- **Weekly** until the midpoint revisit, so every member holds every role at least once before the final project begins.
-- **Per sprint** from the proposal through Demo Day, documented in the contribution statements.
+### Private Peer Pulse at Every Sprint Boundary
 
-Rotation is not optional and not tradeable.  The point is that everyone practices every job, including the ones they would not volunteer for.
+At each of the three sprint boundaries, every member answers the [five CATME prompts]({{ site.baseurl }}/Projects/Teams#5-check-ins) privately for the instructor in a direct Canvas message: rate yourself and each teammate from 1 to 5 on contributing to the team's work, interacting with teammates, keeping the team on track, expecting quality, and having relevant knowledge and skills, with one sentence of evidence for any rating of 1 or 2. Only I read the private pulse. I never quote it back. It guides our conversation about individual contributions. The ratings never enter your grade. The pulse itself carries no points.
 
 ## Working as a Team
 
 The team process lives on one page: [Working as a Team]({{ site.baseurl }}/Projects/Teams). It has the formation survey, the first meeting, the one-page charter with its blanks, the `OWNERS.md` ownership table, the private sprint check-in, the repair ladder, the sprint check, and the close. Read it when your team forms, then use it each sprint.
 
-Tuckman (1965) found that teams pass through forming, storming, norming, and performing. Storming is a stage, not a malfunction, and the charter's conflict protocol is what carries a team through it. Edmondson (1999) found that psychological safety, the belief that you can speak up without punishment, is what lets a team surface problems early. Two or three sentences of theory, one source each; the practice is on the team page.
-
+Tuckman (1965) and Edmondson (1999) supply the theory behind the charter and psychological safety; the practice is on the [team page]({{ site.baseurl }}/Projects/Teams).
 
 ## Why So Much Process?
 
-Because the process *is* the pedagogy.  Standups, decision logs, rotating roles, signed reports, and check-ins are graded because they are the curriculum, not despite being overhead.  The project is how you learn collaborative inquiry; it is not the point in itself.  Any of you could learn to build an agent system alone.  What you cannot learn alone is how to find a problem with a stakeholder, hold a team together through storming, disagree productively, and repair a working relationship.  Those skills live entirely in the process.  The artifact you demo at Demo Day will be obsolete in a year.  The way your team produced it will not.
+Because the process *is* the pedagogy: standups, decision logs, rotating roles, signed reports, and check-ins are graded because they are the curriculum, not despite being overhead. What you cannot learn alone is how to find a problem with a stakeholder, hold a team together through storming, disagree productively, and repair a working relationship. The artifact you demo at Demo Day will be obsolete in a year; the way your team produced it will not.
 
 ---
 
@@ -229,13 +224,13 @@ Because the process *is* the pedagogy.  Standups, decision logs, rotating roles,
 
 Three commitments govern how everything on the thread is graded:
 
-1.  **Milestones are evaluated on approach, professionalism/process, and product, in that order of emphasis early on.**  Early milestones weight the *how* heavily; the final project weights the *what* more.  A team that interviews thoughtfully, logs its decisions, and reports honestly will outscore a team with a slicker artifact and no visible process.
-2.  **Your final-project grade combines team output, individual contribution, and individual understanding.**  The team's artifact earns a team score.  Your contribution statement, primary-author sections, check-in record, and role-rotation history earn an individual contribution score.  Your ability to explain and defend the work (in reflections, discussions, and Demo Day questions) earns an individual understanding score.  Riding along is not a strategy, and neither is doing everything yourself.
-3.  **Authorship and AI use are always visible.**  Every team document names a **primary author for each section** (every student is primary author of at least one section of every team document), and every milestone carries an **AI-use disclosure**: what was AI-assisted, with what tool, and how the team verified the output.  Disclosed, verified AI assistance is a professional practice; undisclosed AI assistance is an integrity violation.
+1.  **Milestones are evaluated on approach, professionalism/process, and product, in that order of emphasis early on.** Early milestones weight the *how* heavily; the final project weights the *what* more. A team that interviews thoughtfully, logs its decisions, and reports honestly will outscore a team with a slicker artifact and no visible process.
+2.  **Your final-project grade combines team output, individual contribution, and individual understanding.** See [How the Grade Works]({{ site.baseurl }}/Projects/FinalProject#how-the-grade-works); riding along is not a strategy, and neither is doing everything yourself.
+3.  **Authorship and AI use are always visible.** Every team document names a **primary author for each section** (every student is primary author of at least one section of every team document), and every milestone carries an **AI-use disclosure**: what was AI-assisted, with what tool, and how the team verified the output. Disclosed, verified AI assistance is a professional practice; undisclosed AI assistance is an integrity violation.
 
 ### The Same Artifact, Read More Than Once
 
-Your thread work is read at more than one level, and the mapping below is fixed at design time so that no artifact has to be produced twice.  You are graded against the CS357 rubric rows in the left column.  The same evidence answers the course goals in the middle column and, when the college reviews student work against its core outcomes, the AAC&U VALUE dimensions in the right column.  Nothing here is extra work.  It is a translation table, and the right-hand column may help when you describe this project on a resume or in an interview.
+Your thread work is read at more than one level, and the mapping below is fixed at design time so that no artifact has to be produced twice. You are graded against the CS357 rubric rows in the left column. The same evidence answers the course goals in the middle column and, when the college reviews student work against its core outcomes, the AAC&U VALUE dimensions in the right column. Nothing here is extra work. It is a translation table, and the right-hand column may help when you describe this project on a resume or in an interview.
 
 | CS357 thread rubric row | Course goal | AAC&U VALUE rubric and dimension |
 |---|---|---|
@@ -250,7 +245,7 @@ Your thread work is read at more than one level, and the mapping below is fixed 
 
 ## Reflection: The Open Questions (Goal 15)
 
-Every thread milestone ends with reflection prompts keyed to the four **Ursinus Open Questions**.  You will answer them with each milestone submission, and by Demo Day you will have a semester-long record of your own growth to draw on.  The standing mapping:
+Every milestone ends with reflection prompts keyed to the four **Ursinus Open Questions**, building a semester-long record of your growth by Demo Day. The standing mapping:
 
 | Open Question | How It Shows Up on the Thread |
 |---|---|
@@ -261,16 +256,16 @@ Every thread milestone ends with reflection prompts keyed to the four **Ursinus 
 
 ## How This Course Is Designed for Learner Agency
 
-The structure of CS357 is deliberate choice architecture, in the spirit of Universal Design for Learning.  Everyone completes the same **labs**, the **written assignments**, and **one team final project**, and every one of them offers **directions you choose inside it**.  You can steer toward the work that matches your background, interests, and the stakeholder problem your team adopts, and no path is the "remedial" one.  The Project Thread's milestones are the shared spine everyone travels; the choices surround it.  Reflection and expression admit multiple formats throughout (prose, diagrams, recorded demos where noted), presentations address more than one audience by design, and the transparency framing on each assignment (Purpose / Task / Criteria, per [TILT](https://www.tilthighered.com/)) exists so that no one has to guess what "good" looks like.  If a format barrier is getting between you and demonstrating what you know, say so.  There is almost always an equivalent route.
+The structure of CS357 is deliberate choice architecture, in the spirit of Universal Design for Learning. Everyone completes the same **labs**, the **skill design milestones**, and **one team final project**, and every one of them offers **directions you choose inside it**. You can steer toward the work that matches your background, interests, and the stakeholder problem your team adopts, and no path is the "remedial" one. The Project Thread's milestones are the shared spine everyone travels; the choices surround it. Reflection and expression admit multiple formats throughout (prose, diagrams, recorded demos where noted), presentations address more than one audience by design, and the transparency framing on each assignment (Purpose / Task / Criteria, per [TILT](https://www.tilthighered.com/)) exists so that no one has to guess what "good" looks like. If a format barrier is getting between you and demonstrating what you know, say so. There is almost always an equivalent route.
 
 ## Reflection Prompts
 
-At each milestone you will find prompts keyed to these questions on that milestone's page.  To start the notebook now, answer in your first entry:
+At each milestone you will find prompts keyed to these questions on that milestone's page. To start the notebook now, answer in your first entry:
 
-- *What should matter to me?*  What kind of problem would you be proud to spend a semester on, and why that one?
-- *How should we live together?*  Describe the best team you have ever been on.  What made it work, and what would it take to recreate that on purpose?
-- *How can we understand the world?*  Name a discipline outside CS whose way of seeing problems you respect.  What does it notice that CS tends to miss?
-- *What will I do?*  What is one specific skill you want to be able to claim, with evidence, by Demo Day?
+- *What should matter to me?* What problem would you be proud to spend a semester on, and why that one?
+- *How should we live together?* Describe the best team you have been on, and what made it work.
+- *How can we understand the world?* Name a discipline outside CS whose way of seeing problems you respect, and what it notices that CS misses.
+- *What will I do?* Name one skill you want to claim, with evidence, by Demo Day.
 
 ## Assignment Rubric
 

@@ -5,14 +5,14 @@ title: "CS357: Foundations of Artificial Intelligence - Final Project, Direction
 
 info:
   coursenum: CS357
-  points: 100
+  points: 45
   purpose: "Direction C of the Final Project: build, test, document, and publish an open-source agent to a public registry, with a real community engaged and its governance and limitations disclosed, or carry a reviewed contribution to an existing project."
   goals:
     - To carry one substantial project from proposal through sprints to Demo Day, choosing the direction (build, audit, or publish) that best serves the team's stakeholder problem
     - To justify every major methodological and design decision (architectural choices, framework selection, or scoping) by naming the course pattern, principle, or evidence that motivated it
     - To produce direction-appropriate evidence of rigor, whether that is a baseline-compared evaluation with documented failure modes (Direction A), a systematic framework application with mechanistic failure modes and adoptable governance (Direction B), or a verified ecosystem gap with property tests, publication, and community engagement, or a verified issue in an existing project carried to a submitted, reviewed contribution (Direction C)
     - To practice visible, professional team process (meeting agendas and notes, a decision log, role rotation, all-member signatures, intra-team check-ins, and charter adherence) throughout the project
-    - "To engage a community partner: grounding the proposal in stakeholder needs, incorporating a partner feedback pass during the sprint window, and delivering a partner-facing artifact at Demo Day"
+    - "To engage an outside partner: grounding the proposal in the partner's needs, exchanging feedback at each sprint boundary, holding the December 1 final review, and delivering a partner-facing artifact at Demo Day"
     - "To take and report concrete responsible AI actions on your own work: tracking token use and estimating its energy, carbon, and cost; tracing agent actions and handoffs; auditing outcomes for correctness; and probing for bias (Goals 5, 6, 9)"
     - To communicate the result to a multi-audience of technical peers and community stakeholders, and to disclose honestly how and why AI tools were used at the proposal and at the final submission
     - To ground the project in the team's Stakeholder Brief and Literature Review and use the Open Questions to assess growth (Goals 11, 12, 13, 14, 15)
@@ -51,7 +51,7 @@ This is **Direction C** of the [Final Project]({{ site.baseurl }}/Projects/Final
 
 ## Direction C: Build and Publish an Open-Source Agent
 
-> **What this direction requires.** A public GitHub repository with GitHub Actions CI, an account on at least one public registry (npm, PyPI, Docker Hub, or the MCP marketplace), a real community to post in, and a gap that serves the community your partner belongs to.  Artifacts touching sensitive data or making outbound API calls on behalf of users require instructor approval and a governance statement addressing those risks.
+> **What this direction requires.** A public GitHub repository with GitHub Actions CI, an account on at least one public registry (npm, PyPI, Docker Hub, or the MCP marketplace), a real community to post in, and a gap that serves the community your outside partner belongs to.  Artifacts touching sensitive data or making outbound API calls on behalf of users require instructor approval and a governance statement addressing those risks.
 
 Build something that outlasts the semester: a published, documented, reusable agent or agent component that real users can discover, install, and run.  The deliverable is a **software artifact with a community presence**: a package on a public registry, a README a stranger can follow, a CI badge, a governance statement, and at least one authentic exchange with a real community member.
 
@@ -69,9 +69,9 @@ A contribution reviewed by the maintainers of a real project is a strong portfol
 
 ### Direction C sprints
 
-- **Sprint 1 (proposal to cross-team critique).**  Build a running minimum viable product (MVP) with the core feature only, and add at least 3 tests (1 unit and 2 property).  *You are done when* CI is green on the MVP.
-- **Sprint 2 (critique to gallery walk).**  Implement a non-trivial feature, add a third property test, and draft the README quickstart.  *You are done when* a classmate has cold-tested the quickstart and you have written down what they hit.
-- **Sprint 3 (gallery walk to the last day of class).**  Publish to a registry, tag v1.0.0, make your community post, and complete CONTRIBUTING.md and GOVERNANCE.md.  *You are done when* the package installs from the registry on a clean machine.
+- **Sprint 1 (November 5 to 12).**  Build a running minimum viable product (MVP) with the core feature only, and add at least 3 tests (1 unit and 2 property).  *You are done when* CI is green on the MVP.
+- **Sprint 2 (November 12 to 24).**  Implement a non-trivial feature, add a third property test, and draft the README quickstart.  *You are done when* a classmate has cold-tested the quickstart and you have written down what they hit.
+- **Sprint 3 (November 24 to December 1).**  Publish to a registry, tag v1.0.0, make your community post, and complete CONTRIBUTING.md and GOVERNANCE.md.  *You are done when* the package installs from the registry on a clean machine.
 
 ### Direction C build requirements
 

@@ -18,7 +18,7 @@ tags:
 
 This tutorial builds a four-step prompt chain that writes a system prompt, attacks it, and repairs it.  One model does all four jobs.  What changes between calls is the persona, the temperature, whether a skill body is present, and what the step is allowed to read.  That list is the whole content of an agent system at this scale, and the rest is a for-loop.
 
-Read it after *Prompt Engineering as Agent Design*, because the four personas and their temperatures are the ones you defended there.  The program also loads a real skill from disk, in the layout the [Skill Design Study]({{ site.baseurl }}/Assignments/SkillDesignStudy) requires, so a skill that never loads fails here loudly instead of silently.
+Read it after *Prompt Engineering as Agent Design*, because the four personas and their temperatures are the ones you defended there.  The program also loads a real skill from disk, using the layout in the [Agent Skills tutorial]({{ site.baseurl }}/Tutorials/AgentSkills), so a skill that never loads fails here loudly instead of silently.
 {: .tb-lede}
 
 ---
@@ -77,7 +77,7 @@ The red team runs at 0.9, which is higher than any of them.  Three attacks that 
 
 `load_skill()` reads `.agents/skills/<name>/SKILL.md` and raises when the file is missing.  It names the path and names the fix.
 
-opencode behaves differently.  A directory name that does not match the `name:` field means the skill silently never loads, and the run looks exactly like a successful one.  That silence is the failure the Skill Design Study asks you to troubleshoot.  Here the failure is loud, because a chain that quietly drops its rules produces output that reads well and is not what you asked for.
+opencode behaves differently.  A directory name that does not match the `name:` field means the skill silently never loads, and the run looks exactly like a successful one.  Here the failure is loud, because a chain that quietly drops its rules produces output that reads well and is not what you asked for.
 
 ---
 

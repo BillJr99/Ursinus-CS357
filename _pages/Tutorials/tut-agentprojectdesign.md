@@ -89,7 +89,7 @@ Students tell me they carry this idea furthest past this course.
 
 An agent handed an underspecified request has two bad options.  It can guess, which produces work you did not want, or it can ask open-ended questions, which you answer carelessly because open-ended questions are expensive to answer.  The first half of the fix is a bounded question set: ask me up to five questions that would change how you approach this, then stop.  (The Coding Agents session showed you this shape in Section 4, and *Prompt Engineering as Agent Design* names it the plan-first protocol.)  A **menu** is the second half.  Each question comes with lettered options and a stated default, so answering takes three keystrokes rather than three paragraphs.
 
-This pattern has a name in practice: the grill-me or interview-me style.  The agent asks a short list of numbered multiple-choice questions, each with a recommended default, before it builds anything, and your answers become part of the spec instead of assumptions buried in the code.  In Part 4 you ask for it directly, in a prompt you type.  In the *Skill Design Study* you package that same request as a skill and measure whether packaging it changed the result.
+This pattern has a name in practice: the grill-me or interview-me style.  The agent asks a short list of numbered multiple-choice questions, each with a recommended default, before it builds anything, and your answers become part of the spec instead of assumptions buried in the code.  In Part 4 you ask for it directly, in a prompt you type.  You can also package that request as a skill and test it.
 
 The menu form helps with a small local model for three reasons:
 
@@ -105,7 +105,7 @@ The OpenCode Studio lab is organized around one distinction, and it is worth sta
 |---|---|---|---|
 | A prompt you type | No. You retype it | Yes | Part 4, the interview |
 | A rule in `AGENTS.md` | Yes, the tool loads it | Yes | Parts 0 and 2 |
-| A skill | Yes, and it loads on a trigger you wrote | Yes, and it may also never fire | The *Skill Design Study* |
+| A skill | Yes, and it loads on a trigger you wrote | Yes, and it may also never fire | The *Skills* class activity |
 | A gate | Yes | **No.** The tool decides before the model runs | Part 3 |
 
 Read the third column down. Only the last row changes kind. The first three are all requests, differing in how much typing they save you and how reliably they arrive; the fourth is a refusal that happens whatever the model decided. Most of this lab is spent finding out, empirically, which of your own rules belong in which row.

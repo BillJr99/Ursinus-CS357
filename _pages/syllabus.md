@@ -224,7 +224,7 @@ goals:
 grade_breakdown:
 - category: "Labs"
   weight: "35%"
-- category: "Written Assignments"
+- category: "Skill Design Project Milestone"
   weight: "10%"
 - category: "Final Project and Project Thread Milestones"
   weight: "35%"
@@ -274,6 +274,10 @@ schedule:
     dlink: "Assignments/TeamSurvey"
     points: "10"
     rubricpath: "_pages/Assignments/asmt-teamsurvey.md"
+  - dtitle: "Skill Design Project Milestone: Skill Design Study Draft Handed Out"
+    dlink: "Assignments/SkillDesignStudy"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
   readings:
   - rtitle: "Mitchell, Prologue and Chapter 1"
   - rtitle: "Teachable Machine"
@@ -319,6 +323,14 @@ schedule:
     dlink: "Assignments/TeamSurvey"
     points: "10"
     rubricpath: "_pages/Assignments/asmt-teamsurvey.md"
+  - dtitle: "Skill Design Project Milestone: Skill Design Study Draft Due"
+    dlink: "Assignments/SkillDesignStudy"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
+  - dtitle: "Skill Design Project Milestone: Skill Design Study Handed Out"
+    dlink: "Assignments/SkillDesignStudy"
+    points: "90"
+    rubricpath: "_pages/Assignments/asmt-skilldesignstudy.md"
 - week: "1"
   date: "1"
   title: "Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log"
@@ -342,6 +354,14 @@ schedule:
     dlink: "Projects/PBLThread"
     points: "3"
     rubricpath: "_pages/Projects/proj-pblthread.md"
+  - dtitle: "Skill Design Project Milestone: Skill Design Study Due"
+    dlink: "Assignments/SkillDesignStudy"
+    points: "90"
+    rubricpath: "_pages/Assignments/asmt-skilldesignstudy.md"
+  - dtitle: "Project: Literature Review, Individual Annotated Bibliographies Handed Out"
+    dlink: "Assignments/LitReview"
+    points: "3"
+    rubricpath: "_pages/Assignments/asmt-litreview-phase1.md"
   readings:
   - rtitle: "Mitchell, Chapter 3, part 1 of 4"
   - rtitle: "AI in the Software Development Lifecycle"
@@ -351,11 +371,6 @@ schedule:
   title: "Skills: Design One, Then Measure It"
   link: "Activities/liascript-skills.md"
   liapage: true
-  deliverables:
-  - dtitle: "Written Assignment: Skill Design Study Handed Out"
-    dlink: "Assignments/SkillDesignStudy"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-skilldesignstudy.md"
   readings:
   - rtitle: "Mitchell, Chapter 3, part 2 of 4"
 - week: "3"
@@ -368,6 +383,14 @@ schedule:
     dlink: "Projects/PBLThread"
     points: "3"
     rubricpath: "_pages/Projects/proj-pblthread.md"
+  - dtitle: "Project: Literature Review Draft Handed Out"
+    dlink: "Assignments/LitReview"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
+  - dtitle: "Project: Literature Review, Individual Annotated Bibliographies Due"
+    dlink: "Assignments/LitReview"
+    points: "3"
+    rubricpath: "_pages/Assignments/asmt-litreview-phase1.md"
   readings:
   - rtitle: "Mitchell, Chapter 3, part 3 of 4"
   - rtitle: "Chalmers, \"What We Talk to When We Talk to Language Models\""
@@ -394,10 +417,14 @@ schedule:
   link: "Activities/liascript-evaluatingoutputs.md"
   liapage: true
   deliverables:
-  - dtitle: "Project: Stakeholder Brief Handed Out"
-    dlink: "Assignments/StakeholderBrief"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-stakeholderbrief.md"
+  - dtitle: "Project: Literature Review Draft Due"
+    dlink: "Assignments/LitReview"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
+  - dtitle: "Project: Literature Review Handed Out"
+    dlink: "Assignments/LitReview"
+    points: "90"
+    rubricpath: "_pages/Assignments/asmt-litreview.md"
   readings:
   - rtitle: "Mitchell, Chapter 3, part 4 of 4"
 - week: "4"
@@ -432,6 +459,14 @@ schedule:
     dlink: "Assignments/StakeholderBrief"
     points: "3"
     rubricpath: "_pages/Assignments/asmt-stakeholderbrief.md"
+  - dtitle: "Project: Literature Review Due"
+    dlink: "Assignments/LitReview"
+    points: "90"
+    rubricpath: "_pages/Assignments/asmt-litreview.md"
+  - dtitle: "Project: Stakeholder Brief Draft Handed Out"
+    dlink: "Assignments/StakeholderBrief"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
   readings:
   - rtitle: "Hugging Face MCP Course"
     rlink: "https://huggingface.co/learn/mcp-course/"
@@ -442,11 +477,6 @@ schedule:
   title: "RAG Knowledge Base: Code and No-Code Routes"
   link: "Activities/liascript-rag.md"
   liapage: true
-  deliverables:
-  - dtitle: "Written Assignment: Skill Design Study Due"
-    dlink: "Assignments/SkillDesignStudy"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-skilldesignstudy.md"
   readings:
   - rtitle: "Mitchell, Chapter 4"
   - rtitle: "LangChain RAG from Scratch (video)"
@@ -465,6 +495,14 @@ schedule:
     dlink: "Assignments/ToolsMCP"
     points: "100"
     rubricpath: "_pages/Assignments/lab-toolsmcp.md"
+  - dtitle: "Project: Stakeholder Brief Draft Due"
+    dlink: "Assignments/StakeholderBrief"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
+  - dtitle: "Project: Stakeholder Brief Handed Out"
+    dlink: "Assignments/StakeholderBrief"
+    points: "90"
+    rubricpath: "_pages/Assignments/asmt-stakeholderbrief.md"
 - week: "7"
   date: "1"
   title: "RAG Knowledge Base: Parts III and IV"
@@ -477,7 +515,7 @@ schedule:
     rubricpath: "_pages/Projects/proj-pblthread.md"
   - dtitle: "Project: Stakeholder Brief Due"
     dlink: "Assignments/StakeholderBrief"
-    points: "100"
+    points: "90"
     rubricpath: "_pages/Assignments/asmt-stakeholderbrief.md"
 - week: "8"
   date: "0"
@@ -489,22 +527,14 @@ schedule:
     dlink: "Assignments/ToolsMCP"
     points: "100"
     rubricpath: "_pages/Assignments/lab-toolsmcp.md"
-  - dtitle: "Project: Final Project Handed Out"
-    dlink: "Projects/FinalProject"
-    points: "100"
-    rubricpath: "_pages/Projects/proj-finalproject.md"
-  - dtitle: "Project: Literature Review Handed Out"
-    dlink: "Assignments/LitReview"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-litreview.md"
-  - dtitle: "Project: Final Project Proposal Handed Out"
-    dlink: "Projects/FinalProjectProposal"
-    points: "25"
-    rubricpath: "_pages/Projects/proj-finalprojectproposal.md"
   - dtitle: "Lab: RAG Knowledge Base Handed Out"
     dlink: "Assignments/RAGKnowledgeBase"
     points: "100"
     rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
+  - dtitle: "Project: Final Project Proposal Draft Handed Out"
+    dlink: "Projects/FinalProjectProposal"
+    points: "2.5"
+    rubricpath: "_pages/Assignments/asmt-draftproposal.md"
   readings:
   - rtitle: "From Second Brain to Chief of Staff"
     rlink: "Tutorials/ProductionAssistant"
@@ -536,6 +566,14 @@ schedule:
     dlink: "Projects/Teams#7-sprint-check"
     points: "3"
     submission_types: "written"
+  - dtitle: "Project: Final Project Proposal Draft Due"
+    dlink: "Projects/FinalProjectProposal"
+    points: "2.5"
+    rubricpath: "_pages/Assignments/asmt-draftproposal.md"
+  - dtitle: "Project: Final Project Proposal Handed Out"
+    dlink: "Projects/FinalProjectProposal"
+    points: "22.5"
+    rubricpath: "_pages/Projects/proj-finalprojectproposal.md"
   readings:
   - rtitle: "LLM Judges and promptfoo: A Rubric, a Judge, and How Far to Trust It"
     rlink: "Tutorials/LLMJudges"
@@ -555,8 +593,12 @@ schedule:
   deliverables:
   - dtitle: "Project: Final Project Proposal Due"
     dlink: "Projects/FinalProjectProposal"
-    points: "25"
+    points: "22.5"
     rubricpath: "_pages/Projects/proj-finalprojectproposal.md"
+  - dtitle: "Project: Sprint 1 Handed Out"
+    dlink: "Projects/FinalProject#sprint-checkpoints"
+    points: "10"
+    rubricpath: "_pages/Projects/proj-sprint.md"
   readings:
   - rtitle: "Introduction to RAG: Chunk, Embed, Retrieve, Ground, and Measure"
     rlink: "Tutorials/IntroductionToRAG"
@@ -583,6 +625,14 @@ schedule:
     dlink: "Assignments/MultiAgentDebate"
     points: "100"
     rubricpath: "_pages/Assignments/lab-multiagentdebate.md"
+  - dtitle: "Project: Sprint 1 Due"
+    dlink: "Projects/FinalProject#sprint-checkpoints"
+    points: "10"
+    rubricpath: "_pages/Projects/proj-sprint.md"
+  - dtitle: "Project: Sprint 2 Handed Out"
+    dlink: "Projects/FinalProject#sprint-checkpoints"
+    points: "10"
+    rubricpath: "_pages/Projects/proj-sprint.md"
   readings:
   - rtitle: "Handoff Protocols: Claims, Stale Claims, and a Handoff Skill for Your Project"
     rlink: "Tutorials/HandoffProtocols"
@@ -614,10 +664,14 @@ schedule:
   link: "Activities/liascript-biasdata.md"
   liapage: true
   deliverables:
-  - dtitle: "Project: Literature Review, Individual Annotated Bibliographies Due"
-    dlink: "Assignments/LitReview"
-    points: "3"
-    rubricpath: "_pages/Assignments/asmt-litreview-phase1.md"
+  - dtitle: "Project: Sprint 2 Due"
+    dlink: "Projects/FinalProject#sprint-checkpoints"
+    points: "10"
+    rubricpath: "_pages/Projects/proj-sprint.md"
+  - dtitle: "Project: Sprint 3 Handed Out"
+    dlink: "Projects/FinalProject#sprint-checkpoints"
+    points: "10"
+    rubricpath: "_pages/Projects/proj-sprint.md"
   readings:
   - rtitle: "Carr, The Glass Cage, Chapters 2-3"
   - rtitle: "Crawford, Atlas of AI, Chapter 1, Earth"
@@ -635,6 +689,14 @@ schedule:
     dlink: "Projects/Teams#7-sprint-check"
     points: "3"
     submission_types: "written"
+  - dtitle: "Project: Sprint 3 Due"
+    dlink: "Projects/FinalProject#sprint-checkpoints"
+    points: "10"
+    rubricpath: "_pages/Projects/proj-sprint.md"
+  - dtitle: "Project: Demo Day Materials Handed Out"
+    dlink: "Projects/FinalProject"
+    points: "45"
+    rubricpath: "_pages/Projects/proj-finalproject.md"
   readings:
   - rtitle: "From Requirements to Deployment with a Coding Agent"
     rlink: "Tutorials/FullStackWithAgents"
@@ -652,10 +714,6 @@ schedule:
     dlink: "Assignments/MultiAgentDebate"
     points: "100"
     rubricpath: "_pages/Assignments/lab-multiagentdebate.md"
-  - dtitle: "Project: Literature Review, Team Synthesis Due"
-    dlink: "Assignments/LitReview"
-    points: "100"
-    rubricpath: "_pages/Assignments/asmt-litreview.md"
 - week: "15"
   date: "0"
   title: "Project Studio and Gallery Walk (Class Switch Day: follows a Thursday schedule)"
@@ -664,14 +722,14 @@ schedule:
     dlink: "Participation/ReadingResponses"
     points: "10"
     rubricpath: "_pages/Participation/reading-responses.md"
-  - dtitle: "Project: Demo Day Presentations Due"
-    dlink: "Projects/FinalProject"
-    points: "75"
-    rubricpath: "_pages/Projects/proj-finalproject.md"
   - dtitle: "Participation: Reading Group Due"
     dlink: "Assignments/ReadingGroup"
     points: "10"
     rubricpath: "_pages/Assignments/asmt-readinggroup.md"
+  - dtitle: "Project: Demo Day Materials Due"
+    dlink: "Projects/FinalProject"
+    points: "45"
+    rubricpath: "_pages/Projects/proj-finalproject.md"
 additional_links:
 - name: "Tutorials"
   description: "Every tool and technique in this course has a tutorial you can work through at your own pace.  Each session's slide deck links that day's tutorials under Further Reading, and this section lists them all.  The first list follows the order of the course.  The second holds the tutorials that no session links to, for when a project or a question takes you there."
@@ -818,12 +876,12 @@ This course is about building agents you understand and can run yourself.  The s
 
 I have designed this course around deliberate choices, in the spirit of Universal Design for Learning.  There are many routes through it and several ways to demonstrate what you have learned, and none of them is the "remedial" path.  You have real authorship over your semester.
 
-- **Choose your direction.**  Everyone completes the same **labs**, the **written assignment**, and **one team final project** (nothing on the schedule is optional), and every one of them offers **directions** you choose inside the assignment, so you build the same core skill as your classmates, then extend it toward what interests you.  The final project, for example, offers three (a Custom Agent Team, a Responsible AI Audit, or an Open-Source Agent).  The hands-on routes and the analytical routes are equally valid ways to earn your grade, so please build the balance that fits how you learn.
+- **Choose your direction.**  Everyone completes the same **labs**, the **skill design milestone**, and **one team final project** (nothing on the schedule is optional), and every one of them offers **directions** you choose inside the assignment, so you build the same core skill as your classmates, then extend it toward what interests you.  The final project, for example, offers three (a Custom Agent Team, a Responsible AI Audit, or an Open-Source Agent).  The hands-on routes and the analytical routes are equally valid ways to earn your grade, so please build the balance that fits how you learn.
 - **Every lab is within reach, on more than one road.**  Every lab has a programming pathway that asks for only intro-level Python, with starter code provided: you extend a working scaffold, never start from a blank page.  **Every lab also has a supported no-code or low-code pathway**, graded on the same rubric, for the same credit: OpenWebUI configuration for the Local Agent lab, opencode configuration for the Tools and MCP lab, a Langflow canvas for the RAG Knowledge Base lab, and chat windows and a spreadsheet for the Multi-Agent Patterns lab, its Critique and Refine part, and its rubric judge-and-refine loop.  Each lab opens with a **Choose Your Path** table so the decision is in front of you before you start rather than after, and each rubric row states how it is earned on each route, so "equal credit" is something you can check rather than something I assert.
-- **Analytical routes are real routes.**  The written assignment and Final Project Direction B (the Responsible AI Audit) are fully non-programming paths.  Taking one of them is a real choice about how you want to work, and I do not read it as avoidance.
-- **A shared spine.**  The semester-long **Project Thread** is the one path everyone walks together, so that individual choice never means working alone.  It carries the team milestones (charter, stakeholder brief, literature review, proposal, and demo) and the peer review that ties the section together.
+- **Analytical routes are real routes.**  The skill design milestone and Final Project Direction B (the Responsible AI Audit) are fully non-programming paths.  Taking one of them is a real choice about how you want to work, and I do not read it as avoidance.
+- **A shared spine.**  The semester-long **Project Thread** is the one path everyone walks together, so that individual choice never means working alone.  It carries the team milestones (charter, literature review, stakeholder brief, proposal, and demo) and the peer review that ties the section together.
 - **Depth inside every lab.**  Every lab opens with a shared core that everyone builds, then a menu of **directions**: instruction design and agent governance, handoffs between sessions, local model internals, containerization, MCP and OAuth, coding agents, fine-tuning, observability, prompt-injection defense, and more.  Pick the direction that pulls you; if the one you want is not on the menu, propose it.
-- **Scaffolding you can hold your own work against.**  Every lab and written assignment opens with **Before You Start**, which tells you what it builds on, what to install, and what order to do things in, and closes with a **Self-Check** drawn from its own rubric's *proficient* column, so you can grade your draft before I do.  The labs also carry worked examples and a **Troubleshooting** table, because the most common reason a lab takes twice as long as it should is a setup problem with a known fix.
+- **Scaffolding you can hold your own work against.**  Every lab and skill design milestone opens with **Before You Start**, which tells you what it builds on, what to install, and what order to do things in, and closes with a **Self-Check** drawn from its own rubric's *proficient* column, so you can grade your draft before I do.  The labs also carry worked examples and a **Troubleshooting** table, because the most common reason a lab takes twice as long as it should is a setup problem with a known fix.
 - **The depth is in the activity, not in a list of links.**  Each session's activity carries the theory, the worked example, and the code, and where a topic runs past the seventy-five minutes we have together, it continues in an extension section at the end of that same activity, clearly marked as self-paced.  Nothing graded assumes those sections.  The readings on the schedule are books, papers, and the occasional thing you play with in a browser, and each one says plainly what it is.  Each session's deck links its tutorials, and the Tutorials section below lists them all.
 
 If a path you want is not on the menu, please propose it.  The choices are here so you leave this course able to stand up, operate, and reason about an AI system of your own.
@@ -838,7 +896,7 @@ One way we will hold to that is by using AI systems to enhance and elevate our c
 
 So, to avoid the risk of AI replacing the creative pursuits it should be extending, I ask that you **not use AI tools or systems to simply generate the work you do in this class**.  Use them instead to execute plans that you thoughtfully designed.  That distinction is most of what this course teaches.  The design-first discipline running through the labs and the final project, and the AI-use disclosure that every assignment asks for, both exist to keep the thinking yours.  We will discuss and debate these questions as a class throughout the semester, and you are not expected to arrive at my answer.
 
-## A Project-Based Course: Process, Teams, and Community Partners
+## A Project-Based Course: Process, Teams, and Outside Partners
 
 This course is **project-based** on purpose.  The semester-long team project is how the learning happens, and it is not the destination.  I put as much graded emphasis on the *process*, meaning how your team frames a problem, works with stakeholders, manages itself, and communicates, as on the product you demo.  Five process goals run through every Project-Thread milestone:
 
@@ -846,11 +904,11 @@ This course is **project-based** on purpose.  The semester-long team project is 
 - **Problem framing and scoping:** defining an ill-structured problem, identifying its stakeholders, and iterating on the question.
 - **Evidence-based communication:** synthesizing sources and tailoring your argument to technical and non-technical audiences.
 - **Structured reflection:** metacognitive awareness of your own learning and your team's dynamics.
-- **Stakeholder engagement:** grounding the work in a real community partner's needs and translating your system for them.
+- **Stakeholder engagement:** grounding the work in an outside partner's needs and translating your system for them.
 
-**Community partners.**  Each team anchors its project in the needs of a real community stakeholder.  Your Stakeholder Brief, proposal, gallery-walk feedback pass, and Demo Day partner-facing artifact all build on that relationship.  Demo Day itself is a multi-audience presentation, for your technical peers and for the stakeholders your project serves.
+**Outside partners.** Every team needs a partner outside the course. Confirm your partner by September 22 and interview them by September 29. The September 24 instructor interview is separate. Ask for feedback at each sprint deadline and complete the final partner review December 1.  Demo Day itself is a multi-audience presentation, for your technical peers and for the stakeholders your project serves.
 
-**Community partner roster.**  Partners are confirmed each semester and shared in class before the Stakeholder Brief kickoff (week 2), rather than published on this page.  If no partner fits your team's interests, ask: I will broker an introduction within one week of the request.  No team's Stakeholder Brief is blocked by the roster.
+**Outside partner roster.**  Partners are confirmed each semester and shared in class before the Stakeholder Brief kickoff (week 2), rather than published on this page.  If no partner fits your team's interests, ask: I will broker an introduction within one week of the request.  No team's Stakeholder Brief is blocked by the roster.
 
 This semester the section runs as **4 teams of 4 students**.  That is large enough to rotate roles and small enough that everyone has to carry real work.
 
@@ -858,7 +916,7 @@ I form the teams; you do not have to find each other.  I build project teams fro
 
 Use the [deliverable calendar]({{ site.baseurl }}/Tutorials/DeliverableCalendar) to check due dates and point values against the course schedule. Your final project and presentation materials are due Tuesday, December 8.
 
-There is no midterm or final exam.  Demo Day is held in our final exam period (Wednesday, December 16, 8:00-11:00 AM, Pfahler 107) and hosts the final presentations; the project, labs, written assignment, and participation carry the grade.  Our four teams present for about fifteen minutes each.  Teams present in order of team name, so the presentation schedule is fixed before the day.
+There is no midterm or final exam.  Demo Day is held in our final exam period (Wednesday, December 16, 8:00-11:00 AM, Pfahler 107) and hosts the final presentations; the project, labs, skill design milestone, and participation carry the grade.  Our four teams present for about fifteen minutes each.  Teams present in order of team name, so the presentation schedule is fixed before the day.
 
 ## How Assignments Are Structured: Purpose, Task, and Criteria
 
