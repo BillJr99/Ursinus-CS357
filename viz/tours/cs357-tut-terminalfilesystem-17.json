@@ -1,5 +1,5 @@
 {
- "code": "curl -fsSL -O https://www.billmongan.com/Ursinus-CS357-Fall2026/files/small-model-orchestrator.skill\nunzip -l small-model-orchestrator.skill          # list the contents without extracting\nunzip -p small-model-orchestrator.skill small-model-orchestrator/SKILL.md | head -40",
+ "code": "curl -fsSL -O https://www.billmongan.com/Ursinus-CS357/files/small-model-orchestrator.skill\nunzip -l small-model-orchestrator.skill          # list the contents without extracting\nunzip -p small-model-orchestrator.skill small-model-orchestrator/SKILL.md | head -40",
  "description": "Commands to inspect the small-model-orchestrator skill archive before installing it.",
  "example": "cs357-tut-terminalfilesystem-17",
  "lang": "shell",
