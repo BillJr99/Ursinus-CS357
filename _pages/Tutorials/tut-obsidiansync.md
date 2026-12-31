@@ -41,7 +41,7 @@ In this part, you will understand why a local Obsidian vault is invisible to age
 
 ## The Locality Problem and the Git Solution
 
-Agents read files.  When you run OpenCode or pi (the minimal terminal coding agent from pi.dev, covered in the [Agent CLIs tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentCLIs); not the pi.ai chatbot) in a project directory, the agent can see every file in that directory tree.  But your Obsidian vault is somewhere else (probably `~/Documents/Obsidian/MyVault` or a similar location) and unless you explicitly point an agent at it, the agent has no idea it exists.  This is the **locality problem**: your knowledge lives in one place; your agents work in another.
+Agents read files.  When you run OpenCode or pi (the minimal terminal coding agent from pi.dev, covered in the [Agent CLIs tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs); not the pi.ai chatbot) in a project directory, the agent can see every file in that directory tree.  But your Obsidian vault is somewhere else (probably `~/Documents/Obsidian/MyVault` or a similar location) and unless you explicitly point an agent at it, the agent has no idea it exists.  This is the **locality problem**: your knowledge lives in one place; your agents work in another.
 
 There are two ways to bridge the gap.  The expensive way is a retrieval-augmented generation (RAG) pipeline: embed every note as a vector, run a similarity search on each query, and inject the top results.  RAG is powerful for large vaults but requires infrastructure.  The cheap, reliable alternative is **file-based context**: make the vault a git repository, push it to GitHub, and let agents clone or read it directly.  Every note is already plain Markdown.  No embedding pipeline required.  No vector database to maintain.  Agents that can read files can read your vault.  This is the bet Andrej Karpathy's [`llm-wiki.md`](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) gist makes as well, and Part IV of this tutorial walks the setup: rather than searching raw documents on every query, you have the agent *compile* them into a maintained wiki whose `index.md` is the retrieval layer.  [The Second Brain]({{ site.baseurl }}/Tutorials/SecondBrain) covers what the pattern is and why it works; this page is the wiring.
 
@@ -88,7 +88,7 @@ Not every file in your vault folder should go to GitHub.  The workspace state an
 .DS_Store
 Thumbs.db
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-obsidiansync-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-obsidiansync-2) <!-- code-viz link -->
 
 Keep `.obsidian/plugins/` and `.obsidian/app.json` in version control so your plugin settings travel with the vault.
 
@@ -232,7 +232,7 @@ def load_context() -> str:
 if __name__ == "__main__":
     print(load_context())
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-obsidiansync-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-obsidiansync-1) <!-- code-viz link -->
 
 ### Pointing OpenCode at Your Vault
 
@@ -421,7 +421,7 @@ git add memories/session-log.md
 git commit -m "memory: merge conflict resolved (kept both sections)"
 git push
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-obsidiansync-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-obsidiansync-3) <!-- code-viz link -->
 
 This strategy is safe for append-only files because both conflicting versions added content; neither deleted or modified existing entries.  The merged result contains everything from both sides.
 

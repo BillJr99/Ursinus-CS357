@@ -24,7 +24,7 @@ You drafted a small pre-draft charter in the Overview assignment.  Bring it: you
 
 Following the TILT (Transparency in Learning and Teaching) framework ([tilthighered.com](https://tilthighered.com/)):
 
-| | |
+| Element | Description |
 |---|---|
 | **Purpose** | To convert your new team from a set of strangers into a working community with explicit, agreed, enforceable norms, the collaboration foundation for the entire Project Thread (Goal 13), and a live answer to the Open Question *How should we live together?* (Goal 15). |
 | **Task** | Complete the three models below, then draft, discuss, and sign your Team Charter using the template in the Exercises. |
@@ -147,7 +147,7 @@ A normal, expected developmental stage that healthy teams pass through
 
 **Required sections (your charter must have all six):**
 
-1.  **Norms**: observable behaviors: communication channel and response-time expectation, meeting cadence and preparation, standup rhythm, agenda/notes discipline (see the [Team Playbook](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/PBLThread)).
+1.  **Norms**: observable behaviors: communication channel and response-time expectation, meeting cadence and preparation, standup rhythm, agenda/notes discipline (see the [Team Playbook](https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread)).
 2.  **Decision rules**: how technical and non-technical decisions get made when consensus does not appear: the timebox, the tiebreaker, and where the decision is logged.
 3.  **Conflict protocol with named repair moves**: what any member does when frustrated with another (step 1 is never "post sarcasm to the channel"), the four repair moves your team commits to (*name it, own your part, restate the other side, propose a next step*), and who convenes the repair conversation.
 4.  **Accountability**: the missed-deadline procedure (what a member does, and by when, if they will miss a commitment), the definition of "done," and how work is rebalanced without takeovers.
@@ -227,7 +227,7 @@ Your team exists and has a constitution.  Next on the Project Thread, you point 
 - Edmondson, A. (1999).  "Psychological Safety and Learning Behavior in Work Teams."  *Administrative Science Quarterly*, 44(2), 350-383.
 - CATME Smarter Teamwork: https://www.catme.org/
 - Lave, J., & Wenger, E. (1991).  *Situated Learning: Legitimate Peripheral Participation.*  Cambridge University Press.
-- The Project Thread hub: https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/PBLThread
+- The Project Thread hub: https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread
 
 
 ## Step Through an Example

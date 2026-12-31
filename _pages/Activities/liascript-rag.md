@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-rag.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-rag.md
 
 import: https://raw.githubusercontent.com/LiaTemplates/Pyodide/master/README.md
 
@@ -23,7 +23,7 @@ By the end of this activity, you can:
 3. Choose where to cut documents into chunks
 4. Score a retriever with recall@k, and use the score to find which part failed
 
-You will need all four in the [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/RAGKnowledgeBase).  If embeddings are new to you, read [*Tokens, Embeddings, and Attention*](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/TokensEmbeddingsAttention) first.
+You will need all four in the [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357/Assignments/RAGKnowledgeBase).  If embeddings are new to you, read [*Tokens, Embeddings, and Attention*](https://www.billmongan.com/Ursinus-CS357/Tutorials/TokensEmbeddingsAttention) first.
 
 ---
 
@@ -76,7 +76,7 @@ Here $\mathcal{D}$ is your document collection, and $\text{retrieve}$ returns th
 | **Indexing** | Once, and again when documents change | Split documents into chunks → embed each chunk → store the vectors |
 | **Query** | For every question | Embed the question → find the nearest chunks → paste them into the prompt → generate an answer that cites them |
 
-> **Two different `k`s.**  Retrieval `k` is how many *chunks* go into the prompt.  The sampling `top_k` from [*Sampling, Temperature, and Generation*](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/SamplingAndTemperature) limits the choices for the *next token*.  They are unrelated.
+> **Two different `k`s.**  Retrieval `k` is how many *chunks* go into the prompt.  The sampling `top_k` from [*Sampling, Temperature, and Generation*](https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature) limits the choices for the *next token*.  They are unrelated.
 
 ---
 
@@ -221,7 +221,7 @@ The lab can also be built on a Langflow canvas, for the same credit.  The decisi
 | **Retrieve**: Chat Input → Chroma search | `col.query(...)` | Number of results, our `k` |
 | **Generate**: Prompt → Ollama → Chat Output | the prompt string and `chat()` | The grounding and abstention instructions |
 
-The [*Visual Agents*](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/VisualAgents) tutorial shows the wiring.  We build both of the lab's routes, this one and a Pydantic AI agent, in *RAG Worked Example: Build the Pipeline Together*.
+The [*Visual Agents*](https://www.billmongan.com/Ursinus-CS357/Tutorials/VisualAgents) tutorial shows the wiring.  We build both of the lab's routes, this one and a Pydantic AI agent, in *RAG Worked Example: Build the Pipeline Together*.
 
 ---
 
@@ -336,7 +336,7 @@ for k in (1, 2, 3):
     print(f"recall@{k} = {recall_at_k(retrieved, gold, k):.2f}   missed: {misses}")
 ```
 @Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-rag-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-rag-1) <!-- code-viz link -->
 
 You should see recall@1 = 0.40, recall@2 = 0.60, and recall@3 = 0.80, with Q5 missed at every $k$.
 
@@ -405,8 +405,8 @@ In *RAG Worked Example: Build the Pipeline Together*, we build the lab's whole p
 
 ## 6.  Further Reading
 
-- [*Introduction to RAG*](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/IntroductionToRAG): every step in plain Python, with nothing to install.
-- [*Offline RAG and LoRA, End to End*](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OfflineRAGFineTuning): an index that survives a restart, the same search as a Pydantic AI tool, and a measured comparison of RAG and fine-tuning.
+- [*Introduction to RAG*](https://www.billmongan.com/Ursinus-CS357/Tutorials/IntroductionToRAG): every step in plain Python, with nothing to install.
+- [*Offline RAG and LoRA, End to End*](https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning): an index that survives a restart, the same search as a Pydantic AI tool, and a measured comparison of RAG and fine-tuning.
 - Melanie Mitchell.  *AI: A Guide for Thinking Humans*, Chapter 4.
 - Patrick Lewis et al. "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks."  *NeurIPS* (2020).  The original RAG paper.
 - Liu et al. "Lost in the Middle."  *TACL* (2024).  Why a chunk's position in the prompt matters.
@@ -574,4 +574,4 @@ A team wants a 7B model to always reply in one JSON format.  They have 800 label
 
 3.  When would you combine RAG with fine-tuning?  Say what each one contributes.
 
-To train an adapter on your own laptop and compare it with RAG, work through [*Offline RAG and LoRA, End to End*](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/OfflineRAGFineTuning).
+To train an adapter on your own laptop and compare it with RAG, work through [*Offline RAG and LoRA, End to End*](https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning).

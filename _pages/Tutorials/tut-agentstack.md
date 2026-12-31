@@ -114,7 +114,7 @@ curl -fsSL https://ollama.com/install.sh | sh
 ollama pull qwen2.5:3b && ollama pull llama3 && ollama pull hermes3:8b
 curl http://localhost:11434/api/tags        # verify: lists your models
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentstack-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentstack-1) <!-- code-viz link -->
 
 `lmstudio` and `local-ai` are alternates with the same OpenAI-compatible surface (LM Studio adds a friendly GUI for model management on port 1234; LocalAI adds whisper transcription and image generation behind 8080); the gateway makes the choice invisible to everything downstream, so start with Ollama and add the others when a need appears.
 
@@ -139,7 +139,7 @@ Build it as a numbered checklist; complete and verify each step before starting 
          model: ollama/qwen2.5:3b
          api_base: http://host.docker.internal:11434
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentstack-2) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentstack-2) <!-- code-viz link -->
 
 2.  **Create the Compose file** at `llmproxy/docker-compose.yml`, mounting the routing file read-only:
 
@@ -155,7 +155,7 @@ Build it as a numbered checklist; complete and verify each step before starting 
        extra_hosts: ["host.docker.internal:host-gateway"]
        restart: unless-stopped
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentstack-3) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentstack-3) <!-- code-viz link -->
 
 3.  **Start the service** from the `llmproxy/` directory:
 
@@ -206,9 +206,9 @@ docker run -d --name open-webui -p 3000:8080 \
 
 #   URL http://host.docker.internal:4000/v1, key sk-litellm-local
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentstack-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentstack-4) <!-- code-viz link -->
 
-> **Isolation and trust boundaries**, meaning which tier may talk to which and what a container actually isolates, are worked through in the tutorial [Agent Containers and Isolation](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/ContainerIsolation).
+> **Isolation and trust boundaries**, meaning which tier may talk to which and what a container actually isolates, are worked through in the tutorial [Agent Containers and Isolation](https://www.billmongan.com/Ursinus-CS357/Tutorials/ContainerIsolation).
 
 ## 6.  The Agent Tier
 
@@ -231,7 +231,7 @@ docker run --rm -it --name hermes \
   -v "$HOME/agents/workspace:/workspace" \
   nousresearch/hermes-agent:latest
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentstack-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentstack-5) <!-- code-viz link -->
 
 Read the first `-v` carefully, because it is the one people get wrong.  The container keeps **all** of its user data, meaning configuration, keys, sessions, skills, and memories, in a single directory at `/opt/data`; the image declares that path as its volume and gives the in-container `hermes` user `/opt/data` as a home directory.  Mount the host identity directory there and nowhere else.  Mount it at a path the image does not use and the container still runs, still appears to work, and writes its real state to an anonymous volume that `docker rm` discards, which is a failure you only discover when the identity you were counting on is gone.
 
@@ -286,7 +286,7 @@ curl -s http://localhost:4000/v1/chat/completions \
   -H "Authorization: Bearer sk-litellm-local" -H "Content-Type: application/json" \
   -d '{"model":"qwen2.5-3b","messages":[{"role":"user","content":"Say STACK OK."}]}'
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentstack-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentstack-6) <!-- code-viz link -->
 
 When a cell of the matrix fails, the diagnostic ladder from the *Introduction to Docker* tutorial applies: host-side first, container-side second, then the `--add-host` flag, the port row, and the logs, in that order.
 

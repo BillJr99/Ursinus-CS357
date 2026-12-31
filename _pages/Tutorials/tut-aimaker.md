@@ -103,7 +103,7 @@ if __name__ == "__main__":
         print(f"[test_converter:main] {e}")
         traceback.print_exc()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-aimaker-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-aimaker-1) <!-- code-viz link -->
 
 Hand the agent *this file* and the request "make these pass without modifying the tests," and you have converted a vague wish into a checkable contract, with the no-modification clause closing the most obvious hack.  That clause should sound familiar: it is your rubric-patching lab, transplanted.
 
@@ -185,7 +185,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest tests/ -v
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-aimaker-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-aimaker-2) <!-- code-viz link -->
 
 Commit that file and the green check or red X appears on every push and pull request, including the agent's.  For Track B the same idea applies one level up: connect your project to Pages or a similar service so every change produces a *preview deployment*, and your acceptance checklist runs against the preview before anything reaches the real URL. In both tracks, CI is also the referee between you and your agent: an agent's change that turns the build red is rejected by the system itself, with no negotiation, which is a deterministic checker in exactly the sense your pre-mortems demanded.  And note where the human gates survive: CI *verifies* on every push, but *publishing* still triggers only on a deliberate human act (a tag, a merge), the design the publishing module called the gate moving rather than vanishing.
 

@@ -13,7 +13,7 @@ tags:
 ---
 ## About This Tutorial
 
-Professionals do not wait for the final grade to find out what is wrong with their work; they build review into the process.  Today you learn the two review instruments used across the entire [Project Thread](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/PBLThread): **SQR cards** for reviewing *other teams' artifacts*, and the **structured check-in** for giving private, candid feedback about *your own team*.  We move from **the inter-group review cycle → the intra-group check-in → how to receive feedback without flinching**.
+Professionals do not wait for the final grade to find out what is wrong with their work; they build review into the process.  Today you learn the two review instruments used across the entire [Project Thread](https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread): **SQR cards** for reviewing *other teams' artifacts*, and the **structured check-in** for giving private, candid feedback about *your own team*.  We move from **the inter-group review cycle → the intra-group check-in → how to receive feedback without flinching**.
 {: .tb-lede}
 
 ---
@@ -35,7 +35,7 @@ This is the complete run-order for the in-class exchange, self-contained, so you
 
 Following the TILT (Transparency in Learning and Teaching) framework ([tilthighered.com](https://tilthighered.com/)):
 
-| | |
+| Element | Description |
 |---|---|
 | **Purpose** | To make feedback a routine, structured, low-drama part of teamwork (Goal 13) and to practice communicating critique across team boundaries in a form the receiving audience can actually use (Goal 14), while keeping every team honest with itself through private check-ins. |
 | **Task** | Learn the SQR protocol and the check-in form through three models, then practice SQR on a real brief excerpt in the Exercises. |
@@ -221,7 +221,7 @@ You will use SQR cards for real at the Stakeholder Brief exchange on the course 
 - Edmondson, A. (1999).  "Psychological Safety and Learning Behavior in Work Teams."  *Administrative Science Quarterly*, 44(2), 350-383.
 - AAC&U VALUE Rubrics (Teamwork; Written Communication): https://www.aacu.org/initiatives/value
 - WPI SWEET Center Team Contract Exercise, Worcester Polytechnic Institute (companion protocol from the Team Charter activity)
-- The Project Thread hub: https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/PBLThread
+- The Project Thread hub: https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread
 
 
 ## Step Through an Example

@@ -88,15 +88,15 @@ And three operations, each of which is a standing prompt rather than a piece of 
 
 ### Questions to Work Through
 
-1.  Compare the classic `repo`-scope Personal Access Token against a fine-grained token limited to a single repository's Contents permission.  What does an attacker gain with each token if it leaks?  Which does the principle of least privilege (grant a credential only the access its task needs) select, and why?  The [Obsidian Sync tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/ObsidianSync) walks through creating the fine-grained token in its Part I setup table.
+1.  Compare the classic `repo`-scope Personal Access Token against a fine-grained token limited to a single repository's Contents permission.  What does an attacker gain with each token if it leaks?  Which does the principle of least privilege (grant a credential only the access its task needs) select, and why?  The [Obsidian Sync tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/ObsidianSync) walks through creating the fine-grained token in its Part I setup table.
 
     *Hint:* A classic `repo`-scope token gives read/write access to all repositories in your account, including private ones.  A fine-grained token scoped to one repository gives access only to that repository's file contents.  What is the worst-case scenario for each if the token appears in a public log?
 
-2.  A fine-grained PAT carries the expiration date you chose when you generated it (see the Part I setup in the [Obsidian Sync tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/ObsidianSync)).  When it expires, the failure is *silent*: local editing in Obsidian continues working, and only cross-device staleness or agent failures reveal the problem, sometimes days later.  Design the cheapest detection habit you can (a calendar reminder, a canary note an agent updates daily) and justify why your choice is the right tradeoff between effort and reliability.
+2.  A fine-grained PAT carries the expiration date you chose when you generated it (see the Part I setup in the [Obsidian Sync tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/ObsidianSync)).  When it expires, the failure is *silent*: local editing in Obsidian continues working, and only cross-device staleness or agent failures reveal the problem, sometimes days later.  Design the cheapest detection habit you can (a calendar reminder, a canary note an agent updates daily) and justify why your choice is the right tradeoff between effort and reliability.
 
     *Hint:* A calendar reminder set for one day before the token's expiration date costs almost nothing to set up.  A canary note that an agent updates daily would reveal staleness within 24 hours but requires an agent running on a schedule.  Which failure mode do you actually care more about catching early?
 
-3.  Your vault will hold personal context by design.  List three categories of information you would deliberately keep *out* of even a private synced vault, and state the specific principle behind each exclusion.  The *Security Note: What NOT to Put in a Synced Vault* section of the [Obsidian Sync tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/ObsidianSync) is a starting point.  Consider both the risk of token theft and the risk of the GitHub account itself being compromised.
+3.  Your vault will hold personal context by design.  List three categories of information you would deliberately keep *out* of even a private synced vault, and state the specific principle behind each exclusion.  The *Security Note: What NOT to Put in a Synced Vault* section of the [Obsidian Sync tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/ObsidianSync) is a starting point.  Consider both the risk of token theft and the risk of the GitHub account itself being compromised.
 
     *Hint:* Consider categories like: credentials and passwords (should never be in plaintext anywhere), health or financial information with legal protection (subject to breach notification requirements even in private repos), and information that belongs to others (contacts, private conversations) rather than only to you.
 
@@ -250,7 +250,7 @@ Each metadata entry follows this schema:
   "lastModified": 1718100000000
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-secondbrain-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-secondbrain-2) <!-- code-viz link -->
 
 The easy, correct path for agents: after creating or modifying a file, write its metadata entry with `sha` set to **null** and `dirty` set to **true**, with `lastModified` as the current Unix time in milliseconds.  The plugin uploads the file on the next sync and fills in the real SHA itself.  Deletions add `deleted: true` and a `deletedAt` timestamp.
 
@@ -288,7 +288,7 @@ print("plain sha1 (WRONG for git):", hashlib.sha1(note.encode()).hexdigest())
 emoji_note = "café ☕\n"
 print("bytes:", len(emoji_note.encode("utf-8")), "chars:", len(emoji_note))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-secondbrain-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-secondbrain-1) <!-- code-viz link -->
 
 Notice the last line: for content containing multi-byte characters (accented letters, emoji, non-ASCII), the *byte length* and the *character count* differ.  Git uses byte length in the header; using character count instead will produce a wrong SHA that causes the sync to fail silently.
 
@@ -338,7 +338,7 @@ docker run --rm -it --name hermes \
   -v "$HOME/agents/workspace:/workspace" \
   nousresearch/hermes-agent:latest
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-secondbrain-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-secondbrain-3) <!-- code-viz link -->
 
 For agents on the same machine, a simpler read path exists: bind-mount the vault directory itself (`-v "$HOME/obsidian-vault:/vault:ro"` for context-consuming agents; read-write only for designated wiki authors).  Standing instructions then go in each project's context file:
 

@@ -18,7 +18,7 @@ tags:
 
 ## About This Tutorial
 
-[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain&tour=walkthrough#cs357-tut-aibyhand-1) <!-- code-viz walkthrough link -->
+[Walk through this tutorial's code, step by step](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain&tour=walkthrough#cs357-tut-aibyhand-1) <!-- code-viz walkthrough link -->
 
 Every model you use this semester does five things with numbers: it cuts text into tokens, it compares vectors with a dot product, it mixes vectors with attention, it turns scores into probabilities with softmax, and it pushes inputs through weights in a forward pass.  Each of those is arithmetic you can do on paper in a few minutes.  This article collects every by-hand model from the course in one place, works each one with every intermediate step written out, and gives you a short Python snippet to check your answer.  The concept articles at [Tokens, Embeddings, and Attention]({{ site.baseurl }}/Tutorials/TokensEmbeddingsAttention) and [Sampling and Temperature]({{ site.baseurl }}/Tutorials/SamplingAndTemperature) explain why these computations matter; this one is where you do them.
 {: .tb-lede}
@@ -118,7 +118,7 @@ for word in ["lowest", "strawberry", "Collegeville", "CS357", "internationalizat
     pieces = [enc.decode([i]) for i in ids]
     print(f"{word:22s} -> {len(ids)} tokens  {pieces}")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-aibyhand-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-aibyhand-6) <!-- code-viz link -->
 
 Compare the output against your hand trace.  Two things to notice: common words are single tokens while rare ones shatter, and the split points frequently land mid-morpheme, because the tokenizer optimizes for frequency, not for meaning.
 
@@ -209,7 +209,7 @@ def cosine_sim(x, y):
 print(f"cos(a, b) = {cosine_sim(a, b):.3f}")
 print(f"cos(a, 3a) = {cosine_sim(a, 3*a):.3f}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-aibyhand-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-aibyhand-1) <!-- code-viz link -->
 
 Expected output:
 
@@ -335,7 +335,7 @@ print("raw/scaled scores :", np.round(scores, 3))
 print("softmax weights   :", np.round(weights, 3))
 print("new bank vector   :", np.round(new_bank, 3))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-aibyhand-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-aibyhand-2) <!-- code-viz link -->
 
 Expected output:
 
@@ -486,7 +486,7 @@ for T in [0.5, 1.0, 2.0]:
     probs = exp_scaled / exp_scaled.sum()
     print(f"T={T}: {probs.round(3)}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-aibyhand-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-aibyhand-3) <!-- code-viz link -->
 
 Expected output:
 
@@ -535,7 +535,7 @@ for T in [0.1, 0.5, 1.0, 1.5, 2.0]:
     H = entropy(probs)
     print(f"{T:>5.1f}  " + "  ".join(f"{p:>8.4f}" for p in probs) + f"  {H:>8.4f}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-aibyhand-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-aibyhand-4) <!-- code-viz link -->
 
 Expected output:
 
@@ -648,7 +648,7 @@ def forward(x):
 forward([1.0, 1.0])
 forward([0.0, 2.0])
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-aibyhand-5) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-aibyhand-5) <!-- code-viz link -->
 
 Expected output:
 
@@ -732,7 +732,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
 - [Tokens, Embeddings, and Attention]({{ site.baseurl }}/Tutorials/TokensEmbeddingsAttention), the companion concept article for Parts 1 through 3.
 - [Sampling and Temperature]({{ site.baseurl }}/Tutorials/SamplingAndTemperature), the companion concept article for Part 4.
 - [From Text Generation to a Neural Network]({{ site.baseurl }}/Tutorials/TextGenToNN), which places the Part 5 network inside the generation loop.
-- [Sentence Prediction with BERT notebook](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/notebooks/Sentence_Prediction_with_BERT.ipynb), a runnable companion that shows contextual embeddings in action.
+- [Sentence Prediction with BERT notebook](https://www.billmongan.com/Ursinus-CS357/files/notebooks/Sentence_Prediction_with_BERT.ipynb), a runnable companion that shows contextual embeddings in action.
 - Jay Alammar.  "The Illustrated Word2Vec" (online).  A visual introduction to embedding geometry.
 - Reimers and Gurevych.  "Sentence-BERT." *EMNLP* (2019).  How sentence-level embeddings are trained.
 - Ari Holtzman et al.  "The Curious Case of Neural Text Degeneration."  *ICLR* (2020).  The paper that introduced nucleus sampling.

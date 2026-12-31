@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-agentloop.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-agentloop.md
 
 link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css/liascript-custom.css?v=2025-08-23-4
         https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
@@ -91,7 +91,7 @@ def chat(messages, temperature=0.7):
 
 print("Environment ready.")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-agentloop-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-agentloop-1) <!-- code-viz link -->
 
 ---
 
@@ -248,7 +248,7 @@ Run (or examine the projected run of) the agent above as a team.  Read the full 
 
    > *Hint: Think about what `eval` can do in Python even with `__builtins__` restricted.  Also think about what the model might put inside `calc(...)` if it is confused about the tool's purpose.*
 
-4.  What happens to the conversation `memory` list as steps accumulate?  Predict a specific problem this causes for long-running agents.  (We name this problem in the *Memory and the Small Context Window Principle* tutorial, https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MemoryAndContext.)
+4.  What happens to the conversation `memory` list as steps accumulate?  Predict a specific problem this causes for long-running agents.  (We name this problem in the *Memory and the Small Context Window Principle* tutorial, https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext.)
 
    > *Hint: Language models can only read a fixed amount of text at once, their "context window."  What happens when `memory` grows beyond that limit?*
 
@@ -258,7 +258,7 @@ Run (or examine the projected run of) the agent above as a team.  Read the full 
 
 ## 3b.  From Scratch: Driving the Loop Yourself
 
-We build the *minimal* tool-using agent together above.  The **from-scratch version** (you own the loop, the tool registry, and the message list, driving the OpenWebUI API directly) moved to the **[Local Agent lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/LocalAgent)**, where you build it for credit.
+We build the *minimal* tool-using agent together above.  The **from-scratch version** (you own the loop, the tool registry, and the message list, driving the OpenWebUI API directly) moved to the **[Local Agent lab](https://www.billmongan.com/Ursinus-CS357/Assignments/LocalAgent)**, where you build it for credit.
 
 Doing it twice in one session was the crunch; doing it once here and once for real in the lab is the same learning with room to breathe.
 

@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-designfirst.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-designfirst.md
 
 link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css/liascript-custom.css?v=2025-08-23-4
         https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
@@ -12,7 +12,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Design First: Plan Your Agent System Before You Build It
 
-Your [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProjectProposal) is due Thursday, November 5, two weeks from today.  Today you turn it into a design someone else could build from: one row per agent, what each can touch, how you would know it failed, and how you undo it.  You do this on paper before any more of it runs.
+Your [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProjectProposal) is due Thursday, November 5, two weeks from today.  Today you turn it into a design someone else could build from: one row per agent, what each can touch, how you would know it failed, and how you undo it.  You do this on paper before any more of it runs.
 
 The reason is cost.  In ordinary software a mistake gets cheaper to fix the earlier you find it.  An agent that sends email, writes to a database, or calls an external API can produce an **irreversible side effect** seconds after it starts, so a wrong design may be impossible to undo at all.
 
@@ -148,7 +148,7 @@ Add one failure mode this table does not cover, with all four columns.  Consider
 
 ## Model 3: Cross-Team Design Critique
 
-Twenty minutes, one card each way, while there is still time to change course.  Pair with the team I name and swap design drafts.  Write one [SQR card](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/PeerReview) for the other team.
+Twenty minutes, one card each way, while there is still time to change course.  Pair with the team I name and swap design drafts.  Write one [SQR card](https://www.billmongan.com/Ursinus-CS357/Tutorials/PeerReview) for the other team.
 
 | Minutes | Step |
 |---|---|

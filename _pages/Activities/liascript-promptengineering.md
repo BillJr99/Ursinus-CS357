@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-promptengineering.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-promptengineering.md
 
 link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css/liascript-custom.css?v=2025-08-23-4
         https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
@@ -469,7 +469,7 @@ Apply the six principles to the three prompts in the critique table.
 
 # Part IIc: Same Prompt, Two Models
 
-Section 5 pinned the temperature to 0 and the seed to 42 and moved on.  This part says what those two numbers do, names the third dial you will meet in every model's settings panel, and then uses all three to compare two models without fooling yourself.  The theory, with the numbers, is in the [Sampling and Temperature](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/SamplingAndTemperature) and [AI by Hand](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AIByHand) tutorials, which are the reading for this part.  Today you need only the shapes.
+Section 5 pinned the temperature to 0 and the seed to 42 and moved on.  This part says what those two numbers do, names the third dial you will meet in every model's settings panel, and then uses all three to compare two models without fooling yourself.  The theory, with the numbers, is in the [Sampling and Temperature](https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature) and [AI by Hand](https://www.billmongan.com/Ursinus-CS357/Tutorials/AIByHand) tutorials, which are the reading for this part.  Today you need only the shapes.
 
 ## 5b.  Why the Same Prompt Gives Different Answers
 
@@ -686,7 +686,7 @@ If you want to see the arrangement outside a classroom, the hermes agent from th
 
 Part IId declared three agents in a file and stopped short of saying who runs when.  This part answers that question in the smallest way that still teaches something: four calls to one model, in order, each carrying its own persona, its own temperature, and its own answer to a question no single prompt ever has to face, which is what this step is allowed to read.  There is no framework here, and that is the argument.  The orchestration is a for-loop, and everything that makes the result a system rather than four unrelated prompts lives in three decisions made before the loop runs.
 
-The chain writes a system prompt, attacks it, and repairs it.  The [Persona Pipeline tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/PersonaPipeline) carries the full program, `persona_pipeline.py`, and the five files it reads.  It also sets out four experiments to run against it.  Download the runnable copy as [persona-pipeline-starter.zip](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/persona-pipeline-starter.zip).  Read this part for the design argument, and that tutorial for the code.
+The chain writes a system prompt, attacks it, and repairs it.  The [Persona Pipeline tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/PersonaPipeline) carries the full program, `persona_pipeline.py`, and the five files it reads.  It also sets out four experiments to run against it.  Download the runnable copy as [persona-pipeline-starter.zip](https://www.billmongan.com/Ursinus-CS357/files/persona-pipeline-starter.zip).  Read this part for the design argument, and that tutorial for the code.
 
 ## 5f.  The Four Steps
 
@@ -819,7 +819,7 @@ In this part you write and red-team real system prompts: first a prompt for a co
 
 ---
 
--> Coming Up Next: You have written instructions for a model whose insides are still a black box, and you have compared two of those black boxes on the same prompt.  *The Karpathy Loop and the Gauntlet Loop: Iterating With an Agent* puts the system prompt you wrote today to work: you hand an agent a task, read what it produces, and run it through one gauntlet round of critique and revision.  Bring the OpenCode Studio artifact you have so far.  Everything you tuned by feel today has a mechanism underneath: how your prompt becomes numbers, how those numbers carry meaning, and how each word's meaning is bent by the words around it.  The [Tokens, Embeddings, and Attention](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/TokensEmbeddingsAttention) tutorial is where you meet it.
+-> Coming Up Next: You have written instructions for a model whose insides are still a black box, and you have compared two of those black boxes on the same prompt.  *The Karpathy Loop and the Gauntlet Loop: Iterating With an Agent* puts the system prompt you wrote today to work: you hand an agent a task, read what it produces, and run it through one gauntlet round of critique and revision.  Bring the OpenCode Studio artifact you have so far.  Everything you tuned by feel today has a mechanism underneath: how your prompt becomes numbers, how those numbers carry meaning, and how each word's meaning is bent by the words around it.  The [Tokens, Embeddings, and Attention](https://www.billmongan.com/Ursinus-CS357/Tutorials/TokensEmbeddingsAttention) tutorial is where you meet it.
 
 ## 7.  Further Reading
 
@@ -827,6 +827,6 @@ In this part you write and red-team real system prompts: first a prompt for a co
 - Jason Wei et al. "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models."  *NeurIPS* (2022).
 - Melanie Mitchell.  *AI: A Guide for Thinking Humans*, Chapter 3, on what models do and do not understand.
 - Rick Dakan and Joseph Feller, with Anthropic.  *The AI Fluency Framework* (2025), on the Description competency, describing goals well enough to prompt useful behavior.  Released under CC BY-NC-SA 4.0.
-- This course: [Why Different Answers Every Time? Sampling, Temperature, and Generation](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/SamplingAndTemperature), the full treatment of temperature, seed, top-k, and top-p behind Part IIc, and [AI by Hand](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AIByHand), where you work the temperature formula with a calculator.
-- This course: [Tokens, Embeddings, and Attention](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/TokensEmbeddingsAttention), the mechanism under everything you tuned by feel today.
+- This course: [Why Different Answers Every Time? Sampling, Temperature, and Generation](https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature), the full treatment of temperature, seed, top-k, and top-p behind Part IIc, and [AI by Hand](https://www.billmongan.com/Ursinus-CS357/Tutorials/AIByHand), where you work the temperature formula with a calculator.
+- This course: [Tokens, Embeddings, and Attention](https://www.billmongan.com/Ursinus-CS357/Tutorials/TokensEmbeddingsAttention), the mechanism under everything you tuned by feel today.
 - On evaluation: see this course's *Evaluating Agent Outputs*, *Benchmarking*, and *Testing Agents* activities for larger golden-test, benchmark, and property-based harnesses.

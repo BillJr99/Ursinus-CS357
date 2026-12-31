@@ -241,7 +241,7 @@ print()
 print("Observation: Larger batch sizes improve throughput but do NOT")
 print("directly improve any individual request's TTFT or TPOT.")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-llmserving-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-llmserving-1) <!-- code-viz link -->
 
 ### Questions to Work Through
 

@@ -140,7 +140,7 @@ Permissions live in `opencode.json`, and skills no longer do.  The config file s
   }
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentskills-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentskills-1) <!-- code-viz link -->
 
 Three values are available, and the course has used two of them already on `bash` and `edit`.  `allow` loads the skill without asking.  `deny` hides it from the agent entirely, which is also one of the things to check (item 6 in *If a Skill Does Not Load*, below) when a skill you installed never appears.  `ask` prompts you before the skill loads, and it is the one that earns its keep here: once anything in a discovery path came from someone else, `"*": "ask"` means no stranger's instructions reach the model without you saying yes that time.  The last matching rule wins, exactly as in the permission block you wrote in the OpenCode Studio lab, so order these from general to specific.
 
@@ -154,7 +154,7 @@ pi install npm:@someone/pi-tools
 pi install git:github.com/someone/their-skills
 pi install git:github.com/someone/their-skills -l   # project-local
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentskills-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentskills-2) <!-- code-viz link -->
 
 For opencode, a skill directory is installed by being in one of the discovery paths.  Cloning a repository of skills into `.agents/skills/` (or symlinking it there) is the whole installation.  That is simpler than a package manager, and it means you can read exactly what you installed before you run it.  Do read it.  A skill is instructions your agent will follow, and installing one you have not read is the same category of decision as running a script you have not read.
 
@@ -168,7 +168,7 @@ ls /tmp/their-skills/skills/commit-tidy/scripts        # and read anything execu
 mkdir -p .agents/skills
 cp -r /tmp/their-skills/skills/commit-tidy .agents/skills/
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentskills-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentskills-3) <!-- code-viz link -->
 
 The middle two lines are the point of the detour.  A skill may ship a `scripts/` directory, and its instructions can tell the agent to run what is in there, so "read the skill" means the whole directory and not just the `SKILL.md`.
 
@@ -198,7 +198,7 @@ The agent:
 
 Step 2 is the one to remember.  Nothing pattern-matched a trigger phrase you configured.  The model read your request, read the descriptions, and decided.  That has a consequence you test in the lab's safety-guardrail skill: a skill is guidance the model chooses to follow, not a gate the model cannot pass.  If you need a rule that holds even when the model decides otherwise, the rule belongs in code.
 
-Every step in that list moves text into the model's context window.  At startup only each skill's `name` and `description` go in, a line or two per skill, and they ride along on every call.  At step 3 the full `SKILL.md` is pasted in, usually as the result of a tool call that loads it, and the model reads it exactly as it reads any other message.  A skill is a prompt that the agent brings into context when it needs one.  That is why an installed skill costs almost nothing until it fires, and its full length on every call after.  Part V of the [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentFrameworks) tutorial builds this loader in about fifteen lines of Pydantic AI and prints the window before and after the skill arrives.
+Every step in that list moves text into the model's context window.  At startup only each skill's `name` and `description` go in, a line or two per skill, and they ride along on every call.  At step 3 the full `SKILL.md` is pasted in, usually as the result of a tool call that loads it, and the model reads it exactly as it reads any other message.  A skill is a prompt that the agent brings into context when it needs one.  That is why an installed skill costs almost nothing until it fires, and its full length on every call after.  Part V of the [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks) tutorial builds this loader in about fifteen lines of Pydantic AI and prints the window before and after the skill arrives.
 
 ### Question to Work Through
 
@@ -254,7 +254,7 @@ The events, and what each can see and do about a skill:
 | `Stop` | The agent wants to end its turn | Whatever a program can check | Refuse the stop while the skill's contract is unmet |
 {: .tb-full}
 
-The full treatment of these events, with eight worked recipes in both Claude Code and opencode and a table of what each recipe cannot do, is in [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-codingagents.md), Part IIb and Part E.  A worked pair for a skill specifically, built on the `kickoff-interview` contract, is Model 1b in [Skills: Design One, Then Measure It](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-skills.md).
+The full treatment of these events, with eight worked recipes in both Claude Code and opencode and a table of what each recipe cannot do, is in [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Part IIb and Part E.  A worked pair for a skill specifically, built on the `kickoff-interview` contract, is Model 1b in [Skills: Design One, Then Measure It](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-skills.md).
 
 ### The Authoring Consequence
 
@@ -299,7 +299,7 @@ git clone https://github.com/your-username/cs357-skills.git ~/.agents/skills/cs3
 # or, for one project only:
 git clone https://github.com/your-username/cs357-skills.git .agents/skills/cs357
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentskills-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentskills-4) <!-- code-viz link -->
 
 For pi, the same repository installs with `pi install git:github.com/your-username/cs357-skills`.
 
@@ -443,7 +443,7 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentskills-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentskills-5) <!-- code-viz link -->
 
 The `messages` list is the whole conversation, sent again on every turn; that is how the model "remembers" your earlier answers to its interview.  Notice what this script does *not* do: it never decides whether the skill should fire, because you loaded it by hand.  That trigger decision is the part opencode adds.  If you try this, include a short transcript and one sentence on whether the skill behaved the same as it did in opencode.
 

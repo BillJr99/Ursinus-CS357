@@ -86,7 +86,7 @@ wrangler login
 # Confirm your account is connected
 wrangler whoami
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-1) <!-- code-viz link -->
 
 `wrangler login` stores an OAuth credential on your machine, scoped to your Cloudflare account.  On shared machines (like a lab computer), run `wrangler logout` when you are finished, the same hygiene rule as any other credential.
 
@@ -118,7 +118,7 @@ npx wrangler dev
 
 # Your Worker runs at http://localhost:8787 - open it in a browser or use curl
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-2) <!-- code-viz link -->
 
 `wrangler dev` runs your Worker in a faithful local simulation with live reload: edit, save, curl, repeat, the same inner loop as everything else this semester.  The project's identity lives in its configuration file (`wrangler.toml`, or `wrangler.jsonc` in newer scaffolds; same keys, different syntax):
 
@@ -128,7 +128,7 @@ name = "hello-worker"            # becomes the subdomain: hello-worker.<you>.wor
 main = "src/index.js"            # the entry point file that Cloudflare runs
 compatibility_date = "2026-06-01"  # pins runtime behavior to a specific date
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-3) <!-- code-viz link -->
 
 That `compatibility_date` line deserves a pause: it is the platform's version-pinning mechanism, freezing runtime semantics as of a specific date so future Cloudflare platform updates cannot silently change your deployed behavior.  This is the same reproducibility instinct as pinning an image tag; you are saying "run my code against the platform as it existed on this date."
 
@@ -169,7 +169,7 @@ export default {
   },
 };
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-4) <!-- code-viz link -->
 
 Note the `env` parameter: this is where secrets and configuration variables arrive from Cloudflare, covered in the next section.  The `ctx` parameter provides lifecycle hooks for advanced patterns like waiting for a background task to finish before the Worker shuts down.
 
@@ -198,7 +198,7 @@ curl https://hello-worker.<your-subdomain>.workers.dev/anything-else
 
 # Expected: {"error":"not found"} with HTTP status 404
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-5) <!-- code-viz link -->
 
 That is the entire distance from laptop to public URL. Now the part everyone gets wrong without instruction:
 
@@ -214,7 +214,7 @@ That is the entire distance from laptop to public URL. Now the part everyone get
 # It goes directly to Cloudflare's secure storage, not to any local file
 npx wrangler secret put UPSTREAM_API_KEY
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-6) <!-- code-viz link -->
 
 <!-- run: id=cs357-tut-cloudflare-7 viz=show -->
 ```toml
@@ -224,7 +224,7 @@ npx wrangler secret put UPSTREAM_API_KEY
 MODEL_NAME = "claude-3-5-sonnet-20241022"    # safe to commit: not a secret
 ENVIRONMENT = "production"                    # safe to commit: not a secret
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-7) <!-- code-viz link -->
 
 <!-- run: id=cs357-tut-cloudflare-8 viz=show -->
 ```javascript
@@ -232,7 +232,7 @@ ENVIRONMENT = "production"                    # safe to commit: not a secret
 const key = env.UPSTREAM_API_KEY;            // secret: stored by wrangler secret put, never in files
 const model = env.MODEL_NAME;                // plain var: stored in wrangler.toml, committed to repo
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-8) <!-- code-viz link -->
 
 For local development, secrets go in a `.dev.vars` file (same syntax as a `.env` file).  Add `.dev.vars` to `.gitignore` in the same breath as creating it.
 
@@ -281,7 +281,7 @@ npx wrangler pages deploy ./dist --project-name=cs357-demo
 
 # -> https://cs357-demo.pages.dev         (stable production URL, always latest)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-9) <!-- code-viz link -->
 
 The first run creates the project on Cloudflare; later runs create new deployments, each with a unique preview URL alongside the stable production URL. This gives you free per-version review links; share the preview URL with a teammate to get feedback before promoting to production.
 
@@ -373,7 +373,7 @@ npx wrangler deploy --name "${WORKER_NAME}" </dev/null
 
 echo "Deploy complete."
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-10) <!-- code-viz link -->
 
 The workflow that runs it is short, because the logic is elsewhere:
 
@@ -389,7 +389,7 @@ The workflow that runs it is short, because the logic is elsewhere:
     CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}   # injected, then masked in logs
     WORKER_NAME: ${{ vars.WORKER_NAME }}                        # plain, non-secret variable
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-11) <!-- code-viz link -->
 
 {% endraw %}
 
@@ -449,7 +449,7 @@ echo "Deploying with token $CLOUDFLARE_API_TOKEN"   # NEVER - prints the secret 
 set -x                                               # DANGEROUS in a script that touches secrets:
                                                      #    it echoes every command with its expanded values
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-12) <!-- code-viz link -->
 
 Instead, prove a secret arrived without revealing it, the same discipline as Exercise 2, now for CI:
 
@@ -463,7 +463,7 @@ else
   echo "CLOUDFLARE_API_TOKEN is missing." >&2; exit 1
 fi
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-13) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-13) <!-- code-viz link -->
 
 And local development still uses `.dev.vars` / `.env`, which are **git-ignored**, always:
 
@@ -475,7 +475,7 @@ And local development still uses `.dev.vars` / `.env`, which are **git-ignored**
 .env
 *.local
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-14) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-14) <!-- code-viz link -->
 
 Your deploy script needs the Cloudflare token, and you want a required reviewer to approve every production deploy.  The correct place to store the token is:
 
@@ -543,7 +543,7 @@ The **classic, dangerous mistake** is a loose subject scope.  A trust policy tha
   }]
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-15) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-15) <!-- code-viz link -->
 
 And the *permission* policy the role grants should be least-privilege too, only the actions the deploy performs, never `"Action": "*"`:
 
@@ -558,7 +558,7 @@ And the *permission* policy the role grants should be least-privilege too, only 
   }]
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-16) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-16) <!-- code-viz link -->
 
 > "OIDC is complicated, so a stored token must be the simpler and therefore safer choice."  The opposite is usually true.  A stored long-lived token is a standing liability: it can leak, and until someone notices and rotates it, an attacker has your access.  An OIDC token is minted per run, expires in minutes, and is bound by its subject to one repository and branch.  The *setup* is a bit more involved; the *ongoing risk* is far lower.  Cloudflare's Wrangler flow uses a scoped API token today, so you still hold one carefully-scoped secret, but the direction every mature pipeline moves is: smallest scope, shortest life, no key at rest.
 {: .tb-pitfall data-title="Common Misconception"}
@@ -628,7 +628,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}   # environment secret, masked
           WORKER_NAME: ${{ vars.WORKER_NAME }}                        # plain variable
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-17) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-17) <!-- code-viz link -->
 
 {% endraw %}
 
@@ -655,7 +655,7 @@ if ! npx wrangler kv namespace list </dev/null | grep -q "$KV_TITLE"; then
   npx wrangler kv namespace create "$KV_TITLE" </dev/null
 fi
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-18) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-18) <!-- code-viz link -->
 
 > **How to recognize the failure:** a CI job that "just sits there" and eventually hits its time limit, with the log frozen on a step that *would* have asked a question, is almost always a script blocked on a prompt.  The fix is upstream: remove the interactive `read`, add the assume-yes flag, or append `</dev/null`.
 
@@ -714,7 +714,7 @@ on:
     paths: ["src/**", "deploy.sh"]   # skip runs when only docs/images change
   workflow_dispatch:                 # expensive path stays manual/on-demand
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-19) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-19) <!-- code-viz link -->
 
 - **Cancel superseded runs.**  A `concurrency` group with `cancel-in-progress: true` stops an older run when a newer commit arrives, so you are not paying for a build that is already obsolete (use this for *test/CI* jobs; keep `cancel-in-progress: false` for the *deploy* job so a live deploy is never interrupted mid-flight):
 
@@ -726,7 +726,7 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true           # newer push cancels the older, still-running CI
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-20) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-20) <!-- code-viz link -->
 
 {% endraw %}
 
@@ -780,7 +780,7 @@ npx wrangler dev                  # test locally first
 # curl http://localhost:8787/anything
 npx wrangler deploy               # deploy when local tests pass
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-21) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-21) <!-- code-viz link -->
 
 *You've succeeded when:* You can share a URL that returns `{"ok":true,...}` from `/health`, a greeting from `/greet?name=X`, and a proper 404 JSON from any other path.
 
@@ -799,7 +799,7 @@ return Response.json({
   secret_length: env.SECRET_SUFFIX?.length           // length proves it arrived, not the content
 });
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-22) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-22) <!-- code-viz link -->
 
 *You've succeeded when:* The response shows `"secret_present": true` and the correct `secret_length`, but the actual secret value never appears in the output.
 
@@ -818,7 +818,7 @@ npx wrangler pages deploy ./my-site --project-name=cs357-yourname
 
 # Output includes a unique preview URL, share that for review
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-23) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-23) <!-- code-viz link -->
 
 *You've succeeded when:* Your site is accessible at a `*.pages.dev` URL that a teammate can open in their browser.
 
@@ -845,7 +845,7 @@ if (url.pathname === "/complete") {
   return Response.json({ completion: result.choices[0].text });
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-24) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-24) <!-- code-viz link -->
 
 *You've succeeded when:* The browser DevTools Network tab shows requests to your `workers.dev` URL only; the LLM provider API call is invisible to the browser, and the key is not in any response.
 
@@ -871,7 +871,7 @@ npx wrangler delete --name throwaway-worker
 # Confirm deletion
 curl https://throwaway-worker.<your-subdomain>.workers.dev/  # should fail
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-25) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-25) <!-- code-viz link -->
 
 *You've succeeded when:* You can describe what happens at the URL after deletion, whether the secrets stored via `wrangler secret put` are also deleted, and one sentence on what "reversibility" means for deployed Workers.
 
@@ -898,7 +898,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: cf_live_9s8d7f6g5h4j3k2l1   # (defect) hardcoded secret in the repo
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-26) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-26) <!-- code-viz link -->
 
 <!-- run: id=cs357-tut-cloudflare-27 viz=show -->
 ```bash
@@ -908,7 +908,7 @@ set -x                                    # (defect) echoes every command + expa
 read -p "Deploy now? [y/N] " ok           # (defect) hangs forever in CI, no human to answer
 npx wrangler deploy --api-token GLOBAL_KEY # (over-broad: a global key, not a scoped token)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-27) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-27) <!-- code-viz link -->
 
 *You've succeeded when:* You have listed all five defects with a fix for each, and can explain (in one sentence) which single defect you would fix *first* if you could only fix one, and why.
 
@@ -927,7 +927,7 @@ npx wrangler deploy --api-token GLOBAL_KEY # (over-broad: a global key, not a sc
         env:
           WORKER_NAME: ${{ vars.WORKER_NAME }}
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-cloudflare-28) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-cloudflare-28) <!-- code-viz link -->
 
 {% endraw %}
 

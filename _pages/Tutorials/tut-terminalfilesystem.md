@@ -145,7 +145,7 @@ docker run --rm \
 
 # Expected: the agent reads summaries from /workspace/input/, writes a draft to /workspace/output/
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-1) <!-- code-viz link -->
 
 **Before vs. After: What the Agent Can See**
 
@@ -194,7 +194,7 @@ docker run --rm \
   my-researcher-image \
   python agent.py
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-2) <!-- code-viz link -->
 
 **Student B** mounts one workspace, read-only:
 
@@ -215,7 +215,7 @@ docker run --rm \
   my-researcher-image \
   python agent.py
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-3) <!-- code-viz link -->
 
 | Question | Student A: What Actually Happens | Student B: What Actually Happens |
 |---|---|---|
@@ -294,7 +294,7 @@ RUN pi install npm:@billjr99/pi-openai-compat
 WORKDIR /workspace
 CMD ["pi"]
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-5) <!-- code-viz link -->
 
 Build it once:
 
@@ -320,7 +320,7 @@ docker run -it --rm \
   --cap-drop ALL --security-opt no-new-privileges \
   course-pi
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-6) <!-- code-viz link -->
 
 Read that as decisions: `$PWD` and nothing above it is writable, so launch from a project directory, never `~`.  `/reference` is read-only.  `--cap-drop ALL` and `--security-opt no-new-privileges` remove capabilities.  The named volume `pi-config` is the one exception to `--rm`: it survives so you do not re-register providers, and it holds credentials, so treat it as a volume you can inspect and delete, not a bind mount into `~/.config`.
 
@@ -365,7 +365,7 @@ RUN mkdir -p "$HOME/.config/pi-openai-compat" && \
       } \
     }' > "$HOME/.config/pi-openai-compat/config.json"
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-7) <!-- code-viz link -->
 
 Leave `apiKey` null and let each student supply their own with `/compat-login`.  **Never bake a key into a Dockerfile**: every layer is readable with `docker history`.
 
@@ -424,7 +424,7 @@ PI_OLLAMA_URL="${PI_OLLAMA_URL:-http://host.docker.internal:11434}"
 PI_FALLBACK_CONTEXT="${PI_FALLBACK_CONTEXT:-8192}"
 PI_MAX_CONTEXT="${PI_MAX_CONTEXT:-0}" # 0: no extra client ceiling
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-8) <!-- code-viz link -->
 
 `PI_PACKAGE` pins an exact version, so "it worked yesterday" stays evidence.  `PI_OLLAMA_URL` is the host-bridge address, not `localhost`; this is the most common way the setup fails.  `PI_FALLBACK_CONTEXT` is an assumption, not a measurement.
 
@@ -450,7 +450,7 @@ if [[ "$PI_RUN_AS" == user ]]; then
         python3 /opt/pi-launcher/launcher.py
 fi
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-9) <!-- code-viz link -->
 
 `setpriv` changes the uid and gid, and the three capability flags make it one-way.  Everything before it is still root, including any `apt` or `npm` install script.  Running as a user is a smaller window, not no window.
 
@@ -473,7 +473,7 @@ show = request_json(base, "/api/show", {"model": model}, timeout)  # 2. what is 
 request_json(base, "/v1/chat/completions", probe, timeout)   # 3. load it, using the same endpoint pi will
 active = active_context(request_json(base, "/api/ps", ...))  # 4. what did the server ACTUALLY allocate?
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-10) <!-- code-viz link -->
 
 Step 4 matters; step 3 forces the load so step 4 has something to report.  A model's advertised maximum and the server's allocation differ, and an agent told 128K when the server gave 4096 fills the window and loses the start of its instructions.  The launcher refuses when the arithmetic does not work out:
 
@@ -507,27 +507,27 @@ skill = next((root / path for path in (
 if skill is None:
     raise ValueError("small-model-orchestrator/SKILL.md was not found under .agents/skills or .pi/skills")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-11) <!-- code-viz link -->
 
 Install it into `.agents/skills/`, the first location it checks and one opencode also reads:
 
 <!-- run: id=cs357-tut-terminalfilesystem-12 viz=show -->
 ```bash
 mkdir -p .agents/skills
-curl -fsSL -o smo.skill https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/small-model-orchestrator.skill
+curl -fsSL -o smo.skill https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/small-model-orchestrator.skill
 unzip -q smo.skill -d .agents/skills/ && rm smo.skill
 ls .agents/skills/small-model-orchestrator/SKILL.md
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-12) <!-- code-viz link -->
 
 <!-- run: id=cs357-tut-terminalfilesystem-13 viz=show -->
 ```powershell
 New-Item -ItemType Directory -Force -Path .agents\skills | Out-Null
-curl.exe -fsSL -o smo.zip https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/files/small-model-orchestrator.skill
+curl.exe -fsSL -o smo.zip https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/small-model-orchestrator.skill
 Expand-Archive -Path smo.zip -DestinationPath .agents\skills -Force; Remove-Item smo.zip
 Get-Item .agents\skills\small-model-orchestrator\SKILL.md
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-13) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-13) <!-- code-viz link -->
 
 The PowerShell version downloads under a `.zip` name because `Expand-Archive` insists on that extension.  The bytes are identical either way.
 
@@ -550,7 +550,7 @@ pi.on("session_compact_failed", async (event, ctx) => {
   record(ctx, "compaction-failed", { reason: event.reason, ... });
 });
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-14) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-14) <!-- code-viz link -->
 
 A `stopReason` of `length` means the model was cut off; check disk state *before* retrying, because a cut-off tool call may still have run.  Sessions live under `<project>/.pi/`, the checkpoint under `<project>/.small-model-orchestrator/`.  `--continue` reopens the last session, `--resume` picks one, and `--recover` starts a fresh session from the durable checkpoint (the right move when the old context was the problem).  `/smo-recover` does the same from inside the agent.
 
@@ -572,7 +572,7 @@ docker run --rm -it \
   -e PI_OLLAMA_MODEL=llama3.2 \
   course-pi-ollama
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-15) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-15) <!-- code-viz link -->
 
 <!-- run: id=cs357-tut-terminalfilesystem-16 viz=show -->
 ```powershell
@@ -583,7 +583,7 @@ docker run --rm -it `
   -e PI_OLLAMA_MODEL=llama3.2 `
   course-pi-ollama
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-16) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-16) <!-- code-viz link -->
 
 Three differences: continuation is `\` in bash and a backtick in PowerShell; PowerShell needs `${PWD}` because a bare `$PWD:` reads the colon as part of the name; and `--user` appears only in bash, since Docker Desktop on Windows translates ownership.  An image installed at build time can add `--cap-drop ALL`, which the script cannot.
 
@@ -609,11 +609,11 @@ A `.skill` file is a zip.  Look inside before you install it:
 
 <!-- run: id=cs357-tut-terminalfilesystem-17 viz=show -->
 ```bash
-curl -fsSL -O https://www.billmongan.com/Ursinus-CS357-Fall2026/files/small-model-orchestrator.skill
+curl -fsSL -O https://www.billmongan.com/Ursinus-CS357/files/small-model-orchestrator.skill
 unzip -l small-model-orchestrator.skill          # list the contents without extracting
 unzip -p small-model-orchestrator.skill small-model-orchestrator/SKILL.md | head -40
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-17) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-17) <!-- code-viz link -->
 
 The first lines are what a model sees when deciding whether the skill applies:
 
@@ -636,7 +636,7 @@ metadata:
   optimization-target: "maximum-verified-task-success"
 ---
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-terminalfilesystem-18) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-terminalfilesystem-18) <!-- code-viz link -->
 
 Read the description as trigger conditions, not a summary.  A model matching it against "fix the typo in line 4" should decline; against "migrate this schema and verify nothing broke" it should load.
 

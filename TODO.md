@@ -3,7 +3,7 @@
 - [ ] Break the assignments and labs into smaller, digestible steps, done one at a time rather than in large parts.  Explain the tools as they come up, including git, hooks, and permissions, instead of assuming them.  Build the charter files and the agent files (AGENTS.md and the rest) from scratch with the students rather than handing them a scaffold. (added 2026-09-22)
 - [ ] Teach each concept in isolation first, one at a time: hooks, skills, MCP, permissions, and the rest, each one small enough to run on its own and see what it does.  Then write a tutorial that puts them together into one working system, so students see how the pieces compose only after each piece is already familiar. (added 2026-09-22)
 - [ ] Break each assignment down the way the OpenCode Studio and Local Agent labs need to be broken down: into smaller pieces, each completed and checked in one iteration, so that students take one small step at a time rather than working through a large part before seeing any result. (added 2026-09-24)
-- [ ] Eliminate "bring with you" items from the readings
+- [x] Eliminate "bring with you" items from the readings
 - [ ] Slow down the first half of the course: spread the early units (workbench and coding agents, local AI, skills, prompt engineering, the Karpathy and Gauntlet loops, tool use, and MCP) across more meetings, and shift the first-half deliverable dates to match, so each concept gets its own small, runnable step before the next begins. (added 2026-09-30)
 - [ ] Consider an assignment in which students fine-tune a small model with LoRA or build a RAG system over a corpus of their own, then compare the two on held-out questions (the Offline RAG and LoRA tutorial is a possible starting point). (added 2026-10-07)
 - [ ] Consider an opencode only environment possibly with Docker for isolation; look into Docker Sandbox
@@ -43,7 +43,7 @@
 
 - [ ] Grade the sprint boundaries: move points from the 75-point Demo Day submission onto the three sprint boundaries, or grade each boundary complete or not yet, in step with the accountability entries above. (added 2026-10-31)
 
-- [ ] Let a team marked not yet at a sprint check show the item by the next class meeting for credit. (added 2026-10-31)
+- [x] Let a team marked not yet at a sprint check show the item by the next class meeting for credit. (added 2026-10-31)
 
 - [ ] Put a recurring 20-minute project studio block on Thursdays in weeks 11 to 13, so the sprints have class time between the sprint checks. (added 2026-10-31)
 
@@ -59,7 +59,7 @@
 
 - [ ] Align the lectures, tutorials, and activities with the assignments and labs, so that each one prepares students for the assignment it leads to.
 
-- [ ] Simplify the assignments, break the code and no-code paths into separate linked pages, and have the notes cover both the code and no-code approaches for each topic.
+- [ ] Simplify the assignments and cover both the code and no-code routes in the notes for each topic.
 
 - [ ] Make the project more defined and project-based, and more practical for groups to execute: clearer coordination (who does what, by when) and a focus on group accountability.
 
@@ -90,4 +90,4 @@
 - [ ] Make the LiaScript decks flow more like the teaching briefs (the order and pacing used in class), and move the other material into tutorials linked from the decks; add a speaker view in LiaScript if it supports one. (added 2026-12-07)
 
 - [ ] Assignments: add a first-draft due date before each final due date. Grade the first draft all-or-nothing on submission, with heavy written feedback. Grade the final draft partly on how well the student incorporated that feedback and reflected on it, including a short reflection on the changes.
-- [ ] Specify that the literature review is a survey paper. Give students a step-by-step guide to the required format, and consider providing a first draft. Make the bibliography an individual assignment, not a group assignment. (added 2026-12-15)
+- [ ] Decide whether to provide a first draft for the literature review. (added 2026-12-15)

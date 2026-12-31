@@ -334,7 +334,7 @@ The container is disposable, privilege-restricted, and exposes only the mounted 
 
 Everything below is optional.  Nothing here is collected and nothing here is graded; this is a tutorial, and the exercises exist so that you can write the governance documents and run a handoff against them rather than only read about them.  Each one ends with a check you apply yourself, so you can tell whether it worked.
 
-Copy-paste starting points for every document in this tutorial are in the course template set: [Agent Operating System Templates](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/README.md).
+Copy-paste starting points for every document in this tutorial are in the course template set: [Agent Operating System Templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md).
 
 1.  *Charter a project you actually have.*
 
@@ -374,11 +374,11 @@ The charter governs agents working on a *repository*.  The companion case study,
 
 ## 7.  Further Reading
 
-- The course template set for this tutorial: [Agent Operating System Templates](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/README.md).
+- The course template set for this tutorial: [Agent Operating System Templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md).
 - Andrej Karpathy.  "Software 2.0."  *Medium* (2017).  The framing that motivates treating specs and docs as the durable program.
 - The Menon Lab.  "The Karpathy CLAUDE.md: Four Rules That Fix AI Coding Agents." https://themenonlab.blog/blog/karpathy-claude-md-four-rules-ai-coding-agents: the community distillation compared in Model 2.
 - AI Builder Club.  "Karpathy's agents.md: What It Is and Why It Matters." https://www.aibuilderclub.com/blog/karpathy-agents-md-framework: on instruction files as the control layer for coding agents.
-- This course: [The Karpathy Coding Approach]({{ site.baseurl }}/Tutorials/VibeCoding) (the workflow this tutorial governs), [Skills: Design One, Then Measure It](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-skills.md) (the `AGENTS.md` layer beneath the charter), and [Terminal and Filesystem Isolation for Agent Safety]({{ site.baseurl }}/Tutorials/FilesystemIsolation) (the sandbox layer beneath the devbox).
+- This course: [The Karpathy Coding Approach]({{ site.baseurl }}/Tutorials/VibeCoding) (the workflow this tutorial governs), [Skills: Design One, Then Measure It](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-skills.md) (the `AGENTS.md` layer beneath the charter), and [Terminal and Filesystem Isolation for Agent Safety]({{ site.baseurl }}/Tutorials/FilesystemIsolation) (the sandbox layer beneath the devbox).
 
 
 ## Step Through an Example

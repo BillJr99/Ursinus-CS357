@@ -111,7 +111,7 @@ print(f"{len(MESSAGES)} messages; settings {CONFIG}")
 print(repr(llm(CLASSIFY, MESSAGES[0])), repr(llm(EXTRACT, MESSAGES[0])))
 CALLS.clear()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-orchestrationpatterns-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-orchestrationpatterns-1) <!-- code-viz link -->
 
 **You should see:**
 
@@ -587,9 +587,9 @@ Everything below is optional.  Nothing here is collected or graded.  Each exerci
 
 ## Further Reading
 
-- [Orchestration and Multi-Agent Patterns](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-orchestrationworkshop.md), the in-class build-along this tutorial follows; see Part III for loop safety controls and termination, Part IV for the supervisor loop, and Part VI for the table mapping each control to the lab.
-- The [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate), where the budget, the fail-closed parse, and the call counts are graded.
-- [Agent Teams](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentTeams), for composing these patterns into a project team and choosing a topology.
-- [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentFrameworks), for frameworks that build the supervisor for you, and what they move into their own prompts when they do.
-- [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/PydanticAI), where a framework enforces the same kind of budget with `UsageLimits`.
+- [Orchestration and Multi-Agent Patterns](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-orchestrationworkshop.md), the in-class build-along this tutorial follows; see Part III for loop safety controls and termination, Part IV for the supervisor loop, and Part VI for the table mapping each control to the lab.
+- The [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate), where the budget, the fail-closed parse, and the call counts are graded.
+- [Agent Teams](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentTeams), for composing these patterns into a project team and choosing a topology.
+- [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks), for frameworks that build the supervisor for you, and what they move into their own prompts when they do.
+- [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI), where a framework enforces the same kind of budget with `UsageLimits`.
 - Anthropic engineering blog.  "Building Effective Agents" (2024, online).

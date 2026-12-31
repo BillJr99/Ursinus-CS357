@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-howiai.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-howiai.md
 
 link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css/liascript-custom.css?v=2025-08-23-4
         https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
@@ -55,7 +55,7 @@ Work in your POGIL (Process Oriented Guided Inquiry Learning) team with your rot
 
 **You do not need** to have finished any particular lab.  If you are behind, the studio in Part III is for exactly that.
 
-Questions about the [Final Project](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProject) and your team's [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProjectProposal) belong in the studio in Part III.
+Questions about the [Final Project](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProject) and your team's [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProjectProposal) belong in the studio in Part III.
 
 **What you will have at the end:** a vault with zone boundaries and a written agent contract, a sketch of your own personal agent setup, one repository configured with handoff documents, and a plan for the thing you are currently stuck on.
 
@@ -148,7 +148,7 @@ And three operations, each of which is a prompt:
 
 Notice what makes this different from RAG (retrieval-augmented generation), which you build in *RAG: Building and Measuring a Knowledge Base* and then in the RAG Knowledge Base lab.  RAG re-discovers the same context on every query and keeps nothing; the wiki pays the synthesis cost once and keeps the result.  Karpathy's argument for why this is newly practical is a labor argument rather than a technical one: wikis have always been good and have always died of maintenance, and maintenance is exactly the work a model will do for free, forever, without getting bored.  Your job shifts from writing to curating: choosing sources, asking good questions, and reviewing what the agent wrote before you trust it.
 
-> **Why Obsidian and GitHub, specifically.**  The gist is deliberately tool-agnostic, but the pattern asks for two things, and these two supply them.  Obsidian supplies the reading experience: `[[wikilinks]]` between entity pages, backlinks that show you what else cites a claim, and a graph view in which an orphan page is visible at a glance.  GitHub supplies the safety: every ingest is a commit, so a synthesis pass that went wrong is one `git revert` away, and a scoped token is what lets an agent running in a container do the writing at all.  The setup is stepwise and takes an evening: [The Second Brain](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/SecondBrain) builds the vault and the contract, and [Syncing Obsidian to GitHub](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/ObsidianSync) walks the wiring, including a section on standing up the LLM wiki itself.
+> **Why Obsidian and GitHub, specifically.**  The gist is deliberately tool-agnostic, but the pattern asks for two things, and these two supply them.  Obsidian supplies the reading experience: `[[wikilinks]]` between entity pages, backlinks that show you what else cites a claim, and a graph view in which an orphan page is visible at a glance.  GitHub supplies the safety: every ingest is a commit, so a synthesis pass that went wrong is one `git revert` away, and a scoped token is what lets an agent running in a container do the writing at all.  The setup is stepwise and takes an evening: [The Second Brain](https://www.billmongan.com/Ursinus-CS357/Tutorials/SecondBrain) builds the vault and the contract, and [Syncing Obsidian to GitHub](https://www.billmongan.com/Ursinus-CS357/Tutorials/ObsidianSync) walks the wiring, including a section on standing up the LLM wiki itself.
 
 ---
 
@@ -224,11 +224,11 @@ A vault is only half of the system.  The other half is the agent that reads it a
 
 | Layer | The question it answers | What I use | What the course gives you |
 |---|---|---|---|
-| **The agent** | Who does the reading and writing, and inside what boundary? | **hermes**, in a container, with the vault mounted and `AGENTS.md` as its contract | [The Second Brain](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/SecondBrain), Part IV, wires hermes by prompting; [The Local Agent Stack](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentStack) has the container pattern |
-| **Supervision** | Which of my agents is working, which is done, and which is blocked waiting on me? | **herdr**, an agent-aware terminal multiplexer whose headless server keeps every agent alive after I disconnect | [Agentic CLI Tools](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentCLIs), Sections 9 to 11 |
-| **Reach** | How do I get to that machine from somewhere else without exposing it to the internet? | A VPN (virtual private network); a Tailscale tailnet is one straightforward way to provide one | [Agentic CLI Tools](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentCLIs), Section 9a |
+| **The agent** | Who does the reading and writing, and inside what boundary? | **hermes**, in a container, with the vault mounted and `AGENTS.md` as its contract | [The Second Brain](https://www.billmongan.com/Ursinus-CS357/Tutorials/SecondBrain), Part IV, wires hermes by prompting; [The Local Agent Stack](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentStack) has the container pattern |
+| **Supervision** | Which of my agents is working, which is done, and which is blocked waiting on me? | **herdr**, an agent-aware terminal multiplexer whose headless server keeps every agent alive after I disconnect | [Agentic CLI Tools](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs), Sections 9 to 11 |
+| **Reach** | How do I get to that machine from somewhere else without exposing it to the internet? | A VPN (virtual private network); a Tailscale tailnet is one straightforward way to provide one | [Agentic CLI Tools](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs), Section 9a |
 
-**How I run this myself.**  The agent that works my vault is **hermes**, in a container, reading the same `AGENTS.md` contract; *Building a Second Brain* has the wiring and *The Local Agent Stack* has the container pattern.  I supervise it alongside my coding agents in **herdr**, the agent-aware multiplexer from *Agentic CLI Tools*, which keeps all of them alive on a persistent server and shows me at a glance which one is blocked and waiting on me.  I reach that machine from wherever I happen to be over a VPN; a Tailscale tailnet is one straightforward way to provide one, and Section 9a of *Agentic CLI Tools* walks through the setup.  None of those three choices is load-bearing.  Swap hermes for another agent, herdr for plain `tmux`, Tailscale for any VPN you already trust, and the vault does not notice, which is the argument the table in Section 1 is making.  The [Orchestration and Multi-Agent Patterns](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-orchestrationworkshop.md) workshop, section 3b, shows this setup supervising several agents at once.
+**How I run this myself.**  The agent that works my vault is **hermes**, in a container, reading the same `AGENTS.md` contract; *Building a Second Brain* has the wiring and *The Local Agent Stack* has the container pattern.  I supervise it alongside my coding agents in **herdr**, the agent-aware multiplexer from *Agentic CLI Tools*, which keeps all of them alive on a persistent server and shows me at a glance which one is blocked and waiting on me.  I reach that machine from wherever I happen to be over a VPN; a Tailscale tailnet is one straightforward way to provide one, and Section 9a of *Agentic CLI Tools* walks through the setup.  None of those three choices is load-bearing.  Swap hermes for another agent, herdr for plain `tmux`, Tailscale for any VPN you already trust, and the vault does not notice, which is the argument the table in Section 1 is making.  The [Orchestration and Multi-Agent Patterns](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-orchestrationworkshop.md) workshop, section 3b, shows this setup supervising several agents at once.
 
 The three properties from *Your AI Workbench*, Step 8.5, are what make that setup safe to leave running.  The container bounds what hermes can reach.  The vault's git history, and herdr's view of each agent's state, show what it did.  And every write it makes is a commit, so a bad one comes back out with `git revert`.  Section 3c returns to those three properties for your repositories.
 
@@ -248,7 +248,7 @@ Here is the single sentence this part is built on:
 
 Everything an agent "knows" at the end of a working session evaporates when that session ends.  It evaporates when the context window fills, when a quota runs out, when you switch tools, when the model is upgraded under you.  If the only record of *why* the code looks like this lived in that conversation, it is gone, and the next agent, or the next you, starts by guessing.
 
-So write it down, in files, in the repository.  The course provides ready-made skeletons for exactly this at [`files/agent-templates/`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/README.md).  The core five:
+So write it down, in files, in the repository.  The course provides ready-made skeletons for exactly this at [`files/agent-templates/`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md).  The core five:
 
 | File | Job | Written by |
 |---|---|---|
@@ -274,7 +274,7 @@ Watch the difference.  Halfway through a task an agent notices that making the t
 
 A charter is where you make a decision **once**, in writing, so that neither you nor any agent has to relitigate it at three in the afternoon.
 
-The course template at [`files/agent-templates/CHARTER.md`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/CHARTER.md) has six sections that earn their place:
+The course template at [`files/agent-templates/CHARTER.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/CHARTER.md) has six sections that earn their place:
 
 | Section | The question it settles in advance |
 |---|---|
@@ -332,7 +332,7 @@ docs/DECISION_LOG   what we decided and what we rejected, and why   (when it mat
 
 Read that column top to bottom and you have **traceability**: six weeks from now, a line of code traces back to a change, which traces to a session entry, which traces to a task, which traces to the charter.  Nobody has to remember anything, and "why is it like this?" has a written answer instead of an argument.
 
-The [decision log](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/DECISION_LOG.md) is the one people skip, and it is the one that pays.  It records not only what you chose but **what you rejected and why**.  That is the only thing that stops a project from re-proposing the same bad idea every three weeks, whether the proposer is a teammate or an agent starting from a fresh context.
+The [decision log](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/DECISION_LOG.md) is the one people skip, and it is the one that pays.  It records not only what you chose but **what you rejected and why**.  That is the only thing that stops a project from re-proposing the same bad idea every three weeks, whether the proposer is a teammate or an agent starting from a fresh context.
 
 Your team's charter ranks **reproducibility above automation**.  An agent proposes replacing your pinned dependency versions with floating ones so that upgrades happen automatically.  Under the charter, what happens?
 
@@ -441,13 +441,13 @@ Work on one of these:
 - **The vault you started in Part I**, or the personal agent setup you sketched in Section 2b, if you want to keep going on it.
 - **Section 4 below**, if nothing is stuck.  Start it here and finish it at home.
 
-For the visual-building route through a local agent stack (Langflow, wiring containers together into a system), the [Local Agent Stack](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentStack) tutorial remains the reference.
+For the visual-building route through a local agent stack (Langflow, wiring containers together into a system), the [Local Agent Stack](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentStack) tutorial remains the reference.
 
 ## 4.  Do This Now
 
 Pick **one** of your own repositories: `cs357-work`, or your Project Thread repository if your team is ready to adopt this together.
 
-1.  **Charter.**  Copy [`CHARTER.md`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/CHARTER.md) into the repository root and fill in three sections for real: the mission in one sentence, **five ranked values**, and a definition of success someone else could check.  Leave the rest as template for now.  Ranking the values takes the longest and is the part worth doing.
+1.  **Charter.**  Copy [`CHARTER.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/CHARTER.md) into the repository root and fill in three sections for real: the mission in one sentence, **five ranked values**, and a definition of success someone else could check.  Leave the rest as template for now.  Ranking the values takes the longest and is the part worth doing.
 2.  **Handoff state.**  Create `.ai/` and copy in `CONTEXT.md`, `CURRENT_TASK.md`, and `SESSION.md`.  Fill in `CONTEXT.md` with one true sentence about your project.
 3.  **Contract.**  Write `AGENTS.md` (or extend the one you already have) with a **Stop and ask** section of at least three items that are true for your project, and one line pointing at the charter.
 4.  **Commit all of it before the agent runs.**  This is your reversibility line, and it takes ten seconds.
@@ -513,9 +513,9 @@ Pick **one** of your own repositories: `cs357-work`, or your Project Thread repo
 
 ## Further Reading
 
-- [`files/agent-templates/`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/README.md), the full set of course templates: charter, kickoff prompt, decision log, RFC (request for comments) skeleton, and the personal-assistant layer.
-- [Agent Containers and Isolation](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/ContainerIsolation), running an agent in a container whose mounts and network you choose, which is the boundary the read-only vault mount here relies on
+- [`files/agent-templates/`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md), the full set of course templates: charter, kickoff prompt, decision log, RFC (request for comments) skeleton, and the personal-assistant layer.
+- [Agent Containers and Isolation](https://www.billmongan.com/Ursinus-CS357/Tutorials/ContainerIsolation), running an agent in a container whose mounts and network you choose, which is the boundary the read-only vault mount here relies on
 - Obsidian: [obsidian.md](https://obsidian.md).  The vault is a folder; nothing here depends on the app.
 - Andrej Karpathy, [`llm-wiki.md`](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (gist, April 2026): the "LLM wiki" pattern in the author's own words.  A curated, linked knowledge base maintained *with* a model rather than retrieved *by* one: raw sources in, entity pages out, an `index.md` you can navigate without embeddings, and ingest/query/lint as the three standing prompts.
-- This course: [The Second Brain](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/SecondBrain) builds the vault and the agent contract; [Syncing Obsidian to GitHub](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/ObsidianSync) is the step-by-step setup, including a section on standing up an LLM wiki inside your own vault.
+- This course: [The Second Brain](https://www.billmongan.com/Ursinus-CS357/Tutorials/SecondBrain) builds the vault and the agent contract; [Syncing Obsidian to GitHub](https://www.billmongan.com/Ursinus-CS357/Tutorials/ObsidianSync) is the step-by-step setup, including a section on standing up an LLM wiki inside your own vault.
 - Tiago Forte.  *Building a Second Brain*.  The knowledge-management tradition this borrows from, written before agents could read your notes.

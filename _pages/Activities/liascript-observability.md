@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-observability.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-observability.md
 
 import: https://raw.githubusercontent.com/LiaTemplates/Pyodide/master/README.md
 
@@ -49,7 +49,7 @@ Work in your POGIL (Process Oriented Guided Inquiry Learning) team with your rot
 
 **You need:** your `cs357-work` repository from *How I AI*, with its `.ai/` directory, and the two course templates linked in Part IV.  There is nothing to install today; both code cells run in this page.
 
-In Part IV, your team writes its own handoff skill for the project in your [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProjectProposal), so have your project repository open.  The [sprint check](https://www.billmongan.com/Ursinus-CS357/Projects/Teams#7-sprint-check) page says what you will show and how it is marked.
+In Part IV, your team writes its own handoff skill for the project in your [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProjectProposal), so have your project repository open.  The [sprint check](https://www.billmongan.com/Ursinus-CS357/Projects/Teams#7-sprint-check) page says what you will show and how it is marked.
 
 ---
 
@@ -112,7 +112,7 @@ if __name__ == "__main__":
           "If the passages do not contain the answer, say: I could not find that in your notes.\n\n"
           f"Passages:\n{context}\n\nQuestion: {question}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-observability-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-observability-1) <!-- code-viz link -->
 
 Run `python3 rag_demo.py "Who do I tell if I get hurt?"`, then `python3 rag_demo.py "Does the co-op sell new bikes?"`.
 
@@ -124,7 +124,7 @@ Run `python3 rag_demo.py "Who do I tell if I get hurt?"`, then `python3 rag_demo
 
 With `llama3.2:1b`, retrieval was right every time and the answers were not: over seven runs of each question, the model wrongly refused the injury question once, and on the bikes question it invented an answer once and contradicted itself once.  Retrieval working does not mean the answer is right.
 
-To run this whole demo with nothing but Docker, and have it remove everything afterward, use [cs357-rag-demo-docker.sh](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/docker-demos/cs357-rag-demo-docker.sh).
+To run this whole demo with nothing but Docker, and have it remove everything afterward, use [cs357-rag-demo-docker.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-rag-demo-docker.sh).
 
 ### How `rag_demo.py` works, piece by piece
 
@@ -195,7 +195,7 @@ rpc(3, "tools/call", {"name": "search_notes",
 server.terminate()
 ```
 
-[cs357-mcp-demo-docker.sh](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/docker-demos/cs357-mcp-demo-docker.sh) runs this demo the same way.
+[cs357-mcp-demo-docker.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-mcp-demo-docker.sh) runs this demo the same way.
 
 **Question.**  Who decides to call `search_notes`?
 
@@ -226,11 +226,11 @@ A real agent adds one step between `tools/list` and `tools/call`. It puts every 
 
 This is the same pattern as the plain HTTP `/tools/list` and `/tools/call` from earlier in the term. The difference is that everyone has agreed on the messages, so one server works with any client.
 
-The same SDK can also run a server as its own long-lived process that agents reach over HTTP, rather than as a child process the client starts. Path B of the [*Read Gmail with OpenCode or Oh My Pi* tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/GmailReadOnly#path-b-self-hosted-mcp) builds one at `http://127.0.0.1:8795/mcp`: it holds a read-only Gmail grant and returns a count, never a message. Its fixture mode sends the same `initialize` and `tools/call` messages with `curl`, with no Google account needed. The same tutorial also connects an agent to Google's own hosted Gmail MCP server and to the `gws` command line, so you can compare all three routes to one mailbox.
+The same SDK can also run a server as its own long-lived process that agents reach over HTTP, rather than as a child process the client starts. Path B of the [*Read Gmail with OpenCode or Oh My Pi* tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/GmailReadOnly#path-b-self-hosted-mcp) builds one at `http://127.0.0.1:8795/mcp`: it holds a read-only Gmail grant and returns a count, never a message. Its fixture mode sends the same `initialize` and `tools/call` messages with `curl`, with no Google account needed. The same tutorial also connects an agent to Google's own hosted Gmail MCP server and to the `gws` command line, so you can compare all three routes to one mailbox.
 
 ## Demo 3: An Agent That Can See One Folder
 
-Follow *Try It: An Agent That Can See One Folder* in [Agent Containers and Isolation](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/ContainerIsolation).  The mount is the boundary, and it opens both ways.  [cs357-agent-box.sh](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/docker-demos/cs357-agent-box.sh) gives you the same box with both agents and a local model.
+Follow *Try It: An Agent That Can See One Folder* in [Agent Containers and Isolation](https://www.billmongan.com/Ursinus-CS357/Tutorials/ContainerIsolation).  The mount is the boundary, and it opens both ways.  [cs357-agent-box.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-agent-box.sh) gives you the same box with both agents and a local model.
 
 ---
 
@@ -331,7 +331,7 @@ Merged #17.  Closing.
 
 Three things to notice.  The worker's first comment does two jobs at once: it is a message to whoever reviews ("I only tested LF") and it is a blackboard write ("Claiming this", plus the `in-progress` label) that any third agent would see before starting the same task.  The reviewer's comment is anchored to a line in a change, which is more precise than any chat message could be.  And the worker that answered the review is a *fresh session* that reconstructed everything it needed from the thread; nothing came from memory.
 
-Issues, pull requests, review comments, CI checks, and the merge are already a durable, threaded, permissioned message bus, and you ran its five steps in *Coding Agents*: the task becomes an issue, a worker is pointed at it, the worker opens a pull request, review happens in the pull request rather than in a chat, and a second agent picks up the review comment.  The [runnable form, with the exact `gh` commands](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-codingagents.md#2.-where-the-work-comes-from:-github-and-the-agent), is there.  If a `gh` command refuses, read the number before you change anything: a 401 is about identity, so `gh auth login` fixes it; a 403 is about permissions, so the token is fine and its scopes are not.
+Issues, pull requests, review comments, CI checks, and the merge are already a durable, threaded, permissioned message bus, and you ran its five steps in *Coding Agents*: the task becomes an issue, a worker is pointed at it, the worker opens a pull request, review happens in the pull request rather than in a chat, and a second agent picks up the review comment.  The [runnable form, with the exact `gh` commands](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md#2.-where-the-work-comes-from:-github-and-the-agent), is there.  If a `gh` command refuses, read the number before you change anything: a 401 is about identity, so `gh auth login` fixes it; a 403 is about permissions, so the token is fine and its scopes are not.
 
 ### Critical Thinking Questions
 
@@ -443,7 +443,7 @@ finish("agent-B", "task-7.md", "Lost message, crashed receiver, unparseable sche
 show()
 ```
 @Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-observability-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-observability-2) <!-- code-viz link -->
 
 Change `STALE_AFTER` to `0` and rerun: the takeover happens on the first check, which is what a too-short timeout does to a slow but healthy agent.  Then replace the `os.rename()` in `claim()` with an `os.path.exists()` check followed by a copy, and explain to your group why the cell still prints one winner even though the protocol is now broken (this cell runs the agents one after the other; the bug appears only when they run at once).
 
@@ -580,7 +580,7 @@ print("\nTrace:")
 print(open(TRACE_PATH).read())
 ```
 @Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-observability-3) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-observability-3) <!-- code-viz link -->
 
 Three habits are already in that cell.  The question is hashed rather than stored.  Every line shares the `trace_id`, so one step can be pulled back out of a file holding thousands.  And the `act` line names the rule that allowed the action, which is the fourth traceability link written at the moment it is cheapest to write.
 
@@ -657,7 +657,7 @@ The charter is stable law; the work changes hourly.  The `.ai/` directory holds 
 
 Three rules make the directory trustworthy, and they are the start, stop, and restart of your protocol.
 
-**On start**, the agent reads in a fixed order before doing anything else, then *states* the mission, the active task, and the Next Safe Action in its own words, and does not proceed until it has.  Restating is a comprehension gate: an agent that restates wrongly reveals the misunderstanding now, at the cost of one paragraph, instead of three commits later.  The course [kickoff template](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/ai/AGENT_HANDOFF_KICKOFF.md) is that instruction written out:
+**On start**, the agent reads in a fixed order before doing anything else, then *states* the mission, the active task, and the Next Safe Action in its own words, and does not proceed until it has.  Restating is a comprehension gate: an agent that restates wrongly reveals the misunderstanding now, at the cost of one paragraph, instead of three commits later.  The course [kickoff template](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/AGENT_HANDOFF_KICKOFF.md) is that instruction written out:
 
 ```text
 You are taking over as the lead engineer for the <ProjectName> project from a
@@ -687,7 +687,7 @@ At the end of this session, report: Summary / Files changed / Tests run /
 Remaining blockers / Suggested next task.
 ```
 
-**On stop**, for any reason (user interruption, session exhaustion, context exhaustion, quota exhaustion, or completion of the current task), the agent updates the handoff state: `.ai/SESSION.md`, `.ai/CURRENT_TASK.md`, and any affected document under `docs/`.  Every `SESSION.md` entry ends with a Next Safe Action, and superseded guidance is annotated in place ("superseded by the entry below"), never deleted.  The [session log template](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/ai/SESSION.md) fixes the entry's shape: Scope, In Progress, Completed (with the commands or commits that prove it), Runtime Facts, Validation, Next Safe Action.  Pair the stop rule with limit awareness: monitor visible or inferable session windows, context limits, quota windows, and time-based limits, and if any is approaching, stop new work and prepare a clean handoff before failure.
+**On stop**, for any reason (user interruption, session exhaustion, context exhaustion, quota exhaustion, or completion of the current task), the agent updates the handoff state: `.ai/SESSION.md`, `.ai/CURRENT_TASK.md`, and any affected document under `docs/`.  Every `SESSION.md` entry ends with a Next Safe Action, and superseded guidance is annotated in place ("superseded by the entry below"), never deleted.  The [session log template](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/SESSION.md) fixes the entry's shape: Scope, In Progress, Completed (with the commands or commits that prove it), Runtime Facts, Validation, Next Safe Action.  Pair the stop rule with limit awareness: monitor visible or inferable session windows, context limits, quota windows, and time-based limits, and if any is approaching, stop new work and prepare a clean handoff before failure.
 
 **On restart**, the agent is a stranger, even when it is the same model in the same tool an hour later.  It runs the start rule.  It reads the Reality Check table in `CURRENT_TASK.md`, which lists what is *not* done with the command, test, or artifact that proves each row, and it re-runs those commands before relying on them.  That table exists to fight the most common agent failure on long projects: quietly inflating "attempted" into "completed."
 
@@ -808,7 +808,7 @@ Every rule in 8 to 11 should name a path and a condition, so that it can be chec
 
 2.  *The mid-session swap.*
 
-   - *What to do*: An agent has been refactoring a parser for 40 minutes.  Its quota window expires in about 10 minutes.  Tests currently fail on 2 of 14 cases.  Put these scrambled steps in order: (A) commit one logical change containing the passing subset of the work, with documentation updates; (B) append a `SESSION.md` entry with scope, what was completed (with the test command output), what remains, the two failing cases by name, and a Next Safe Action; (C) stop starting new work the moment the limit is recognized as near; (D) update `CURRENT_TASK.md` so the Reality Check shows 12/14 passing with the verifying command and the next immediate action names the first failing case; (E) a new agent from a different vendor is started with the kickoff prompt, reads the project files in the read-order funnel (`START_HERE.md`, `CHARTER.md`, `docs/ROADMAP.md`, `.ai/CURRENT_TASK.md`, `.ai/SESSION.md`, then the latest commits; see the [Agent Governance tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentGovernance)), and states the mission, active task, and Next Safe Action before proceeding.
+   - *What to do*: An agent has been refactoring a parser for 40 minutes.  Its quota window expires in about 10 minutes.  Tests currently fail on 2 of 14 cases.  Put these scrambled steps in order: (A) commit one logical change containing the passing subset of the work, with documentation updates; (B) append a `SESSION.md` entry with scope, what was completed (with the test command output), what remains, the two failing cases by name, and a Next Safe Action; (C) stop starting new work the moment the limit is recognized as near; (D) update `CURRENT_TASK.md` so the Reality Check shows 12/14 passing with the verifying command and the next immediate action names the first failing case; (E) a new agent from a different vendor is started with the kickoff prompt, reads the project files in the read-order funnel (`START_HERE.md`, `CHARTER.md`, `docs/ROADMAP.md`, `.ai/CURRENT_TASK.md`, `.ai/SESSION.md`, then the latest commits; see the [Agent Governance tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentGovernance)), and states the mission, active task, and Next Safe Action before proceeding.
    - *Starter hint*: Ask which document is the only one that distinguishes "12 passing because fixed" from "12 passing because the last two were never run."
    - *You've succeeded when*: Your order is defended, and you have named the single step that, if skipped, would most likely make the next agent duplicate or destroy work.
 
@@ -854,16 +854,16 @@ Every rule in 8 to 11 should name a path and a condition, so that it can be chec
 
 ## Further Reading
 
-- [Handoff Protocols](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/HandoffProtocols), claims, stale claims, and the handoff skill from Part IV, written for a repository you choose.
+- [Handoff Protocols](https://www.billmongan.com/Ursinus-CS357/Tutorials/HandoffProtocols), claims, stale claims, and the handoff skill from Part IV, written for a repository you choose.
 - Liu et al.  "Lost in the Middle: How Language Models Use Long Contexts."  *TACL* (2024).  The attention-quality force from Part I.
 - OpenTelemetry Documentation: https://opentelemetry.io/docs/ and the OpenTelemetry Semantic Conventions for LLMs (GenAI): https://opentelemetry.io/docs/specs/semconv/gen-ai/.  The vendor-neutral standard for the spans in Section 3.
 - Charity Majors, Liz Fong-Jones, and George Miranda.  *Observability Engineering.*  O'Reilly Media, 2022.
 - Charity Majors.  "Observability is a Many-Splendored Thing." https://charity.wtf/2020/03/03/observability-is-a-many-splendored-thing/
 - Jaeger Distributed Tracing: https://www.jaegertracing.io/
 - Anthropic engineering blog.  "How we built our multi-agent research system" (2025, online), on verification and state in long-running agents.
-- This course: [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Observability), the full three-pillars tutorial with the OpenTelemetry example and the token accounting code for OpenCode and Ollama; [Governing Coding Agents](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentGovernance), the case study the `.ai/` directory comes from; and the [agent templates](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/README.md), including [`AGENT_HANDOFF_KICKOFF.md`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/ai/AGENT_HANDOFF_KICKOFF.md) and [`SESSION.md`](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/agent-templates/ai/SESSION.md).
-- This course: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentSkills), whose claim-protocol section is the handoff skill that exercise 4 borrows from; [The Second Brain](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/SecondBrain) and [Syncing Obsidian to GitHub](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/ObsidianSync), for the vault as a shared-folder channel.
-- This course: [How I AI](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-howiai.md), where the handoff entry was first read, and [Memory and the Small Context Window Principle](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MemoryAndContext), where the arithmetic in Model 1 comes from.
+- This course: [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability), the full three-pillars tutorial with the OpenTelemetry example and the token accounting code for OpenCode and Ollama; [Governing Coding Agents](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentGovernance), the case study the `.ai/` directory comes from; and the [agent templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md), including [`AGENT_HANDOFF_KICKOFF.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/AGENT_HANDOFF_KICKOFF.md) and [`SESSION.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/SESSION.md).
+- This course: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills), whose claim-protocol section is the handoff skill that exercise 4 borrows from; [The Second Brain](https://www.billmongan.com/Ursinus-CS357/Tutorials/SecondBrain) and [Syncing Obsidian to GitHub](https://www.billmongan.com/Ursinus-CS357/Tutorials/ObsidianSync), for the vault as a shared-folder channel.
+- This course: [How I AI](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-howiai.md), where the handoff entry was first read, and [Memory and the Small Context Window Principle](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext), where the arithmetic in Model 1 comes from.
 
 ---
 
@@ -903,7 +903,7 @@ print({"trace_id": "t-77b0", "step": 1, "phase": "plan",
        "latency_ms": int(total_s * 1000), "finish_reason": resp["done_reason"]})
 ```
 @Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-observability-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-observability-4) <!-- code-viz link -->
 
 Ten times as many input tokens took well under a second; forty-one output tokens took two.  Reading is one parallel pass over the prompt, and writing is one pass per token.  Now use the cell's two speeds to predict how long step 2, with 3,690 input and 512 output tokens, should have taken.  Compare your prediction with the 8,422 milliseconds Model 4 logged, and say what the gap suggests: a faster machine, a prompt served partly from cache, or a trace line you should not trust.
 
@@ -914,7 +914,7 @@ You switch your helper to `"stream": true`, and the token column of your trace f
 [( )] They are spread across every chunk, and the helper has to add them up
 [( )] They move to the HTTP response headers
 
-**Try it on your machine.**  In opencode, open the sidebar and note the session's token count, then run `opencode stats --days 1 --project ""` and find the same session's tokens in the totals.  Then run the `token_usage.py` example from the [token accounting section of the tutorial](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Observability#token-accounting-counting-what-every-call-spends) against Ollama; it prints the input tokens, output tokens, and tokens per second for every call and appends a row to `token_usage.csv`.  The tutorial also shows how to wrap an existing `chat` helper so every call in your agent loop is counted without changing the loop, and how to read per-message counts out of `opencode export`.  Put the same `run_id` in the CSV and in `.ai/trace.jsonl`, so a row of tokens can be matched to the steps that spent them.
+**Try it on your machine.**  In opencode, open the sidebar and note the session's token count, then run `opencode stats --days 1 --project ""` and find the same session's tokens in the totals.  Then run the `token_usage.py` example from the [token accounting section of the tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability#token-accounting-counting-what-every-call-spends) against Ollama; it prints the input tokens, output tokens, and tokens per second for every call and appends a row to `token_usage.csv`.  The tutorial also shows how to wrap an existing `chat` helper so every call in your agent loop is counted without changing the loop, and how to read per-message counts out of `opencode export`.  Put the same `run_id` in the CSV and in `.ai/trace.jsonl`, so a row of tokens can be matched to the steps that spent them.
 
 ---
 

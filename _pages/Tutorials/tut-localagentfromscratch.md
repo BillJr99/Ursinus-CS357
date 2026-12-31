@@ -75,7 +75,7 @@ Every value you might want to change without editing code is in `config.json`.  
   "log_level": "INFO"
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-localagentfromscratch-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localagentfromscratch-1) <!-- code-viz link -->
 
 Three settings deserve a sentence each.  `provider_url` can be overridden by the `OLLAMA_URL` environment variable, so the same file works inside a container, and `api_key` stays `null` for local Ollama.  To use a hosted provider instead, set `provider_url` to its full chat endpoint and `api_key` to your key: for ursinus.ai, `"provider_url": "https://ursinus.ai/api/chat/completions"`, with `model` set to a name the service lists.  A URL ending in `/chat/completions` gets the OpenAI request and reply shape; any other URL is treated as an Ollama server's base address.  Keep a `config.json` that holds a key out of any repository you push.  `allowed_commands` is the first gate, described in Part IV.  `log_level` accepts `DEBUG`, `INFO`, `WARNING`, or `ERROR`; at `INFO`, every command the agent runs or refuses is logged.
 
@@ -257,7 +257,7 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-localagentfromscratch-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localagentfromscratch-2) <!-- code-viz link -->
 
 Run it:
 
@@ -396,7 +396,7 @@ except ValidationError as e:
     print(f"[pydantic_tut:p5] {len(e.errors())} errors: " + "; ".join(f"{x['loc'][0]}: {x['msg']}" for x in e.errors()))
     traceback.print_exc()
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-localagentfromscratch-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localagentfromscratch-3) <!-- code-viz link -->
 
 You should see the skill load, then a hand-written front matter refused for two reasons at once:
 
@@ -460,7 +460,7 @@ print("Prompt line:", "; ".join(f"{r.key} = {r.value} (from {r.source})" for r i
 MEMORY.write_text('[{"key": "name", "value": "Sam", "source": "a rumor"}]')
 print("After the damage:", load())
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-localagentfromscratch-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localagentfromscratch-4) <!-- code-viz link -->
 
 You should see the first run start empty, the saved file, the prompt line built from it, and then the damaged file refused:
 
@@ -582,7 +582,7 @@ def run_agent(goal, step_budget=6):
 answer, steps, reason = run_agent(f"How many days until my final on {exam}, and how many hours if I study 3 a day?")
 print(f"Steps: {steps} | Termination: {reason}")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-localagentfromscratch-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localagentfromscratch-5) <!-- code-viz link -->
 
 {% endraw %}
 
@@ -683,7 +683,7 @@ if __name__ == "__main__":
     exam = (date.today() + timedelta(days=70)).isoformat()
     print(run_agent(f"How many days until my final on {exam}, and how many hours if I study 3 a day?"))
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-localagentfromscratch-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localagentfromscratch-6) <!-- code-viz link -->
 
 #### Questions to Work Through
 

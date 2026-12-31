@@ -4,6 +4,7 @@ permalink: /Participation/ReadingResponses
 title: "CS357: Foundations of Artificial Intelligence - Reading Responses and Discussion Prompts"
 
 info:
+  purpose: "Connect the reading to a system you have tried and bring a question to the class discussion."
   coursenum: CS357
   points: 10
   submission: "Post brief responses to the class discussion board before the marked sessions.  These are low-stakes preparation, assessed as part of the 10% Class Activities and Participation component."

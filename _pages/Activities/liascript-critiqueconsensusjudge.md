@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md
 
 link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css/liascript-custom.css?v=2025-08-23-4
         https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
@@ -12,7 +12,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Critique, Consensus, and the LLM Judge: One Loop, Three Uses
 
-Every pattern today is the same loop: generate something, evaluate it, decide what to do with the evaluation.  A critic feeds its issues back to the generator (critique and refine).  Several generators produce answers that a vote or a clustering step compares by meaning (debate and stochastic consensus).  An evaluator scores one artifact against a rubric and emits JSON (the LLM as judge).  You leave with two runnable loops and a catalog of the ways each use fails, both of which the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate) builds on.  In that session's worked example, the check that refused the supervisor's stop was a program; today asks what to do when the check has to be a model.
+Every pattern today is the same loop: generate something, evaluate it, decide what to do with the evaluation.  A critic feeds its issues back to the generator (critique and refine).  Several generators produce answers that a vote or a clustering step compares by meaning (debate and stochastic consensus).  An evaluator scores one artifact against a rubric and emits JSON (the LLM as judge).  You leave with two runnable loops and a catalog of the ways each use fails, both of which the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate) builds on.  In that session's worked example, the check that refused the supervisor's stop was a program; today asks what to do when the check has to be a model.
 
 ## Directions and Group Roles
 
@@ -97,7 +97,7 @@ The point that holds for both kinds of deliberation: an extra round only helps i
 
 # Part II: Use One, a Critic That Feeds Issues Back
 
-Run one round of the loop by hand, and connect it back to Part I.  Then study the three ways the loop fails.  The [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MultiAgentMeasurement) tutorial shows how to measure each one.  The specification for that part of the lab is at [Part A: Critique and Refine](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate#part-a-critique-and-refine-30-points).
+Run one round of the loop by hand, and connect it back to Part I.  Then study the three ways the loop fails.  The [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement) tutorial shows how to measure each one.  The specification for that part of the lab is at [Part A: Critique and Refine](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate#part-a-critique-and-refine-30-points).
 
 ## 3.  One Round of the Loop, by Hand
 
@@ -192,7 +192,7 @@ if verdict["verdict"] != "accept":
     verdict = critique(draft)
     print(f"--- critic: {verdict['verdict']} | issues: {verdict['issues']}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-critiqueconsensusjudge-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-critiqueconsensusjudge-1) <!-- code-viz link -->
 
 ## Model 2: Instrumenting the Loop
 
@@ -381,7 +381,7 @@ finals, (winner, count) = debate(question, n_agents=3, rounds=2)
 print(f"\n=== Majority vote: '{winner}' with {count}/{len(finals)} agents agreeing ===")
 print("Correct answer: 10 dollars")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-liascript-critiqueconsensusjudge-2) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-critiqueconsensusjudge-2) <!-- code-viz link -->
 
 ## Model 4: Autopsy of a Debate
 
@@ -465,7 +465,7 @@ Independence is the load-bearing assumption here too.  Sampling helps only when 
 
 Debate and consensus both aggregate the model's distribution, so both amplify whatever that distribution over-represents: popular framings, mainstream defaults, training-data majorities.  For factual questions with a checkable answer, that is usually a feature, and it is why the vote in Section 6 works at all.
 
-For questions of taste, values, or contested policy, it is a hazard.  "The average of six samples" can quietly erase a legitimate minority position, and the erasure looks identical to a strong result: a big cluster, a confident synthesis, no visible dissent.  We take this up in *Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference*, and it is the reason the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate) requires your synthesizer to disclose close disagreement in one line rather than resolve it silently.
+For questions of taste, values, or contested policy, it is a hazard.  "The average of six samples" can quietly erase a legitimate minority position, and the erasure looks identical to a strong result: a big cluster, a confident synthesis, no visible dissent.  We take this up in *Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference*, and it is the reason the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate) requires your synthesizer to disclose close disagreement in one line rather than resolve it silently.
 
 Sit with the distinction before you move on, because your lab design depends on which side of it your question falls:
 
@@ -542,7 +542,7 @@ There is a second-order effect.  A long, fluent, confident trace is more persuas
 
 # Part V: Synthesis and Practice
 
-Today's loops feed the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate).  Its Part A (critique and refine) has its own specification at [Critique and Refine](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate#part-a-critique-and-refine-30-points).  Do Part A first, because the debate and consensus parts reuse its scaffolding.  The exercises below practice the measurements that the [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/MultiAgentMeasurement) tutorial walks through.
+Today's loops feed the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate).  Its Part A (critique and refine) has its own specification at [Critique and Refine](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate#part-a-critique-and-refine-30-points).  Do Part A first, because the debate and consensus parts reuse its scaffolding.  The exercises below practice the measurements that the [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement) tutorial walks through.
 
 ## 11.  Exercises
 

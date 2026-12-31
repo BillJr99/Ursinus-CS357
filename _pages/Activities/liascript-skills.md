@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-skills.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-skills.md
 
 link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css/liascript-custom.css?v=2025-08-23-4
         https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
@@ -587,7 +587,7 @@ You will not write every skill you use.  Matt Pocock's [skills repository](https
 - `tdd`: red, then green, one slice at a time, tests only at seams you agreed to, and no "tautological" tests that recompute the expected value the way the code does.
 - `code-review`: reviews a branch two ways, against your documented standards (with a baseline of Fowler's code smells, each labeled a judgment call) and against the spec, in two separate sub-agents.
 
-Install a borrowed skill **at a fixed commit**, by copying its files into `.agents/skills/<name>/`, rather than from "latest": the skill you read is then the skill that runs, and an upstream change cannot quietly change your agent's instructions.  Notice too how these skills depend on each other (`grill-me` is one line that calls `grilling`; `tdd` calls `codebase-design` for its vocabulary), so installing one sometimes means installing three.  [From Requirements to Deployment with a Coding Agent](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/FullStackWithAgents) installs six of them this way and writes three of its own (deploy, teardown, and a clean test in a throwaway container).
+Install a borrowed skill **at a fixed commit**, by copying its files into `.agents/skills/<name>/`, rather than from "latest": the skill you read is then the skill that runs, and an upstream change cannot quietly change your agent's instructions.  Notice too how these skills depend on each other (`grill-me` is one line that calls `grilling`; `tdd` calls `codebase-design` for its vocabulary), so installing one sometimes means installing three.  [From Requirements to Deployment with a Coding Agent](https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents) installs six of them this way and writes three of its own (deploy, teardown, and a clean test in a throwaway container).
 
 ### Critical Thinking Questions
 
@@ -602,7 +602,7 @@ Install a borrowed skill **at a fixed commit**, by copying its files into `.agen
 - Anthropic.  "Building Effective Agents." https://www.anthropic.com/research/building-effective-agents, the evaluator-optimizer pattern is today's measurement loop in general form.
 - On evaluation: this course's *Evaluating Agent Outputs*, *Benchmarking*, and *Testing Agents* activities extend today's six-item rubric into larger golden-test, benchmark, and property-based harnesses.
 - Claude Code hooks: https://code.claude.com/docs/en/hooks, the reference for the events in Section 2c, the exit-code contract, and the JSON form a hook uses when it needs to say more than yes or no.
-- The eight-recipe hook cookbook, including the `Stop` gate that Model 1b adapts: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-codingagents.md), Part E.
+- The eight-recipe hook cookbook, including the `Stop` gate that Model 1b adapts: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Part E.
 - planning-with-files, a planning skill distributed with its enforcement attached: https://github.com/OthmanAdi/planning-with-files (MIT).  It registers six lifecycle hooks so that its plan files are re-injected every turn, and its `Stop` gate holds the stop while any phase is still marked `in_progress`.  Read it as a worked answer to the question Section 2c raises: what does it take to ship a skill that does not depend on the model remembering to use it?
 
 ---
@@ -613,7 +613,7 @@ Optional, and nothing above assumes it.  Today you wrote skills that fit on a pa
 
 ## What it is, in plain language
 
-Download it and look inside: [small-model-orchestrator.skill](https://www.billmongan.com/Ursinus-CS357-Fall2026/files/small-model-orchestrator.skill).  It is an ordinary zip, so you can read it without installing it, which is the right order of operations for any skill someone else wrote:
+Download it and look inside: [small-model-orchestrator.skill](https://www.billmongan.com/Ursinus-CS357/files/small-model-orchestrator.skill).  It is an ordinary zip, so you can read it without installing it, which is the right order of operations for any skill someone else wrote:
 
 ```bash
 unzip -l small-model-orchestrator.skill          # what is in here?
@@ -710,11 +710,11 @@ Expect `llama3.2` to struggle.  The most useful observations are the steps the s
 
 The technical treatment, with the checkpoint format, the evidence hierarchy, the nine-point review, the failure-recovery table, and guidance on which model to point at it:
 
-- [A Skill That Scaffolds a Small Model](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/FilesystemIsolation#a-skill-that-scaffolds-a-small-model)
+- [A Skill That Scaffolds a Small Model](https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation#a-skill-that-scaffolds-a-small-model)
 
 To run it against a real agent in a container, on your own model:
 
-- [One Script Instead of an Image, and What That Convenience Costs](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/FilesystemIsolation#one-script-instead-of-an-image-and-what-that-convenience-costs)
+- [One Script Instead of an Image, and What That Convenience Costs](https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation#one-script-instead-of-an-image-and-what-that-convenience-costs)
 
 ---
 
@@ -748,5 +748,5 @@ The gate proves that `.ai/CURRENT_TASK.md` exists and is not empty.  It does not
 
 ## Where to go next
 
-- The full treatment of hooks as gates, with eight recipes and the table of what each one can and cannot see: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-codingagents.md), Part IIb and Part E.
-- The authoring consequence, which is that you should write the clauses you intend to enforce so a check outside the model can see them: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentSkills#enforcing-what-a-skill-asks-for).
+- The full treatment of hooks as gates, with eight recipes and the table of what each one can and cannot see: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Part IIb and Part E.
+- The authoring consequence, which is that you should write the clauses you intend to enforce so a check outside the model can see them: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills#enforcing-what-a-skill-asks-for).

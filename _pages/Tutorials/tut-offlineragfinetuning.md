@@ -78,7 +78,7 @@ snapshot_download("HuggingFaceTB/SmolLM2-360M-Instruct",           # Apache-2.0
                   revision="a10cc1512eabd3dde888204e902eca88bddb4951")
 EOF
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-offlineragfinetuning-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-offlineragfinetuning-2) <!-- code-viz link -->
 
 The `revision` is a commit hash, so a later update to the model on the Hub cannot change what you trained on.  Read each model's license on its model page before you use it outside class: Apache-2.0 for SmolLM2 and `nomic-embed-text`, the Llama 3.2 Community License for `llama3.2`, and the Qwen Research License for `qwen2.5:3b`.
 
@@ -116,7 +116,7 @@ All settings live in `config.json`, so changing a model or a path never means ed
   "log_level": "INFO"
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-offlineragfinetuning-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-offlineragfinetuning-3) <!-- code-viz link -->
 
 `preflight.py` checks the pinned packages, that Ollama is answering on `localhost`, and that both models are present.  It never downloads anything; it tells you what to fetch during the online stage.
 
@@ -155,7 +155,7 @@ if problems:
     sys.exit(1)
 print("preflight ok: packages pinned, Ollama local, both models present")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-offlineragfinetuning-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-offlineragfinetuning-4) <!-- code-viz link -->
 
 ### How we verified "offline"
 
@@ -263,7 +263,7 @@ def open_collection():
         traceback.print_exc()
         raise
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-offlineragfinetuning-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-offlineragfinetuning-5) <!-- code-viz link -->
 
 ### Ingest: chunk, label, embed, store, and rerun safely
 
@@ -323,7 +323,7 @@ if __name__ == "__main__":
         traceback.print_exc()
         sys.exit(1)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-offlineragfinetuning-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-offlineragfinetuning-6) <!-- code-viz link -->
 
 Each chunk gets a **stable source ID** (`equipment-0`) and a hash of its text.  Rerunning compares hashes, so unchanged chunks are skipped and changed ones are re-embedded with `upsert`, which replaces rather than duplicates.  If a document gets shorter, its leftover chunk IDs are deleted.  The first two runs:
 
@@ -400,7 +400,7 @@ if __name__ == "__main__":
         traceback.print_exc()
         sys.exit(1)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-offlineragfinetuning-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-offlineragfinetuning-7) <!-- code-viz link -->
 
 The script prints the retrieved evidence **before** the model sees it, so you can always tell a retrieval failure from a generation failure.  Three runs with `llama3.2`:
 
@@ -537,7 +537,7 @@ if __name__ == "__main__":
         traceback.print_exc()
         sys.exit(1)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-offlineragfinetuning-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-offlineragfinetuning-8) <!-- code-viz link -->
 
 The output validator in Path 1 checks two structural rules: every cited ID was actually retrieved, and an abstention cites nothing.  What it cannot check is whether the cited text **supports** the answer.  Our test with the default `qwen2.5:3b` (`python rag_agent.py "How much does filament cost?"`) shows the gap:
 
@@ -635,7 +635,7 @@ def build():
 if __name__ == "__main__":
     build()
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-offlineragfinetuning-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-offlineragfinetuning-1) <!-- code-viz link -->
 
 ```text
 $ python lora_data.py
@@ -670,7 +670,7 @@ The hyperparameters live in `lora_config.json`:
   "seed": 42
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-offlineragfinetuning-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-offlineragfinetuning-9) <!-- code-viz link -->
 
 <!-- run: id=cs357-tut-offlineragfinetuning-10 viz=show -->
 ```python
@@ -757,7 +757,7 @@ if __name__ == "__main__":
         traceback.print_exc()
         sys.exit(1)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-offlineragfinetuning-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-offlineragfinetuning-10) <!-- code-viz link -->
 
 What each piece does:
 
@@ -835,7 +835,7 @@ if __name__ == "__main__":
         traceback.print_exc()
         sys.exit(1)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-offlineragfinetuning-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-offlineragfinetuning-11) <!-- code-viz link -->
 
 ```text
 $ python infer_lora.py
@@ -881,7 +881,7 @@ except Exception as e:
     traceback.print_exc()
     sys.exit(1)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-offlineragfinetuning-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-offlineragfinetuning-12) <!-- code-viz link -->
 
 ```text
 adapter attached: ANSWER: 9am to 5pm [hours-0]
@@ -989,7 +989,7 @@ if __name__ == "__main__":
         traceback.print_exc()
         sys.exit(1)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-offlineragfinetuning-13) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-offlineragfinetuning-13) <!-- code-viz link -->
 
 ### Our results
 

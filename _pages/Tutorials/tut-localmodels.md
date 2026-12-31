@@ -194,7 +194,7 @@ def get_weather(city: str) -> dict:
     """
     ...
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-localmodels-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localmodels-1) <!-- code-viz link -->
 
 **User query:** "What's the weather like in Philadelphia right now?"
 
@@ -226,7 +226,7 @@ This is prose *describing* a function call.  An agent framework trying to parse 
   }
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-localmodels-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localmodels-2) <!-- code-viz link -->
 
 This is valid JSON conforming to the tool schema.  The agent framework can parse, validate, and execute it directly.  The difference is not intelligence; it is format training.  Hermes-3 was explicitly fine-tuned on thousands of examples of correct tool-call JSON so the output format is highly reliable.
 
@@ -290,7 +290,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
         )
         print(response.choices[0].message.content)
     ```
-    [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-localmodels-3) <!-- code-viz link -->
+    [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localmodels-3) <!-- code-viz link -->
 
     *You've succeeded when:* You have a 5×2 comparison table (5 tasks × 2 models) with a 1-5 rating and a one-sentence justification for each cell.  Discuss whether the results surprised you.
 
@@ -357,7 +357,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
         "Explain how photosynthesis works.",            # should NOT call tool
     ]
     ```
-    [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-localmodels-4) <!-- code-viz link -->
+    [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localmodels-4) <!-- code-viz link -->
 
     *You've succeeded when:* You have a 10-row result table showing each query, whether the model called the tool or not, whether that was correct, and (for tool calls) whether the JSON was valid and schema-conformant.  A good function-calling model should score 8-10/10.
 

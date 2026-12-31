@@ -3,7 +3,7 @@ author:   William Mongan
 language: en
 narrator: US English Male
 
-comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-projectstudio.md
+comment: Render with https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-projectstudio.md
 
 link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css/liascript-custom.css?v=2025-08-23-4
         https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
@@ -255,7 +255,7 @@ Write a combined reflection of 150-200 words addressing at least two of the thre
 
 ---
 
--> Coming Up Next: Demo Day (the [course schedule](https://www.billmongan.com/Ursinus-CS357-Fall2026/) has the date, time, and room).  Work through the [Demo Day Guide](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/DemoDay) with your team.  It turns your triaged backlog and release-readiness checklist into your final presentation plan.
+-> Coming Up Next: Demo Day (the [course schedule](https://www.billmongan.com/Ursinus-CS357/) has the date, time, and room).  Work through the [Demo Day Guide](https://www.billmongan.com/Ursinus-CS357/Tutorials/DemoDay) with your team.  It turns your triaged backlog and release-readiness checklist into your final presentation plan.
 
 ---
 

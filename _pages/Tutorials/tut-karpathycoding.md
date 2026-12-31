@@ -157,7 +157,7 @@ def test_k_zero_raises():
     with pytest.raises(ValueError):
         search_memory("library", k=0)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-karpathycoding-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-karpathycoding-1) <!-- code-viz link -->
 
 Running `pytest` on this file before any implementation shows five `FAILED` lines, the **red** phase.
 

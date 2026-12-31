@@ -95,7 +95,7 @@ npm install -g @anthropic-ai/claude-code      # 2. install
 cd ~/projects/my-first-agent-project          # 3. ALWAYS start in the project dir
 claude                                        # 4. launch; authenticate when prompted
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-1) <!-- code-viz link -->
 
 Then, inside the session, the rhythm: describe a small goal ("write a Python script that fetches the weather for Collegeville and prints it; include error handling with traceback"), watch the agent read the directory, review each proposed edit and command at its gate, approve or refuse, and iterate.  Useful in-session commands shared (with small spelling differences) across tools: `/help`, `/clear` (reset the conversation), `/model` (switch models), and plain `Ctrl+C` twice to leave.  **Start the tool in the right directory**: the working directory *is* the agent's world, the same scoping idea as a Docker mount, and the most common beginner error is launching from `~` and granting an agent your entire home directory.
 
@@ -113,7 +113,7 @@ node --version     # need 20+ for the Node-based tools; install from nodejs.org 
 python3 --version  # need 3.10+ for the Python-based tools
 git --version      # every one of these tools assumes git
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-2) <!-- code-viz link -->
 
 If `node` is missing and you would rather not install it on your host, skip to §2c and run the tool in a container instead.
 
@@ -180,7 +180,7 @@ docker run -it --rm \
   --cap-drop ALL --security-opt no-new-privileges \
   course-agent opencode
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-3) <!-- code-viz link -->
 
 One writable mount (`/work`, git-tracked), one read-only mount, and **no credential of any kind**, because the model is reached across `host.docker.internal` on hardware you own.  A container that needs no secret cannot leak one.  The **[Introduction to Docker]({{ site.baseurl }}/Tutorials/Docker)** module builds `course-agent` and explains each flag, including when disabling the permission prompts becomes a reasonable trade rather than a reckless one.
 
@@ -299,7 +299,7 @@ export ANTHROPIC_BASE_URL=http://localhost:4000   # redirect all API calls to lo
 export ANTHROPIC_API_KEY=sk-litellm-local         # dummy key accepted by the local proxy
 claude        # now running against local models through the gateway
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-4) <!-- code-viz link -->
 
 The flags explained: `ANTHROPIC_BASE_URL` overrides the default `https://api.anthropic.com` endpoint; any value you set here is where Claude Code sends its requests. `ANTHROPIC_API_KEY` is still required by the client library, but the gateway ignores its value and uses its own routing rules instead; `sk-litellm-local` is a conventional placeholder.
 
@@ -316,7 +316,7 @@ name = "local gateway"
 base_url = "http://localhost:4000/v1"
 env_key = "LITELLM_API_KEY"   # Codex reads the key from this variable: export LITELLM_API_KEY=sk-litellm-local
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-5) <!-- code-viz link -->
 
 <!-- run: id=cs357-tut-agentclis-6 viz=show -->
 ```yaml
@@ -324,7 +324,7 @@ env_key = "LITELLM_API_KEY"   # Codex reads the key from this variable: export L
 openai-api-base: http://localhost:4000/v1
 openai-api-key: sk-litellm-local
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-6) <!-- code-viz link -->
 
 opencode and pi each get a section of their own below, because both can hold **more than one endpoint at a time**, and that turns out to be worth setting up deliberately rather than in passing.
 
@@ -379,7 +379,7 @@ cat > ~/.config/opencode/opencode.json <<'JSON'
 }
 JSON
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-7) <!-- code-viz link -->
 
 Running opencode in a container instead?  Substitute `host.docker.internal` for `localhost` in both `baseURL` values, and nothing else changes.
 
@@ -404,7 +404,7 @@ pi install npm:@billjr99/pi-openai-compat
 # or, straight from source:
 # pi install git:github.com/BillJr99/pi-openai-compat
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-8) <!-- code-viz link -->
 
 Then, inside pi, run the login wizard once per endpoint:
 
@@ -454,7 +454,7 @@ docker run --rm -it \
   -w /workspace \
   commercial-ai:latest claude
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-9) <!-- code-viz link -->
 
 The flags explained: `--rm` deletes the container when it exits (experiments are self-cleaning). `-it` allocates an interactive terminal (required for any REPL). `--add-host=host.docker.internal:host-gateway` makes `host.docker.internal` resolve to your actual machine's IP from inside the container, which is how containerized tools reach the local gateway at `http://host.docker.internal:4000`.  The two `-v` flags mount directories from your host into the container: the first keeps the agent's authentication tokens and settings persistent across container restarts (otherwise you would re-login every time); the second is the shared workspace the agent reads and writes. `-w /workspace` sets the container's working directory so the agent's world is exactly the workspace mount, nothing else.  The payoff paragraph from the Docker module applies verbatim: the agent sees exactly what is mounted and nothing else, identities hot-swap by changing one path, and an experiment is destroyed with the container.  The agent stack module provides the full `build.sh`/`run.sh` set; today, understand *why* the mounts are shaped this way.
 
@@ -478,7 +478,7 @@ claude                    # launch a long agent task inside it
 # ... close your laptop, ride the train, open it again ...
 tmux attach -t agents     # REATTACH from anywhere, even a fresh SSH login
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-10) <!-- code-viz link -->
 
 The session is a room that keeps its lights on after you leave.  Detaching is walking out the door; the work inside continues.  Multiplexers also **split** one terminal into several panes, so you can watch two or three agents side by side.  This is the mechanical foundation of every "walk away and come back" workflow: a long agent run belongs inside a multiplexer, never in a raw SSH shell that dies with the connection.
 
@@ -498,7 +498,7 @@ curl -fsSL https://tailscale.com/install.sh | sh   # macOS and Windows have inst
 sudo tailscale up                                  # opens a browser once, to sign in
 tailscale ip -4                                    # prints this machine's tailnet address
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-11) <!-- code-viz link -->
 
 That last command prints something like `100.92.14.7`.  Write it down, because it does not change.  Now install Tailscale on your phone or your second laptop, sign in with the same account, and the two devices can find each other from anywhere:
 
@@ -610,7 +610,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
    npm install -g @google/gemini-cli          # example: install Gemini CLI as your second tool
    claude                                     # start Claude Code session; /login if prompted
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-12) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-12) <!-- code-viz link -->
 
    *You've succeeded when:* You have two transcript files saved, each showing the full exchange from the first prompt to a working Python script, and your comparison paragraph names at least one specific difference in how the two tools handled permission gates or file reads.
 
@@ -628,7 +628,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
    claude   # run the identical task again; save as transcript-with-context.txt
    # open both transcripts side by side and note where they diverge
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-13) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-13) <!-- code-viz link -->
 
    *You've succeeded when:* You can quote two specific lines (one from each transcript) that show a concrete difference in agent behavior attributable to the context file, such as a different test command, a different boundary the agent respected, or a different convention in the generated code.
 
@@ -645,7 +645,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
    # Then inside the session, ask: "read README.md, then create hello.py, then run it"
    # Each of the three actions will hit a different gate behavior
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-14) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-14) <!-- code-viz link -->
 
    *You've succeeded when:* You have three screenshots showing (a) a file read that passed silently, (b) a file write gate prompt, and (c) a shell command gate prompt, and you can explain in one sentence why each is calibrated the way it is.
 
@@ -664,7 +664,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
    # Inside the session, type: "What model are you?"
    # Then: /model    (to see available models and switch)
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-15) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-15) <!-- code-viz link -->
 
    *You've succeeded when:* The agent's response to "what model are you?" names a model served by your local gateway (not the default Anthropic cloud model), and you have tried at least two different models via `/model` with the same prompt.
 
@@ -682,7 +682,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
    claude   # launch the agent in the VS Code terminal
    # When the agent proposes a file edit, look at the change view that appears in the editor pane above
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-16) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-16) <!-- code-viz link -->
 
    *You've succeeded when:* You have approved at least one change and refused or revised at least one proposed change based on what you saw in the change view, and your three-sentence reflection names the specific change you caught or reconsidered.
 
@@ -700,7 +700,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
    tmux ls                    # confirm the session still exists
    tmux attach -t ex6         # reattach and inspect progress
    ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentclis-17) <!-- code-viz link -->
+   [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentclis-17) <!-- code-viz link -->
 
    *You've succeeded when:* Your reattached session shows progress the agent made *after* you detached (new files, more test output, or a completed task), and you can state in one sentence why the same task in a plain SSH shell would not have survived a disconnect.
 

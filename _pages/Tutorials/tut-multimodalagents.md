@@ -325,7 +325,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
     for item in action_items['action_items']:
         print(f"  - {item['description']} (Owner: {item['assignee']}, Due: {item['due_date']})")
     ```
-    [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-multimodalagents-1) <!-- code-viz link -->
+    [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-multimodalagents-1) <!-- code-viz link -->
 
     *You've succeeded when:* You can demonstrate the full pipeline (audio in, structured JSON action items out) and you have tested it on at least one audio file where you know the ground truth (either you recorded it yourself or you have a transcript).
 
@@ -358,7 +358,7 @@ Everything below is optional.  Nothing here is collected and nothing here is gra
     for element in extracted["elements"]:
         crop_and_show("screenshot.png", element["bbox"], element["name"].replace(" ", "_"))
     ```
-    [Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-multimodalagents-2) <!-- code-viz link -->
+    [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-multimodalagents-2) <!-- code-viz link -->
 
     *You've succeeded when:* You have saved cropped images for each element and can confirm visually that the VLM pointed to the correct region (not just the right general area).  Note and document any cases where the bounding box was incorrect.
 

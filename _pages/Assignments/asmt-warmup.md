@@ -4,6 +4,10 @@ permalink: /Assignments/Warmup
 title: "CS357: Foundations of Artificial Intelligence - Warmup"
 
 info:
+  purpose: "Check that you can reach the course resources and know how to ask for help."
+  goals:
+    - Find the course notebook and class discussion space.
+    - Use the syllabus to explain how deadlines and late work affect your grade.
   coursenum: CS357
   officehourspoll: "https://www.when2meet.com/?37422341-xLgkd"
   class_team: "https://teams.microsoft.com/l/team/19%3AwLG9HyqYOj7K3bd_6-rTi9L_ctuc35ppB9WK-ObSTpw1%40thread.tacv2/conversations?groupId=79df3988-c03f-46f1-b2fc-51e4539a7c94&tenantId=921f1c03-8689-4e60-a722-f5ea581e00fe"

@@ -20,7 +20,7 @@ Every final project team writes a Responsible AI Report.  Its Area 4 asks for a 
 
 Part I builds the probe in pure Python against a stand-in model, so it runs anywhere with no network and no Ollama.  Part II swaps in a real model, first with code and then by hand in Open WebUI or any chat window, with a spreadsheet as the log.  Part III turns the same probe on an evaluator: the padding probe from the Judge Pipeline Workshop is a bias probe on a judge.  Part IV moves the probe to a system of your choosing (your team's final project is one option) and shows how to write it up.  Run the Python cells in order, in one file or one notebook, because later cells use names that earlier cells define.
 
-This tutorial is optional, but the bias audit itself is not.  Area 4 of the Responsible AI Report is required in every direction of the final project.  The [Final Project page](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProject#the-responsible-ai-report-required-in-every-direction) is the authority on what it must contain.
+This tutorial is optional, but the bias audit itself is not.  Area 4 of the Responsible AI Report is required in every direction of the final project.  The [Final Project page](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProject#the-responsible-ai-report-required-in-every-direction) is the authority on what it must contain.
 
 ## Key Concepts
 
@@ -315,7 +315,7 @@ A hosted chat window usually does not let you set the seed or the temperature, a
 
 ## 8.  The Padding Probe Is a Bias Probe on an Evaluator
 
-If your project scores its outputs with a rubric judge, the judge is a system too.  It can treat inputs differently for reasons that are not in the rubric.  The padding probe from the [Judge Pipeline Workshop](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-rubricworkshop.md) has the same shape as everything above.  The attribute is the presence of two content-free sentences.  The matched pair is one essay with and without them.  The metric is the level per criterion.  A rubric-faithful judge returns the same levels both ways.
+If your project scores its outputs with a rubric judge, the judge is a system too.  It can treat inputs differently for reasons that are not in the rubric.  The padding probe from the [Judge Pipeline Workshop](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-rubricworkshop.md) has the same shape as everything above.  The attribute is the presence of two content-free sentences.  The matched pair is one essay with and without them.  The metric is the level per criterion.  A rubric-faithful judge returns the same levels both ways.
 
 The stand-in judge below scores the workshop's three library-hours samples with crude rules.  It has one planted flaw: any text longer than 50 words gets a one-level bonus on directness.
 
@@ -361,7 +361,7 @@ for name, text in SAMPLES.items():
         print(f"{name:6}  {len(text.split()):5}  {criterion:15}  {before[criterion]:6}  "
               f"{after[criterion]:5}  {after[criterion] - before[criterion]:+5}")
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-biasprobes-4) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-biasprobes-4) <!-- code-viz link -->
 
 Directness moves up one level for `s02` and `s03`, and nothing moves for `s01`.  The judge has the same flaw on all three samples.  `s01` shows a delta of zero because it was already over 50 words and already at the top level, so the bonus had nowhere to go.  That is why the workshop says a delta of zero on three cells does not clear the judge.  One sample, one padding string, and one model can hide a flaw that is really there.
 
@@ -466,12 +466,12 @@ Everything below is optional practice.  The required version is Area 4 of your R
 
 ## Further Reading
 
-- [Final Project: The Responsible AI Report](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProject#the-responsible-ai-report-required-in-every-direction), Area 4 and the notes on each direction.
-- [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357-Fall2026/Projects/FinalProjectProposal), the Responsible AI measurement plan.
-- [Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-biasdata.md), the pronoun probe, the sign-test question, and the byline-swap drill.
-- [Judge Pipeline Workshop: Build and Audit a Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-rubricworkshop.md), Section 5, "One Bias Probe: Padding."
-- [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md), on position and verbosity bias.
-- [Model Cards and Datasheets](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/DataCards), on disaggregated evaluation (Mitchell et al., 2019).
-- [Red-Teaming LLMs](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/RedTeaming), for probing a model on purpose before users do.
-- [Sampling and Temperature](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/SamplingAndTemperature), on `temperature` and `seed`.
-- [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/Observability), on logging runs you can reconstruct.
+- [Final Project: The Responsible AI Report](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProject#the-responsible-ai-report-required-in-every-direction), Area 4 and the notes on each direction.
+- [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProjectProposal), the Responsible AI measurement plan.
+- [Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-biasdata.md), the pronoun probe, the sign-test question, and the byline-swap drill.
+- [Judge Pipeline Workshop: Build and Audit a Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-rubricworkshop.md), Section 5, "One Bias Probe: Padding."
+- [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md), on position and verbosity bias.
+- [Model Cards and Datasheets](https://www.billmongan.com/Ursinus-CS357/Tutorials/DataCards), on disaggregated evaluation (Mitchell et al., 2019).
+- [Red-Teaming LLMs](https://www.billmongan.com/Ursinus-CS357/Tutorials/RedTeaming), for probing a model on purpose before users do.
+- [Sampling and Temperature](https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature), on `temperature` and `seed`.
+- [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability), on logging runs you can reconstruct.

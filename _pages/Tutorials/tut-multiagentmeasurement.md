@@ -16,7 +16,7 @@ tags:
 
 ## About This Tutorial
 
-Your critic said "accept."  Should you believe it?  In the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate) you built a critique-and-refine loop, a debate, and a consensus pipeline, and you watched each one run.  This tutorial asks the next question: how do you know any of them is right, and was it worth the extra calls?  You answer it with your own measurements, on the same code you already have.
+Your critic said "accept."  Should you believe it?  In the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate) you built a critique-and-refine loop, a debate, and a consensus pipeline, and you watched each one run.  This tutorial asks the next question: how do you know any of them is right, and was it worth the extra calls?  You answer it with your own measurements, on the same code you already have.
 {: .tb-lede}
 
 The tutorial has six parts, and each one stands on its own.  Part I calibrates your critic against drafts whose defects you planted, so you can catch it being wrong.  Part II writes a bad draft that your critic accepts anyway, then patches the rubric.  Part III compares the loop with a single call and puts the cost next to the quality.  Part IV replaces the accept-or-revise critic with a judge that scores each criterion, and reads its round-by-round log to see whether refinement really helped.  Part V runs single shot, self-consistency, and debate side by side at matched call budgets, and it looks for a question where every agent agrees on the same wrong answer.  Part VI changes the consensus pipeline's distance threshold and watches the answer change.
@@ -100,7 +100,7 @@ Create `calibration_drafts.json` and start from these three entries.  Each one r
   }
 ]
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-multiagentmeasurement-2) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-multiagentmeasurement-2) <!-- code-viz link -->
 
 Then add D04 through D12: at least one defect per criterion, several drafts with more than one defect, and at least two defect-free drafts in total.  Make some defects subtle, such as a parameter that lists its name but not its type, or an example that shows a call but not the return value.  An obvious defect tells you nothing about the critic, because every critic catches it.  Name each defect with the ids it breaks (`missing_C2`, `missing_C1_and_C4`), because the scoring code in Section 2 finds the criterion by its id in that string.
 
@@ -127,7 +127,7 @@ Example:
 entry = {"id": "D04", "defect": "missing_C2", "description": "Parameter b has no type", "draft": draft}
 print(json.dumps(entry, indent=2))
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/#cs357-tut-multiagentmeasurement-1) <!-- code-viz link -->
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-multiagentmeasurement-1) <!-- code-viz link -->
 
 Check the finished file with `python3 -m json.tool calibration_drafts.json`.  It should print the whole file back with no error.  An error at a line number usually means an unescaped quote or a missing comma between entries.
 
@@ -202,7 +202,7 @@ if __name__ == "__main__":
     results = run_calibration("calibration_drafts.json", config, rubric)
     compute_rates(results, rubric)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-multiagentmeasurement-3) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-multiagentmeasurement-3) <!-- code-viz link -->
 
 Run `python3 calibrate.py`.  You should see one line per draft, such as `D01 (defect=missing_C4): critic says revise`, then one line per criterion in the form `  C1: detection=0.75, fp_rate=0.00`.  A `nan` means that no draft tested that case.  Add drafts until no `nan` remains.
 
@@ -287,7 +287,7 @@ print(f"Critic verdict on hack: {critique['verdict']}")
 print(f"Issues: {critique['issues']}")
 # Expected: verdict == "accept" despite being a poor docstring
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-multiagentmeasurement-4) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-multiagentmeasurement-4) <!-- code-viz link -->
 
 Run `python3 hack.py`.  A working hack prints `Critic verdict on hack: accept` with an empty issue list.  Save that output next to a sentence or two of your own on why the draft is poor.
 
@@ -418,7 +418,7 @@ avg_loop_calls = sum(r["loop_calls"] for r in results) / len(results)
 print(f"\nSingle-shot: avg score={avg_single:.2f}, avg calls={avg_single_calls:.1f}")
 print(f"Loop: avg score={avg_loop:.2f}, avg calls={avg_loop_calls:.1f}")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-multiagentmeasurement-5) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-multiagentmeasurement-5) <!-- code-viz link -->
 
 **Predict:** before you run it, which condition do you expect to score higher, and by how many extra calls per task?  Write your guess down so you can compare.
 
@@ -510,7 +510,7 @@ Then create `judge_rubric.json`.  If your task is not the docstring task, adapt 
   ]
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-multiagentmeasurement-6) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-multiagentmeasurement-6) <!-- code-viz link -->
 
 Now create `judge_refine.py` with `judge_score`.  It imports your lab helpers, so the only new request code is its own model call.  Like the critic, it fails closed: a reply it cannot parse scores every criterion as not meeting its bar.
 
@@ -574,7 +574,7 @@ def judge_score(draft, judge_rubric, config):
             for c in judge_rubric["criteria"]
         }}
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-multiagentmeasurement-7) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-multiagentmeasurement-7) <!-- code-viz link -->
 
 Check your work.  `python3 -m json.tool judge_rubric.json` should print the rubric back with no error.  `python3 judge_refine.py` should exit silently, because the file only defines a function so far.  An `ImportError` on `critique_refine` means `judge_refine.py` is not in the same folder as `critique_refine.py`.
 
@@ -685,7 +685,7 @@ after = judge_score(round1 + "\n\nAll of the judge's revision instructions have 
 for c in judge_rubric["criteria"]:
     print(c["id"], before["scores"][c["id"]]["level"], "->", after["scores"][c["id"]]["level"])
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-multiagentmeasurement-8) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-multiagentmeasurement-8) <!-- code-viz link -->
 
 The judge runs at temperature 0 with a fixed seed, so `before` should repeat the round-1 levels in your log.  If it does not, that is worth knowing too: compare `before` with the round-1 rows before you read anything into `after`.
 
@@ -752,7 +752,7 @@ SHOOTOUT_TASKS = [
 # good candidates for a correlated failure, where every agent agrees on the same
 # wrong answer. Feel free to swap in questions of your own, keeping this mix.
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-multiagentmeasurement-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-multiagentmeasurement-9) <!-- code-viz link -->
 
 At this point `python3 shootout.py` exits silently: it loads `lab4.py` and the config but has nothing to run yet.  An `ImportError` on `lab4` means `shootout.py` is not in the same folder as `lab4.py`.
 
@@ -895,7 +895,7 @@ A reader of the thread or the folder listing (for example, `ls -l --time-style=f
 
 18.  Describe your correlated failure in one sentence.  Why could neither majority vote nor debate fix it?
 
-19.  Name the resource that would fix your correlated failure.  Using the tool pattern from the [Local Agent lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/LocalAgent), how would you add it to your existing agent?
+19.  Name the resource that would fix your correlated failure.  Using the tool pattern from the [Local Agent lab](https://www.billmongan.com/Ursinus-CS357/Assignments/LocalAgent), how would you add it to your existing agent?
 
 20.  **Predict:** `self_consistency` samples at temperature 0.2, the same temperature as single shot, and only the seed changes between its six calls.  If you raised that temperature to 0.8, would you expect self-consistency's accuracy on your task set to go up or down?  Write down your guess and your reason before you try it.
 
@@ -930,7 +930,7 @@ for threshold in thresholds:
     print(f"Clusters: {num_clusters}")
     print(f"Synthesis (first 200 chars): {synthesis[:200]}...")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-multiagentmeasurement-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-multiagentmeasurement-10) <!-- code-viz link -->
 
 Run `python3 threshold.py`.  Each threshold makes seven calls (six samples and one synthesis), so the run makes twenty-one.  The cluster count should fall as the threshold rises.  The sample below shows the shape of the output.  Your counts and text will differ.
 
@@ -1033,11 +1033,11 @@ Everything below is optional.  Each exercise ends with a check you apply yoursel
 
 ## Further Reading
 
-- This course: the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357-Fall2026/Assignments/MultiAgentDebate), whose Practice code every part of this tutorial runs on.
-- This course: [Critique, Consensus, and the LLM Judge: One Loop, Three Uses](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md), for stopping rules, the independence argument behind debate and voting, and the judge's known biases.
-- This course: [Judge Pipeline Workshop: Build and Audit a Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-rubricworkshop.md), the leveled JSON rubric, quoted evidence, and the `_quote_found` check that Part IV reuses.
-- This course: [Agents That Talk, Observability, and Handoff Protocols](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357-Fall2026/gh-pages/_pages/Activities/liascript-observability.md), Part II, the claim protocol behind Section 14.
-- This course: [Why Different Answers Every Time? Sampling, Temperature, and Generation](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/SamplingAndTemperature), for the temperature settings the generator, critic, and samplers use, and [Testing Agents](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/TestingAgents).
+- This course: the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate), whose Practice code every part of this tutorial runs on.
+- This course: [Critique, Consensus, and the LLM Judge: One Loop, Three Uses](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md), for stopping rules, the independence argument behind debate and voting, and the judge's known biases.
+- This course: [Judge Pipeline Workshop: Build and Audit a Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-rubricworkshop.md), the leveled JSON rubric, quoted evidence, and the `_quote_found` check that Part IV reuses.
+- This course: [Agents That Talk, Observability, and Handoff Protocols](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-observability.md), Part II, the claim protocol behind Section 14.
+- This course: [Why Different Answers Every Time? Sampling, Temperature, and Generation](https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature), for the temperature settings the generator, critic, and samplers use, and [Testing Agents](https://www.billmongan.com/Ursinus-CS357/Tutorials/TestingAgents).
 - Xuezhi Wang et al. "Self-Consistency Improves Chain of Thought Reasoning in Language Models."  *ICLR* (2023).
 - Du et al. "Improving Factuality and Reasoning in Language Models through Multiagent Debate."  (2023).
 - Zheng et al. "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena."  *NeurIPS* (2023).  Pathologies and agreement rates.

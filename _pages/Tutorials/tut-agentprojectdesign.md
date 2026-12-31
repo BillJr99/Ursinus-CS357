@@ -135,7 +135,7 @@ The configuration-file equivalent is a permissive `permission` block, which appl
   }
 }
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357-Fall2026/viz/?mode=explain#cs357-tut-agentprojectdesign-1) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentprojectdesign-1) <!-- code-viz link -->
 
 That block is a file edit in both faces: you can make it in an editor, or ask opencode to make it, and in the desktop application it takes effect once you reopen the folder.  The flag is the safer of the two, because it expires when the command does.  A permissive block is a decision you will forget you made, which is the failure the charter exists to prevent.
 
