@@ -9,7 +9,7 @@ info:
   tilt:
     task: "With your standing team, choose one of three directions: build a custom agent team, perform a responsible AI audit, or build and publish an open-source agent.  Then propose it, build it in sprints with a community partner in the loop, and present it at Demo Day with a partner-facing artifact."
     criteria: "I grade this on four course families worth 60 points between them: Approach (sound methods and justified design decisions), Process and Professionalism (meeting discipline, communication, project management, check-ins, charter adherence), Product (the working system, audit, or publication, the Demo Day presentation, and the partner-facing artifact), and the Responsible AI Report (token use and its environmental cost, observability, a correctness audit, and a bias audit, all measured on your own work).  The other 40 points come from the six problem-solving criteria of the AAC&U VALUE Problem Solving Rubric.  The rubric below spells out each row."
-  points: 100
+  points: 45
   goals:
     - To carry one substantial project from proposal through sprints to Demo Day, choosing the direction (build, audit, or publish) that best serves the team's stakeholder problem
     - To justify every major methodological and design decision (architectural choices, framework selection, or scoping) by naming the course pattern, principle, or evidence that motivated it
@@ -28,10 +28,10 @@ info:
       proficient: The approach is deliberate, documented, and defensible, every major decision names the alternative that was rejected and the course pattern, principle, or evidence that motivated the choice; the direction's rigor requirement is fully met (Direction A - a fixed evaluation set compared against a monolith baseline with at least three failure modes documented from transcripts and at least one mitigation re-measured; Direction B - every major framework step yields a specific, cited finding with at least three mechanistic failure modes distinguishing materialized from foreseeable risks; Direction C - an independently verifiable ecosystem gap with named alternatives, a one-sentence minimum viable scope, and at least three non-trivially specified property tests); and the work is explicitly grounded in the Stakeholder Brief, Literature Review, and the partner's stated needs (Goals 11, 12)
     - weight: 16
       description: Process and Professionalism, meetings, communication, project management, check-ins, charter adherence
-      preemerging: There is no evidence of team process, no meeting agendas or notes, no decision log, no role rotation, and missing check-ins and signatures
-      beginning: Some process artifacts exist but are spotty, meeting notes or the decision log have gaps, one or more intra-team check-ins are missing, the GANTT-style timeline is absent or stale, or signatures are missing from a milestone
-      progressing: The Team Playbook is followed with minor lapses, meeting agendas and notes, the decision log, role rotation, the project timeline, both intra-team check-ins, and all-member signatures are present, but one element is thin, late, or inconsistently maintained (Goal 13)
-      proficient: Team process is visible and current throughout, every meeting has a posted agenda and notes with owners and dates; the decision log records alternatives and rationale; project management is real (a maintained GANTT-style timeline with named owners, sprint boundaries honored, runnable increments at each sprint); both intra-team check-ins are submitted on time; the team demonstrably operates under its signed charter, including its conflict protocol; roles rotate per sprint and every student is primary author of at least one section or component of every team deliverable (editable by teammates); each team document's version or commit history shows a real drafting trajectory rather than a single late paste; every milestone carries all members' signatures (Goal 13)
+      preemerging: There is no evidence of team process (no meeting agendas or notes, no decision log, no role rotation, and missing check-ins and signatures), and neither evidence of partner outreach nor a request for help
+      beginning: Some process artifacts exist but are spotty, and the team documents partner outreach but leaves the initial problem or feedback plan unclear
+      progressing: The Team Playbook is followed with minor lapses, meeting agendas and notes, the decision log, role rotation, the project timeline, both intra-team check-ins, and all-member signatures are present, but one element is thin, late, or inconsistently maintained; the team connects its work to the partner brief and records reviews, but omits a decision, owner, or follow-up (Goal 13)
+      proficient: Team process is visible and current throughout, every meeting has a posted agenda and notes with owners and dates; the decision log records alternatives and rationale; project management is real (a maintained GANTT-style timeline with named owners, sprint boundaries honored, runnable increments at each sprint); both intra-team check-ins are submitted on time; the team demonstrably operates under its signed charter, including its conflict protocol; roles rotate per sprint and every student is primary author of at least one section or component of every team deliverable (editable by teammates); each team document's version or commit history shows a real drafting trajectory rather than a single late paste; every milestone carries all members' signatures; the team traces the initial need through each sprint and the December 1 final review, with each entry showing the result shared, feedback or documented follow-up, decision, and owner, and follows the replacement process when needed (Goal 13)
     - weight: 19
       description: "Product, the working system, audit, or publication; the Demo Day presentation; and the partner-facing artifact. If you present virtually, your overall project grade cannot exceed a B. If you do not present, it cannot exceed a C."
       preemerging: The direction's core artifact is missing or does not function, the system does not run, the audit lacks findings and governance, or nothing was published; the Demo Day presentation is missing or covers only a happy path with no disclosed limitation; no partner-facing artifact exists
@@ -108,7 +108,7 @@ tags:
 
 You will carry one substantial, community-grounded project from a written proposal, through three sprints with a community partner in the loop, to a multi-audience Demo Day.  You do this with your standing Project Thread team, under its signed charter, with the project roles (**Coordinator**, **Builder**, **Evaluator**, **Scribe**) rotating at every sprint boundary.  You leave with a public artifact you can link from a resume, a record of how your team decided and worked, and practice presenting real work to people who did not take this course.
 
-This is the final stage of the semester-long [Project Thread]({{ site.baseurl }}/Projects/PBLThread).  Your proposal builds on your team's [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief).  The [Literature Review]({{ site.baseurl }}/Assignments/LitReview) reads against that plan during the sprint window.  Your team operates under its signed charter and the [Team Playbook]({{ site.baseurl }}/Projects/PBLThread), and Demo Day addresses both technical and non-technical audiences.  See the Thread hub for the semester map and assessment philosophy.
+This is the final stage of the semester-long [Project Thread]({{ site.baseurl }}/Projects/PBLThread).  Your proposal builds on your team's [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief).  The [Literature Review]({{ site.baseurl }}/Assignments/LitReview) supplies evidence for the plan.  Your team operates under its signed charter and the [Team Playbook]({{ site.baseurl }}/Projects/PBLThread), and Demo Day addresses both technical and non-technical audiences.  See the Thread hub for the semester map and assessment philosophy.
 
 There is no final exam in this course.  The final project is due on the last day of class, and teams present it at Demo Day on final exam day.
 
@@ -136,16 +136,17 @@ The milestones run in the sequence below, and the [course schedule]({{ site.base
 
 | Milestone | What is due | Points |
 |---|---|---|
-| Project handed out | Nothing yet.  Teams read all three directions and begin converging on one | - |
+| Literature review | September 8 to 29, before the stakeholder brief and proposal | Graded separately |
+| Project handed out | Read the three directions October 20 and choose one for the proposal. | - |
 | Intra-team check-in 2 | A private check-in to me, due at the *Project Groups* session, before the proposal | - |
 | Proposal | The proposal, with direction declared, stakeholder grounding, and an AI-use disclosure | **25 / 100** |
-| Literature Review handed out | Handed out at the *RAG Worked Example* session, before the proposal is due; it reads against the committed plan and states what the evidence changes | *graded on its own page* |
-| Sprints 1, 2, and 3 | Rotating roles, a runnable increment (or evidenced stage checkpoint) at every sprint boundary, and a **partner feedback pass** during the final sprint | - |
+| Sprints 1, 2, and 3 | Rotating roles, a runnable increment (or evidenced stage checkpoint) at every sprint boundary, and a **partner feedback pass at every boundary**. At each boundary, send the partner one result they can inspect and ask what they would change; record the response, your decision, and the owner. Keep the private peer pulse separate. | 10 each |
 | Sprint check | One combined ten-minute check at the start of class at the *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* session: a member I pick at random shows one thing running (Direction B: one cited finding), and the Coordinator says what is next and what is blocking.  Marked shown or not yet.  See [Sprint Check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) | 3 points, all or nothing, within Final Project and Project Thread Milestones |
-| Cross-team proposal critique | At the *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* session, the boundary between Sprint 1 and Sprint 2 | - |
+| Cross-team proposal critique | Exchange proposals at the Project Sprint session. | - |
 | Gallery walk and peer review (SQR cards) | The gallery walk at *Project Studio and Gallery Walk* | - |
-| Final submission | Your direction's deliverables, the partner-facing artifact, the Responsible AI Report, contribution statements, reflections, and the final AI-use disclosure, all due on the last day of class | **75 / 100**, with Demo Day |
-| Demo Day | The presentation, on final exam day | *within the 75* |
+| Partner final review | **December 1.** Share a working demonstration or accessible walkthrough with your partner for review on December 1. Ask whether the result meets the initial success criterion and what remains unresolved. | - |
+| Final submission | Your direction's deliverables, the partner-facing artifact, the Responsible AI Report, the December 1 partner review and your response, contribution statements, reflections, and the final AI-use disclosure, all due on the last day of class | **45 / 100**, with Demo Day |
+| Demo Day | The presentation, on final exam day | *within the 45* |
 
 ---
 
@@ -169,7 +170,7 @@ The project is how the learning happens; it is not the point in itself.  I grade
 
 Your final-project grade combines **team output**, **individual contribution**, and **individual understanding**:
 
-- **Team output** is the team's score on the rubric below, applied to the proposal (25 points) and to the final submission and Demo Day together (75 points).  The rubric has two halves: four **course families** (Approach, Process and Professionalism, Product, and the [Responsible AI Report](#the-responsible-ai-report-required-in-every-direction)) worth 60 points between them, and six **problem-solving criteria** worth 40, described next.
+- **Team output** combines the proposal (2.5 for the draft and 22.5 for the revision), three sprint checkpoints (10 each) and the final submission with Demo Day (45). The rubric below applies to those final 45 points.  The rubric has two halves: four **course families** (Approach, Process and Professionalism, Product, and the [Responsible AI Report](#the-responsible-ai-report-required-in-every-direction)) worth 60 points between them, and six **problem-solving criteria** worth 40, described next.
 - **Individual contribution**: every student must be **primary author of at least one section or component** of every team deliverable, named in the document, and editable by teammates.  Your primary-author sections, check-in record, and role-rotation history are your contribution evidence.  Riding along is not a strategy, and neither is doing everything yourself.
 - **Individual understanding** is assessed through the **Demo Day question-and-answer** and your **individual reflection**: can you explain and defend any part of the work, including parts you did not primarily author?
 
@@ -191,13 +192,19 @@ Read the six criteria as the arc you have walked.  The Stakeholder Brief is *Def
 
 ## Community Partner Engagement
 
-This project is community-grounded on purpose: **every team connects its project to a community stakeholder**.  I identify the partners and share the roster in class (it is not published on the website).  Three touchpoints are required:
+Every team needs an **outside partner**: someone outside the course who can describe a problem they face and judge whether your work helps.  Choose a person outside the course who uses the process you want to improve.  Ask for an introduction through the instructor, or invite someone you know through a community or professional contact.  Explain the time commitment before they agree: a short initial brief, feedback on one result at the end of each sprint, and a final review.  They may respond in writing.  They do not need to attend class or grade your work.
 
-1.  **Proposal:** the partner's stated needs inform the proposal, building directly on your Project Thread [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief).  Name the problem in the partner's terms and state how the direction you chose serves it.
-2.  **Partner feedback pass:** during the sprint/gallery-walk window, share your in-progress work with your partner (a demo, a findings summary, or a draft artifact).  Document their feedback and how you triaged it: incorporate, disclose, or defer.
-3.  **Partner-facing artifact (Demo Day):** deliver an artifact an external stakeholder can actually use (a one-page brief, a demo video, or a deployed tool), and present it at Demo Day to a **multi-audience** of technical peers and community stakeholders.
+A partner is not a teammate.  Teammates build the artifact and share its grade; the partner stays outside the team and never receives one.  Do not put a partner in the team's roles, ownership table, or charter signature line.
 
-**Encouraged, not graded: an early note in Sprint 1.**  Early in Sprint 1, send your partner a short note: here is what we are building, and here is what we will show you.  Your partner then knows what to expect before the feedback pass.  Teams working from a stakeholder persona share the note with another team instead.
+I identify the partners and share the roster in class (it is not published on the website).  The [charter]({{ site.baseurl }}/Projects/Teams#3-charter-one-page) names the liaison, confirms the partner by September 22, and records the contact method and feedback dates privately.  The [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) asks the partner to describe the problem, who experiences it, one constraint, and one sign of improvement, and later checks the team's understanding with them.
+
+The standing partner requirements:
+
+1.  **Proposal:** the partner's stated needs inform the proposal, building directly on your Stakeholder Brief.  Name the problem in the partner's terms and state how the direction you chose serves it.
+2.  **Partner feedback at each sprint boundary:** send one result the partner can inspect and ask what they would change.  Record the response, your decision, and who will act on it.  Keep the private peer pulse separate.
+3.  **Partner-facing artifact (Demo Day):** deliver an artifact an external stakeholder can actually use (a one-page brief, a demo video, or a deployed tool), and present it at Demo Day to a **multi-audience** of technical peers and community stakeholders.  The December 1 final review is part of this relationship, not a request for a letter.
+
+If a partner leaves or misses an agreed review, tell the instructor within two working days.  Preserve the original brief and your contact log.  The instructor will arrange a replacement outside partner and agree on a revised review date with you.  Continue with the last confirmed requirements, give the replacement a short handoff, and ask them to review the next result.  A missed reply does not cost you points when you document the request and follow this process.
 
 ---
 
@@ -304,9 +311,11 @@ The proposal has its own page and its own rubric: see [Final Project Proposal]({
 
 Build in three sprints between the proposal and the last day of class.  The [course schedule]({{ site.baseurl }}/) has the sprint boundaries and the class sessions that support them: the sprint check, the *Project Sprint* session, and the two *Project Studio* sessions.  Your direction's page ([A]({{ site.baseurl }}/Projects/FinalProjectA), [B]({{ site.baseurl }}/Projects/FinalProjectB), or [C]({{ site.baseurl }}/Projects/FinalProjectC)) lists what each sprint builds and how you know it is done.
 
-Sprint 1 is the longest and spans the Thanksgiving break, so the [sprint check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) at the start of the *Project Sprint* session marks its end.
+### Sprint checkpoints
 
-The [Literature Review]({{ site.baseurl }}/Assignments/LitReview) runs across Sprints 1 and 2.  Its synthesis states what the evidence confirms, complicates, or changes about your proposal, and any scope change that follows belongs in your decision log and your next check-in.
+Sprint 1 runs November 5 to 12, Sprint 2 November 12 to 24 and Sprint 3 November 24 to December 1. At each deadline, submit the [checkpoint]({{ site.baseurl }}/Projects/Sprint) with your existing project. Show your result (5 points), evaluation (3) and retrospective (2). The separate three-point [Sprint Check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) and final partner review both fall on December 1.
+
+Use the findings from your September literature review to interpret the results. Record changes to scope in your decision log.
 
 > **Do this.** At every sprint boundary:
 > 1. Rotate roles, and record the new assignments in the meeting notes.
@@ -321,7 +330,7 @@ During the final sprint, also run the **partner feedback pass**: put your work i
 
 ## Phase 4: Gallery Walk and Peer Review
 
-The gallery walk and peer review happen during the final sprint.  They are mandatory and graded within the Process family.  The *Final Integration and Demo Rehearsal* studio that follows hosts the cross-team mock-interview rehearsal (see the [Demo Day Guide]({{ site.baseurl }}/Tutorials/DemoDay)).
+The gallery walk and peer review happen after the final sprint.  They are mandatory and graded within the Process family.  The *Final Integration and Demo Rehearsal* studio that follows hosts the cross-team mock-interview rehearsal (see the [Demo Day Guide]({{ site.baseurl }}/Tutorials/DemoDay)).
 
 > **Do this.**
 > 1. Host honestly: demonstrate your work, including at least one known failure or open finding.
@@ -331,7 +340,7 @@ The gallery walk and peer review happen during the final sprint.  They are manda
 
 ---
 
-## Phase 5: Final Submission and Demo Day (75 points)
+## Phase 5: Final Submission and Demo Day (45 points)
 
 The final submission is due on the last day of class, and teams present on final exam day.
 

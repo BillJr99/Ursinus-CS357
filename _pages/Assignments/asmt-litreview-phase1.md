@@ -34,4 +34,4 @@ tags:
 
 This page holds the completion rubric for Phase 1 of the [Literature Review]({{ site.baseurl }}/Assignments/LitReview).  The steps and the skeleton are on that page.
 
-> **Time budget.** Phase 1 is the longer half of the Literature Review: about two to three hours, most of it reading your sources and writing the annotations.  The team synthesis on the [main page]({{ site.baseurl }}/Assignments/LitReview) adds another one and a half to two hours.
+> **Time budget.** Allow about two to three hours, most of it reading your sources and writing the annotations.  Plan a separate team meeting to compare sources before drafting the [five-page review]({{ site.baseurl }}/Assignments/LitReview).

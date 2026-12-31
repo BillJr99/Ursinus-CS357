@@ -5,11 +5,11 @@ title: "CS357: Foundations of Artificial Intelligence - Literature Review"
 
 info:
   coursenum: CS357
-  purpose: "To test the plan your team has already committed to against the published evidence rather than against your intuitions, and to make your understanding of the problem multi-disciplinary by reading what the stakeholder's own field says about it, while there is still time for what you find to change the project."
+  purpose: "Use published evidence to frame a question for your partner and identify a gap your project could address."
   tilt:
-    task: "Individually annotate 2-3 credible sources, then as a team write a one-page synthesis that connects them to your problem statement, tests the gap your proposal claimed, and states plainly what the evidence confirms, complicates, or changes about the plan you proposed."
+    task: "Annotate two or three sources individually. Compare findings across disciplines in a five-page scholarly literature review, then revise it using feedback."
     criteria: "I grade this on faithful summaries in your own words, specific credibility assessments, relevance tied to the problem statement, a required span of at least two disciplinary perspectives, a gap that follows from the sources, and an honest account of what the evidence changes about your proposed plan.  The rubric below has the details."
-  points: 100
+  points: 90
   goals:
     - To research the team's stakeholder problem through published sources, assessing each source's credibility and relevance to the problem statement (Goal 11)
     - To build a multi-disciplinary understanding of the problem by drawing sources from at least two disciplinary perspectives, including the stakeholder's own discipline (Goal 12)
@@ -32,8 +32,8 @@ info:
       description: Team Synthesis and Gap Identification (Goals 11, 12)
       preemerging: No synthesis is submitted, or it is a list of the annotations restated
       beginning: The synthesis connects some sources to each other but not to the problem statement, or names no gap
-      progressing: The one-page synthesis connects the sources to the problem statement and proposes a gap, but the gap is generic ("more work is needed") or is not actually supported by the reviewed sources, or the account of what the evidence changes about the proposed plan is present but perfunctory
-      proficient: The one-page synthesis, with a named primary author, weaves the team's sources into a coherent account of what is known about the stakeholder's problem, states the specific gap the project addresses, shows that the gap follows from the reviewed sources (what exists, what is missing, why it matters to the stakeholder), states explicitly what the evidence confirms, complicates, or changes about the plan the team proposed (naming the affected element of the proposal, and where nothing changed, saying why the sources leave the plan standing), and honestly notes where the team's sources are weakest (Goals 11, 12)
+      progressing: The five-page literature review connects the sources to the problem statement and proposes a gap, but the gap is generic ("more work is needed") or is not actually supported by the reviewed sources, or the account of what the evidence changes about the proposed plan is present but perfunctory
+      proficient: The five-page literature review, with a named primary author, weaves the team's sources into a coherent account of what is known about the stakeholder's problem, states the specific gap the project addresses, shows that the gap follows from the reviewed sources (what exists, what is missing, why it matters to the stakeholder), states explicitly what the evidence confirms, complicates, or changes about the plan the team proposed (naming the affected element of the planned proposal, and where nothing changed, saying why the sources leave the plan standing), and honestly notes where the team's sources are weakest (Goals 11, 12)
     - weight: 15
       description: Information Literacy, Process, and Submission
       preemerging: An incomplete submission is provided
@@ -56,18 +56,20 @@ tags:
 
 ---
 
-In this Project Thread milestone, your team finds out what the world already knows about your stakeholder's problem, and whether that knowledge agrees with the plan you are proposing.  The review runs in two phases.  In **Phase 1**, each team member works alone and builds an annotated bibliography of 2-3 sources.  In **Phase 2**, the team writes one page that connects everyone's sources to the problem statement, names the gap your project will address, and says what the evidence changes about the plan.  The assignment goes out before your [Final Project Proposal]({{ site.baseurl }}/Projects/FinalProjectProposal) is due, and the [course schedule]({{ site.baseurl }}/) has the due date for each phase.
+**First draft, September 15 to 22.** Submit a five-page scholarly literature review with citations and a bibliography. A [complete attempt]({{ site.baseurl }}/Assignments/Draft) earns 10 points. An incomplete or missing draft earns zero. I will return written feedback. The revision opens when the draft is due and closes September 29 for 90 points. Include a short note explaining what you changed and why. The ten-day late window does not extend the revision deadline.
 
-> **Time budget.** About four to five hours per person across the window: two to three hours for your Phase 1 annotated bibliography, and one and a half to two hours of team meeting, drafting, and review for the Phase 2 synthesis.  Phase 2 falls across the Thanksgiving break, so schedule the team meeting now.
+Choose a question in your team’s proposed domain on September 8. Have each member annotate two or three credible sources by September 15. Use the question to guide the team draft. Check your assumptions with the partner when you confirm the match on September 22.
+
+> **Written feedback.** I will return comments by September 24. Use them to revise by September 29. In your revision note identify two changes and the evidence or feedback behind them.
 
 A literature review is an argument: *here is what is known, here is who knows it, here is the hole in it, and here is why that hole matters to our stakeholder.*  This assignment is a survey paper: it surveys what is published on your stakeholder's problem and what that evidence means for your plan, rather than testing one hypothesis.
 
 | Phase | Who submits | What you submit | How it is graded |
 |-------|-------------|-----------------|------------------|
 | **Phase 1: Individual Annotated Bibliography** | Each member, individually, via the LMS | 2-3 annotated sources, with how you found each one and a complete citation | A small completion rubric, so that you get feedback before the synthesis |
-| **Phase 2: Team Synthesis** | One PDF per team | One-page synthesis, plan-impact section, combined bibliography, each member's reflection, signatures, AI-use disclosure | The full rubric below, including your individual annotations |
+| **Phase 2: Team Synthesis** | One PDF per team | Five-page literature review, plan-impact section, combined bibliography, each member's reflection, signatures, AI-use disclosure | The full rubric below, including your individual annotations |
 
-Phase 1 is due first, and it is the longer half.  Phase 2 falls across the Thanksgiving break, so schedule the team meeting now.
+The bibliography is a separate three-point completion check. The team draft and revision together earn up to 100 points.
 
 > **On using AI here.**  You may use AI tools to find candidate sources or to explain a difficult passage.  They are also the most reliable way to end up citing a paper that does not exist, so **every source you cite must be one you opened**, with a link or DOI (digital object identifier) that resolves.  Write every annotation yourself from the source, check every quote and claim against the source, and say in your disclosure what you used and how you checked.  A bibliography with a made-up source is an integrity violation, not a formatting error.
 
@@ -75,7 +77,7 @@ Phase 1 is due first, and it is the longer half.  Phase 2 falls across the Thank
 
 ## Phase 1: Individual Annotated Bibliography
 
-An **annotated bibliography** is a list of sources where each entry carries a paragraph of your own: what the source says, whether to trust it, and why it matters here.  Keep your Stakeholder Brief and your proposal open, because each annotation ties back to them.  You are the primary author of your own annotations.
+An **annotated bibliography** is a list of sources where each entry carries a paragraph of your own: what the source says, whether to trust it, and why it matters here.  Connect each annotation to the team’s working question.  You are the primary author of your own annotations.
 
 ### Step 1.1: Divide the territory with your team
 
@@ -157,11 +159,11 @@ Relevance to our problem statement:
 
 ## Phase 2: Team Synthesis
 
-A **synthesis** connects sources to each other and to your problem, instead of summarizing them one at a time.  The synthesis is one page, with a **named primary author** who holds drafting responsibility.  The whole team reviews and signs.
+A **synthesis** connects sources to each other and to your problem, instead of summarizing them one at a time.  The review is five pages, with a **named primary author** who holds drafting responsibility.  The whole team reviews and signs.
 
 ### Step 2.1: Outline by idea, not by source
 
-Meet after every Phase 1 bibliography is in and name the primary author.  Outline the page by idea, with each heading tied to your problem statement.  Here is the difference:
+Meet after every Phase 1 bibliography is in and name the primary author.  Outline the review by idea, with each heading tied to your problem statement.  Here is the difference:
 
 ```text
 Weak:    Rivera and Chen studied automated feedback.  Okafor studied writing centers.
@@ -175,14 +177,14 @@ The strong sentence makes a claim that the sources support together.
 
 ### Required format for the synthesis
 
-Use these sections, in this order.  Sections 1 to 5 fit on one page.  Sections 6 and 7 follow on the next page and do not count toward it.
+Use page one for the question, scope, search terms and inclusion decisions. On pages two through four compare findings across themes. For each theme put at least two studies in conversation. Explain how methods, populations and limitations affect the conclusions. On page five identify a gap, explain what remains uncertain and connect it to a project decision. Place references, the plan, contributions, reflection and revision note after the five pages.
 
 1. **Title and team.** Project title, team name, primary author.
-2. **The problem (2-3 sentences).** Restate the stakeholder problem from your brief and why it matters.
+2. **The problem.** State the question and explain why it matters to your partner.
 3. **What the literature says (2-4 short sections).** One idea per section. Each section makes a claim the sources support together, not a summary of one source. Say where the disciplines converge, conflict, or measure success differently.
 4. **The gap (one paragraph).** Name the specific missing thing, then show what exists, what is missing, and why it matters to the stakeholder.
 5. **Where the evidence is weakest (1-2 sentences).** Name the question only one source addresses, or the perspective missing from the set.
-6. **What this changes about the plan (bullets or a small table).** One entry per proposal element: confirmed, complicated, or changed, with the source responsible and what you will do.
+6. **What this changes about the plan (bullets or a small table).** One entry per proposed decision: confirmed, complicated, or changed, with the source responsible and what you will do.
 7. **Bibliography.** The combined Phase 1 bibliography in one consistent citation style.
 
 Filled example, constructed for this page so do not cite it:
@@ -208,14 +210,14 @@ Bibliography:
 
 ### Step 2.2: Name the gap, and your weakest evidence
 
-**The gap** is the specific missing thing your project will address: a question no source answers, a population no study covers, or a tool no one has built for this context.  "More work is needed" is not a gap.  Compare it with the gap your proposal claimed, which may be the same, narrower, or different.  Then say honestly where your sources are weakest.
+**The gap** is the specific missing thing your project will address: a question no source answers, a population no study covers, or a tool no one has built for this context.  "More work is needed" is not a gap.  Compare it with your initial expectation, which may be the same, narrower, or different.  Then say honestly where your sources are weakest.
 
 ### Step 2.3: State what this changes about the plan
 
-This is where the reading reaches the project.  Under its own heading, write one entry per proposal element.  If the sources leave the plan standing, say so and say why.  That is a finding, not a formality.
+This is where the reading reaches the project.  Under its own heading, write one entry per proposed decision.  If the sources leave the plan standing, say so and say why.  That is a finding, not a formality.
 
 ```text
-Proposal element:
+Proposed decision:
 Confirmed, complicated, or changed:
 Source(s) responsible:
 What we are doing about it (or why the plan stands):
@@ -225,7 +227,7 @@ Record any resulting scope change in your decision log, and raise it at your nex
 
 ### Step 2.4: Review, sign, and assemble the team PDF
 
-Every member reviews and signs.  The PDF holds the one-page synthesis with the primary author named, the *what this changes about the plan* section, the combined bibliography, each member's reflection below, all members' typed signatures, and the team AI-use disclosure.  Run the *Team synthesis* items in the Self-Check first.
+Every member reviews and signs.  The PDF holds the five-page literature review with the primary author named, the *what this changes about the plan* section, the combined bibliography, each member's reflection below, all members' typed signatures, and the team AI-use disclosure.  Run the *Team synthesis* items in the Self-Check first.
 
 ---
 
@@ -234,8 +236,8 @@ Every member reviews and signs.  The PDF holds the one-page synthesis with the p
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
 | **Phase 1:** your own annotated bibliography, submitted individually via the LMS | You read, judged, and connected real sources | Individual Annotations; Disciplinary Breadth; Information Literacy |
-| **Phase 2:** one team PDF containing the one-page synthesis, primary author named | The sources talk to each other and the gap follows from them | Team Synthesis; Disciplinary Breadth |
-| In the team PDF: the *what this changes about the plan* section | The evidence was carried back into the proposal | Team Synthesis |
+| **Phase 2:** one team PDF containing the five-page literature review, primary author named | The sources talk to each other and the gap follows from them | Team Synthesis; Disciplinary Breadth |
+| In the team PDF: the *what this changes about the plan* section | The evidence was carried back into the planned proposal | Team Synthesis |
 | In the team PDF: the combined bibliography, all members' typed signatures, and the team AI-use disclosure | Complete citations and the Project Thread process elements | Information Literacy |
 | In the team PDF: each member's answers to the Reflection Prompts below | What the reading changed for you | Part of a complete submission |
 
@@ -265,7 +267,7 @@ Each member answers both, under their own name, in the Phase 2 PDF, keyed to the
 - [ ] The synthesis is organized by **theme or argument**, not source by source.
 - [ ] Where sources disagree, the disagreement is stated and not smoothed over, and at least one observation says where the disciplines converge, conflict, or define success differently, and what that means for the project.
 - [ ] The gap our project addresses is named, and it follows from the sources rather than being asserted before them.
-- [ ] We have said what the evidence confirms, complicates, or changes about our proposal, naming the element affected and the source responsible.
+- [ ] We have said what the evidence confirms, complicates, or changes about our planned proposal, naming the element affected and the source responsible.
 - [ ] If nothing about the plan changed, we have said why the sources leave it standing rather than leaving the question unanswered.
 - [ ] Every claim traces to a citation, and every citation traces to a source someone on the team read.
 - [ ] We noted honestly where our sources are weakest.

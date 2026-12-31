@@ -5,7 +5,7 @@ title: "CS357: Foundations of Artificial Intelligence - Final Project, Direction
 
 info:
   coursenum: CS357
-  points: 100
+  points: 45
   purpose: "Direction B of the Final Project: perform a structured, evidenced responsible-AI audit of a specific deployed system, with a risk analysis, mechanistic failure modes, and a governance document a real organization could adopt."
   goals:
     - To carry one substantial project from proposal through sprints to Demo Day, choosing the direction (build, audit, or publish) that best serves the team's stakeholder problem
@@ -51,15 +51,15 @@ This is **Direction B** of the [Final Project]({{ site.baseurl }}/Projects/Final
 
 ## Direction B: Responsible AI Audit
 
-> **What this direction requires.** A **specific** system: a named, deployed product with a defined purpose and identifiable affected populations, in the domain your community partner cares about.  Not "AI in hiring," but a named tool as deployed by a named operator.  You are not expected to have access to the system's internals.  Base the analysis on public documentation, news coverage, academic studies, and regulatory filings, and cite every claim.  Documented absence of information is itself a finding.
+> **What this direction requires.** A **specific** system: a named, deployed product with a defined purpose and identifiable affected populations, in the domain your outside partner cares about.  Not "AI in hiring," but a named tool as deployed by a named operator.  You are not expected to have access to the system's internals.  Base the analysis on public documentation, news coverage, academic studies, and regulatory filings, and cite every claim.  Documented absence of information is itself a finding.
 
 Perform a structured **responsible AI audit** of a publicly available, deployed AI system.  This is the kind of analysis that regulatory frameworks such as the EU AI Act and the NIST AI RMF call for, and that the communities a system touches have reason to ask for.  The deliverable is not an opinion piece.  It is evidenced, structured, and written for people who will make decisions based on it.  Strong candidates: a hiring screening tool, a medical imaging AI, a content moderation system, a predictive risk tool in criminal justice or benefits eligibility, or an educational AI that grades or places students.  Avoid general-purpose chatbots unless scoped to a specific deployment context.
 
 ### Direction B sprints
 
-- **Sprint 1 (proposal to cross-team critique).**  Build an evidence folder with at least 5 sources, begin the framework mapping, and identify your first failure-mode candidates.  *You are done when* each candidate cites at least one source in the folder.
-- **Sprint 2 (critique to gallery walk).**  Draft the risk analysis (4-6 pages, at least 8 citations, 3 mechanistic failure modes), and outline the governance document.  *You are done when* every major framework step has a specific finding with a citation.
-- **Sprint 3 (gallery walk to the last day of class).**  Complete the governance document (monitoring plan, incident response, communication plan, appeal process), and rehearse the board presentation.  *You are done when* every recommendation traces to a specific risk finding.
+- **Sprint 1 (November 5 to 12).**  Build an evidence folder with at least 5 sources, begin the framework mapping, and identify your first failure-mode candidates.  *You are done when* each candidate cites at least one source in the folder.
+- **Sprint 2 (November 12 to 24).**  Draft the risk analysis (4-6 pages, at least 8 citations, 3 mechanistic failure modes), and outline the governance document.  *You are done when* every major framework step has a specific finding with a citation.
+- **Sprint 3 (November 24 to December 1).**  Complete the governance document (monitoring plan, incident response, communication plan, appeal process), and rehearse the board presentation.  *You are done when* every recommendation traces to a specific risk finding.
 
 ### Direction B build requirements (the audit)
 

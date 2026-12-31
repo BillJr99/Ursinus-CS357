@@ -9,7 +9,7 @@ info:
   tilt:
     task: "Write one skill of your own, install it in opencode, confirm it fires on the right request and stays quiet on the wrong one, then run and refine it at least three times, logging each response and each change you made in response to it."
     criteria: "I grade this on the design of the skill (persona, guided interview, worked example, and rules), on whether it is installed and running in opencode, on the refinement log, and on your reflection.  The rubric below spells out each row."
-  points: 100
+  points: 90
   goals:
     - To write a skill as a SKILL.md directory that opencode loads by name, with a description that fires on the intended request and not on others
     - To give a skill a persona that changes what it says, not only how it sounds
@@ -61,17 +61,21 @@ tags:
 
 ---
 
+**First draft, August 25 to September 1.** Submit a skill, a synthetic input and the expected results with and without the skill. A [complete attempt]({{ site.baseurl }}/Assignments/Draft) earns 10 points. An incomplete or missing draft earns zero. I will return written feedback. The revision opens when the draft is due and closes September 8 for 90 points. Include a short note explaining what you changed and why. The ten-day late window does not extend the revision deadline.
+
 In this assignment you write one skill, install it in opencode, run it, and refine it until it does what you meant.  A skill is an instruction you would otherwise retype at the start of a conversation, saved as a file that an agent loads on its own when your request matches its trigger.  The skill you write gives the model a persona, has it interview you with guided questions before it produces anything, and shows it a worked example of what a good exchange looks like.  Then you run it, read what it actually does, change one thing, and run it again, keeping a log as you go.  See the course schedule for the assigned and due dates.
 
 ---
 
 ## Before You Start
 
-**This builds on** the *Prompt Engineering as Agent Design* session and the *Skills: Design One, Then Measure It* session.  Both are taught before this is due.
+Start August 25 with the worked example in Stage 1. A skill gives an agent a reusable set of instructions. Write down when the agent should use yours, what it needs as input and how you will judge the result. For example, give a study planner two fictional deadlines. It should ask how much time you have before assigning study blocks. A request to define a word should leave the planner inactive.
 
-**It also builds on the OpenCode Studio lab**, which is due before this assignment.  Work inside the project you configured there, or any repository with an `AGENTS.md`.
+For the September 1 draft, trace the example by hand. Write your first SKILL.md, predict the answer without it and show what should change with it. You can do this in a text editor before installing anything.
 
-You need opencode, configured against your local model as in Week 1, Step 8.2.  Confirm it is working before anything else:
+For the revision, use the September 1 workbench setup and September 3 coding agent lesson. Follow [OpenCode setup]({{ site.baseurl }}/Tutorials/OpenCodeSetup) and create a practice repository with an AGENTS.md file. Use synthetic inputs. Compare the actual results against the predictions and revise your instructions.
+
+Check your installation before running the comparison.
 
 ```bash
 opencode --version
@@ -93,7 +97,7 @@ This stage is a tutorial, and it is not graded.
 
 Run this once, end to end, before you write anything of your own. It takes about fifteen minutes, none of it is submitted, and it exists so that the mechanics are behind you before any of your work is being graded on them.
 
-**Step 1.** Work in the `opencode-studio` project from the OpenCode Studio lab, or any repository with an `AGENTS.md`. Create the directory and the file:
+**Step 1.** Work in your practice repository. Create the directory and the file:
 
 ```bash
 mkdir -p .agents/skills/commit-tidy
@@ -258,7 +262,7 @@ Work down this list. The first four cover nearly every case, and the full versio
 3. The skill is in the wrong place. opencode walks up from your working directory looking for `.agents/skills/`, so start it inside the project that holds the directory, or move the skill to `~/.agents/skills/`.
 4. You started opencode before the file existed. Skills are read at startup, so restart the session.
 5. The front matter is malformed. Both `---` lines must be present, `name:` and `description:` must each be on one line, or use the `>` block form for a long description, and no blank line may precede the first `---`.
-6. A `permission` block in `opencode.json` is denying the `skill` tool. Check the permission settings you wrote in the OpenCode Studio lab. A skill matched by a `deny` pattern is hidden from the agent rather than reported to you, and a `"*": "ask"` wildcard will prompt rather than load silently.
+6. A `permission` block in `opencode.json` is denying the `skill` tool. Check the permission settings in your practice repository. A skill matched by a `deny` pattern is hidden from the agent rather than reported to you, and a `"*": "ask"` wildcard will prompt rather than load silently.
 7. `SKILL.md` is not spelled in capitals. `Skill.md` and `skill.md` are not read.
 8. Two skills share a name. Names must be unique across every discovery path at once, so a skill in `~/.agents/skills/` can quietly win over the one you just wrote in the project.
 
@@ -303,7 +307,7 @@ Submit a single PDF containing:
 
 - Which of your changes made the biggest difference to what the skill did, and why do you think that one mattered most?
 - Did the persona change *what* the skill said, or only how it sounded?  Point to a line in a response that shows it.
-- You typed a kickoff interview by hand in the OpenCode Studio lab.  What did packaging it as a skill actually buy you, and what did it cost?
+- What changes when you package a kickoff interview as a skill instead of typing the questions each time?
 
 ---
 

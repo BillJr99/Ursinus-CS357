@@ -5,23 +5,23 @@ title: "CS357: Foundations of Artificial Intelligence - Stakeholder Brief"
 
 info:
   coursenum: CS357
-  purpose: "To ground your semester project in a problem owned by a person outside CS, whether a real stakeholder you interview or a stakeholder persona that stands for your target audience, and to understand that problem through the disciplines it actually lives in, not only through ours."
+  purpose: "To ground your semester project in a problem owned by an outside partner you interview, and to understand that problem through the disciplines it actually lives in, not only through ours."
   tilt:
-    task: "Anchor your team in a stakeholder outside CS: interview a real one if you can, or invent a stakeholder persona for your target audience and brainstorm the questions they would ask and your answers.  Then write a 2-3 page brief with six required sections that frames the problem in the stakeholder's own terms."
-    criteria: "I grade this on the issue in the stakeholder's own terms, at least two disciplinary perspectives that actually interact, a documented interview or persona brainstorm, and an account of what you do not yet know.  See the rubric below for the full breakdown."
-  points: 100
+    task: "Anchor your team in the outside partner confirmed in your charter: interview them, then write a 2-3 page brief with six required sections that frames the problem in the partner's own terms."
+    criteria: "I grade this on the issue in the partner's own terms, at least two disciplinary perspectives that actually interact, a documented partner interview, and an account of what you do not yet know.  See the rubric below for the full breakdown."
+  points: 90
   goals:
-    - To identify and research an issue, question, or practical problem by finding a stakeholder outside computer science, real or a persona for the target audience, and learning their problem in their own terms (Goal 11)
+    - To identify and research an issue, question, or practical problem through the team's outside partner, learning their problem in their own terms (Goal 11)
     - To develop a multi-disciplinary understanding of the problem, naming the disciplinary perspectives involved and how each frames what a solution would mean (Goal 12)
-    - To conduct a professional, well-prepared, listen-and-learn stakeholder interview with appropriate consent and follow-up etiquette, or, without one, to anticipate a stakeholder persona's questions and answer them honestly
+    - To conduct a professional, well-prepared, listen-and-learn partner interview with appropriate consent and follow-up etiquette
     - To translate a stakeholder's account into a problem statement that an agent system could address, honestly scoped by what the team does not yet know
   rubric:
     - weight: 30
       description: Problem Identification and Research Grounding (Goal 11)
-      preemerging: No stakeholder is identified, real or persona, or the "problem" is the team's own idea with no stakeholder behind it
-      beginning: A stakeholder or persona is named but the issue is described in the team's words rather than the stakeholder's, or the brief shows no preparation research about the stakeholder's context
-      progressing: A stakeholder outside CS was interviewed, or a persona was built and brainstormed, and the issue is presented in their terms with supporting context, but the problem statement stops at the first framing rather than the problem behind it, drifts from the interview or brainstorm, or is too broad to act on
-      proficient: The brief presents either a real, named-with-consent stakeholder outside CS or a clearly labeled stakeholder persona that stands for the target audience, grounded in research about that audience; the issue appears in the stakeholder's own terms (at least two direct quotes or close paraphrases from the interview, or two persona statements labeled as such); the problem statement reaches the problem behind the stated problem, is specific, traceable to the interview or brainstorm, and framed as something an agent system could plausibly address; the "what we don't yet know" section names concrete open questions, including which persona answers are assumptions still to verify (Goal 11)
+      preemerging: No outside partner is identified or interviewed, or the problem is the team's own idea with no partner behind it
+      beginning: An outside partner is named but the issue is described in the team's words rather than the partner's, or the brief shows no preparation research about the partner's context
+      progressing: The outside partner was interviewed and the issue is presented in their terms with supporting context, but the problem statement stops at the first framing rather than the problem behind it, drifts from the interview, or is too broad to act on
+      proficient: The brief presents a real, named-with-consent outside partner, grounded in research about their context; the issue appears in the partner's own terms (at least two direct quotes or close paraphrases from the interview); the problem statement reaches the problem behind the stated problem, is specific, traceable to the interview, and framed as something an agent system could plausibly address; the "what we don't yet know" section names concrete open questions (Goal 11)
     - weight: 30
       description: Multi-Disciplinary Understanding (Goal 12)
       preemerging: The brief treats the problem as purely technical, with no disciplinary perspective beyond CS
@@ -29,11 +29,11 @@ info:
       progressing: At least two disciplinary perspectives are identified with a plausible account of each, but the brief does not connect them, the perspectives sit in separate paragraphs without interaction
       proficient: The brief names at least two disciplinary perspectives beyond CS involved in the problem, explains what each discipline notices that the others miss (including what would count as evidence or success in that discipline), and identifies at least one point where the perspectives are in tension, a place where the eventual project will have to choose (Goal 12)
     - weight: 20
-      description: Interview or Persona Brainstorm Quality
-      preemerging: Neither an interview nor a persona brainstorm is documented
-      beginning: An interview took place but was unprepared or is missing its consent record, or a persona was written but its questions were not anticipated and answered
-      progressing: The interview followed the protocol with a minor gap such as a missing follow-up thank-you, or the persona brainstorm answers at least six anticipated questions but the answers stay generic or do not separate assumptions from what is known
-      proficient: "Route A (interview): the packet shows researched prep questions written in advance, a listen-and-learn record in which the stakeholder talks more than the interviewers, explicit consent to be named (or anonymization), and a follow-up message with the stakeholder's confirmation or corrections.  Route B (persona): the packet shows a persona grounded in research about the target audience (role, context, pressures, vocabulary, what a good day looks like), at least six questions that persona would ask, answered specifically in the persona's terms, with each answer marked as supported by a source or as an assumption to verify"
+      description: Interview Quality
+      preemerging: No partner interview is documented
+      beginning: An interview took place but was unprepared or is missing its consent record
+      progressing: The interview followed the protocol with a minor gap such as a missing follow-up thank-you
+      proficient: "The packet shows researched prep questions written in advance, a listen-and-learn record in which the partner talks more than the interviewers, explicit consent to be named (or anonymization), and a follow-up message with the partner's confirmation or corrections"
     - weight: 20
       description: Writeup, Process, and Submission
       preemerging: An incomplete submission is provided
@@ -55,15 +55,17 @@ tags:
 
 ---
 
-In this Project Thread milestone, your team finds a stakeholder outside computer science, learns their problem, and writes a 2-3 page Stakeholder Brief that states it in their own words.  If you can interview a real stakeholder, do.  If you cannot, invent a **stakeholder persona** who stands for your target audience, anticipate the questions that person would ask, and answer them as part of your brainstorm.
+**First draft, September 29 to October 6.** Submit the full brief and interview packet. A [complete attempt]({{ site.baseurl }}/Assignments/Draft) earns 10 points. An incomplete or missing draft earns zero. I will return written feedback. The revision opens when the draft is due and closes October 15 for 90 points. Include a short note explaining what you changed and why. The ten-day late window does not extend the revision deadline.
 
-A **stakeholder** is a person or office who owns the problem: they experience it, they would benefit from progress on it, and they can tell you when you have misunderstood it.  A **stakeholder persona** is a realistic, researched description of such a person, written by your team when no real one is available.
+In this Project Thread milestone, your team interviews its outside partner, learns their problem, and writes a 2-3 page Stakeholder Brief that states it in the partner's own words.  Your team names that partner in its charter; every team works with a real outside partner.
+
+A **stakeholder** (your team's outside partner) is a person or office who owns the problem: they experience it, they would benefit from progress on it, and they can tell you when you have misunderstood it.
 
 The brief ends in a problem statement: one paragraph, traceable to the interview, that names a problem an agent system could address without committing to a design. Along the way you describe the disciplines the problem lives in. A **discipline** is a field of study or practice, such as education, accounting, ecology, or public health, with its own way of deciding what counts as evidence and what "solved" means.
 
-I identify the community partners: campus offices and local organizations who have agreed to talk with student teams. I share the roster in class before the kickoff rather than publishing it on the website. Your team anchors its brief in one partner from that roster, in a concrete stakeholder group your team identifies and I approve, or, if no interview is possible, in a stakeholder persona for your target audience.
+I identify the community partners: campus offices and local organizations who have agreed to talk with student teams. I share the roster in class before the kickoff rather than publishing it on the website. Your team anchors its brief in one partner from that roster or in a concrete stakeholder group your team identifies and I approve. Every team works with a real outside partner; if a partner falls through, I arrange a replacement.
 
-This brief does more work later in the semester than any other early deliverable. It anchors your Literature Review. It becomes the stakeholder-needs section of your Final Project proposal on any of the three tracks. And it seeds the audience-facing artifact your team presents at Demo Day.
+Compare the partner’s answers with the literature review. Explain how that comparison shapes the problem you will address in your proposal.
 
 The point of this milestone is a professional skill CS courses rarely practice: problem finding before problem solving. Real problems do not arrive as specs. They arrive as a person describing a frustration, in the vocabulary of their own field, with the important constraints unstated. Sitting in that uncertainty without rushing to a solution is what Shulman (2005) calls a pedagogy of uncertainty. It is also the difference between building something and building something useful.
 
@@ -75,13 +77,13 @@ This is a team assignment, and the order matters more here than in anything else
 
 | Phase | What happens | When |
 |-------|--------------|------|
-| 1. Kickoff | I hand out the assignment in class and you run the speed-dating round that generates candidate problems. | See the course schedule. |
-| 2. Stakeholder contact or persona | Your team claims a roster partner (or I approve a self-identified one) and sends a first message, or decides to build a stakeholder persona instead. | The day of the kickoff; see the course schedule. |
-| 3. Interview or persona brainstorm | A prepared, listen-and-learn conversation with consent recorded and a follow-up message sent, or a persona brainstorm that anticipates and answers the persona's questions. | In the first week of the milestone; see the course schedule. |
+| 1. Kickoff | When teams form, generate candidate problems and record them in the charter. | September 8. |
+| 2. Partner contact | Your team confirms its roster partner (or an approved self-identified one) and sends a first message. | September 8; see the course schedule. |
+| 3. Interview | A prepared, listen-and-learn conversation with consent recorded and a follow-up message sent. | In the September 22 to 29 interview window; see the course schedule. |
 | 4. Team brief draft | The team writes the 2-3 page brief and the interview packet, with any tools and with disclosure. | Before the peer exchange; see the course schedule. |
-| 5. Peer exchange and revision | Teams swap drafts in class using SQR cards, then revise and submit. | In class, about a week before the brief is due; the revised brief is due by the date in the course schedule. |
+| 5. Peer exchange and revision | Teams swap drafts in class using SQR cards, then revise and submit. | In class on October 6; the revised brief is due by the date in the course schedule. |
 
-> **Time budget.** The milestone spans a little over three weeks on purpose, but the interview or persona brainstorm has to happen in the first week, because the team drafts the brief from it. If you are interviewing, scheduling is the long pole: a person has to answer you, and you do not control that lead time. Start on it the day the assignment is handed out, and switch to a persona if no one answers in time.
+> **Plan ahead.** Confirm a partner by September 22 and interview them by September 29. The one-on-one course interview is separate. Write your individual problem statement before drafting as a team. Exchange drafts October 6 and revise by October 15.
 
 ---
 
@@ -90,11 +92,10 @@ This is a team assignment, and the order matters more here than in anything else
 | Term | Plain-English Definition | Where It Appears |
 |------|--------------------------|------------------|
 | **Stakeholder** | A person or office, outside computer science, who owns the problem: they experience it, they would benefit from progress on it, and they can tell you when you have misunderstood it. Often a community partner from the course roster shared in class. | Phase 2 |
-| **Stakeholder persona** | A realistic, researched description of a person in your target audience, written by your team when no real stakeholder can be interviewed: their role, context, pressures, vocabulary, and what a good day looks like. | Phase 3, Route B |
-| **Listen-and-learn stance** | An interview posture in which your goal is to understand, not to pitch. You ask probing questions, you follow up, you listen for the problem behind the stated problem, and you do not propose solutions in the first meeting. | Phase 3, Route A |
+| **Listen-and-learn stance** | An interview posture in which your goal is to understand, not to pitch. You ask probing questions, you follow up, you listen for the problem behind the stated problem, and you do not propose solutions in the first meeting. | Phase 3 |
 | **The problem in the stakeholder's own terms** | The issue as the stakeholder describes it, in their vocabulary, before any translation into CS language. Captured with quotes. | Brief section 2 (Phase 4) |
 | **Disciplinary perspective** | A field's characteristic way of framing the problem: what it notices, what it measures, what counts as evidence, what "solved" means. | Brief section 3 (Phase 4) |
-| **Problem statement** | One paragraph, traceable to the interview or persona brainstorm, stating the problem an agent system could address, without committing to a design yet. | Brief section 4 (Phase 4) |
+| **Problem statement** | One paragraph, traceable to the interview, stating the problem an agent system could address, without committing to a design yet. | Brief section 4 (Phase 4) |
 | **Track fit** | A short argument that the problem could support any of the three final-project tracks (build, audit, or open-source), keeping your options open until the final-project tracks are handed out. | Brief section 5 (Phase 4) |
 | **Known unknowns** | The concrete things you would need to find out before proposing anything, the edge of your understanding. | Brief section 6 (Phase 4) |
 
@@ -104,14 +105,14 @@ This is a team assignment, and the order matters more here than in anything else
 
 You need these in place before the kickoff:
 
-- Your team charter and roles from the [Project Thread]({{ site.baseurl }}/Projects/PBLThread), including a Recorder and a decision log. The kickoff and the stakeholder choice both get logged there.
+- Your draft charter and roles from the [Project Thread]({{ site.baseurl }}/Projects/PBLThread), including a Scribe and a decision log. The kickoff and the stakeholder choice both get logged there.
 - The partner roster, which I share in class. It is not on the website.
 - A way to reach me quickly (a one-sentence message on Teams is enough) to confirm a stakeholder choice or ask for an introduction.
 - The [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview), read before the exchange session, so you know how SQR cards (Strength / Question / Risk) work.
 
-Start the stakeholder contact this week. If nobody on your team knows a fitting partner, ask me. I will broker an introduction within one week of the request, and no team's brief is blocked by the roster. What blocks teams is waiting until week two to discover they have nobody.
+Start contacting partners on September 8. Ask for an introduction on September 15 if you still need one.
 
-> **Why this matters.** AI is not forbidden in this milestone; the team brief and the peer exchange are open, with disclosure. What matters is that the brief reflects what your stakeholder, or your persona brainstorm, actually told you, so keep your notes and your packet as the source for every claim.
+> **Why this matters.** AI is not forbidden in this milestone; the team brief and the peer exchange are open, with disclosure. What matters is that the brief reflects what your partner actually told you, so keep your notes and your packet as the source for every claim.
 
 ---
 
@@ -123,7 +124,7 @@ Before any team commits to a stakeholder, we generate candidates together. Topic
 > 1. Rotate through the speed-dating pairings. Answer the question yourself in each one and listen for the problems your partner names.
 > 2. Have your team's Recorder collect every candidate mentioned across all of your pairings.
 > 3. Before class ends, short-list three candidates as a team and rank them on three questions:
->    - Access: can you realistically get an interview in the first week of the milestone?
+>    - Access: can you realistically get an interview in the September 22 to 29 interview window?
 >    - Shape: could an agent system plausibly help?
 >    - Interest: does the domain match your team's survey rankings?
 > 4. Claim a roster partner if one fits (first come, logged in the decision log).
@@ -151,26 +152,24 @@ Whether from the roster or self-identified, the stakeholder must be real and out
 
 Not acceptable: another CS student or CS faculty member's tooling problem, or "students in general." If your team is unsure whether a candidate qualifies, ask me before the interview.
 
-**If you cannot get an interview.** A real conversation is the stronger route, but it is not required. If no stakeholder is available in time, build a stakeholder persona for your target audience instead (Phase 3, Route B). The persona still has to be specific and outside CS: "the evening-shift coordinator at a food bank" works, "users" does not. Log the decision in your decision log.
+**If your partner falls through.** Tell me within two working days. I will arrange a replacement outside partner and agree on a revised timeline with you; preserve the original brief and your contact log, give the replacement a short handoff, and ask them to review the next result.
 
 > **Do this.**
 > 1. Pick your stakeholder from the roster, the standing list, or your own approved candidate, and log the choice in your decision log.
 > 2. If the stakeholder is not from the roster, send me one sentence on Teams naming them, and wait for my confirmation before first contact.
 > 3. Send one short, professional message to the stakeholder. Say who you are, what the course is, what you are asking for (a 30-minute conversation about a problem in their work, not a commitment of any kind), and when you can meet.
 > 4. Copy me on the message if you want a credibility boost.
-> 5. Propose meeting times inside the first week of the milestone, so the interview lands in time for the team to draft the brief.
+> 5. Propose meeting times inside the September 22 to 29 interview window, so the interview lands in time for the team to draft the brief.
 
 > **Watch out.** A person has to answer you, and that is the one step in this milestone whose timing you do not control. Send the first message the day of the kickoff. If you have not heard back in a few days, send one polite follow-up and tell me, so I can help before the schedule slips.
 
 ---
 
-## Phase 3: Interview the Stakeholder, or Brainstorm with a Persona
+## Phase 3: Interview Your Partner
 
-Understand before you invent. This milestone teaches you to see the issue from the stakeholder's perspective (their pressures, their constraints, their definition of a good day) before your team generates a single solution idea. You are not visiting a partner to validate a project concept. You are there to learn what the problem feels like from inside their work. Ideation comes later, and it will be better for the wait.
+Understand before you invent. This milestone teaches you to see the issue from the partner's perspective (their pressures, their constraints, their definition of a good day) before your team generates a single solution idea. You are not visiting a partner to validate a project concept. You are there to learn what the problem feels like from inside their work. Ideation comes later, and it will be better for the wait.
 
-There are two routes. **Route A** is a real interview, in four steps, documented in an interview packet. **Route B**, for teams that cannot get an interview in time, is a stakeholder persona and a brainstorm of the questions that persona would ask, documented in a persona packet. Either packet is attached to the brief as an appendix.
-
-### Route A: Interview a Real Stakeholder
+The interview runs in four steps and is documented in an interview packet attached to the brief as an appendix.
 
 ### Step 3.1: Prepare
 
@@ -224,26 +223,8 @@ The follow-up message is your first accuracy check, and it keeps the door open f
 > **Paste into your submission.** The interview packet, attached to the brief as an appendix:
 > - the prep questions you wrote in advance (at least six)
 > - your interview notes, showing who asked and who answered
-> - the consent record: whether the stakeholder agreed to be named, and which quotes you may use
-> - the follow-up exchange: your thank-you and summary, and the stakeholder's confirmation or corrections
-
-### Route B: Build a Stakeholder Persona and Brainstorm Its Questions
-
-Use this route when no real stakeholder can be interviewed in time. The persona stands in for the person your project would serve, so it has to be specific and grounded in research, not invented from thin air.
-
-> **Do this.**
-> 1. Research your target audience the way Step 3.1 describes: the public materials of the kind of office or organization they work in, and the basics of their field.
-> 2. Write the persona in half a page: a role and setting ("the volunteer coordinator at a mid-sized food bank"), their daily context, the pressures they are under, the vocabulary they use, what a good day looks like for them, and what has already been tried.
-> 3. Brainstorm at least six questions this persona would ask your team, in their voice. Think about what they would worry about: "Will this take more of my volunteers' time, not less?", "Who fixes it when it breaks?", "Can I trust the numbers it gives me?"
-> 4. Answer each question as part of your brainstorm, specifically and in the persona's terms, not in CS terms.
-> 5. Mark every answer as either **supported** (cite the source that backs it) or an **assumption to verify**. The assumptions become open questions in brief section 6.
-
-Persona statements can stand in for quotes in brief section 2, as long as they are clearly labeled as the persona's words and not a real person's.
-
-> **Paste into your submission.** The persona packet, attached to the brief as an appendix:
-> - the persona (half a page) and the sources you researched it from
-> - the six or more anticipated questions, each with its answer
-> - each answer marked supported (with source) or assumption to verify
+> - the consent record: whether the partner agreed to be named, and which quotes you may use
+> - the follow-up exchange: your thank-you and summary, and the partner's confirmation or corrections
 
 ---
 
@@ -252,24 +233,26 @@ Persona statements can stand in for quotes in brief section 2, as long as they a
 Write 2-3 pages with the six sections below. Every section names its primary author, and every member is primary author of at least one section (the standing [Project Thread]({{ site.baseurl }}/Projects/PBLThread) rule). This phase is open to whatever tools you want, with disclosure.
 
 1. **Stakeholder context.** Who they are (as consented), what their office or field does, and how this problem fits into their work.
-2. **The issue in the stakeholder's own terms.** Their framing, their vocabulary, at least two direct quotes or attributed close paraphrases, or, on Route B, two persona statements labeled as the persona's. Resist translation; that comes later.
+2. **The issue in the stakeholder's own terms.** Their framing, their vocabulary, at least two direct quotes or attributed close paraphrases. Resist translation; that comes later.
 3. **Disciplinary perspectives involved.** At least two perspectives beyond CS. For each: what does this discipline notice about the problem, what would count as evidence, and what would "solved" mean? Name at least one point where the perspectives pull in different directions.
-4. **A problem statement an agent system could address.** One paragraph, traceable to the interview or persona brainstorm. State the problem, not a design.
+4. **A problem statement an agent system could address.** One paragraph, traceable to the interview. State the problem, not a design.
 5. **Candidate track fit.** Two or three sentences per direction showing the problem could support all three directions of the [Final Project]({{ site.baseurl }}/Projects/FinalProject): a built Custom Agent Team, a Responsible AI Audit of an existing or proposed system in this domain, or an Open-Source Agent artifact the stakeholder's community could adopt. You are not choosing a track yet; you are proving the problem is rich enough to keep the choice open.
-6. **What you don't yet know.** Concrete open questions: missing facts, unverified assumptions, and things only the literature (or a second conversation) can answer. This section seeds your Literature Review.
+6. **What you don't yet know.** Concrete open questions: missing facts, unverified assumptions, and things only the literature (or a second conversation) can answer. Use the review to identify which questions still need evidence.
+
+Across those sections, the brief must also explain how you checked your understanding with the partner and name one assumption you changed or verified.
 
 > **Do this.**
-> 1. Start from your interview or persona notes, not from a blank page or a prompt. Where teammates read the problem differently, write the disagreement down; it usually points at section 6.
+> 1. Start from your interview notes, not from a blank page or a prompt. Where teammates read the problem differently, write the disagreement down; it usually points at section 6.
 > 2. Assign a primary author to each section, and check that every member is primary author of at least one.
-> 3. Write sections 1 and 2 from your interview notes and permitted quotes, or from your persona packet. If the stakeholder declined to be named, describe the role, not the person. Label a persona as a persona.
+> 3. Write sections 1 and 2 from your interview notes and permitted quotes. If the partner declined to be named, describe the role, not the person.
 > 4. Write section 3 so that the two disciplines interact, not sit in separate paragraphs: say what each notices that the other misses, and where they pull against each other.
-> 5. Write section 4 as one paragraph, and check that every claim in it traces back to something in the interview or persona packet.
-> 6. Write sections 5 and 6, then attach the interview or persona packet as an appendix.
+> 5. Write section 4 as one paragraph, and check that every claim in it traces back to something in the interview packet.
+> 6. Write sections 5 and 6, then attach the interview packet as an appendix.
 > 7. Record what, if anything, was AI-assisted, with what tool, and how the team verified it.
 
 > **Paste into your submission.** One PDF containing:
 > - the 2-3 page brief with all six sections, primary author named per section
-> - the interview packet appendix (prep questions, notes, consent record, follow-up exchange), or the persona packet appendix (persona, sources, anticipated questions and answers)
+> - the interview packet appendix (prep questions, notes, consent record, follow-up exchange)
 > - all team members' typed signatures, re-affirming your charter
 > - an AI-use disclosure: what, if anything, was AI-assisted, with what tool, and how the team verified it
 
@@ -277,13 +260,13 @@ Write 2-3 pages with the six sections below. Every section names its primary aut
 
 ## Phase 5: Exchange Drafts and Revise
 
-In class, about a week before the brief is due, teams exchange draft briefs for structured peer review using SQR cards (Strength / Question / Risk). The protocol, and how to give and receive this feedback well, is in the [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview). The cycle is artifact -> peer review -> revise, and it repeats at the proposal and the gallery walk.
+In class on October 6, teams exchange draft briefs for structured peer review using SQR cards (Strength / Question / Risk). The protocol, and how to give and receive this feedback well, is in the [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview). The cycle is artifact -> peer review -> revise, and it repeats at the proposal and the gallery walk.
 
 > **Do this.**
 > 1. Bring your team's draft brief to the session.
 > 2. Read the other team's draft and write one SQR card: one Strength with evidence, one genuine Question, and one Risk with a suggested mitigation.
 > 3. Collect the card written about your draft.
-> 4. Revise the brief in response before the due date, so the revised version is what feeds the Literature Review.
+> 4. Revise the brief in response before the due date, so the revised version informs your proposal.
 
 > **Checkpoint.** Your revised brief answers the Question on the card you received, or your team can say why it does not need to. The Risk is either mitigated in the revision or named in section 6 as an open question.
 
@@ -294,7 +277,7 @@ In class, about a week before the brief is due, teams exchange draft briefs for 
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
 | The 2-3 page brief (six sections, primary author named per section), in the team PDF via the LMS by the brief's due date | The issue in the stakeholder's own terms, the disciplinary perspectives and where they conflict, the problem statement, the track fit, and what you do not yet know | Problem Identification and Research Grounding (30); Multi-Disciplinary Understanding (30); Writeup, Process, and Submission (20) |
-| Interview packet appendix (prep questions, notes, consent record, follow-up exchange), or persona packet appendix (persona, sources, anticipated questions and answers) | That the interview followed the full protocol, or that the persona is grounded and its questions were answered honestly | Interview or Persona Brainstorm Quality (20) |
+| Interview packet appendix (prep questions, notes, consent record, follow-up exchange) | That the interview followed the full protocol | Interview Quality (20) |
 | All team members' typed signatures, re-affirming your charter | That every member stands behind the submission | Writeup, Process, and Submission (20) |
 | AI-use disclosure (what, if anything, was AI-assisted, with what tool, and how the team verified it) | How the team used tools and checked their output | Writeup, Process, and Submission (20) |
 | Reflection prompt answers, written individually | What changed in your understanding | Writeup, Process, and Submission (completeness) |
@@ -303,15 +286,15 @@ In class, about a week before the brief is due, teams exchange draft briefs for 
 
 ## Self-Check Before You Submit
 
-- [ ] The stakeholder is a **real person or organization** we interviewed, or a **clearly labeled persona** grounded in research about our target audience.
-- [ ] The brief reports what they said (or, for a persona, what we anticipated and answered), and every persona answer is marked supported or an assumption to verify.
+- [ ] The stakeholder is a **real person or organization** we interviewed, confirmed in our charter.
+- [ ] The brief reports what they said, with every quote or close paraphrase traced to the interview packet.
 - [ ] The problem is framed as **their** problem, in their terms, and would be recognizable to them.
 - [ ] Constraints they named are recorded even where they are inconvenient for the system we want to build.
 - [ ] We separated what they told us from what we inferred.
 - [ ] SQR cards given to another team: one Strength with evidence, one genuine Question, one Risk with a suggested mitigation.
 - [ ] The brief is 2-3 pages with all six sections, including a candidate track fit that works for all three final-project directions and a *what we don't yet know* section of concrete open questions.
 - [ ] At least two disciplinary perspectives beyond CS appear, each with what it notices, and we named at least one point where they pull against each other.
-- [ ] The interview packet (prep questions, notes, consent record, follow-up exchange) or the persona packet (persona, sources, anticipated questions and answers) is attached as an appendix.
+- [ ] The interview packet (prep questions, notes, consent record, follow-up exchange) is attached as an appendix.
 - [ ] AI disclosure states what was AI-assisted and how we verified it.
 - [ ] Every section names its primary author, every member is primary author of at least one section, and the PDF carries all members' typed signatures.
 
@@ -321,5 +304,5 @@ In class, about a week before the brief is due, teams exchange draft briefs for 
 
 Answer individually in your submission, keyed to the Open Questions (Goal 15):
 
-- *What should matter to me?* Before the interview or persona brainstorm you had assumptions about what this stakeholder's real problem was. Which assumption died first, and what does the gap between what you expected to matter and what actually mattered to them tell you about how you choose problems?
+- *What should matter to me?* Before the interview you had assumptions about what this partner's real problem was. Which assumption died first, and what does the gap between what you expected to matter and what actually mattered to them tell you about how you choose problems?
 - *How can we understand the world?* Name one thing the stakeholder's discipline treats as obvious evidence that CS would not, or vice versa. What would your team lose by using only one of the two lenses?

@@ -6,7 +6,7 @@ info:
   coursenum: CS357
   purpose: To practice, over a full semester, the professional cycle of problem finding, multi-disciplinary research, collaborative intervention, and multi-audience communication, and to make your own learning visible along the way using the Ursinus Open Questions.
   tilt:
-    task: Complete the semester-long sequence of thread milestones with your standing POGIL team, from the formation survey and charter through the stakeholder brief, final-project proposal, literature review, sprints, and Demo Day.
+    task: Complete the semester-long sequence of thread milestones with your standing POGIL team, from the formation survey and charter through the literature review, stakeholder brief, final-project proposal, sprints, and Demo Day.
     criteria: Every milestone is evaluated on three dimensions, approach (was the work deliberate and grounded?), professionalism and process (did the team follow its playbook?), and product (does the artifact serve its audience?); see the rubric below for the full breakdown.
   goals:
   - To identify and research an issue, question, or practical problem in partnership with a real stakeholder outside computer science (Goal 11)
@@ -59,7 +59,7 @@ tags:
 
 **Purpose:** To practice, over a full semester, the professional cycle of problem finding, multi-disciplinary research, collaborative intervention, and multi-audience communication, and to make your own learning visible along the way using the Ursinus Open Questions.
 
-**Task:** Complete the semester-long sequence of thread milestones with your standing POGIL team, from the formation survey and charter through the stakeholder brief, final-project proposal, literature review, sprints, and Demo Day.
+**Task:** Complete the semester-long sequence of thread milestones with your standing POGIL team, from the formation survey and charter through the literature review, stakeholder brief, final-project proposal, sprints, and Demo Day.
 
 **Criteria:** Every milestone is evaluated on three dimensions, approach (was the work deliberate and grounded?), professionalism and process (did the team follow its playbook?), and product (does the artifact serve its audience?); see the rubric below for the full breakdown.
 
@@ -97,7 +97,7 @@ The project is how the learning happens; it is not the point in itself.  Project
 | Term | Plain-English Definition | Where You Will Meet It |
 |------|--------------------------|------------------------|
 | **Project Thread** | The semester-long sequence of connected team milestones that culminates in the final project. Each milestone feeds the next. | This page; every milestone links back here |
-| **Stakeholder** | A person or office outside computer science whose problem your project addresses: a campus office, a local organization, or faculty/students in another discipline.  When no real stakeholder can be interviewed, a researched stakeholder persona for your target audience stands in. | The Stakeholder Brief |
+| **Stakeholder** | A person or office outside computer science whose problem your project addresses: a campus office, a local organization, or faculty/students in another discipline. Every team confirms an outside partner in its charter. | The Stakeholder Brief |
 | **Team Charter** | A short, signed team contract stating your team's norms, roles, decision rules, conflict repair process, and accountability procedures. A living document: re-read at every check-in, revised at midterm. | The charter activity in the second week; every check-in; the midpoint revisit |
 | **Psychological Safety** | The shared belief that a team is safe for interpersonal risk-taking (asking a naive question, admitting a mistake, disagreeing with the group) without being punished or embarrassed (Edmondson, 1999). | The working norm for every team meeting |
 | **Tuckman Stages** | The observed sequence most teams pass through: forming, storming, norming, performing, adjourning (Tuckman, 1965). Storming is normal, expected, and survivable. | The stage map below; the charter activity |
@@ -141,23 +141,23 @@ Every artifact below has its own assignment or activity page.  The table is the 
 | 1 | **Team Formation Survey** (individual) | You tell the instructor your availability, deadline style, energy patterns, and interests. Teams are formed from this data. | [On this page](#step-1-the-team-formation-survey); see also the [assignment page]({{ site.baseurl }}/Assignments/TeamSurvey) |
 | 2 | **Teams announced** | Standing POGIL teams for the semester are posted. | In class |
 | 3 | **Team Charter** | In-class charter activity (building on the Overview assignment's pre-draft), then the signed charter. All members sign. | [Team Charter and Norms activity]({{ site.baseurl }}/Tutorials/GroupCharter) |
-| 4 | **Stakeholder Brief kickoff** | Speed-dating topic-generation round in class; teams identify a stakeholder outside CS to interview, or decide to build a stakeholder persona. | [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) |
-| 5 | **Peer review round 1** | Brief drafts are exchanged across teams in class for SQR review. | [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview) |
-| 6 | **Stakeholder Brief due** | 2-3 page brief, revised after peer review: the issue in the stakeholder's own terms, the disciplines involved, a problem statement an agent system could address. The Final Project Proposal is handed out the same session, and the Final Project itself at the next class meeting. | [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) |
-| 7 | **Intra-team check-in 1** | Signed team progress report, plus the first confidential individual pulse to the instructor. | [check-ins]({{ site.baseurl }}/Projects/Teams#5-check-ins) |
-| 8 | **Final project directions handed out** | Choose one of three directions: [Custom Agent Team]({{ site.baseurl }}/Projects/FinalProjectA), [Responsible AI Audit]({{ site.baseurl }}/Projects/FinalProjectB), or [Open-Source Agent]({{ site.baseurl }}/Projects/FinalProjectC). | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
-| 9 | **Charter revisit** | Midpoint: the team re-reads its charter, discusses what held and what did not, and files a revision. | [Team Charter and Norms activity]({{ site.baseurl }}/Tutorials/GroupCharter) |
-| 10 | **Intra-team check-in 2** | Second signed progress report and confidential pulse, now with the peer-evaluation section (below). | [check-ins]({{ site.baseurl }}/Projects/Teams#5-check-ins) |
-| 11 | **Proposal due** | The proposal builds on the Stakeholder Brief; the Literature Review is handed out five days earlier, after check-in 2, and feeds the sprints. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
-| 12 | **Literature Review, Phase 1** (individual) | Each member builds an annotated bibliography of 2-3 sources, alone, before the team synthesizes anything. | [Literature Review]({{ site.baseurl }}/Assignments/LitReview) |
-| 13 | **Literature Review, Phase 2** (team) | One page connecting everyone's sources to the problem statement and naming the gap your project addresses. | [Literature Review]({{ site.baseurl }}/Assignments/LitReview) |
-| 14 | **Peer review round 2** | Cross-team SQR critique of the proposals, in class at the *Project Sprint* session. | [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview) |
-| 15 | **Sprints 1-3** | Three sprints between the proposal and the last day of class, with rotating roles, runnable increments, evaluation updates, and Responsible AI measurements (token counts, traces, correctness audits, and bias probes) logged at every boundary. Sprint 1 spans the Thanksgiving break; plan for it in your charter's cadence. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
+| 4 | **Annotated bibliography** | September 8 to 15. Annotate two or three sources individually. | [Bibliography]({{ site.baseurl }}/Assignments/LitReviewPhase1) |
+| 5 | **Literature review** | Submit five pages September 22. Revise by September 29. | [Review]({{ site.baseurl }}/Assignments/LitReview) |
+| 6 | **Stakeholder Brief kickoff** | Speed-dating topic-generation round in class; teams confirm the outside partner they named in the charter and prepare to interview them. | [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) |
+| 7 | **Peer review round 1** | Brief drafts are exchanged across teams in class for SQR review. | [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview) |
+| 8 | **Stakeholder Brief due** | 2-3 page brief, revised after peer review: the issue in the stakeholder's own terms, the disciplines involved, a problem statement an agent system could address. The Final Project Proposal is handed out the same session, and the Final Project itself at the next class meeting. | [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) |
+| 9 | **Intra-team check-in 1** | Signed team progress report, plus the first confidential individual pulse to the instructor. | [check-ins]({{ site.baseurl }}/Projects/Teams#5-check-ins) |
+| 10 | **Final project directions handed out** | Choose one of three directions: [Custom Agent Team]({{ site.baseurl }}/Projects/FinalProjectA), [Responsible AI Audit]({{ site.baseurl }}/Projects/FinalProjectB), or [Open-Source Agent]({{ site.baseurl }}/Projects/FinalProjectC). | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
+| 11 | **Charter revisit** | Midpoint: the team re-reads its charter, discusses what held and what did not, and files a revision. | [Team Charter and Norms activity]({{ site.baseurl }}/Tutorials/GroupCharter) |
+| 12 | **Intra-team check-in 2** | Second signed progress report and confidential pulse, now with the peer-evaluation section (below). | [check-ins]({{ site.baseurl }}/Projects/Teams#5-check-ins) |
+| 13 | **Proposal** | Draft October 29, revision November 5. Use the literature review and stakeholder brief. | [Proposal]({{ site.baseurl }}/Projects/FinalProjectProposal) |
+| 14 | **Sprints 1-3** | Rotate roles, demonstrate progress, evaluate the result and ask the partner for feedback. | [Sprint checkpoints]({{ site.baseurl }}/Projects/FinalProject#sprint-checkpoints) |
+| 15 | **Peer review round 2** | Cross-team SQR critique of the proposals, in class at the *Project Sprint* session. | [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview) |
 | 16 | **Sprint check** | One combined ten-minute check at the start of class: a member I pick at random shows one thing running (Direction B: one cited finding), and the Coordinator says what is next and what is blocking. The check is marked shown or not yet. Every member's linked standup line is their evidence line, and the check includes the peer pulse. The Coordinator also names any agent skill (`SKILL.md`) the team has adopted since the last check, where it lives, and what triggered it. | [Sprint Check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) |
 | 17 | **Gallery walk + peer review round 3** | Walk each other's work with SQR cards at the final studio, and close the Sprint 2 peer pulse. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 | 18 | **Final submission and Demo Day** | The final project is due on the last day of class, and teams present on final exam day: a technical demo, a non-technical stakeholder-facing segment, a disseminable artifact, and the Responsible AI Report on the team's own work. Demo Day is also the team's deliberate adjourning: the final reflection, contribution statements, and your professional portfolio artifact close the thread, with the Sprint 3 peer pulse. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 
-The three sprint boundaries are Sprint 1 at the sprint check, Sprint 2 at the gallery walk, and Sprint 3 with the final submission. Each closes with the short private peer pulse described under [The Team Playbook](#private-peer-pulse-at-every-sprint-boundary).
+Sprint 1 runs November 5 to 12, Sprint 2 November 12 to 24 and Sprint 3 November 24 to December 1. Send a private pulse at each deadline.
 
 ---
 
@@ -206,7 +206,7 @@ Roles rotate. The activity roles (**Manager**, **Recorder**, **Presenter**, **Re
 
 ### Private Peer Pulse at Every Sprint Boundary
 
-At each of the three sprint boundaries, every member answers the [five CATME prompts]({{ site.baseurl }}/Projects/Teams#5-check-ins) privately for the instructor in a direct Canvas message: rate yourself and each teammate from 1 to 5 on contributing to the team's work, interacting with teammates, keeping the team on track, expecting quality, and having relevant knowledge and skills, with one sentence of evidence for any rating of 1 or 2. Only I read the private pulse. I never quote it back. It guides our conversation about individual contributions. The ratings never enter your grade. The pulse itself carries no points. The boundaries are Sprint 1 at the [sprint check]({{ site.baseurl }}/Projects/Teams#7-sprint-check), Sprint 2 at the [gallery walk]({{ site.baseurl }}/Projects/FinalProject#phase-4-gallery-walk-and-peer-review), and Sprint 3 with the [final submission]({{ site.baseurl }}/Projects/FinalProject#phase-5-final-submission-and-demo-day-75-points).
+At each of the three sprint boundaries, every member answers the [five CATME prompts]({{ site.baseurl }}/Projects/Teams#5-check-ins) privately for the instructor in a direct Canvas message: rate yourself and each teammate from 1 to 5 on contributing to the team's work, interacting with teammates, keeping the team on track, expecting quality, and having relevant knowledge and skills, with one sentence of evidence for any rating of 1 or 2. Only I read the private pulse. I never quote it back. It guides our conversation about individual contributions. The ratings never enter your grade. The pulse itself carries no points.
 
 ## Working as a Team
 
@@ -256,7 +256,7 @@ Every milestone ends with reflection prompts keyed to the four **Ursinus Open Qu
 
 ## How This Course Is Designed for Learner Agency
 
-The structure of CS357 is deliberate choice architecture, in the spirit of Universal Design for Learning. Everyone completes the same **labs**, the **written assignments**, and **one team final project**, and every one of them offers **directions you choose inside it**. You can steer toward the work that matches your background, interests, and the stakeholder problem your team adopts, and no path is the "remedial" one. The Project Thread's milestones are the shared spine everyone travels; the choices surround it. Reflection and expression admit multiple formats throughout (prose, diagrams, recorded demos where noted), presentations address more than one audience by design, and the transparency framing on each assignment (Purpose / Task / Criteria, per [TILT](https://www.tilthighered.com/)) exists so that no one has to guess what "good" looks like. If a format barrier is getting between you and demonstrating what you know, say so. There is almost always an equivalent route.
+The structure of CS357 is deliberate choice architecture, in the spirit of Universal Design for Learning. Everyone completes the same **labs**, the **skill design milestones**, and **one team final project**, and every one of them offers **directions you choose inside it**. You can steer toward the work that matches your background, interests, and the stakeholder problem your team adopts, and no path is the "remedial" one. The Project Thread's milestones are the shared spine everyone travels; the choices surround it. Reflection and expression admit multiple formats throughout (prose, diagrams, recorded demos where noted), presentations address more than one audience by design, and the transparency framing on each assignment (Purpose / Task / Criteria, per [TILT](https://www.tilthighered.com/)) exists so that no one has to guess what "good" looks like. If a format barrier is getting between you and demonstrating what you know, say so. There is almost always an equivalent route.
 
 ## Reflection Prompts
 

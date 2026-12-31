@@ -57,10 +57,14 @@ Fill in the blanks. Every line must be checkable, so a stranger could tell wheth
 | What a teammate does when late (tells the team 24 hours before, names the new date) | |
 | What the team does when somebody goes silent (steps with days) | |
 | How a tie is broken | |
+| Partner liaison (the outside partner's main contact) | |
+| Outside partner's role, contact method, and feedback dates | |
 
 Two examples of the standard. Write "if you will miss a deadline, say so in the channel at least 24 hours out", not "communicate well". Write "meetings have twenty minutes of open discussion, then twenty minutes of solo work", not "be respectful".
 
 The signature line holds all four typed names. See the [course schedule]({{ site.baseurl }}/) for the *Signed Team Charter (Forming) Due* date, and for when you revisit it. You re-read the charter at each check-in below, and file a signed revision at the midpoint.
+
+On September 8, name the partner liaison and identify two possible partners, then send one invitation. If no partner has committed by September 15, mark that in the charter and ask the instructor for an introduction that day. Confirm a partner by September 22 and record the partner's role, the agreed contact method, the team liaison, and the feedback dates in the private charter. Keep contact details and private feedback out of public files.
 
 ## 4. Ownership Table
 

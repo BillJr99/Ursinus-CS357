@@ -9,10 +9,10 @@ info:
   tilt:
     task: "With your standing team, write a 2-3 page proposal that declares your Final Project direction (A, B, or C), grounds it in your Stakeholder Brief and an initial evidence base, sketches the implementation and assessment plan with a GANTT-style timeline, includes the direction-specific elements, and discloses AI use."
     criteria: "I grade this on three course families worth 60 points between them: Approach (a defended direction and argued design decisions), Process and Professionalism (authorship, timeline, signatures, check-in, and disclosure), and Plan Quality (scope, feasibility, and stakeholder grounding).  The other 40 points come from the four AAC&U VALUE Problem Solving criteria that a plan can demonstrate.  The rubric below breaks it down in full."
-  points: 25
+  points: 22.5
   goals:
     - To declare one Final Project direction and defend it against the two you did not choose, naming what your team gains and gives up
-    - To carry the stakeholder problem forward from the Stakeholder Brief into a scoped, buildable plan, and to state the gap the project addresses specifically enough that the Literature Review can later confirm or refute it (Goals 11, 12)
+    - To carry the stakeholder problem forward from the Stakeholder Brief into a scoped, buildable plan, and to state the gap the project addresses specifically enough that the team can cite evidence from the Literature Review (Goals 11, 12)
     - To argue every major design decision at the point where it is still cheap to change, naming the alternative rejected and the course pattern, principle, or evidence that motivated the choice
     - To size the work honestly against three sprints, producing a GANTT-style timeline with named owners and a role-rotation plan the team has agreed to
     - To anticipate failure before it happens through a pre-mortem, a preliminary risk hypothesis, or a verified gap, depending on direction
@@ -76,7 +76,9 @@ tags:
   - governance
 ---
 
-With your standing team, you will write a 2-3 page proposal that commits you to one Final Project plan: a declared direction (A, B, or C), a problem stated in your stakeholder's terms, argued design decisions, and a sprint timeline with named owners.  It is the first graded stage of the [Final Project]({{ site.baseurl }}/Projects/FinalProject), which is itself the last stage of the semester-long [Project Thread]({{ site.baseurl }}/Projects/PBLThread), and it is worth **25 of the Final Project's 100 points**.  The other 75 come from Demo Day and the final submission, and I grade those against the [Final Project rubric]({{ site.baseurl }}/Projects/FinalProject) rather than this one.  Your proposal builds on your team's [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief).  The [Literature Review]({{ site.baseurl }}/Assignments/LitReview) is handed out before this proposal is due, and it reads against the plan you commit to here.  You write the proposal under your signed charter and the [Team Playbook]({{ site.baseurl }}/Projects/PBLThread).
+**First draft, October 20 to 29.** Submit all eight proposal sections. A [complete attempt]({{ site.baseurl }}/Assignments/Draftproposal) earns 2.5 points. An incomplete or missing draft earns zero. I will return written feedback. The revision opens when the draft is due and closes November 5 for 22.5 points. Include a short note explaining what you changed and why. The ten-day late window does not extend the revision deadline.
+
+Write a 2-3 page proposal with your standing team. Declare your direction, state the problem in your partner’s terms, justify your design decisions and name an owner for each task. Use your [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) and [Literature Review]({{ site.baseurl }}/Assignments/LitReview) to support the plan. The proposal earns 25 points including the draft. Three sprint checkpoints earn 10 each. The [final submission and Demo Day]({{ site.baseurl }}/Projects/FinalProject) earn 45.
 
 The sprint window is short.  A team that arrives at Sprint 1 with a declared direction, an argued architecture, named owners, and a written list of what could go wrong spends the sprints building.  A team that arrives still deciding spends the sprints deciding, and demos an apology.  Most of what the proposal asks for already exists in your team's work: the stakeholder you interviewed, the agent systems you designed in the labs, and the check-ins you have filed.  Read this page as an assembly plan, not a new assignment.
 
@@ -87,7 +89,7 @@ The sprint window is short.  A team that arrives at Sprint 1 with a declared dir
 ## Before You Start
 
 - **Read the [Final Project]({{ site.baseurl }}/Projects/FinalProject) page in full**, and read the page for each direction you are weighing ([A]({{ site.baseurl }}/Projects/FinalProjectA), [B]({{ site.baseurl }}/Projects/FinalProjectB), [C]({{ site.baseurl }}/Projects/FinalProjectC)).  Those pages are the complete reference for the project.  This page describes the proposal deliverable and its rubric.
-- **Know where this sits in the Project Thread.**  The proposal comes before the [Literature Review]({{ site.baseurl }}/Assignments/LitReview), on purpose.  You commit to a plan first, then you read against it.  The review will confirm parts of this document, complicate others, and occasionally kill one, and your team synthesis has to say which.  So propose the plan you believe in, not the plan that will be easiest to defend later.
+- Use a finding from your literature review to explain one choice you made in the proposal.
 - **Submit the second intra-team check-in.**  It is due before this proposal (see the [course schedule]({{ site.baseurl }}/) for the date).  It is private, it goes to me, and it exists so that scope disagreements surface now rather than in week 14.  A check-in that says "everything is fine" from a team that is not fine wastes the instrument.
 - **Length:** 2-3 pages, excluding the timeline, tables, and appendices.
 
@@ -133,7 +135,7 @@ Two or three sentences is enough, but they must be about *your* team and *your* 
 
 ### Section 3: Stakeholder Grounding
 
-Build this section on your [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief).  The [Literature Review]({{ site.baseurl }}/Assignments/LitReview) that follows tests your gap claim in depth, so state it here specifically enough to be proven wrong (Goals 11, 12).
+Build this section on your [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief).  Your partner is the outside partner confirmed in your charter; a teammate is not a partner and cannot substitute for one.  The [Literature Review]({{ site.baseurl }}/Assignments/LitReview) that follows tests your gap claim in depth, so state it here specifically enough to be proven wrong (Goals 11, 12).
 
 > **Paste into your submission.**
 > - The problem in the partner's terms.
@@ -253,8 +255,8 @@ Only four of AAC&U's six problem-solving criteria appear here, on purpose.  *Imp
 
 - **Incomplete proposals are returned ungraded.**  Complete means every shared element and every direction-specific element is present.  It does not mean every one is perfect.
 - **Proposals whose scope is too generic, inaccessible, or infeasible in three sprints are redirected**, with specific guidance on what to cut or change.  A redirect is not a penalty.  It is much cheaper here than in week 14.
-- **Sprint 1 begins from the approved proposal** and runs to the cross-team proposal critique at the *Project Sprint* session.  Your Sprint 1 milestone depends on your direction; see the sprint table on your direction's page: [A]({{ site.baseurl }}/Projects/FinalProjectA), [B]({{ site.baseurl }}/Projects/FinalProjectB), or [C]({{ site.baseurl }}/Projects/FinalProjectC).
-- **The [Literature Review]({{ site.baseurl }}/Assignments/LitReview) is handed out at the *RAG Worked Example* session, before this is due**, and it reads against the plan you are committing to.  Its team synthesis must state what the evidence confirms, complicates, or changes about this proposal.  A synthesis that changes nothing is a warning sign, not a clean bill of health.
+- Sprint 1 runs November 5 to 12, Sprint 2 November 12 to 24 and Sprint 3 November 24 to December 1.
+- Revisit the evidence whenever a design assumption changes.
 - Some proposal artifacts are **living documents**.  The pre-mortem, the decision log, the timeline, and the Responsible AI measurement plan are maintained through the sprints and resubmitted with the final artifacts folder.  They are not frozen here.
 
 ---
@@ -285,6 +287,6 @@ Answer these honestly as a team.  Every "no" is cheaper to fix now than at any l
 - [ ] Have you written down what you are *not* doing?
 - [ ] Is every team member primary author of at least one section, and can every member explain every section?
 - [ ] Does the AI-use disclosure name the tool, the section, the reason, and the verification, rather than gesturing at "AI was used for editing"?
-- [ ] Is your gap claim specific enough that the Literature Review could prove it wrong?
+- [ ] Does your literature review support the gap you identify?
 - [ ] Does the plan say how you will count tokens, trace runs, audit correctness, and probe for bias, and who owns each?
 - [ ] If your most likely predicted failure happened in Sprint 2, does the plan survive it?
