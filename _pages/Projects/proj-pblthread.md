@@ -159,18 +159,6 @@ Every artifact below has its own assignment or activity page.  The table is the 
 
 Sprint 1 runs November 5 to 12, Sprint 2 November 12 to 24 and Sprint 3 November 24 to December 1. Send a private pulse at each deadline.
 
-### Thursday Project Studios
-
-We’ll spend 20 minutes in class on each of these Thursdays. Bring your [team note](#one-weekly-team-note) and the work you want a teammate to check.
-
-| Date | What to try together |
-|---|---|
-| November 5 | Pick one claim from your proposal. What could you run or show your partner next week to check it? Agree on a test and name the person who will try it. |
-| November 12 | Trade places. Have a teammate repeat your Sprint 1 test or trace a finding to its source. Where did they need your help? Use that gap to choose a Sprint 2 task. |
-| November 19 | Try a case where you expect your result to change. Compare what happened with your prediction. What will you keep or revise before November 24? |
-
-Record the result, the next step, its owner and the date in your team note. There’s nothing extra to submit.
-
 ---
 
 ## Step 1: The Team Formation Survey
