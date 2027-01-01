@@ -3,187 +3,42 @@ layout: textbook
 permalink: /Tutorials/CourseContainer
 redirect_from:
   - /Tutorials/SetupBasics
-  - /Tutorials/Shell
-  - /Tutorials/FilesystemIsolation
-  - /Tutorials/GitHubPowerTools
-  - /Tutorials/PythonEssentials
-title: 'CS357: Foundations of Artificial Intelligence - Setup, Shell, Git, and the Course Tools'
+title: 'CS357: Foundations of Artificial Intelligence - The Course Container'
 info:
   coursenum: CS357
-  purpose: "To set up a beginner's machine for the course without Docker in week 1: open a terminal, move and save files, install Python, clone with Git and GitHub, read the shell an agent proposes, and install OpenCode, Oh My Pi and herdr directly."
+  purpose: "To build and enter the single course container in session 5, verify the tools inside it, set Git identity and a push credential, and update it later."
   eyebrow: "Tutorial"
   numbering: false
 tags:
 - setup
-- shell
-- git
-- python
+- containers
+- opencode
 - reference
 ---
 
 ## About This Tutorial
 
-Week 1 needs no container. You install OpenCode directly on your own machine, learn the shell it runs in, put Python and Git in place, and make a GitHub token. The single course container (opencode, Oh My Pi and herdr together) arrives with Local AI in session 5; the [Docker tutorial]({{ site.baseurl }}/Tutorials/Docker) covers it then. Everything here stands alone on macOS, Windows or Linux.
+The one course container carries OpenCode, Oh My Pi and herdr together, and it arrives with Local AI in session 5. Week 1 does not need it: the [setup and shell tutorial]({{ site.baseurl }}/Tutorials/Shell) covers the terminal, Python, Git and installing OpenCode directly on your host. This page starts where that one ends.
 
-Work through the sections in order and run every code block as you meet it. Each step says what to do, what you should see, and one line per failure with its fix.
+You need Docker Desktop installed (step A1) and a clone of `cs357-work` (the Git section of the setup tutorial). Work through A1 to A6 in order.
 
-## 1. Open a Terminal and Save a File
+## A1. Install Docker Desktop
 
-Every setup step happens at a terminal, and several ask you to save a file.
-
-**1. Open a terminal.**
-
-| System | How to open it | What the prompt looks like |
-|---|---|---|
-| macOS | Press Cmd+Space, type `Terminal`, press Enter (also in **Applications > Utilities**) | `you@laptop ~ %` |
-| Windows, PowerShell | Start menu, type `PowerShell`, press Enter (not Command Prompt). On Windows 11, right-clicking Start and choosing **Terminal** opens it too | `PS C:\Users\you>` |
-| Windows, WSL2 Ubuntu | Start menu, type `Ubuntu`, press Enter | `you@laptop:~$` |
-| Linux | Press Ctrl+Alt+T, or open Terminal from the applications menu | `you@laptop:~$` |
-| VS Code, any system | Press Ctrl+\` (backtick), or **View > Terminal**. It opens in the folder you have open | one of the above |
-
-**2. Find where you are and move.** Run each line and watch the output.
-
-<!-- run: id=cs357-tut-setupbasics-1 viz=show -->
-```bash
-pwd               # print the folder you are in
-ls                # list what is here (ls -la also shows hidden files)
-cd ~              # go to your home folder
-mkdir -p ~/cs357  # make a folder for this course
-cd ~/cs357        # go into it
-cd ..             # go up one level
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-setupbasics-1) <!-- code-viz link -->
-
-`~` is your home folder: `/Users/you` on macOS, `C:\Users\you` in PowerShell, `/home/you` in WSL2 Ubuntu. From WSL2 your Windows files are under `/mnt/c/Users/you`. Do the course's work in `~/cs357`, or in the `cs357-work` clone from the Git section below. Press **Tab** to finish a name you started typing, and the up arrow to recall the last command.
-
-In PowerShell, `pwd`, `ls`, `cd` and `mkdir` work as written. Two differ: `ls -la` becomes `Get-ChildItem -Force` (or `dir -Force`), and `cd -` has no equivalent, so type the path instead.
-
-> **Try it.** Run `mkdir -p ~/cs357 && cd ~/cs357 && pwd` (PowerShell: `mkdir ~/cs357; cd ~/cs357; pwd`). You should see a path ending in `cs357`.
->
-> - `pwd` prints nothing recognizable: you are not in a shell at all. Open a terminal from the table above.
-> - `mkdir` says the folder exists: that is fine; `cd` into it and continue.
-> - In PowerShell, `&&` is not understood in older versions: use `;` between commands.
-
-**3. Save a file.** When a step says "save this as `notes.txt`," `cd` into the folder it belongs in, then use one of these.
-
-| Editor | Where it works | How to save |
-|---|---|---|
-| **nano** | macOS, Linux, WSL2 | `nano notes.txt`, paste (Cmd+V on macOS; right-click or Ctrl+Shift+V in Ubuntu), **Ctrl+O** then **Enter**, **Ctrl+X** to exit |
-| **vim** | Every Unix system | `vim notes.txt`, press **i**, paste, **Esc**, type `:wq` and **Enter**. Stuck: **Esc**, `:q!`, **Enter** leaves without saving |
-| **VS Code** | Any system | `code .` from the folder, **File > New File**, paste, **Ctrl+S** (Cmd+S on macOS); type the full name with its extension and check the editor did not add `.txt` |
-| **Notepad** | PowerShell without nano | `notepad notes.txt`, click **Yes**, paste, save, close. For one line, `Set-Content notes.txt "model: llama3.2"` writes it directly |
-
-Confirm with `ls` (the name appears) and `cat notes.txt` (the contents appear).
-
-> - `ls` does not show the file: you saved into another folder. `pwd` tells you which one.
-> - The editor added `.txt` twice or changed the name: rename with `mv notes.txt.txt notes.txt`.
-
-**Where am I typing?** Read the prompt before every command.
-
-| Your prompt looks like | You are on | What `localhost` means there |
-|---|---|---|
-| `you@laptop ~ %`, `you@laptop:~$`, or `PS C:\Users\you>` | Your host: macOS, Linux, WSL2 Ubuntu or PowerShell | Your laptop, where Ollama listens |
-| `student@a1b2c3d4e5f6:/workspace$` | Inside the course container (session 5) | The container itself, where nothing listens |
-
-On a command that names Ollama's address, leave `localhost:11434` on your host. Inside the container, replace `localhost` with `host.docker.internal`. That substitution belongs to the Docker tutorial.
-
-## 2. Files, Pipes, and Reading a Command
-
-**Working with files.** These ten commands cover almost everything the labs ask for.
-
-| Command | What it does | Example |
-|---|---|---|
-| `mkdir lab1` | Creates an empty directory | `mkdir lab1` |
-| `touch notes.md` | Creates an empty file, or updates its timestamp | `touch notes.md` |
-| `cp notes.md backup.md` | Copies a file | `cp notes.md backup.md` |
-| `mv backup.md old/` | Moves a file, or renames it | `mv old.txt new.txt` |
-| `cat notes.md` | Prints the whole file | `cat notes.md` |
-| `less big.log` | Pages a large file; `q` quits, `/keyword` searches | `less big.log` |
-| `head -5 data.csv` | Prints the first five lines | `head -20 data.csv` |
-| `tail -f agent.log` | Follows a growing log; **Ctrl+C** stops | `tail -f agent.log` |
-| `rm scratch.txt` | Deletes permanently, with no undo | `rm scratch.txt` |
-| `rm -r scratch_dir/` | Deletes a directory and everything inside it | treat it like a chainsaw |
-
-In PowerShell, `touch` is `New-Item notes.md`, `less` is `more`, `head` is `Get-Content data.csv -Head 5`, `tail -f` is `Get-Content agent.log -Wait`; the rest match. `rm` and `rm -r` are just as permanent in PowerShell.
-
-> **Try it.** Run `touch notes.txt`, then `ls -la`. You should see `notes.txt` with size 0.
-
-**Pipes and redirection.** A pipe `|` sends one command's output into the next command's input. Read each line as a sentence and predict the output before running it.
-
-<!-- run: id=cs357-tut-shell-1 viz=cast -->
-```bash
-grep "ERROR" agent.log | wc -l          # error count
-ls -la | sort -k5 -n | tail -3          # the three largest files
-cat results.csv | grep "fail" | head -10
-```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-shell-1) <!-- code-viz link -->
-
-Redirection writes to files instead of the screen: `>` overwrites, `>>` appends, `2>` captures errors.
-
-<!-- run: id=cs357-tut-shell-3 viz=show -->
-```bash
-python run_eval.py > results.txt      # OVERWRITES results.txt
-python run_eval.py >> results.txt     # appends
-python run_eval.py > out.txt 2> err.txt   # stdout and stderr separately
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-shell-3) <!-- code-viz link -->
-
-Memorize four names: `grep` searches text, `wc` counts, `sort` sorts, `find` locates files (`find . -name "*.json"`). Everything else can be looked up. In PowerShell they are `Select-String`, `Measure-Object -Line`, `Sort-Object` and `Get-ChildItem -Recurse -Filter *.json`.
-
-> - Running the same command twice loses the first output: `>` truncates the file. Use `>>` when you mean to keep it, or name files by run number.
-> - Nothing in `out.txt` after a crash: the traceback went to the error stream. Use `2>` as well.
-
-**Read a compound command before you run it.** An agent will propose lines like this one:
+Download Docker Desktop from [docker.com](https://www.docker.com/products/docker-desktop/) for macOS, Windows or Linux, run the installer, and start the application. Confirm the installation:
 
 ```bash
-cd ~/projects/demo && ls -la && cat config.json | head -20
+docker run hello-world
 ```
 
-`cd` changes folder, `&&` runs the next command only if the previous one succeeded, `ls -la` lists everything, `cat` prints the file, and `| head -20` keeps the first twenty lines.
+You should see `Hello from Docker!` and a message that the installation works.
 
-> - `command not found`: the program is missing or not on `PATH` (Section 3).
-> - A fast-scrolling chained line hides its middle commands: approve one plain command at a time while you learn.
+> - `docker: command not found`: the installer has not run, or the terminal predates it. Reopen the terminal.
+> - `Cannot connect to the Docker daemon`: open Docker Desktop and wait for it to finish starting.
+> - On Windows, the first start asks you to enable WSL2 or Hyper-V. Accept and restart when asked.
 
-## 3. Install Python and pip
+## A2. Create and Clone `cs357-work`
 
-Step 2 of the Overview assignment runs a Python script, and every lab assumes a working Python. Check what you already have:
-
-```bash
-python3 --version
-python3 -m pip --version
-```
-
-In PowerShell spell them `python --version` and `python -m pip --version`. If both print a version, and the first is 3.11 or later, you are done. Otherwise install Python from the row for your system; pip comes with it.
-
-| System | How to install Python | Then |
-|---|---|---|
-| macOS with Homebrew | `brew install python@3.12` (install [Homebrew](https://brew.sh/) first if needed) | Open a new terminal window |
-| macOS without Homebrew | Download the installer from [python.org/downloads](https://www.python.org/downloads/) and run it | Open a new terminal window |
-| Windows, PowerShell | Download the installer from [python.org/downloads](https://www.python.org/downloads/) and check **Add Python to PATH** on the first screen, or run `winget install --id Python.Python.3.12 -e` | Open a new PowerShell window so `PATH` loads |
-| WSL2 Ubuntu or Linux | `sudo apt update && sudo apt install python3 python3-pip python3-venv` | Nothing; it works in the same window |
-
-**What you should see.** `python3 --version` prints `Python 3.12.x`, and `python3 -m pip --version` prints a pip version and the path of the Python it belongs to.
-
-> - `python3: command not found` right after installing: the terminal predates the install. Open a new one.
-> - On Windows, typing `python` opens the Microsoft Store: close it and run the installer; afterwards, open **Manage app execution aliases** and turn off the `python.exe` and `python3.exe` entries.
-> - `No module named pip`: `python3 -m ensurepip --upgrade` on macOS and Windows, `sudo apt install python3-pip` on Ubuntu.
-> - `error: externally-managed-environment` on Ubuntu or Debian: use a virtual environment (Section 6), never `--break-system-packages`.
-
-**Why every pip command starts with `python3 -m`.** A machine can hold several Pythons, and a bare `pip install` may target a different one than the `python3` you run scripts with. `python3 -m pip install requests` runs pip from inside the Python you name, so the library lands where that Python looks for it.
-
-## 4. Git and GitHub
-
-You need a clone of `cs357-work` and a way to push. Install the GitHub CLI and authenticate once.
-
-**Install `gh`.** macOS with Homebrew: `brew install gh`. Windows: download from [cli.github.com](https://cli.github.com/). Ubuntu or WSL2: `sudo apt install gh`. Then sign in:
-
-```bash
-gh auth login
-```
-
-Choose **GitHub.com**, **HTTPS**, and **Git operations protocol HTTPS**, and when it asks to authenticate, choose **Login with a web browser**. Copy the one-time code it prints, open the page, paste the code, and approve.
-
-**Clone the course repository.** Replace `YOURUSERNAME` with your GitHub username:
+Create the repository on GitHub from the course template, then clone it:
 
 ```bash
 cd ~
@@ -194,288 +49,76 @@ git remote -v
 
 `git remote -v` prints an `origin` fetch and push line pointing at your repository.
 
-**Make a token.** A6 of the original course container setup used one, and every tool you point at GitHub needs one. Go to [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new) and create a **fine-grained** token with *Only select repositories*, the narrowest permissions that do the job (**Contents: Read and write** at minimum), and an expiration at or beyond the end of the semester.
+> - `repository not found`: the clone URL has the wrong username or the repository is private and you are not signed in. Run `gh auth status`.
 
-**Put the token in your environment.** A configuration file names a variable; the shell holds the value.
-
-| System | For this terminal | To make it stick |
-|---|---|---|
-| macOS (zsh), Linux, WSL2 Ubuntu | `export GITHUB_PAT=github_pat_yourtokenhere` | Add the same line to `~/.zshrc` on macOS, or `~/.bashrc` on Linux and WSL2, then open a new terminal |
-| Windows, PowerShell | `$env:GITHUB_PAT = "github_pat_yourtokenhere"` | `[Environment]::SetEnvironmentVariable("GITHUB_PAT", "github_pat_yourtokenhere", "User")`, then open a new PowerShell window |
-
-Check it without printing it:
+## A3. Add the Course Container Files
 
 ```bash
-[ -n "$GITHUB_PAT" ] && echo set
+cd ~/cs357-work
+mkdir -p .devcontainer
+cd .devcontainer
+curl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/Dockerfile
+curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/docker-compose.yml
+curl -fsSL -o devcontainer.json https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/devcontainer.json
+cd ..
+git add .devcontainer
+git commit -m "Add course dev container configuration"
 ```
 
-PowerShell: `if ($env:GITHUB_PAT) { "set" }`.
+You should have `.devcontainer/Dockerfile`, `docker-compose.yml` and `devcontainer.json` inside `cs357-work`.
 
-> - Never paste a token into chat, into an agent prompt, or into a file you commit. Print the variable name, never its value.
-> - `gh auth login` fails on a locked-down machine: use SSH instead. Run `ssh-keygen -t ed25519 -C "you@example.com"`, press Enter for the default location, set a passphrase, then `eval "$(ssh-agent -s)"` and `ssh-add ~/.ssh/id_ed25519`. Print the public half with `cat ~/.ssh/id_ed25519.pub`, add it at [github.com/settings/keys](https://github.com/settings/keys) as an **Authentication Key**, test with `ssh -T git@github.com`, and clone with `git clone git@github.com:YOURUSERNAME/cs357-work.git`.
+> - `curl: (6) Could not resolve host`: you are offline, or the repository path moved. Check the URL against the course materials.
 
-**Other ways to clone (choose at most one).**
-
-| Tool | Best for | Verify with |
-|---|---|---|
-| VS Code | Anyone already working in VS Code: Source Control (Ctrl+Shift+G) > **Clone Repository**, or **Git: Clone** from the Command Palette | `git log --oneline` in the integrated terminal |
-| GitHub Desktop | Anyone who would rather not type git commands yet: install [GitHub Desktop](https://desktop.github.com/), sign in, add the local folder, publish | `git log --oneline` from Repository > Open in terminal |
-
-GitHub Desktop bundles Git for Windows but not `gh`; signing in to Desktop does not sign in `gh`. Do both anyway, because the coding-agent sessions drive GitHub from a terminal.
-
-## 5. Environment Variables and PATH
-
-Environment variables are named values the shell passes to every program it launches. `export` makes one visible to child processes such as `ollama` and `opencode`.
-
-<!-- run: id=cs357-tut-shell-4 viz=show -->
-```bash
-echo $HOME
-export OLLAMA_HOST=http://localhost:11434
-export OLLAMA_MODELS=$HOME/ollama-models
-env | grep OLLAMA
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-shell-4) <!-- code-viz link -->
-
-Variables set with `export` vanish when the terminal closes. To keep one, append the export line to `~/.zshrc` (macOS) or `~/.bashrc` (Linux, WSL2), then open a new terminal. In PowerShell, set one with `$env:OLLAMA_HOST = "http://localhost:11434"` and make it permanent by adding the line to the file named by `$PROFILE`.
-
-`PATH` is the ordered list of directories the shell searches for commands. `which python3` shows where a command resolves (PowerShell: `Get-Command python`), and `echo $PATH` shows the list (PowerShell: `$env:Path -split ";"`).
-
-> - `command not found` after an install: the tool is installed somewhere not on `PATH`. Reopen the terminal, then check `echo $PATH`.
-> - Two teammates get different `python3 --version` output: `PATH` is searched left to right and stops at the first match, so an earlier directory wins.
-
-## 6. Processes
-
-A running program is a process with a PID. The lifecycle commands:
-
-<!-- run: id=cs357-tut-shell-5 viz=show -->
-```bash
-some_long_command        # foreground; the prompt waits
-Ctrl+C                   # interrupt it
-some_server &            # background; the prompt returns and prints a PID
-ps aux | grep ollama     # find a process
-kill 12345               # polite stop
-kill -9 12345            # last resort; the process cannot clean up
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-shell-5) <!-- code-viz link -->
-
-PowerShell: `Get-Process ollama`, `Stop-Process -Id 12345` (add `-Force` for the `kill -9` form), `Get-NetTCPConnection -LocalPort 3000` for a port.
-
-> - Closing a terminal does not kill a background server. Check with `ps aux | grep ollama` in a new terminal and `kill <PID>` it.
-> - A port is already in use: `lsof -i :3000` names the holder on macOS and Linux; on Windows use `Get-NetTCPConnection -LocalPort 3000`.
-
-## 7. Permissions for an Agent's Folders
-
-An agent gets its own folders, and their permissions decide what it can touch. Create the tree and set modes deliberately:
+## A4. Build and Enter the Container
 
 ```bash
-mkdir -p ~/agents/researcher/{config,memory,logs,workspace}
-chmod 700 ~/agents/researcher                 # only the owner enters
-mkdir -p ~/agents/knowledgebase
-chmod 755 ~/agents/knowledgebase              # others may read, not write
-mkdir -p ~/agents/out
-chmod 750 ~/agents/out                        # group may read, others nothing
+cd ~/cs357-work/.devcontainer
+docker compose build
+docker compose run --rm cs357
 ```
 
-`chmod 700` gives the owner read, write and enter and nobody else anything. `755` lets everyone read and enter but only the owner write. `750` adds group read. Without tight modes, another user on the machine could read an agent's memory and logs.
+Your prompt changes to something like `student@a1b2c3d4e5f6:/workspace$`: you are inside.
 
-When you later mount a folder into a container, the mount flags carry the same idea: `-v "$HOME/agents/project:/work"` is read-write, and `-v "$HOME/notes:/reference:ro"` is read-only. The Docker tutorial practices both.
+> - `docker compose build` fails on a download: reopen Docker Desktop and retry once; a corporate proxy may need the Docker Desktop network settings.
+> - The container prompt never appears: run `docker compose ps`, then `docker compose logs` and read the last lines.
 
-## 8. Python Essentials
-
-The labs' code uses a small, repeatable set of Python ideas. Each example runs in a file or at `python3`.
-
-**Keep packages per project with `venv`.**
+## A5. Verify the Tools Inside
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+promptfoo --version
+opencode --version
+python3 -c "import spacy; nlp = spacy.load('en_core_web_sm'); print('spacy OK:', nlp('Agents plan and act.')[0].pos_)"
 ```
 
-> - `ensurepip is not available`: on Ubuntu or WSL run `sudo apt install python3-venv`, delete the partial folder with `rm -rf .venv`, and start again.
+Each prints a version, or `spacy OK: VERB`.
 
-**Lists and dictionaries.**
+> - A module error inside the container: the image is out of date. Update it with the appendix below.
 
-```python
-words = ["agent", "", "tool", "loop", ""]
-print([w.upper() for w in words if w])      # ['AGENT', 'TOOL', 'LOOP']
+## A6. Git Identity and a Push Credential
 
-message = {"role": "user", "content": "Hello"}
-print(message["role"])                      # user
-```
+Inside the container:
 
-**Strings.**
-
-```python
-name, score = "planner", 0.8765
-print(f"{name} scored {score:.2f}")          # planner scored 0.88
-```
-
-**Files with `pathlib`.**
-
-```python
-from pathlib import Path
-folder = Path("demo_notes")
-folder.mkdir(exist_ok=True)
-(folder / "note.txt").write_text("hello")
-print((folder / "note.txt").read_text())     # hello
-```
-
-**JSON.**
-
-```python
-import json
-reply = '{"action": "lookup", "args": {"term": "agent"}}'
-data = json.loads(reply)
-print(data["action"])                       # lookup
-```
-
-**Errors.**
-
-```python
-try:
-    data = json.loads(text)
-except json.JSONDecodeError:
-    data = {}
-```
-
-**A model call over HTTP.**
-
-```python
-import requests
-response = requests.post(
-    "http://localhost:11434/v1/chat/completions",
-    json={"model": "llama3.2",
-          "messages": [{"role": "user", "content": "Say hello in one sentence."}]},
-    timeout=30,
-)
-print(response.json()["choices"][0]["message"]["content"])
-```
-
-**Regular expressions and counting.**
-
-```python
-import re
-from collections import Counter
-text = "SCORE: 3\nreasoning\nSCORE: 5"
-print(re.findall(r"SCORE: (\d+)", text))    # ['3', '5']
-print(Counter(["red", "blue", "red"]))      # Counter({'red': 2, 'blue': 1})
-```
-
-**NumPy, briefly.** Arrays behave like vectors:
-
-```python
-import numpy as np
-vectors = np.array([[3.0, 4.0], [0.0, 2.0]])
-print(vectors / np.linalg.norm(vectors, axis=1, keepdims=True))
-```
-
-**Async, briefly.** `async def` defines a coroutine and `await` pauses it until a result arrives; the labs use it for concurrent model calls.
-
-## 9. OpenCode and Oh My Pi, Installed Directly
-
-The course container arrives in session 5, but you install the agents now and use them on your host.
-
-**OpenCode.** Install it from [opencode.ai](https://opencode.ai/), then in a project folder save this as `opencode.json` to point it at your local Ollama server:
-
-<!-- run: id=cs357-tut-setupbasics-3 viz=show -->
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "ollama": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Ollama",
-      "options": { "baseURL": "http://localhost:11434/v1" },
-      "models": { "llama3.2": { "name": "llama3.2", "tools": true } }
-    }
-  },
-  "model": "ollama/llama3.2"
-}
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-setupbasics-3) <!-- code-viz link -->
-
-Run `opencode` in that folder, type a request, and press **Tab** to switch between **Build** and **Plan**; Plan cannot change files. Useful prompts: `@file` attaches a file, `!ls -la` runs a shell command in the message, `/init` writes an `AGENTS.md`, `/models` changes the model, `/compact` shrinks a long conversation.
-
-> - `opencode: command not found`: reopen the terminal, or finish the install from the OpenCode page.
-> - It lists no models: confirm Ollama is running (`ollama list`) and that `baseURL` ends in `/v1`.
-
-**Oh My Pi.** Install from [omp.sh](https://omp.sh/), then save `~/.omp/agent/models.yml`:
-
-<!-- run: id=cs357-tut-setupbasics-5 viz=show -->
-```yaml
-providers:
-  ollama:
-    baseUrl: http://localhost:11434/v1
-    api: openai-completions
-    auth: none
-    models:
-      - id: "llama3.2"
-        name: "llama3.2"
-        reasoning: false
-        input: [text]
-        contextWindow: 16384
-        maxTokens: 4096
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-setupbasics-5) <!-- code-viz link -->
-
-Make it the default in `~/.omp/agent/config.yml` with `modelRoles: { default: "ollama/llama3.2" }`, and check with `omp models ollama`. Type `/plan` (or Alt+Shift+P) for read-only planning and `/mcp list` to see connected tools.
-
-**Optional: connect a hosted endpoint.** If you are given an OpenAI-compatible address and key, install the auto-models plugin by asking opencode to `install this opencode plugin https://github.com/BillJr99/opencode-auto-models`, restart, add a second provider entry to `opencode.json` with only its `baseURL`, then store the key with `/connect` under **Other**. Paste the key only at the `/connect` prompt, never into a normal message.
-
-**Optional: install herdr.** herdr is an agent-aware terminal multiplexer; the later labs assume it. Route B installs: macOS, Linux and WSL2 with `curl -fsSL https://herdr.dev/install.sh | sh`; macOS with Homebrew `brew install herdr`; native Windows `powershell -ExecutionPolicy Bypass -c "irm https://herdr.dev/install.ps1 | iex"`. Confirm with `herdr --version`. The course container already contains it.
-
-## 10. Optional: OpenWebUI
-
-OpenWebUI is a private web front end over your Ollama server. Nothing graded needs it, but the Local Agent lab's no-code path assumes it.
-
-Route 1, Docker (session 5 or later):
-
-<!-- run: id=cs357-tut-setupbasics-8 viz=show -->
 ```bash
-docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway \
-  -v open-webui:/app/backend/data --name open-webui --restart always \
-  ghcr.io/open-webui/open-webui:main
+cd /workspace
+git config user.name "Your Name"
+git config user.email "you@example.com"
+git config credential.helper 'cache --timeout=7200'
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-setupbasics-8) <!-- code-viz link -->
 
-Route 2, pip (works now, no Docker):
+On your host, before you run the container, export a fine-grained token and let Compose pass it by name through the `environment:` block:
 
-<!-- run: id=cs357-tut-setupbasics-9 viz=show -->
 ```bash
-python3 -m venv owui
-source owui/bin/activate        # PowerShell: .\owui\Scripts\Activate.ps1
-python3 -m pip install open-webui
-open-webui serve
+export GH_TOKEN=github_pat_yourtokenhere
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-setupbasics-9) <!-- code-viz link -->
 
-Then browse to `http://localhost:3000` (Docker) or `http://localhost:8080` (pip), create the admin account, and confirm `llama3.2` appears in the model selector.
+The container mounts `~/.ssh` read-only, so your host key works there too.
 
-> - Empty model dropdown on the Docker route: open **Admin Panel > Settings > Connections** and set the Ollama URL to `http://host.docker.internal:11434`.
-> - `externally-managed-environment` during the pip install: the virtual environment is the fix; do not use `--break-system-packages`.
-
-## 11. Command-Line Survival Reference
-
-| Resource | What it is for |
-|---|---|
-| [The Docker tutorial]({{ site.baseurl }}/Tutorials/Docker) | Images, containers, ports, volumes, the course container, isolation |
-| [tldr pages](https://tldr.sh/) | Plain-language cheat sheets (`tldr tar`) |
-| [explainshell](https://explainshell.com/) | Paste a command and read each flag |
-| [ShellCheck](https://www.shellcheck.net/) | Finds bugs in shell scripts |
-| `curl`, [HTTPie](https://httpie.io/), [jq](https://jqlang.github.io/jq/) | JSON APIs such as Ollama and MCP |
-
-GitHub reading tools worth knowing by name: swapping the domain in a repository URL (`github.dev` to read in the browser, `gitingest.com` for one-block ingestion), `getmcp.io` for live documentation grounding, [deepwiki.com](https://deepwiki.com/) for auto-documentation, and [gdagram.com](https://gdagram.com/) for architecture diagrams.
-
-## 12. Walkthrough and Reflection
-
-Use the terminal simulator for the version checks and the virtual environment steps:
-[simulate the shell basics](https://billjr99.github.io/Ursinus-CS357/viz/?mode=simulate#cs357-tut-shell-basics) and the [recorded terminal session](https://billjr99.github.io/Ursinus-CS357/viz/?mode=terminal#cs357-setupbasics-terminal-walkthrough).
-
-In your notebook: which stage of the pipeline was easiest to extend, and what property made it easy? Which design decision would you reverse with one more sprint?
+> - Pushes ask for a password: `GH_TOKEN` was not exported on the host before `docker compose run`, or the credential cache timed out. Re-export it in a fresh host terminal.
+> - Never paste a token into chat or a file you commit. Print the variable name, never its value.
 
 ## Appendix: Updating Your Container
 
-When a newer course image is announced, refresh the container files in `~/cs357-work` and rebuild:
+When a newer course image is announced:
 
 ```bash
 cd ~/cs357-work/.devcontainer
@@ -487,10 +130,7 @@ docker compose run --rm cs357
 
 You should be back at the `student@...:/workspace$` prompt with the current image.
 
-> - `docker compose build` fails: reopen Docker Desktop and retry once.
+## Further Reading
 
-## 14. Further Reading
-
-- MIT, *The Missing Semester of Your CS Education*: the shell lectures.
-- William Shotts, *The Linux Command Line* (free PDF online).
-- [GitHub CLI manual](https://cli.github.com/manual/).
+- [Docker tutorial]({{ site.baseurl }}/Tutorials/Docker): images, ports, volumes and isolation.
+- [Setup and shell]({{ site.baseurl }}/Tutorials/Shell): week-1 terminal, Python, Git and direct installs.
