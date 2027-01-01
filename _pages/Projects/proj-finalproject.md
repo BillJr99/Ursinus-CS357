@@ -156,7 +156,7 @@ Start from the work you already have.  Bring the stakeholder's problem to each s
 
 ## How the Grade Works
 
-I grade your process as much as your product.  Keep evidence of your meetings, decisions, check-ins and partner feedback, including what failed.
+I grade your process as much as your product.  Keep evidence of your meetings, decisions, check-ins and partner feedback, including what failed.  Your grade has three parts. I assess team output, individual contribution and individual understanding.
 
 - **Team output** combines the proposal (2.5 for the draft and 22.5 for the revision), three sprint checkpoints (10 each) and the final submission with Demo Day (45). The rubric below applies to those final 45 points.  The rubric has two halves: four **course families** (Approach, Process and Professionalism, Product, and the [Responsible AI Report](#the-responsible-ai-report-required-in-every-direction)) worth 60 points between them, and six **problem-solving criteria** worth 40, described next.
 - **Individual contribution**: every student must be **primary author of at least one section or component** of every team deliverable, named in the document, and editable by teammates.  Your primary-author sections, check-in record, and role-rotation history are your contribution evidence.  Riding along is not a strategy, and neither is doing everything yourself.
@@ -186,7 +186,9 @@ Show your reasoning in your decision log, check-ins, pre-mortem and reflections.
 
 ## Outside Partner Engagement
 
-Your **outside partner** uses the process you hope to improve and can judge whether your work helps.  I share the roster in class only.  Ask me for an introduction or invite a community or professional contact.  Explain the commitment before they agree.  They can respond in writing and need not attend class.  They neither grade the work nor share the grade.  Leave them out of team roles, ownership tables and charter signatures.
+Your **outside partner** uses the process you hope to improve and can judge whether your work helps.  I share the roster in class only.  Ask me for an introduction or invite a community or professional contact.  Explain the commitment before they agree.  They can respond in writing and need not attend class.
+
+Your partner stays outside the team, never grades the work and never receives a grade.  Keep the partner off the team roster, role assignments, ownership table and charter signature line.
 
 1. Confirm the partner by September 22.  In your [charter]({{ site.baseurl }}/Projects/Teams#3-charter-one-page), name a liaison and privately record contact details and review dates.
 2. Check your brief with the partner.  State who faces the problem, one constraint and one sign of improvement.  Explain in the proposal how your direction meets that need.
