@@ -1,7 +1,7 @@
 {
  "course": "cs357",
  "site": "https://billjr99.github.io/Ursinus-CS357",
- "built": "2026-12-31 16:59",
+ "built": "2027-01-01 05:57",
  "examples": [
   {
    "id": "cs357-liascript-agentloop-1",
@@ -896,19 +896,6 @@
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/AgentGovernance",
    "error": null,
    "steps": 6,
-   "modes": [
-    "run"
-   ]
-  },
-  {
-   "id": "cs357-tut-agenticopenwebui-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agenticopenwebui.md",
-   "line": 378,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/AgenticOpenWebUI",
-   "error": null,
-   "steps": 8,
    "modes": [
     "run"
    ]
@@ -2701,19 +2688,6 @@
    ]
   },
   {
-   "id": "cs357-tut-hardware-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-hardware.md",
-   "line": 371,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/Hardware",
-   "error": null,
-   "steps": 9,
-   "modes": [
-    "run"
-   ]
-  },
-  {
    "id": "cs357-tut-karpathycoding-1",
    "viz": "show",
    "lang": "python",
@@ -2842,13 +2816,39 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-llmserving.md",
-   "line": 128,
+   "line": 67,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/LLMServing",
    "error": null,
    "steps": 800,
    "modes": [
     "run",
     "explain"
+   ]
+  },
+  {
+   "id": "cs357-tut-restllmapi-practice-viz",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-llmserving.md",
+   "line": 236,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/LLMServing",
+   "error": null,
+   "steps": 5,
+   "modes": [
+    "run"
+   ]
+  },
+  {
+   "id": "cs357-tut-agenticopenwebui-practice-viz",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-llmserving.md",
+   "line": 267,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/LLMServing",
+   "error": null,
+   "steps": 8,
+   "modes": [
+    "run"
    ]
   },
   {
@@ -2956,16 +2956,16 @@
    ]
   },
   {
-   "id": "cs357-tut-localmodels-1",
-   "viz": "show",
+   "id": "cs357-tut-hardware-practice-viz",
+   "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-localmodels.md",
-   "line": 187,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalModels",
+   "line": 213,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/LocalModels",
    "error": null,
-   "steps": 0,
+   "steps": 9,
    "modes": [
-    "explain"
+    "run"
    ]
   },
   {
@@ -2974,32 +2974,6 @@
    "lang": "json",
    "page": "_pages/Tutorials/tut-localmodels.md",
    "line": 219,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalModels",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-localmodels-3",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-localmodels.md",
-   "line": 267,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalModels",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-localmodels-4",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-localmodels.md",
-   "line": 333,
    "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalModels",
    "error": null,
    "steps": 0,
@@ -4534,19 +4508,6 @@
    ]
   },
   {
-   "id": "cs357-tut-restllmapi-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-restllmapi.md",
-   "line": 887,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/RESTLLMAPI",
-   "error": null,
-   "steps": 5,
-   "modes": [
-    "run"
-   ]
-  },
-  {
    "id": "cs357-tut-rlhf-1",
    "viz": "env",
    "lang": "python",
@@ -4565,7 +4526,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-sampling.md",
-   "line": 767,
+   "line": 63,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/SamplingAndTemperature",
    "error": null,
    "steps": 5,
@@ -4583,13 +4544,26 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-sampling.md",
-   "line": 790,
+   "line": 74,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/SamplingAndTemperature",
    "error": null,
    "steps": 6,
    "modes": [
     "run",
     "explain"
+   ]
+  },
+  {
+   "id": "cs357-tut-tokensembeddings-1",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-sampling.md",
+   "line": 206,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/SamplingAndTemperature",
+   "error": null,
+   "steps": 21,
+   "modes": [
+    "run"
    ]
   },
   {
@@ -5165,20 +5139,6 @@
    "error": null,
    "steps": 0,
    "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-tokensembeddings-1",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-tokensembeddings.md",
-   "line": 737,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/TokensEmbeddingsAttention",
-   "error": null,
-   "steps": 57,
-   "modes": [
-    "run",
     "explain"
    ]
   },
