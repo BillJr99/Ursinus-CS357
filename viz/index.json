@@ -1,7 +1,7 @@
 {
  "course": "cs357",
  "site": "https://billjr99.github.io/Ursinus-CS357",
- "built": "2027-01-01 10:23",
+ "built": "2027-01-01 10:34",
  "examples": [
   {
    "id": "cs357-liascript-agentloop-1",
@@ -106,7 +106,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-iterationloops.md",
-   "line": 584,
+   "line": 382,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-iterationloops.md",
    "error": null,
    "steps": 108,
