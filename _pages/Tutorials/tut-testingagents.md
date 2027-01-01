@@ -134,11 +134,31 @@ Shipping a Final Project artifact (code or static/no-code) follows four stages:
 
 1. **Specify before building:** Write failing tests (Track A) or a concrete acceptance checklist (Track B) before generating code, and include at least one **deliberate misuse case** (empty input, oversized input, wrong file type, or rate-limit probe).
 2. **Build and verify:** Run your checks locally; for Track B, run a **stranger test** and log where a classmate got confused and what you fixed.
-3. **Continuous Integration (CI):** Run your real checks automatically on every push in GitHub Actions (mock external network calls so tests stay deterministic).  Keep evidence of one red run and one green run, and gate publication behind a deliberate human action (a release tag or merge).
+3. **Continuous Integration (CI):** Run your real checks automatically on every push in GitHub Actions (mock external network calls so tests stay deterministic).  Keep evidence of one red run and one green run, and gate publication behind a deliberate human action (a release tag or merge).  A minimal workflow in `.github/workflows/ci.yml`:
+
+```yaml
+# .github/workflows/ci.yml
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest tests/ -v
+```
+
 4. **Publish and verify with a stranger:**
-   - Publish to a public URL or package registry (a private repo cannot satisfy stranger verification) with semantic versioning, pinned dependency versions, a license, and a 30-second README (*what it is, how to install, how to use*).
-   - Run and save a pre-publication audit (dry-run output, container layer list, or deploy directory check).
-   - Record a **classmate's stranger confirmation** (name or GitHub username + exact words describing what they ran).
+   - Choose a public registry or host (a private repo cannot satisfy stranger verification), run its pre-publication audit, and publish yourself:
+     - **npm (Track A CLI):** `npm publish --access public` (audit package contents with `npm pack --dry-run` first).
+     - **GHCR / Docker Hub (Track A container):** `docker image inspect <image>` to audit layers for credentials, then `docker push` and set package visibility to public.
+     - **Cloudflare Pages or Workers (Track A/B):** review the deploy directory listing to confirm no `.env` files or keys are staged, then `wrangler pages deploy` or `wrangler deploy`.
+   - Start at semantic version `0.1.0` and ship at least one patch (`0.1.1`) with pinned dependency versions, a license, and a 30-second README (*what it is, how to install, how to use*).
+   - Record a **classmate's stranger confirmation** (name or GitHub username + exact words describing what they ran from the README alone).
    - Include an honest **AI contribution statement** (what the agent wrote, what you wrote/changed, what you verified).
    - Pin the repo on your GitHub profile with a **200-word project story** (problem, what *you* built, evidence) and a drafted 150-250 word LinkedIn-style post (submitting the draft is required; publishing it is always optional and never graded).  Reuse that story as your opening at [Demo Day]({{ site.baseurl }}/Tutorials/DemoDay).
 
