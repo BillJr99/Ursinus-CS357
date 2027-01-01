@@ -80,7 +80,7 @@ tags:
 
 Write a 2-3 page proposal with your standing team. Declare your direction, state the problem in your partner’s terms, justify your design decisions and name an owner for each task. Use your [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) and [Literature Review]({{ site.baseurl }}/Assignments/LitReview) to support the plan. The proposal earns 25 points including the draft. Three sprint checkpoints earn 10 each. The [final submission and Demo Day]({{ site.baseurl }}/Projects/FinalProject) earn 45.
 
-The sprint window is short.  A team that arrives at Sprint 1 with a declared direction, an argued architecture, named owners, and a written list of what could go wrong spends the sprints building.  A team that arrives still deciding spends the sprints deciding, and demos an apology.  Most of what the proposal asks for already exists in your team's work: the stakeholder you interviewed, the agent systems you designed in the labs, and the check-ins you have filed.  Read this page as an assembly plan, not a new assignment.
+Start with your partner interview, lab designs and check-ins.  Settle the scope and name the risks before Sprint 1.
 
 > **Time budget.** About six to seven hours for the team, roughly two hours per person: an hour to read the Final Project page and choose a direction, three to four hours to draft the eight sections, an hour for the GANTT-style timeline and role rotation, and an hour to review, sign, and write the disclosure.
 
@@ -90,36 +90,18 @@ The sprint window is short.  A team that arrives at Sprint 1 with a declared dir
 
 - **Read the [Final Project]({{ site.baseurl }}/Projects/FinalProject) page in full**, and read the page for each direction you are weighing ([A]({{ site.baseurl }}/Projects/FinalProjectA), [B]({{ site.baseurl }}/Projects/FinalProjectB), [C]({{ site.baseurl }}/Projects/FinalProjectC)).  Those pages are the complete reference for the project.  This page describes the proposal deliverable and its rubric.
 - Use a finding from your literature review to explain one choice you made in the proposal.
-- **Submit the second intra-team check-in.**  It is due before this proposal (see the [course schedule]({{ site.baseurl }}/) for the date).  It is private, it goes to me, and it exists so that scope disagreements surface now rather than in week 14.  A check-in that says "everything is fine" from a team that is not fine wastes the instrument.
+- **Submit the second intra-team check-in** before the proposal.  See the [course schedule]({{ site.baseurl }}/) for the date.  Tell me privately about any disagreements over scope.
 - **Length:** 2-3 pages, excluding the timeline, tables, and appendices.
 
-**Choose your direction slowly.**  All three directions are real, and they suit different teams:
-
-| Take | If your team |
-|---|---|
-| **A: Custom Agent Team** | Wants to build. You have people who enjoy making things run, and a stakeholder problem a multi-agent system actually fits |
-| **B: Responsible AI Audit** | Wants to investigate. This is a **fully non-programming** direction and it is not the lesser one; a good audit is harder than a mediocre build |
-| **C: Open-Source Agent** | Wants what you make to outlive the semester, and is willing to take documentation, packaging, and licensing as seriously as the code |
+[Compare the three directions]({{ site.baseurl }}/Projects/FinalProject#choose-your-direction) against your partner’s needs and your team's skills.
 
 ---
 
 ## What Every Proposal Must Include
 
-Write these sections in this order.  Section 6 is the one block that matches your declared direction.
-
-> **Do this.**
-> 1. Direction declaration and problem statement
-> 2. Direction defense
-> 3. Stakeholder grounding
-> 4. Implementation-and-assessment sketch, with the GANTT-style timeline and the Responsible AI measurement plan
-> 5. Design decisions, including any agent skills you use
-> 6. Direction-specific elements (A, B, or C)
-> 7. AI-use disclosure
-> 8. Signatures and per-section primary authors
+Write sections 1 through 8 in order.  Use only your direction’s block in section 6.
 
 ### Section 1: Direction Declaration and Problem Statement
-
-Declare the direction explicitly; do not leave it inferable.
 
 > **Paste into your submission.**
 > - The direction you are taking: A, B, or C, in so many words.
@@ -127,7 +109,7 @@ Declare the direction explicitly; do not leave it inferable.
 
 ### Section 2: Direction Defense
 
-Two or three sentences is enough, but they must be about *your* team and *your* stakeholder, not about the directions in general.
+Use two or three sentences about your team and your stakeholder.
 
 > **Paste into your submission.**
 > - Why this direction, in terms of your stakeholder problem and your team's capabilities.
@@ -145,10 +127,10 @@ Build this section on your [Stakeholder Brief]({{ site.baseurl }}/Assignments/St
 
 ### Section 4: Implementation-and-Assessment Sketch
 
-Size the work honestly against three sprints (Goal 13).  Each sprint should end in a runnable increment or an evidenced stage checkpoint, and no single boundary should carry most of the risk.
+Plan for [three sprints]({{ site.baseurl }}/Projects/FinalProject#phase-3-sprints) (Goal 13).  Spread the risk across them.  End each with a working increment or evidence of progress.
 
 > **Paste into your submission.**
-> - Who holds which role in which sprint: a role-rotation plan that assigns Coordinator, Builder, Evaluator, and Scribe across sprint boundaries so every member holds every role.
+> - Show who holds each role in each sprint.  Follow the [team rotation rules]({{ site.baseurl }}/Projects/Teams) so each member holds every role.
 > - How progress will be assessed at each sprint boundary.
 > - A shared **GANTT-style timeline** mapping tasks to the three sprints, with a named owner and an honest duration on every task.  [Coordinating a Team Project]({{ site.baseurl }}/Tutorials/ProjectCoordination#a-gantt-style-timeline) shows one.
 > - A **Responsible AI measurement plan** for the Responsible AI Report your final submission must include.  Fill in this form, and start measuring in Sprint 1:
@@ -162,7 +144,7 @@ Size the work honestly against three sprints (Goal 13).  Each sprint should end 
 
 ### Section 5: Design Decisions
 
-This is the section that most distinguishes a proposal from a summary.  A decision that names no rejected alternative is a default, not a decision.
+Explain why you chose each design over an alternative.
 
 > **Paste into your submission.**
 > - Each major design decision.
@@ -240,7 +222,7 @@ Every member signs, and every member is primary author of at least one section, 
 
 ## How This Is Graded
 
-The rubric has two halves, like the Final Project's:
+Use sections 1 and 3 to define the problem, 2 and 5 to compare strategies, 4 and 6 to propose a solution, and 5 and 6 to evaluate it.  Show your process in sections 4, 7 and 8 and your check-in.
 
 - Three **course families** worth 60 points between them: **Approach** (a defended direction and argued design decisions), **Process and Professionalism** (authorship, timeline, signatures, check-in, and disclosure), and **Plan Quality** (scope, feasibility, and stakeholder grounding).
 - Four criteria worth 40 between them, quoted verbatim from the **Problem Solving VALUE Rubric** published by the Association of American Colleges and Universities (AAC&U) and reproduced here under its permission for classroom use.  AAC&U's four performance levels map onto this course's four: *Benchmark 1* is read as pre-emerging, *Milestone 2* as beginning, *Milestone 3* as progressing, and *Capstone 4* as proficient.  The translation into a graded course rubric, and the weights, are mine.
@@ -257,7 +239,7 @@ Only four of AAC&U's six problem-solving criteria appear here, on purpose.  *Imp
 - **Proposals whose scope is too generic, inaccessible, or infeasible in three sprints are redirected**, with specific guidance on what to cut or change.  A redirect is not a penalty.  It is much cheaper here than in week 14.
 - Sprint 1 runs November 5 to 12, Sprint 2 November 12 to 24 and Sprint 3 November 24 to December 1.
 - Revisit the evidence whenever a design assumption changes.
-- Some proposal artifacts are **living documents**.  The pre-mortem, the decision log, the timeline, and the Responsible AI measurement plan are maintained through the sprints and resubmitted with the final artifacts folder.  They are not frozen here.
+- Update the pre-mortem, decision log, timeline and Responsible AI measurement plan during the sprints.  Resubmit them in the final artifacts folder.
 
 ---
 
