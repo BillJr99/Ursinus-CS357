@@ -26,8 +26,7 @@ This guide is for Final Project Directions A and C, and it is not separately gra
 ## Background Reading and References
 
 - [The AI Maker Activity]({{ site.baseurl }}/Tutorials/AIMaker)
-- [Publishing Your Work Activity]({{ site.baseurl }}/Tutorials/Publishing)
-- [Hosting with Cloudflare Activity]({{ site.baseurl }}/Tutorials/Cloudflare)
+- [Full Stack with Agents]({{ site.baseurl }}/Tutorials/FullStackWithAgents): deploying to Cloudflare and publishing a package
 
 ## What Strong Work Looks Like
 
