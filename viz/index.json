@@ -1,7 +1,7 @@
 {
  "course": "cs357",
  "site": "https://billjr99.github.io/Ursinus-CS357",
- "built": "2027-01-01 05:57",
+ "built": "2027-01-01 08:11",
  "examples": [
   {
    "id": "cs357-liascript-agentloop-1",
@@ -1457,370 +1457,6 @@
    ]
   },
   {
-   "id": "cs357-tut-cloudflare-1",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 75,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-2",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 106,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-3",
-   "viz": "show",
-   "lang": "toml",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 126,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-4",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 142,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-5",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 181,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-6",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 210,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-7",
-   "viz": "show",
-   "lang": "toml",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 220,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-8",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 230,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-9",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 271,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-10",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 352,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-11",
-   "viz": "show",
-   "lang": "yaml",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 383,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-12",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 447,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-13",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 457,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-14",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 471,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-15",
-   "viz": "show",
-   "lang": "json",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 529,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-16",
-   "viz": "show",
-   "lang": "json",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 551,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-17",
-   "viz": "show",
-   "lang": "yaml",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 593,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-18",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 645,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-19",
-   "viz": "show",
-   "lang": "yaml",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 710,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-20",
-   "viz": "show",
-   "lang": "yaml",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 724,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-21",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 769,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-22",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 794,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-23",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 813,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-24",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 832,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-25",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 859,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-26",
-   "viz": "show",
-   "lang": "yaml",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 885,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-27",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 904,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-cloudflare-28",
-   "viz": "show",
-   "lang": "yaml",
-   "page": "_pages/Tutorials/tut-cloudflare.md",
-   "line": 924,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Cloudflare",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-codingagentsecurity-practice-viz",
    "viz": "env",
    "lang": "python",
@@ -2344,154 +1980,11 @@
    ]
   },
   {
-   "id": "cs357-tut-fullstackwithagents-2",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 117,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-fullstackwithagents-3",
    "viz": "show",
    "lang": "json",
    "page": "_pages/Tutorials/tut-fullstackwithagents.md",
    "line": 187,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-fullstackwithagents-4",
-   "viz": "show",
-   "lang": "yaml",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 222,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-fullstackwithagents-5",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 389,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-fullstackwithagents-6",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 457,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-fullstackwithagents-7",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 514,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-fullstackwithagents-8",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 525,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-fullstackwithagents-9",
-   "viz": "show",
-   "lang": "json",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 615,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-fullstackwithagents-10",
-   "viz": "show",
-   "lang": "jsonc",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 639,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-fullstackwithagents-11",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 674,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-fullstackwithagents-12",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 696,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-fullstackwithagents-13",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 748,
    "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
    "error": null,
    "steps": 0,
@@ -2513,89 +2006,11 @@
    ]
   },
   {
-   "id": "cs357-tut-fullstackwithagents-15",
-   "viz": "show",
-   "lang": "html",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 874,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-fullstackwithagents-16",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 939,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-fullstackwithagents-17",
    "viz": "show",
    "lang": "yaml",
    "page": "_pages/Tutorials/tut-fullstackwithagents.md",
    "line": 982,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-fullstackwithagents-18",
-   "viz": "show",
-   "lang": "yaml",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 1049,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-fullstackwithagents-19",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 1160,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-fullstackwithagents-20",
-   "viz": "show",
-   "lang": "json",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 1262,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-fullstackwithagents-21",
-   "viz": "show",
-   "lang": "yaml",
-   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
-   "line": 1272,
    "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
    "error": null,
    "steps": 0,
@@ -3008,11 +2423,24 @@
    ]
   },
   {
+   "id": "cs357-tut-obsidiansync-1",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-memorycontext.md",
+   "line": 259,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/MemoryAndContext",
+   "error": null,
+   "steps": 11,
+   "modes": [
+    "run"
+   ]
+  },
+  {
    "id": "cs357-tut-memorycontext-practice-viz",
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-memorycontext.md",
-   "line": 546,
+   "line": 402,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/MemoryAndContext",
    "error": null,
    "steps": 14,
@@ -3309,46 +2737,6 @@
    ]
   },
   {
-   "id": "cs357-tut-obsidiansync-2",
-   "viz": "show",
-   "lang": "gitignore",
-   "page": "_pages/Tutorials/tut-obsidiansync.md",
-   "line": 74,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ObsidianSync",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-obsidiansync-1",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-obsidiansync.md",
-   "line": 205,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/ObsidianSync",
-   "error": null,
-   "steps": 14,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-obsidiansync-3",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-obsidiansync.md",
-   "line": 411,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ObsidianSync",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-offlineragfinetuning-terminal-walkthrough",
    "viz": "session",
    "lang": "shell",
@@ -3359,19 +2747,6 @@
    "steps": 0,
    "modes": [
     "terminal"
-   ]
-  },
-  {
-   "id": "cs357-tut-offlineragfinetuning-2",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-offlineragfinetuning.md",
-   "line": 62,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
    ]
   },
   {
@@ -3462,73 +2837,7 @@
    "error": null,
    "steps": 261,
    "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-offlineragfinetuning-9",
-   "viz": "show",
-   "lang": "json",
-   "page": "_pages/Tutorials/tut-offlineragfinetuning.md",
-   "line": 652,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-offlineragfinetuning-10",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-offlineragfinetuning.md",
-   "line": 676,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-offlineragfinetuning-11",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-offlineragfinetuning.md",
-   "line": 789,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-offlineragfinetuning-12",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-offlineragfinetuning.md",
-   "line": 855,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-offlineragfinetuning-13",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-offlineragfinetuning.md",
-   "line": 922,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
+    "run"
    ]
   },
   {
@@ -3933,214 +3242,6 @@
    "steps": 0,
    "modes": [
     "simulate"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-1",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 101,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-2",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 133,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-3",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 174,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-4",
-   "viz": "show",
-   "lang": "json",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 187,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-5",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 220,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-6",
-   "viz": "show",
-   "lang": "yaml",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 251,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-7",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 331,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-8",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 353,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-9",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 373,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-10",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 392,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-11",
-   "viz": "show",
-   "lang": "toml",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 434,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-12",
-   "viz": "show",
-   "lang": "toml",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 446,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-13",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 475,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-14",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 502,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-15",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 521,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-publishing-16",
-   "viz": "show",
-   "lang": "toml",
-   "page": "_pages/Tutorials/tut-publishing.md",
-   "line": 546,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Publishing",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
    ]
   },
   {
@@ -4580,19 +3681,6 @@
    ]
   },
   {
-   "id": "cs357-tut-secondbrain-2",
-   "viz": "show",
-   "lang": "json",
-   "page": "_pages/Tutorials/tut-secondbrain.md",
-   "line": 244,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/SecondBrain",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-secondbrain-1",
    "viz": "env",
    "lang": "python",
@@ -4602,21 +3690,7 @@
    "error": null,
    "steps": 13,
    "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-secondbrain-3",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-secondbrain.md",
-   "line": 333,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/SecondBrain",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
+    "run"
    ]
   },
   {
@@ -4847,7 +3921,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-shipit.md",
-   "line": 160,
+   "line": 159,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/ShipIt",
    "error": null,
    "steps": 7,

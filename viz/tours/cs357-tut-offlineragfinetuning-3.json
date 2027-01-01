@@ -1,5 +1,5 @@
 {
- "code": "{\n  \"ollama_url\": \"http://localhost:11434\",\n  \"embed_model\": \"nomic-embed-text\",\n  \"chat_model\": \"llama3.2\",\n  \"chroma_path\": \"./chroma_db\",\n  \"collection\": \"makerspace\",\n  \"corpus_dir\": \"./corpus\",\n  \"chunk_chars\": 400,\n  \"top_k\": 3,\n  \"max_distance\": 0.55,\n  \"log_level\": \"INFO\"\n}",
+ "code": "{\n  \"ollama_url\": \"http://localhost:11434\",\n  \"embed_model\": \"nomic-embed-text\",\n  \"chat_model\": \"llama3.2\",\n  \"tool_model\": \"qwen2.5:3b\",\n  \"chroma_path\": \"./chroma_db\",\n  \"collection\": \"makerspace\",\n  \"corpus_dir\": \"./corpus\",\n  \"chunk_chars\": 400,\n  \"top_k\": 3,\n  \"max_distance\": 0.55,\n  \"log_level\": \"INFO\"\n}",
  "description": "One JSON file that holds every path, model name, and tuning number, so changing a model or path never means editing code.",
  "example": "cs357-tut-offlineragfinetuning-3",
  "lang": "json",
