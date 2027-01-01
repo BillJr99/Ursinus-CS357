@@ -55,12 +55,13 @@ info:
 
 Each week, one or two students lead a short discussion on a current event or reading related to AI. Leading a session earns a **10-point base grade** (scored on the rubric below), **plus up to 10 points of extra credit**, and the earlier in the term you present, the larger that extra-credit bonus.
 
-The session is a **ten-minute presentation and discussion**:
-- **~3 minutes:** Student presenter summarizes the source and frames the central question.
-- **~6 minutes:** Class discussion, facilitated by the student presenter.
-- **~1 minute:** Student closes with a one-sentence synthesis of what the class concluded.
+Follow these five rubric steps. Steps 2 and 4 share a ten-minute session with a one-minute close.
 
-After your session, you submit a 300-500 word reflection write-up within one week.
+1. Choose a reading or event and tell me before your slot.
+2. Plan a three-minute summary that frames the central question.
+3. Prepare three to five questions.
+4. Lead six minutes of discussion. Close with one sentence on what the class concluded.
+5. Submit your reflection within one week.
 
 > **Time budget.** About four to five hours for the session leader: one and a half to two hours to read the source properly, an hour to frame it and write the three to five questions, half an hour for slides and logistics, ten minutes in the room, and forty-five minutes to an hour for the reflection write-up.
 
@@ -72,7 +73,7 @@ Leading a session earns a base grade plus extra credit; being a thoughtful membe
 
 **Before the session,** post a brief [reading response]({{ site.baseurl }}/Participation/ReadingResponses) to the presenter's source: one takeaway, one question, and one connection to something we have built or run.  When the source is circulated the same day, arrive with one real question ready instead.
 
-**During the session,** engage.  Build on the presenter's framing, offer a counter-view, or connect their source to a system we have worked with.
+**During discussion,** challenge a claim, build on the framing or connect it to a course system.
 
 The [Reading Responses]({{ site.baseurl }}/Participation/ReadingResponses) guide explains the format, and audience engagement is assessed within the Class Activities and Participation component described on the [syllabus]({{ site.baseurl }}/).  This is what makes the student-led sessions worth holding, and it means everyone, not only the presenter, has a stake in them.
 
@@ -90,74 +91,69 @@ Sign-up is first-come, first-served via the course sign-up sheet (link on the co
 
 ## Before You Start
 
-**If you lead a session,** budget your time across three things: reading your source properly, preparing the questions, and putting together slides and logistics.  People underestimate the reading every time.  You cannot facilitate a discussion about a text you skimmed, because the whole job is fielding a question the text only half-answers.
-
-**Pick your source early,** and tell me what you picked before your slot.  If it is not on the seed list, that is welcome; just check with me so we do not double up and so I can make sure the class has access to it.
-
-**Plan backwards from the room rather than forwards from the text.**  The usual failure is a well-summarized paper and a silent room.  Decide first what you want the class arguing about, then work out how much of the source they need to get there.  Three minutes of setup and six of discussion beats the reverse, every time.
+Read the source in full. Check unlisted sources with me for access and duplication. Decide what the class should debate and give them the background they need.
 
 ---
 
 ## What to Present On
 
-You may choose any of the following:
-
-**Option A: Current Event:** A news story, blog post, preprint, or policy announcement from the past 60 days that relates to AI. Examples: a new model release with notable capabilities or risks, a regulatory action, a high-profile AI failure or success, a research result.
-
-**Option B: Course-Adjacent Reading:** A book chapter, article, or essay from the seed list below, or another source you propose (check it with me first; see *Before You Start* below).
-
-**Option C: Determinism / Automation Bias Focus:** A reading or event specifically about how humans interact with, over-trust, or mis-calibrate their trust in automated systems.  This option connects directly to the *Deterministic and Probabilistic Computing* extension in the [Sampling tutorial]({{ site.baseurl }}/Tutorials/SamplingAndTemperature) and is particularly welcome in the early weeks.
+- **Current event.** Choose AI news, a blog post, preprint or policy announcement from the past 60 days.
+- **Reading.** Choose a chapter, article or essay from the list or get approval for another.
+- **Automation bias.** Explore how people judge or overestimate automated systems. This fits the early [Sampling tutorial]({{ site.baseurl }}/Tutorials/SamplingAndTemperature) extension on deterministic and probabilistic computing.
 
 ---
 
 ## Alternative Format Option: Competing Texts Session
 
-Any of the options above may instead be led as a **Competing Texts Session**: rather than presenting a single source, you stage **two opposing sources on the same AI question**: for example, an optimist piece and a skeptic piece on the same capability, risk, or policy.  If you choose this format, your session must include:
+For any option, pair opposing sources on one AI question. Keep the ten-minute format and the same rubric.
 
-1.  **A steelman summary of each source:** present each author's argument in its strongest form, the version its author would endorse, not a caricature.
-2.  **One probing question per side:** one question that presses on the optimist source's weakest assumption, and one that presses on the skeptic source's weakest assumption.
-3.  **A closing reflection on which claims survive:** close by identifying which claims from each text survive contact with the other text, and which do not.
-
-The session structure and timing are unchanged: within the ten-minute session, your summary covers both texts (steelmanned), the probing questions count toward your three to five discussion questions, and your one-sentence closing synthesis states which claims survived.  The same rubric applies.
+1. Present each argument as strongly as its author would.
+2. Include one question testing each side’s weakest assumption among your three to five questions.
+3. In your closing sentence, say which claims from each side held up and which failed.
 
 ---
 
 ## Seed Reading List
 
-These are suggested sources.  You are not limited to this list; propose others with instructor approval.
-
 ### Foundational Books (chapters or excerpts)
 
-- Crawford, K. (2021).  *Atlas of AI: Power, Politics, and the Planetary Costs of Artificial Intelligence.*  Yale University Press.  *(Chapters 1, 6, or 7)*
-- Benjamin, R. (2019).  *Race After Technology: Abolitionist Tools for the New Jim Code.*  Polity.  *(Chapters 1-2)*
-- Carr, N. (2014).  *The Glass Cage: How Our Computers Are Changing Us.*  W. W. Norton.  *(Chapters 2-3 on automation bias)*
-- Christian, B. (2020).  *The Alignment Problem.*  W. W. Norton.  *(Any chapter)*
-- Marcus, G. & Davis, E. (2019).  *Rebooting AI.* Pantheon.  *(Chapters 3-4)*
-- Wooldridge, M. (2021).  *A Brief History of Artificial Intelligence.*  Flatiron Books.  *(Any chapter)*
+| Book | Suggested reading |
+|---|---|
+| Crawford, K. (2021).  *Atlas of AI: Power, Politics, and the Planetary Costs of Artificial Intelligence.*  Yale University Press. | *(Chapters 1, 6, or 7)* |
+| Benjamin, R. (2019).  *Race After Technology: Abolitionist Tools for the New Jim Code.*  Polity. | *(Chapters 1-2)* |
+| Carr, N. (2014).  *The Glass Cage: How Our Computers Are Changing Us.*  W. W. Norton. | *(Chapters 2-3 on automation bias)* |
+| Christian, B. (2020).  *The Alignment Problem.*  W. W. Norton. | *(Any chapter)* |
+| Marcus, G. & Davis, E. (2019).  *Rebooting AI.* Pantheon. | *(Chapters 3-4)* |
+| Wooldridge, M. (2021).  *A Brief History of Artificial Intelligence.*  Flatiron Books. | *(Any chapter)* |
 
 ### Core and Technical Textbooks (chapters or excerpts)
 
-These are the technical books assigned across the course schedule; a chapter you present here can double as a deeper dive on a topic we cover in a lecture.
-- Mitchell, M. (2019).  *Artificial Intelligence: A Guide for Thinking Humans.*  Farrar, Straus and Giroux.  *(Any chapter; e.g. Ch 1-2 on agents and history, Ch 3 on how models "understand," Ch 4 on knowledge and reasoning, Ch 8 on meaning.)* https://melaniemitchell.me/aibook/
-- Jurafsky, D. & Martin, J. H. *Speech and Language Processing* (3rd ed. draft).  *(Ch 3 on n-gram language models; later chapters on embeddings and transformers.)* https://web.stanford.edu/~jurafsky/slp3/
-- Nielsen, M. *Neural Networks and Deep Learning.*  *(Chapter 1, neural nets from first principles.)* http://neuralnetworksanddeeplearning.com/
-- Sutton, R. & Barto, A. (2018).  *Reinforcement Learning: An Introduction* (2nd ed.).  MIT Press.  *(Chapters 1-6 for the RLHF thread.)*
-- Huyen, C. (2022).  *Designing Machine Learning Systems.*  O'Reilly.  *(Chapter 7 on model deployment and prediction services.)*
+These course texts let you explore a lecture topic in depth.
+
+| Book | Suggested reading |
+|---|---|
+| Mitchell, M. (2019).  *Artificial Intelligence: A Guide for Thinking Humans.*  Farrar, Straus and Giroux. | *(Any chapter; e.g. Ch 1-2 on agents and history, Ch 3 on how models "understand," Ch 4 on knowledge and reasoning, Ch 8 on meaning.)* https://melaniemitchell.me/aibook/ |
+| Jurafsky, D. & Martin, J. H. *Speech and Language Processing* (3rd ed. draft). | *(Ch 3 on n-gram language models; later chapters on embeddings and transformers.)* https://web.stanford.edu/~jurafsky/slp3/ |
+| Nielsen, M. *Neural Networks and Deep Learning.* | *(Chapter 1, neural nets from first principles.)* http://neuralnetworksanddeeplearning.com/ |
+| Sutton, R. & Barto, A. (2018).  *Reinforcement Learning: An Introduction* (2nd ed.).  MIT Press. | *(Chapters 1-6 for the RLHF thread.)* |
+| Huyen, C. (2022).  *Designing Machine Learning Systems.*  O'Reilly. | *(Chapter 7 on model deployment and prediction services.)* |
 
 ### Seminal Papers
 
-- Bender, E. M. et al. (2021).  On the dangers of stochastic parrots: Can language models be too big?  *FAccT 2021.*
-- Gebru, T. et al. (2021).  Datasheets for datasets.  *Communications of the ACM, 64*(12).
-- Parasuraman, R. & Manzey, D. H. (2010).  Complacency and bias in human use of automation.  *Human Factors, 52*(3).
-- Skitka, L. J., Mosier, K., & Burdick, M. (1999).  Does automation bias decision-making?  *International Journal of Human-Computer Studies, 51*(5).
-- Bowman, S. R. (2023).  Eight things to know about large language models.  *arXiv:2304.00612.*
-- Chalmers, D. J. What we talk to when we talk to language models. https://philarchive.org/rec/CHAWWT-8
+| Author | Paper and publication |
+|---|---|
+| Bender, E. M. et al. (2021). | On the dangers of stochastic parrots: Can language models be too big?  *FAccT 2021.* |
+| Gebru, T. et al. (2021). | Datasheets for datasets.  *Communications of the ACM, 64*(12). |
+| Parasuraman, R. & Manzey, D. H. (2010). | Complacency and bias in human use of automation.  *Human Factors, 52*(3). |
+| Skitka, L. J., Mosier, K., & Burdick, M. (1999). | Does automation bias decision-making?  *International Journal of Human-Computer Studies, 51*(5). |
+| Bowman, S. R. (2023). | Eight things to know about large language models.  *arXiv:2304.00612.* |
+| Chalmers, D. J. | What we talk to when we talk to language models. https://philarchive.org/rec/CHAWWT-8 |
 
 ### Ethical and Religious Perspectives
 
 - Leo XIV. (2026).  *Magnifica Humanitas: On Safeguarding the Human Person in the Time of Artificial Intelligence.*  Encyclical letter, 15 May 2026.  *(Chapter Three, "Technology and Dominance; The Grandeur of Humanity in Light of AI," and Chapter Four, "Safeguarding Humanity at a Time of Transformation: Truth, Work, Freedom," are the chapters closest to this course.)* https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html
 
-This one rewards the **Competing Texts** format above: stage it against a techno-optimist source making a claim about the same capability, and the session writes itself.  Note that it is a work of moral argument rather than a technical or empirical paper, so your questions should press on its premises and their consequences, not on its benchmarks.
+Try pairing this moral argument with an optimistic account of the same capability. Question its premises and consequences.
 
 ### Policy and Reports
 
@@ -174,15 +170,13 @@ This one rewards the **Competing Texts** format above: stage it against a techno
 
 ## Discussion Questions You Must Prepare
 
-Prepare exactly **three to five** discussion questions.  They should progress in depth:
+Ask three to five questions in this order.
 
-1.  **Comprehension**: What did the source say?  (Ensures everyone is on the same page.)
-2.  **Analysis**: What does this imply?  What are the assumptions behind it?
-3.  **Synthesis or Position**: What should we do, or what do you now believe?  (At least one question must be at this level.)
+1. **Comprehension.** What did the author say?
+2. **Analysis.** What assumptions and implications follow?
+3. **Position.** Ask at least once what we should do or believe.
 
-At least one question should connect to something specific from the course (a lab, a reading, a lecture concept) and you should call that connection out explicitly.
-
-If you chose the **Competing Texts Session** format, two of your questions must be the required probing questions, one per side.
+Explicitly connect one question to a course lab, reading or lecture concept.
 
 > **Example (constructed for this page).**  For Parasuraman and Manzey on complacency and bias in automation:
 > 1. *Comprehension:* How do the authors tell automation complacency apart from automation bias?
