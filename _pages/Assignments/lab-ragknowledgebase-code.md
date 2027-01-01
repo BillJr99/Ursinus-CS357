@@ -45,12 +45,12 @@ This is the **code route** through the [RAG Knowledge Base lab]({{ site.baseurl 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-python3 -m pip install "pydantic-ai-slim[openai]==2.54.0" "chromadb==1.5.9"
+python3 -m pip install "pydantic-ai-slim[openai]==2.54.0" "chromadb==1.5.9" "tokenizers==0.20.3"
 python3 -c "import pydantic_ai, chromadb; print('packages ok')"
 ollama pull qwen2.5:3b
 ```
 
-> **You should see.** Both installs finish without an error, and the check prints `packages ok`.  `chromadb` is a vector database that runs on your own machine.  `pydantic-ai-slim` is the agent framework from the tutorial.  `qwen2.5:3b` is the course's recommended model for tool calling.  Run the `source` line again in each new terminal.
+> **You should see.** Both installs finish without an error, and the check prints `packages ok`.  `chromadb` is a vector database that runs on your own machine.  `pydantic-ai-slim` is the agent framework from the tutorial.  `tokenizers` is pinned because Chroma's embedding model breaks with a newer release.  `qwen2.5:3b` is the course's recommended model for tool calling.  Run the `source` line again in each new terminal.
 
 > **If `pip` says `externally-managed-environment`.**  Your operating system manages its own Python (common on Ubuntu, Debian, WSL, and Homebrew), so it refuses packages installed directly into it, because they could break the tools that depend on it.  Nothing is wrong with your machine, and the virtual environment is the fix: run the first two lines, and then install again.  Do not use `--break-system-packages`.
 
