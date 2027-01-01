@@ -61,19 +61,19 @@ In this Project Thread milestone, your team interviews its outside partner, lear
 
 A **stakeholder** (your outside partner) is the person or office that owns the problem: they experience it and can tell you when you have misunderstood it.
 
-The brief ends in a problem statement: one paragraph, traceable to the interview, that names a problem an agent system could address without committing to a design. Along the way you describe the disciplines the problem lives in. A **discipline** is a field of study or practice, such as education, accounting, ecology, or public health, with its own way of deciding what counts as evidence and what "solved" means.
+A **discipline** is a field such as education or public health. Each has standards for evidence and for deciding when a problem is solved.
 
-I identify the outside partners: campus offices and local organizations who have agreed to talk with student teams. I share the roster in class before the kickoff rather than publishing it on the website. Your team anchors its brief in one partner from that roster or in a concrete stakeholder group your team identifies and I approve. Every team works with a real outside partner; if a partner falls through, I arrange a replacement.
+I share the partner roster in class before kickoff. Each team interviews a real outside partner.
 
 Compare the partner’s answers with the literature review. Explain how that comparison shapes the problem you will address in your proposal.
 
-The point of this milestone is a professional skill CS courses rarely practice: problem finding before problem solving. Real problems do not arrive as specs. They arrive as a person describing a frustration, in the vocabulary of their own field, with the important constraints unstated. Sitting in that uncertainty without rushing to a solution is what Shulman (2005) calls a pedagogy of uncertainty. It is also the difference between building something and building something useful.
+Ask what makes the work difficult before proposing a solution. Shulman (2005) calls this a pedagogy of uncertainty.
 
 ---
 
 ## Timeline
 
-This is a team assignment, and the order matters more here than in anything else this term. The [course schedule]({{ site.baseurl }}/) is the authority on every date; this table names the phases and the order they happen in.
+Follow these phases as a team. Check the [course schedule]({{ site.baseurl }}/) for dates.
 
 | Phase | What happens | When |
 |-------|--------------|------|
@@ -103,25 +103,23 @@ This is a team assignment, and the order matters more here than in anything else
 
 ## Before You Start
 
-Use this checklist as your team gets started.
-
 - At the September 8 kickoff, start the [team charter]({{ site.baseurl }}/Projects/Teams). Have your Scribe record your liaison and invitation. Your first team meeting is for teammates. Interview the partner separately after confirmation.
-- The partner roster, which I share in class. It is not on the website.
-- A way to reach me quickly (a one-sentence message on Teams is enough) to confirm a stakeholder choice or ask for an introduction.
-- The [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview), read before the exchange session, so you know how SQR cards (Strength / Question / Risk) work.
+- Use the roster I distribute in class. It stays off the website.
+- Message me on Teams to confirm a choice or request an introduction.
+- Read [Structured Peer Review]({{ site.baseurl }}/Tutorials/PeerReview) before exchanging drafts.
 
 Start contacting partners on September 8. Ask for an introduction on September 15 if you still need one.
 
-> **Why this matters.** AI is not forbidden in this milestone; the team brief and the peer exchange are open, with disclosure. What matters is that the brief reflects what your partner actually told you, so keep your notes and your packet as the source for every claim.
+You may use AI for the team brief and peer exchange with disclosure. Trace each claim to your interview packet.
 
 ---
 
 ## Phase 1: Generate Candidates at the In-Class Kickoff
 
-Before any team commits to a stakeholder, we generate candidates together. Topics come out of conversation, not out of a solo brainstorm. In class, you run a speed-dating round: pairs of students rotate every four minutes, and in each pairing both people answer one question: "What is a problem you have personally seen in a campus office, a local organization, or another department, and who owns it?"
+Switch partners every four minutes. Both of you answer “What is a problem you have personally seen in a campus office, a local organization, or another department, and who owns it?”
 
 > **Do this.**
-> 1. Rotate through the speed-dating pairings. Answer the question yourself in each one and listen for the problems your partner names.
+> 1. Listen for problems your classmate names.
 > 2. Have your team's Recorder collect every candidate mentioned across all of your pairings.
 > 3. Before class ends, short-list three candidates as a team and rank them on three questions:
 >    - Access: can you realistically get an interview in the September 22 to 29 interview window?
@@ -129,51 +127,40 @@ Before any team commits to a stakeholder, we generate candidates together. Topic
 >    - Interest: does the domain match your team's survey rankings?
 > 4. Claim a roster partner if one fits (first come, logged in the decision log).
 
-> **Checkpoint.** Your decision log records the three-candidate ranking and the choice your team made. If the top candidate is not on the roster, it also records that you will clear it with me before first contact.
+> **Checkpoint.** Log the ranking, choice and any required approval before contact.
 
 ---
 
 ## Phase 2: Identify a Real Stakeholder and Make Contact
 
-Start with the partner roster. The partners on it have already been contacted and expect to hear from student teams, so anchoring your brief in a roster partner means your interview access is real, not hoped-for. Teams claim partners at the kickoff.
+Roster partners expect your message. If none fits, choose a named office or organization outside CS with someone you can interview. Campus options include Disability and Access Services, the library, the Office of Sustainability, the Center for Writing and Speaking, Community Engagement/UCARE and Athletics operations. Any office serving real users counts.
 
-If the roster does not yet fit, do not wait. You have two other options:
-
-1. If the roster is still being finalized, or your speed-dating round surfaced a stronger candidate, anchor in a concrete stakeholder group of your own: a named office or a specific organization with a person you can actually interview. Clear it with me before first contact.
-2. If the roster does not yet name a partner that fits your team's problem, draw immediately from the standing on-campus stakeholder list: Disability and Access Services, the library, the Office of Sustainability, the Center for Writing and Speaking, Community Engagement/UCARE, and Athletics operations. Any office that serves real users counts. Confirm your choice with me in one sentence on Teams.
-
-If nothing on the roster or the standing list fits your team's interests, ask. I will broker an introduction to a suitable partner within one week of the request.
-
-Whether from the roster or self-identified, the stakeholder must be real and outside computer science. Good candidates:
+If neither list fits, ask me for an introduction. I’ll arrange one within a week. Other possibilities include the following.
 
 - **Campus offices:** sustainability, library, registrar, accessibility services, career services, admissions, facilities, dining
 - **Local organizations:** nonprofits, community centers, historical societies, food banks, small businesses, municipal offices
-- **Another discipline on campus:** faculty or students in biology, education, environmental studies, economics, art, health sciences, anyone with a research or operational problem outside CS
+- **Other disciplines** include biology, education, environmental studies, economics, art and health sciences. Ask about research or operational problems.
 
 Not acceptable: another CS student or CS faculty member's tooling problem, or "students in general." If your team is unsure whether a candidate qualifies, ask me before the interview.
 
 **If your partner falls through.** Tell me within two working days. I will arrange a replacement outside partner; the full handoff process is in the [Final Project outside partner section]({{ site.baseurl }}/Projects/FinalProject#outside-partner-engagement).
 
 > **Do this.**
-> 1. Pick your stakeholder from the roster, the standing list, or your own approved candidate, and log the choice in your decision log.
+> 1. Log your choice.
 > 2. If the stakeholder is not from the roster, send me one sentence on Teams naming them, and wait for my confirmation before first contact.
-> 3. Send one short, professional message to the stakeholder. Say who you are, what the course is, what you are asking for (a 30-minute conversation about a problem in their work, not a commitment of any kind), and when you can meet.
-> 4. Copy me on the message if you want a credibility boost.
-> 5. Propose meeting times inside the September 22 to 29 interview window, so the interview lands in time for the team to draft the brief.
+> 3. Introduce yourself and the course. Request a 30-minute conversation about a work problem without asking for a commitment.
+> 4. You may copy me.
+> 5. Offer times from September 22 to 29.
 
-> **Watch out.** A person has to answer you, and that is the one step in this milestone whose timing you do not control. Send the first message the day of the kickoff. If you have not heard back in a few days, send one polite follow-up and tell me, so I can help before the schedule slips.
+> Send the invitation on kickoff day. If nobody replies within a few days, follow up politely once and tell me.
 
 ---
 
 ## Phase 3: Interview Your Partner
 
-Understand before you invent. This milestone teaches you to see the issue from the partner's perspective (their pressures, their constraints, their definition of a good day) before your team generates a single solution idea. You are not visiting a partner to validate a project concept. You are there to learn what the problem feels like from inside their work. Ideation comes later, and it will be better for the wait.
-
-The interview runs in four steps and is documented in an interview packet attached to the brief as an appendix.
+Ask about pressures, constraints and what makes a good day. Save the evidence for your interview appendix.
 
 ### Step 3.1: Prepare
-
-Good interviews are researched before they happen. Read the stakeholder's context first (their office's public materials, the basics of their discipline) so that your questions show you did the work and so that the meeting time goes to what only they can tell you.
 
 > **Do this.**
 > 1. Research the stakeholder's context: their office's public materials and their discipline's basics.
@@ -188,16 +175,10 @@ Good interviews are researched before they happen. Read the stakeholder's contex
 
 ### Step 3.2: Listen and Learn
 
-In the meeting, your job is to understand. Do not pitch. Three ground rules:
-
-1. The stakeholder does most of the talking. Follow-up questions ("can you say more about...?") beat new questions.
-2. Propose no solutions in the partner interview. A premature "we could just build an app that..." teaches the stakeholder to stop describing the problem.
-3. Listen for the problem behind the stated problem. The first framing a stakeholder offers is often a symptom or an already-imagined fix ("we need a better spreadsheet"). Keep probing until you can hear the constraint underneath it ("no one can see who changed what, so nobody trusts the numbers").
-
-Quoted-with-permission language is what lets your brief present the issue in the stakeholder's own terms rather than yours.
+Let the partner do most of the talking. Avoid pitching solutions. If they say “we need a better spreadsheet,” ask why. You might learn that nobody trusts the numbers because nobody can see who changed them.
 
 > **Do this.**
-> 1. Open with your prep questions, then follow the stakeholder's answers with follow-up questions rather than moving to the next item on your list.
+> 1. Start with your prepared questions. Ask “Can you say more?” before changing topics.
 > 2. Capture direct quotes as they happen, and ask permission in the moment ("that's a great way to put it; may we quote that in our writeup?").
 > 3. Keep notes that show who said what. The record should show the stakeholder talking more than the interviewers.
 > 4. When you hear an already-imagined fix, ask what goes wrong today without it, and write down the constraint underneath.
@@ -212,8 +193,6 @@ Ask explicitly: "May we name you and your office in our course writeup, or would
 > 3. Note separately which quotes you have permission to use.
 
 ### Step 3.4: Follow Up
-
-The follow-up message is your first accuracy check, and it keeps the door open for the rest of the semester.
 
 > **Do this.**
 > 1. Within 48 hours, send a thank-you message.
@@ -236,19 +215,12 @@ Write 2-3 pages with the six sections below. Every section names its primary aut
 2. **The issue in the stakeholder's own terms.** Their framing, their vocabulary, at least two direct quotes or attributed close paraphrases. Resist translation; that comes later.
 3. **Disciplinary perspectives involved.** At least two perspectives beyond CS. For each: what does this discipline notice about the problem, what would count as evidence, and what would "solved" mean? Name at least one point where the perspectives pull in different directions.
 4. **A problem statement an agent system could address.** One paragraph, traceable to the interview. State the problem, not a design.
-5. **Candidate track fit.** Two or three sentences per direction showing the problem could support all three directions of the [Final Project]({{ site.baseurl }}/Projects/FinalProject): a built Custom Agent Team, a Responsible AI Audit of an existing or proposed system in this domain, or an Open-Source Agent artifact the stakeholder's community could adopt. You are not choosing a track yet; you are proving the problem is rich enough to keep the choice open.
+5. **Candidate track fit.** In two or three sentences each, show how all three [Final Project]({{ site.baseurl }}/Projects/FinalProject) directions could work. Consider a Custom Agent Team, a Responsible AI Audit of an existing or proposed system and an Open-Source Agent the community could adopt. Keep the choice open.
 6. **What you don't yet know.** Concrete open questions: missing facts, unverified assumptions, and things only the literature (or a second conversation) can answer. Use the review to identify which questions still need evidence.
 
 Across those sections, the brief must also explain how you checked your understanding with the partner and name one assumption you changed or verified.
 
-> **Do this.**
-> 1. Start from your interview notes, not from a blank page or a prompt. Where teammates read the problem differently, write the disagreement down; it usually points at section 6.
-> 2. Assign a primary author to each section, and check that every member is primary author of at least one.
-> 3. Write sections 1 and 2 from your interview notes and permitted quotes. If the partner declined to be named, describe the role, not the person.
-> 4. Write section 3 so that the two disciplines interact, not sit in separate paragraphs: say what each notices that the other misses, and where they pull against each other.
-> 5. Write section 4 as one paragraph, and check that every claim in it traces back to something in the interview packet.
-> 6. Write sections 5 and 6, then attach the interview packet as an appendix.
-> 7. Record what, if anything, was AI-assisted, with what tool, and how the team verified it.
+Use permitted quotes and check each claim against the packet. Explain what each discipline misses. Record team disagreements as possible questions for section 6.
 
 > **Paste into your submission.** One PDF containing:
 > - the 2-3 page brief with all six sections, primary author named per section
@@ -260,7 +232,7 @@ Across those sections, the brief must also explain how you checked your understa
 
 ## Phase 5: Exchange Drafts and Revise
 
-In class on October 6, teams exchange draft briefs for structured peer review using SQR cards (Strength / Question / Risk). The protocol, and how to give and receive this feedback well, is in the [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview). The cycle is artifact -> peer review -> revise, and it repeats at the proposal and the gallery walk.
+Exchange drafts in class October 6 using [Structured Peer Review]({{ site.baseurl }}/Tutorials/PeerReview). Repeat this process at the proposal and gallery walk.
 
 > **Do this.**
 > 1. Bring your team's draft brief to the session.
@@ -273,6 +245,8 @@ In class on October 6, teams exchange draft briefs for structured peer review us
 ---
 
 ## Deliverables
+
+Phases 1 through 4 show how you identified and researched the problem. Phase 3 documents interview quality. Phase 4, section 3 compares disciplines. Phases 4 and 5 show your writing, process and submission.
 
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
