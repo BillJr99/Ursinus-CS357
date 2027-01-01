@@ -1,7 +1,7 @@
 {
  "course": "cs357",
  "site": "https://billjr99.github.io/Ursinus-CS357",
- "built": "2027-01-01 09:47",
+ "built": "2027-01-01 10:00",
  "examples": [
   {
    "id": "cs357-liascript-agentloop-1",
@@ -875,27 +875,27 @@
    ]
   },
   {
-   "id": "cs357-tut-agentteams-1",
-   "viz": "show",
-   "lang": "json",
-   "page": "_pages/Tutorials/tut-agentteams.md",
-   "line": 91,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentTeams",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-agentteams-practice-viz",
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-agentteams.md",
-   "line": 280,
+   "line": 37,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/AgentTeams",
    "error": null,
    "steps": 6,
+   "modes": [
+    "run"
+   ]
+  },
+  {
+   "id": "cs357-tut-projectcoordination-practice-viz",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-agentteams.md",
+   "line": 115,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/AgentTeams",
+   "error": null,
+   "steps": 8,
    "modes": [
     "run"
    ]
@@ -1001,32 +1001,6 @@
    ]
   },
   {
-   "id": "cs357-tut-aimaker-1",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-aimaker.md",
-   "line": 86,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AIMaker",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-aimaker-2",
-   "viz": "show",
-   "lang": "yaml",
-   "page": "_pages/Tutorials/tut-aimaker.md",
-   "line": 172,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AIMaker",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-aimaker-practice-viz",
    "viz": "env",
    "lang": "python",
@@ -1050,162 +1024,6 @@
    "steps": 106,
    "modes": [
     "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-chessaicoach-1",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-chessaicoach.md",
-   "line": 62,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ChessAICoach",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-chessaicoach-2",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-chessaicoach.md",
-   "line": 163,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ChessAICoach",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-chessaicoach-3",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-chessaicoach.md",
-   "line": 183,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ChessAICoach",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-chessaicoach-4",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-chessaicoach.md",
-   "line": 222,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ChessAICoach",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-chessaicoach-5",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-chessaicoach.md",
-   "line": 254,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ChessAICoach",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-chessaicoach-6",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-chessaicoach.md",
-   "line": 272,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ChessAICoach",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-chessaicoach-7",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-chessaicoach.md",
-   "line": 392,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ChessAICoach",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-chessaicoach-8",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-chessaicoach.md",
-   "line": 458,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ChessAICoach",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-chessaicoach-9",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-chessaicoach.md",
-   "line": 492,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ChessAICoach",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-chessaicoach-10",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-chessaicoach.md",
-   "line": 507,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ChessAICoach",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-chessaicoach-11",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-chessaicoach.md",
-   "line": 612,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ChessAICoach",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-chessaicoach-12",
-   "viz": "show",
-   "lang": "jsx",
-   "page": "_pages/Tutorials/tut-chessaicoach.md",
-   "line": 697,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ChessAICoach",
-   "error": null,
-   "steps": 0,
-   "modes": [
     "explain"
    ]
   },
@@ -1472,11 +1290,24 @@
    ]
   },
   {
+   "id": "cs357-tut-peerreview-practice-viz",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-demoday.md",
+   "line": 47,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/DemoDay",
+   "error": null,
+   "steps": 9,
+   "modes": [
+    "run"
+   ]
+  },
+  {
    "id": "cs357-tut-demoday-practice-viz",
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-demoday.md",
-   "line": 112,
+   "line": 85,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/DemoDay",
    "error": null,
    "steps": 9,
@@ -1982,68 +1813,43 @@
    ]
   },
   {
-   "id": "cs357-tut-localagentfromscratch-2",
-   "viz": "show",
+   "id": "cs357-tut-ragfromzero-1",
+   "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-localagentfromscratch.md",
-   "line": 94,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch",
+   "line": 230,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/LocalAgentFromScratch",
    "error": null,
-   "steps": 0,
+   "steps": 19,
    "modes": [
+    "run",
     "explain"
    ]
   },
   {
-   "id": "cs357-tut-localagentfromscratch-3",
-   "viz": "show",
+   "id": "cs357-tut-mcpoauth-practice-viz",
+   "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-localagentfromscratch.md",
-   "line": 347,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch",
+   "line": 398,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/LocalAgentFromScratch",
    "error": null,
-   "steps": 0,
+   "steps": 8,
    "modes": [
-    "explain"
+    "run"
    ]
   },
   {
-   "id": "cs357-tut-localagentfromscratch-4",
-   "viz": "show",
+   "id": "cs357-tut-personapipeline-practice-viz",
+   "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-localagentfromscratch.md",
-   "line": 418,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch",
+   "line": 433,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/LocalAgentFromScratch",
    "error": null,
-   "steps": 0,
+   "steps": 10,
    "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-localagentfromscratch-5",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-localagentfromscratch.md",
-   "line": 511,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-localagentfromscratch-6",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-localagentfromscratch.md",
-   "line": 605,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
+    "run"
    ]
   },
   {
@@ -2051,7 +1857,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-localagentfromscratch.md",
-   "line": 746,
+   "line": 464,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/LocalAgentFromScratch",
    "error": null,
    "steps": 5,
@@ -2096,19 +1902,6 @@
    "steps": 0,
    "modes": [
     "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-mcpoauth-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-mcpoauth.md",
-   "line": 187,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/MCPOAuth",
-   "error": null,
-   "steps": 8,
-   "modes": [
-    "run"
    ]
   },
   {
@@ -2200,32 +1993,6 @@
    "steps": 9,
    "modes": [
     "run"
-   ]
-  },
-  {
-   "id": "cs357-tut-multimodalagents-1",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-multimodalagents.md",
-   "line": 295,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/MultimodalAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-multimodalagents-2",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-multimodalagents.md",
-   "line": 346,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/MultimodalAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
    ]
   },
   {
@@ -2699,58 +2466,6 @@
    ]
   },
   {
-   "id": "cs357-tut-peerreview-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-peerreview.md",
-   "line": 232,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/PeerReview",
-   "error": null,
-   "steps": 9,
-   "modes": [
-    "run"
-   ]
-  },
-  {
-   "id": "cs357-tut-personapipeline-1",
-   "viz": "show",
-   "lang": "json",
-   "page": "_pages/Tutorials/tut-personapipeline.md",
-   "line": 152,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PersonaPipeline",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-personapipeline-2",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-personapipeline.md",
-   "line": 196,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PersonaPipeline",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-personapipeline-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-personapipeline.md",
-   "line": 693,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/PersonaPipeline",
-   "error": null,
-   "steps": 10,
-   "modes": [
-    "run"
-   ]
-  },
-  {
    "id": "cs357-tut-philosophyai-practice-viz",
    "viz": "env",
    "lang": "python",
@@ -2759,19 +2474,6 @@
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/PhilosophyAI",
    "error": null,
    "steps": 7,
-   "modes": [
-    "run"
-   ]
-  },
-  {
-   "id": "cs357-tut-projectcoordination-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-projectcoordination.md",
-   "line": 96,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/ProjectCoordination",
-   "error": null,
-   "steps": 8,
    "modes": [
     "run"
    ]
@@ -2939,20 +2641,6 @@
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/PythonEssentials",
    "error": null,
    "steps": 14,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-ragfromzero-1",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-ragfromzero.md",
-   "line": 44,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/IntroductionToRAG",
-   "error": null,
-   "steps": 19,
    "modes": [
     "run",
     "explain"
@@ -3280,19 +2968,6 @@
    ]
   },
   {
-   "id": "cs357-tut-shipit-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-shipit.md",
-   "line": 159,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/ShipIt",
-   "error": null,
-   "steps": 7,
-   "modes": [
-    "run"
-   ]
-  },
-  {
    "id": "cs357-tut-terminalfilesystem-1",
    "viz": "show",
    "lang": "shell",
@@ -3514,40 +3189,27 @@
    ]
   },
   {
-   "id": "cs357-tut-testingagents-1",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-testingagents.md",
-   "line": 181,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/TestingAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-testingagents-2",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-testingagents.md",
-   "line": 208,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/TestingAgents",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-testingagents-practice-viz",
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-testingagents.md",
-   "line": 263,
+   "line": 121,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/TestingAgents",
    "error": null,
    "steps": 8,
+   "modes": [
+    "run"
+   ]
+  },
+  {
+   "id": "cs357-tut-shipit-practice-viz",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-testingagents.md",
+   "line": 166,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/TestingAgents",
+   "error": null,
+   "steps": 7,
    "modes": [
     "run"
    ]
@@ -3629,7 +3291,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-visualagents.md",
-   "line": 316,
+   "line": 211,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/VisualAgents",
    "error": null,
    "steps": 11,
