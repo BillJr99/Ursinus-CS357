@@ -94,7 +94,7 @@ In this lab, you build a working agent yourself, individually or with a partner:
 
 ## Three Deliverables
 
-The lab is handed out **Tuesday September 22** and has three hand-ins. The rubric rows above cover 90 of the 100 points; the first draft is the other 10.
+The lab is handed out **Tuesday September 22** and has three hand-ins. The rubric rows above cover all 100 points; the First Draft row is the 10-point all-or-nothing hand-in.
 
 | Deliverable | What you hand in | Points | Due |
 |---|---|---|---|
