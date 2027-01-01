@@ -1,96 +1,63 @@
 ---
 layout: textbook
 permalink: /Tutorials/AgentFrameworks
-title: 'CS357: Foundations of Artificial Intelligence - Agent Frameworks'
+redirect_from:
+  - /Tutorials/PydanticAI
+title: 'CS357: Foundations of Artificial Intelligence - Agent Frameworks and Pydantic AI'
 info:
   coursenum: CS357
-  purpose: "To judge when LangChain, CrewAI, AutoGen, Agno, DeepAgents, or Pydantic AI earns its weight, and when hand-rolling the loop is the cheaper answer, and to see that every framework feature reaches the model as text in its context window."
+  purpose: "To judge when an agent framework earns its weight, to see what it hides and what it cannot decide, and to build one small agent in Pydantic AI while naming every piece the framework took over."
   eyebrow: "Tutorial"
   numbering: false
 tags:
 - frameworks
 - agents
+- pydantic
 - orchestration
 ---
 
+{% include mathjax.html %}
+
 ## About This Tutorial
 
-Every framework is a wager: *we think these patterns repeat often enough to justify hiding them.*  When the wager pays off, you write a research agent in twenty lines instead of two hundred.  When it doesn't, you spend an afternoon fighting the framework's assumptions instead of building your system.  This tutorial examines what the major 2024-2025 agent frameworks actually hide, what they cost you when they get it wrong, and how to decide which level of abstraction belongs in which project.  Today's path runs **why frameworks exist → the leaky abstraction problem → framework comparison → choosing the right tool → hands-on: a LangChain agent on Ollama → raising the ceiling: a deep agent → Pydantic AI and the context window**.
+Every framework is a wager: the patterns it hides repeat often enough to justify hiding them. When the wager pays off you write an agent in twenty lines; when it does not, you spend an afternoon fighting the framework's assumptions. This tutorial compares the major frameworks, then builds one small agent in [Pydantic AI](https://ai.pydantic.dev) so you can say exactly which pieces the framework took over and which stayed yours.
 {: .tb-lede}
 
-> **Recommended reading path:** If you are coming from the hand-written loop, do not start with the comparison.  Read [Local Agent From Scratch]({{ site.baseurl }}/Tutorials/LocalAgentFromScratch) and the [Tool Use deck]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-tooluse.md)'s two-tool agent first.  Next, read [Pydantic AI From the Loop Up]({{ site.baseurl }}/Tutorials/PydanticAI), which moves that same agent into Pydantic AI one responsibility at a time.  Then come here for [Part V](#part-v-hands-on-pydantic-ai-and-the-context-window), which uses Pydantic AI to print the context window.  Parts I through IV, and the other frameworks in them, are the optional comparison you can read once one framework feels familiar.  Pydantic AI is the framework this course walks through step by step.  The others work just as well as MCP clients in the Tools and MCP lab.
-{: .tb-tip data-title="Reading path"}
+Part I names what every framework hides and shows the same three-agent pipeline in three of them. Part II is a selection rubric and a LangChain hands-on. Part III builds the agent in Pydantic AI: tools, dependencies, a permission check, a human approval, structured output, limits, memory, a skill, and an MCP server. Part IV makes the context window visible. Read [Local Agent From Scratch]({{ site.baseurl }}/Tutorials/LocalAgentFromScratch) first; a framework is only a time saver once you can say what it does for you.
 
 ## Key Concepts
 
 | Term | Plain-English Definition | Where You'll Meet It |
 |---|---|---|
-| Abstraction | Hiding complexity behind a simpler interface: you use a high-level concept (like "Agent") without thinking about all the HTTP calls, prompt formatting, and response parsing underneath. | CrewAI's `Agent(role="Researcher", goal="...")` hides the system prompt construction, LLM call, tool routing, and memory management that raw SDK code would require explicitly. |
-| Leaky Abstraction | An abstraction that fails to hide its underlying complexity at inconvenient moments: you must understand the hidden layer to fix the problem. | When LangGraph's state graph puts unexpected content into the context of an agent, you need to understand how LCEL (LangChain Expression Language) formats prompts to debug it. |
-| LangGraph | A graph-based agent framework from LangChain (`pip install langgraph`) that models multi-agent workflows as a state machine: nodes are agents or processing steps, edges are transitions, and state is a shared data object passed between nodes. | A three-agent pipeline (Researcher -> Drafter -> Critic) becomes a directed graph with conditional edges for revision loops. |
-| CrewAI | A high-level framework (`pip install crewai`) for building teams of role-based agents. The three core concepts are Agent (a role with a goal), Task (a unit of work assigned to an agent), and Crew (the team of agents and the process that coordinates them). | `Crew(agents=[researcher, drafter, critic], tasks=[...], process=Process.sequential)` runs all tasks in order without writing any routing logic. |
-| AutoGen | A conversational multi-agent framework from Microsoft Research (`pip install pyautogen`) where agents communicate by sending messages to each other and can execute code. The `GroupChat` pattern routes messages between multiple agents based on a manager's decisions. | A `UserProxyAgent` can run Python code generated by an `AssistantAgent` and report the output back, enabling a coding feedback loop. |
-| Agno | A lightweight, low-ceremony framework (`pip install agno`) focused on clean tool and memory APIs with minimal framework overhead. Previously called Phi Data. | `Agent(model=Ollama(id="llama3.1:8b"), tools=[DuckDuckGo()], memory=...)`, a three-line agent definition with tool use and memory. |
-| Pydantic AI | A typed agent framework (`pip install pydantic-ai-slim`) from the team behind the Pydantic validation library. An `Agent` holds a model, instructions, and tools, and runs the tool-calling loop for you; hooks let you inspect every request before it is sent. | Part V builds one agent step by step (memory, a skill, a tool, an MCP server, the loop) and prints the context window after each step. |
-| DeepAgents | A high-level harness from LangChain (`pip install deepagents`) built *on top of* LangGraph that ships an entire agent architecture pre-built: a **planning/todo tool**, spawnable **sub-agents with isolated context windows**, a **virtual filesystem** for offloading long context to disk, and a detailed built-in system prompt (modeled on Claude Code). | `create_deep_agent(model="ollama:llama3.2", tools=[search], system_prompt="...")`, a research agent that plans its own steps, delegates sub-tasks, and writes intermediate notes to files, all without you writing a loop. |
+| **Abstraction** | Hiding complexity behind a simpler interface | CrewAI's `Agent(role=...)` hides prompt construction, the call, tool routing, and memory |
+| **Leaky abstraction** | An abstraction that fails to hide its complexity at the wrong moment | Debugging why one agent sees another's messages means reading the framework's state handling |
+| **Plumbing vs decisions** | Plumbing is the repeated mechanics; decisions are the choices only you can make | A framework generates schemas and parses replies; you choose the tools, the stop rule, and the permission |
+| **Tool** | A function the model may ask your program to run; its docstring and type hints become the schema | `@agent.tool_plain` |
+| **Dependencies** (`deps`) | Objects your tools need at run time, supplied by your program, not the model | `RunContext[Deps]` |
+| **`ModelRetry`** | An exception that sends a correction back to the model so the loop can recover | A date more than a year out |
+| **Approval** | A tool call that pauses the run until a person says yes | `ApprovalRequired`, `DeferredToolRequests` |
+| **Usage limits** | Hard caps: `request_limit` counts model calls, `tool_calls_limit` counts tool runs | `UsageLimits` |
+| **Toolset** | A group of tools that live outside your file, such as an MCP server | `MCPToolset` |
 {: .tb-full}
 
 ---
 
-# Part I: Why Frameworks Exist
+# Part I: What Frameworks Hide
 
-In this part, you will compare the major agent frameworks side-by-side and identify what each one hides from the developer.  The goal is to build the intuition that a framework's convenience always costs you visibility into what is happening underneath.
+Every agent system must solve the same four boilerplate problems: memory management, tool routing, prompt templating, and conversation history. Frameworks pre-solve them; the cost is abstraction leakage, which appears the moment the framework's assumptions diverge from your requirements.
 
-## Framework Comparison
+| Framework | Best for | Abstraction | You control |
+|---|---|---|---|
+| Raw OpenAI / Ollama SDK | Learning how agents work | None | Everything |
+| Agno, smolagents | Small agents, clean tool and memory APIs | Low | Prompts, schemas, memory |
+| Pydantic AI | Typed single agents where you want to see each request | Low-medium | Instructions, tools, memory, MCP |
+| LlamaIndex | Retrieval-heavy systems and RAG | Medium | Data connectors, query engine |
+| AutoGen | Conversational multi-agent systems, code execution | Medium-high | Agent system messages |
+| LangChain / LangGraph | Stateful pipelines with branching and loops | High | Graph structure |
+| CrewAI | Role-based teams and demos | High | Role, goal, backstory |
+| DeepAgents | Long-horizon tasks that plan and delegate | Very high | Tools and instructions |
 
-Every agent system, regardless of framework, must solve the same four boilerplate problems: **memory management** (which prior turns does the agent see?), **tool routing** (how does the model's function-call land in real code?), **prompt templating** (how do dynamic values get inserted without string bugs?), and **conversation history** (how is the message list accumulated and truncated?).  Frameworks pre-solve these so you don't re-solve them on every project.  The cost is **abstraction leakage**: the moment the framework's assumptions diverge from your requirements, the hidden machinery starts working against you.
-
-Choosing a framework is like choosing a car vs. a motorcycle vs. a bicycle for a commute.  Each has advantages at different scales and route types.  The mistake is choosing based on prestige rather than fit.
-
-| Framework | Best For | Abstraction Level | Code Volume | Control Level | Key Concept | Install Command |
-|---|---|---|---|---|---|---|
-| LangChain / LangGraph | Complex pipelines with stateful branching, conditional loops, and monitoring via LangSmith | High (LCEL chain syntax, StateGraph API) | Verbose, LangGraph requires explicit node and edge definitions | Moderate: graph structure is explicit but prompt construction is often hidden | Chains, Runnables, StateGraph | `pip install langchain langgraph langsmith` |
-| DeepAgents (built on LangGraph) | Long-horizon, open-ended tasks: deep research, multi-file coding, investigations that must plan their own steps, delegate sub-tasks, and manage context over many turns | Very high: hides the *entire* agent architecture (planning loop, sub-agent delegation, virtual filesystem, system prompt) on top of LangGraph | Very concise: a capable deep agent in ~5 lines | Low: an opinionated harness; the planning, delegation, and memory behavior are built in and hard to see | `create_deep_agent`, planning tool, sub-agents, virtual filesystem | `pip install deepagents` |
-| CrewAI | Role-based agent teams; demos; educational contexts where agent "roles" map cleanly onto tasks | High (Crew/Task/Agent abstractions hide nearly all implementation) | Concise: a 3-agent crew in under 30 lines | Low-moderate: framework decides much of the prompt wording around your descriptions | Agent role, Task description, Crew process | `pip install crewai crewai-tools` |
-| AutoGen | Conversational multi-agent systems; code execution feedback loops; agents that write and run code | Medium-high: GroupChat routing is abstract but agent system messages are explicit | Moderate: explicit agent definitions but automatic conversation routing | Moderate-high: agents are explicit but conversation flow is managed by the GroupChatManager | AssistantAgent, UserProxyAgent, GroupChat | `pip install pyautogen` |
-| Agno (formerly Phi Data) | Lightweight single and multi-agent systems where you want clean APIs without framework overhead | Low-medium: thin wrapper around direct LLM calls with clean tool and memory APIs | Concise: minimal boilerplate | High: you control system prompts, tool schemas, and memory directly | Agent, Tool, Memory | `pip install agno` |
-| smolagents (Hugging Face) | A first framework after a hand-written loop; small agents whose tools are plain Python functions | Low: a thin loop, and its `CodeAgent` writes Python code as its actions instead of JSON tool calls | Concise: an agent with one `@tool` in under ten lines | High: the loop is short enough to read, but a `CodeAgent` runs model-written code, so it needs a sandbox | `@tool`, `ToolCallingAgent`, `CodeAgent` | `pip install smolagents` |
-| Pydantic AI | Typed single agents and small pipelines where you want to see each request; structured, validated output | Low-medium: a thin `Agent` over the provider API, with an inspectable loop (`agent.iter`) | Concise: a tool-using agent in about ten lines | High: you write the instructions and choose memory, skills, tools, and MCP servers; the framework handles schemas, parsing, and the loop | Agent, instructions, tools, toolsets, hooks | `pip install "pydantic-ai-slim[openai,mcp]"` |
-| LlamaIndex | Retrieval-heavy systems, RAG pipelines, data connectors to external sources | Medium: query engine abstracts retrieval but tool use requires explicit wiring | Moderate | Moderate | Index, QueryEngine, Router | `pip install llama-index` |
-| Raw OpenAI / Ollama SDK | Learning how agents work, maximum control, custom frameworks | None: you write everything explicitly | High: everything from scratch | Maximum: you decide every detail | Direct API calls | `pip install openai` or install Ollama from https://ollama.com |
-{: .tb-full}
-
-### Questions to Work Through
-
-1.  For each row in the Framework Comparison table above, identify one thing the framework hides that a developer writing raw code must implement explicitly.  Which hidden mechanism is most likely to surprise a beginner?
-
-   *Hint:* LangGraph hides how `PipelineState` is serialized and passed between nodes.  CrewAI hides the exact system prompt text it sends to each agent.  AutoGen hides the routing decision of which agent speaks next.  Agno hides very little, making it a good choice for beginners who want to understand what is happening.  DeepAgents hides the most of all (the entire agent loop *plus* the decisions of when to plan, when to spawn a sub-agent, and what to write to its virtual filesystem), which is powerful but the hardest to inspect when it misbehaves.
-
-2.  "Abstraction level" and "control level" move in opposite directions across the table.  State this as a general engineering principle and give one example from outside AI where the same tradeoff appears.
-
-   *Hint:* High-level languages (Python, JavaScript) are easy to write but hide memory management; when you need to optimize memory use, you must understand what the runtime is doing underneath.  Low-level languages (C, Rust) give full control but require you to handle everything explicitly.  Is this a valid analogy to framework abstraction levels?
-
-3.  A classmate says "I'll just use LangChain for everything; it has the biggest ecosystem."  What is the strongest argument *against* this as a default strategy?
-
-   *Hint:* Consider a project where you need precise control over the exact system prompt your agent receives, or where LangChain's default memory behavior causes an agent to receive more context than intended.  What is the cost of debugging the framework vs. writing the behavior directly?
-
----
-
-# Part II: The Leaky Abstraction Problem
-
-In this part, you will trace what each framework hides inside the same three-agent pipeline, and practice identifying the specific hidden mechanism that could leak and cause a bug, because the most common framework bugs require understanding the hidden layer to fix.
-
-## 2.  What Frameworks Hide
-
-When a framework's assumption breaks down, you must understand the hidden layer to fix the problem.  The same three-agent pipeline, implemented in three frameworks, hides different machinery in each one.
-
-## The Same Pipeline, Three Frameworks
-
-Consider a three-agent pipeline: **Researcher** (searches the web and retrieves relevant passages) -> **Drafter** (writes a response using those passages) -> **Critic** (identifies weaknesses and returns a revision list).  Below is the conceptual structure in three frameworks, with the hidden machinery surfaced.
-
-The three code blocks below implement the same three-agent pipeline in three different frameworks.  As you read each one, note what you have to write explicitly versus what the framework handles invisibly; those invisible parts are exactly where abstraction leaks can occur.
-
-**LangChain / LangGraph (`pip install langgraph`):**
+The same three-agent pipeline, **Researcher -> Drafter -> Critic**, hides different machinery in each framework. In LangGraph the shared `PipelineState` is a blackboard any node can read; a key one node adds is visible to every downstream node, which is a leak. In CrewAI the `role`, `backstory`, and `goal` are injected into a system prompt you cannot see by default, and `{passages}` is filled from the previous task's output automatically. In AutoGen every agent sees every message in the shared `groupchat.messages` list. The handoff pattern, where one agent's output becomes another's entire context, is the leak-proof version: the executor sees only the brief.
 
 <!-- run: id=cs357-tut-agentframeworks-1 viz=show -->
 ```python
@@ -108,204 +75,21 @@ graph.add_node("researcher", researcher_chain)  # LCEL: prompt | llm | parser
 graph.add_node("drafter",    drafter_chain)
 graph.add_node("critic",     critic_chain)
 graph.add_edge("researcher", "drafter")
-
-# Conditional edge: if revision needed, loop back to drafter; otherwise end
 graph.add_conditional_edges("critic", should_revise, {"yes": "drafter", "no": END})
 app = graph.compile()
 result = app.invoke({"question": q})
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-1) <!-- code-viz link -->
 
-*What this makes easy:* Stateful loops, conditional branching, streaming intermediate results to LangSmith for monitoring.  Every node's input and output is a typed dictionary slice of `PipelineState`.
+The most common framework bugs require understanding the hidden layer: why agent A sees agent B's messages, why the state carries stale data, why a simple task received a 3,000-token system prompt. A framework absorbs plumbing first; the decisions stay visible in your code, and that is where your bugs live. DeepAgents is the exception: it absorbs the decisions too.
 
-*What this hides (and can leak):* The `PipelineState` accumulates state from all prior nodes.  If `researcher_chain` adds a key to the state, the `critic_chain` can see it, even if you didn't intend that.  LCEL's (LangChain Expression Language) `|` operator overloading hides the prompt structure; to see the exact system prompt your Researcher is receiving, you must call `researcher_chain.get_prompts()`.
+## Choosing the Right Tool
 
----
+Choose by fit, not by ecosystem. Raw SDK code is right for learning and for precise control over the prompt. Reach for a framework when you catch yourself copying the same memory or tool-routing code into every agent, or when you spend more time debugging infrastructure than task logic. A rapid prototype favours CrewAI or Agno; a production system that needs audit logs and step-by-step debugging favours LangGraph with LangSmith; an open-ended task that must plan and delegate favours DeepAgents. DeepAgents hides the loop itself: when the agent plans badly, the behaviour you must debug lives in the framework's prompt and control flow, not in your code.
 
-The CrewAI version replaces explicit routing code with plain-English role descriptions.  Notice how much less Python you write, and think about what the framework is generating on your behalf that you cannot see.
+## A LangChain Agent on Ollama
 
-**CrewAI (`pip install crewai crewai-tools`):**
-
-<!-- run: id=cs357-tut-agentframeworks-2 viz=show -->
-```python
-from crewai import Agent, Task, Crew, Process
-from crewai_tools import SerperDevTool  # web search tool
-
-researcher = Agent(role="Researcher",
-                   goal="Find accurate and relevant passages for the question",
-                   backstory="You are a rigorous academic researcher who finds primary sources.",
-                   tools=[SerperDevTool()])
-drafter    = Agent(role="Drafter",
-                   goal="Write a clear, well-structured response using the passages",
-                   backstory="You are a skilled technical writer.")
-critic     = Agent(role="Critic",
-                   goal="Identify logical gaps and unsupported claims in the draft",
-                   backstory="You are a demanding editor who catches every weakness.")
-
-task_r = Task(description="Research the following question: {question}",
-              agent=researcher, expected_output="A list of 3-5 relevant passages with sources")
-task_d = Task(description="Write a response using the research passages: {passages}",
-              agent=drafter,    expected_output="A 3-paragraph response draft")
-task_c = Task(description="Critique the following draft: {draft}",
-              agent=critic,     expected_output="A bullet list of 3-5 revision notes")
-
-crew = Crew(agents=[researcher, drafter, critic],
-            tasks=[task_r, task_d, task_c],
-            process=Process.sequential)
-crew.kickoff(inputs={"question": q})
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-2) <!-- code-viz link -->
-
-*What this makes easy:* Role semantics are human-readable: great for demos and for explaining agent behavior to non-technical stakeholders.  The `backstory`, `role`, and `goal` fields form the agent's identity in plain English.
-
-*What this hides (and can leak):* CrewAI writes part of every agent's system prompt for you: the `role`, `backstory`, and `goal` are injected into a prompt template you cannot see by default.  Inter-task data passing is implicit: `{passages}` in `task_d` is filled by the output of `task_r` automatically.  If the Researcher's output doesn't match what the Drafter's description expects, the pipeline silently uses unexpected data.
-
----
-
-The AutoGen version exposes the shared `groupchat.messages` list explicitly.  As you read it, ask yourself: which agents can see which messages, and could that sharing cause unintended behavior?
-
-**AutoGen (`pip install pyautogen`):**
-
-<!-- run: id=cs357-tut-agentframeworks-3 viz=show -->
-```python
-import autogen
-
-llm_config = {"model": "gpt-4o-mini", "api_key": "...", "temperature": 0}
-
-researcher = autogen.AssistantAgent(
-    "researcher",
-    system_message="You search for and retrieve relevant passages on the given question.",
-    llm_config=llm_config
-)
-drafter = autogen.AssistantAgent(
-    "drafter",
-    system_message="You write clear responses using passages provided to you.",
-    llm_config=llm_config
-)
-critic = autogen.UserProxyAgent(
-    "critic",
-    human_input_mode="NEVER",  # fully automated
-    code_execution_config=False,
-    system_message="You identify weaknesses in drafts and return a revision list."
-)
-
-groupchat = autogen.GroupChat(
-    agents=[researcher, drafter, critic],
-    messages=[],
-    max_round=6  # prevents infinite loops
-)
-manager = autogen.GroupChatManager(groupchat=groupchat, llm_config=llm_config)
-researcher.initiate_chat(manager, message=q)
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-3) <!-- code-viz link -->
-
-*What this makes easy:* Conversational handoffs between agents; code execution built in for the UserProxy pattern; native async support for parallel agent execution.
-
-*What this hides (and can leak):* All three agents share the `groupchat.messages` list: every agent sees every message from every other agent in every round.  The GroupChatManager uses an LLM to decide which agent speaks next, which is itself a prompt injection surface.  If the Critic's feedback mentions something that contradicts the Researcher's retrieval, the Drafter may update its draft in a direction the developer did not intend.
-
-> Many beginners assume that using a framework means they do not need to understand what the framework is doing: "it handles all of that."  In practice, **the most common LangChain, CrewAI, and AutoGen bugs require understanding the framework's hidden behavior** to fix: why is agent A seeing agent B's messages?  Why is the state carrying stale data from three turns ago?  Why is CrewAI sending a 3,000-token system prompt for a simple task?  You must understand the hidden layer to fix leaks.
-{: .tb-pitfall data-title="Common Misconception"}
-
-The three frameworks above hide the *plumbing* around a pipeline you still design.  One more level up sits **DeepAgents** (built on LangGraph), which hides the pipeline itself: the loop, the planning, and the delegation between sub-agents all move inside the framework.  Because it hides the most, it is the hardest to debug when it leaks; we examine it hands-on in Part IV once you have built the explicit loop it replaces.
-
-### Questions to Work Through
-
-{:start="4"}
-4.  In the LangGraph version, the `PipelineState` object is the blackboard.  What is the equivalent shared-state artifact in the CrewAI and AutoGen versions, and which is most visible to the developer?
-
-   *Hint:* CrewAI's shared state is the `context` passed between tasks (implicit in the `{variable_name}` template syntax).  AutoGen's shared state is the `groupchat.messages` list.  Which one can you inspect and print most easily during debugging?
-
-5.  In the AutoGen version, all three agents share the group chat message list.  Describe a concrete scenario where this causes the Drafter to behave incorrectly because of something the Critic said to the Researcher.
-
-   *Hint:* The Critic's message "The Researcher's sources are unreliable; focus on academic journals only" is visible to the Drafter.  The Drafter then changes its writing style to focus on academic language, but the task description said to write for a general audience.
-
-6.  The CrewAI framework writes part of each agent's prompt for you (the `backstory` and `role` fields are injected into the system prompt automatically).  Is this an advantage or a risk?  Under what circumstances would you want to read the exact system prompt your agent receives?
-
-   *Hint:* The advantage is readability: agent behavior is described in plain English.  The risk is that the framework may add language that conflicts with your requirements (for example, if the backstory says "you always complete tasks independently" but you need the agent to ask for help).  To see more of what each agent receives, construct the crew with `Crew(..., verbose=True)` before calling `crew.kickoff()`; `verbose` is a `Crew` setting, not a `kickoff()` argument.
-
-7.  A student migrates her three-agent pipeline from raw OpenAI SDK calls to LangGraph.  She finds that her Researcher agent now receives the Critic's feedback even though she didn't intend this.  Explain in terms of abstraction leakage why this happened and what she should inspect.
-
-   *Hint:* In her raw SDK code, each agent only received a handcrafted prompt with specific context.  In LangGraph, the `PipelineState` may carry the `critic_feedback` key from the Critic node to all downstream nodes.  She should inspect the `PipelineState` TypedDict definition and check which keys are passed to the Researcher node's prompt template.
-
-With the hidden machinery now visible, Part III gives you a decision framework for choosing the right level of abstraction for a given project, because the correct answer depends on your goal, your team, and your timeline, not on which framework is most popular.
-
----
-
-# Part III: Choosing the Right Tool
-
-In this part, you will apply a selection rubric to realistic project scenarios and practice justifying your framework choice against the strongest counterargument - the professional skill of arguing for a technical decision, not just making one.
-
-## 3.  The Selection Decision
-
-Choosing a framework before understanding the problem is like choosing a power tool before knowing what material you're cutting.  Different frameworks optimize for different primary use cases.
-
-## Framework Selection Decision Table
-
-| Scenario | Recommended Approach | Why | Fastest Way to Start |
-|---|---|---|---|
-| Learning how agents work for the first time | Raw OpenAI / Ollama SDK | Abstraction hides exactly what you need to see when learning; understand the mechanism before the shortcut; bugs are immediately visible rather than hidden in framework internals | `pip install openai` then build the agent loop in the [Local Agent Lab](https://www.billmongan.com/Ursinus-CS357/Assignments/LocalAgent) |
-| Building a RAG system over company documents | LlamaIndex | Purpose-built for data connectors, retrieval pipelines, and query routing; has readers for 100+ document formats out of the box | `pip install llama-index` then `from llama_index.core import SimpleDirectoryReader, VectorStoreIndex` |
-| Creating a team of specialized agents for a long, complex task with loops | LangGraph or AutoGen | Both handle stateful, multi-turn, conditional workflows with explicit control over branching; LangGraph has better observability via LangSmith | LangGraph: `pip install langgraph langsmith`; AutoGen: `pip install pyautogen` |
-| Rapid prototype needed this afternoon | CrewAI or Agno | Minimal boilerplate; role semantics are clear; easy to demo to non-technical stakeholders; working agent in under 20 lines | CrewAI: `pip install crewai crewai-tools`; Agno: `pip install agno` |
-| Production system requiring audit logs, monitoring, and step-by-step debugging | LangGraph + LangSmith | Graph structure makes each step independently inspectable; LangSmith captures full traces per node including inputs, outputs, latency, and token counts | `pip install langgraph langsmith` then set `LANGSMITH_API_KEY` environment variable |
-| Teaching a team of non-technical students the agent-team pattern | CrewAI | Role/Task/Crew maps directly onto POGIL roles (Manager, Researcher, Writer, Critic); code is readable without framework expertise; agents are described in plain English | `pip install crewai` then show Part II's CrewAI code above |
-| An open-ended, long-horizon task that must plan its own steps and spawn sub-tasks: deep research, a multi-file code change, a multi-step investigation | DeepAgents | Planning (todos), sub-agent delegation with isolated context, and a virtual filesystem for offloading context all come pre-built on LangGraph; you supply only the tools and instructions | `pip install deepagents` then `create_deep_agent(model=..., tools=[...], system_prompt=...)` |
-{: .tb-full}
-
-A student builds a 4-agent pipeline using LangChain and notices the agents are sharing more context than they should: the Formatter agent is responding to instructions that were only meant for the Researcher.  The most likely cause is:
-
-- LangChain's default memory sharing is exposing more conversation history than intended; they need to configure per-agent memory isolation rather than passing the full shared state to every node
-- LangChain contains a bug that routes messages to wrong agents in multi-node graphs; this is a known issue that requires upgrading the library
-- The agents are reading each other's system prompts because LangChain shares the `llm_config` object across all nodes by reference
-- Switching LLM providers will resolve state-sharing issues because different providers handle memory isolation differently
-
-<details markdown="1"><summary>Answer</summary>
-
-LangChain's default memory sharing is exposing more conversation history than intended; they need to configure per-agent memory isolation rather than passing the full shared state to every node
-
-</details>
-
----
-
-### Questions to Work Through
-
-{:start="8"}
-8.  The table recommends raw SDK code for learning.  Once you have learned the mechanism, what specific signal should tell you it is time to introduce a framework?  Name at least two concrete repetitions that would justify the abstraction.
-
-   *Hint:* You know it's time to reach for a framework when you find yourself copying and pasting the same memory management code into every agent, or writing the same tool routing logic for the third time.  Two concrete signals: (1) you've written 50+ lines of boilerplate that every agent needs; (2) you've spent more time debugging your agent infrastructure than your agent's actual task logic.
-
-9.  LlamaIndex is categorized as a "data framework" rather than an "agent framework," yet it supports agents.  What does this distinction reveal about the designers' primary mental model, and how does mental model shape API design?
-
-   *Hint:* LlamaIndex's core abstraction is an `Index`, a way to store and retrieve data.  Its agent support is layered on top of this retrieval focus.  By contrast, CrewAI's core abstraction is a `Crew` of `Agents` with `Tasks`.  What kinds of problems does each mental model make easy vs. hard?
-
-10.  Agno (formerly Phi Data) markets itself as "lightweight and fast."  In the context of LLM applications, what does *fast* mean (inference speed, developer iteration speed, or runtime startup speed) and why does the distinction matter for your project?
-
-    *Hint:* LLM inference speed is determined by the model and hardware, not the framework. Runtime startup speed matters for serverless deployments (cold starts). Developer iteration speed matters for prototyping. Which kind of "fast" matters most for a student project vs. a production API vs. a batch processing job?
-
----
-
-# Part IV: Hands-On, Building with LangChain
-
-Next you will build a minimal LangChain agent against your local Ollama server and place it side-by-side with the from-scratch agent loop you built in the Local Agent Lab, so that the framework's abstractions land on concepts you have already implemented yourself, not on faith.  Then, in Step 4, you will hand the loop *itself* to a deep agent and watch it plan, delegate to sub-agents, and use a virtual filesystem - the top of the abstraction ladder this activity has been climbing.
-
-## Hands-On, A LangChain Agent on Ollama
-
-> **A note on versions:** LangChain's APIs evolve quickly; package names, import paths, and helper functions have all changed across releases and will change again.  The code below is pinned to *conceptual clarity*: the structure (a chat model object, a decorated tool, a bind-tools call, an explicit loop) is stable even when the spelling changes.  When something does not import, check the current documentation at https://python.langchain.com/docs/ rather than fighting the error message.
-
-**Step 1: the model object.**  LangChain wraps every provider behind a common chat interface. `ChatOllama` is the wrapper for your local server (`pip install langchain-ollama`); its `.invoke()` is doing exactly what your Local Agent Lab `requests.post` to `/api/chat` did, with retry, parsing, and message formatting hidden inside:
-
-<!-- run: id=cs357-tut-agentframeworks-4 viz=show -->
-```python
-
-# pip install langchain-ollama langchain-core
-from langchain_ollama import ChatOllama
-
-llm = ChatOllama(model="llama3.2", temperature=0)
-print(llm.invoke("In one sentence: what is an agent?").content)
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-4) <!-- code-viz link -->
-
-**Step 2: a tool and an agent loop.**  The `@tool` decorator builds the JSON schema for you *from the function's type hints and docstring*, the same schema you wrote by hand in the Tool Use activity. `bind_tools` attaches the schemas to every request, and the loop below is deliberately written in the same shape as your Local Agent Lab loop so you can see what moved into the framework and what did not:
+LangChain wraps every provider behind one chat interface. `ChatOllama` is the wrapper for your local server; its `.invoke()` does what your hand-written `requests.post` did, with retry, parsing, and formatting hidden inside. The `@tool` decorator builds the JSON schema from the function's type hints and docstring, and `bind_tools` attaches the schemas to every request. The loop below is the same shape as the hand-written one, so you can see what moved into the framework: the framework absorbed schema generation, request formatting, and `tool_calls` parsing; the registry, the step budget, the stopping decision, and the execution stayed yours.
 
 <!-- run: id=cs357-tut-agentframeworks-5 viz=show -->
 ```python
@@ -323,7 +107,7 @@ llm_with_tools = llm.bind_tools([days_between])
 registry = {"days_between": days_between}   # still YOUR security boundary
 
 messages = [HumanMessage("How many days between 2026-08-31 and 2026-12-07?")]
-for _ in range(4):                          # perceive-plan-act, same as Local Agent Lab
+for _ in range(4):                          # perceive-plan-act, same as the hand-written loop
     ai = llm_with_tools.invoke(messages)    # framework: HTTP, formatting, parsing
     messages.append(ai)
     if not ai.tool_calls:                   # yours: the stopping decision
@@ -336,59 +120,15 @@ for _ in range(4):                          # perceive-plan-act, same as Local A
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-5) <!-- code-viz link -->
 
-Read the comments as a ledger: the framework absorbed the *plumbing* (schema generation, request formatting, `tool_calls` parsing into typed objects), while the *authority* (which functions exist, when to stop, whether a call needs human confirmation) stayed in your loop.  LangChain also ships prebuilt agent loops (e.g., LangGraph's `create_react_agent`) that absorb the loop itself; use them once you can say precisely what they took from you.
+A two-agent handoff is one agent's output becoming the other's entire context. The executor sees only the brief, not the original question and not the clarifier's system prompt, so the cross-talk leak of a shared group chat cannot happen. The trade is information loss: if the brief omits something essential, the executor cannot recover it.
 
-**Step 3: a multi-agent handoff.**  Two "agents" are two differently-prompted model objects; the handoff is nothing more than one agent's output becoming the other agent's entire context:
+## Raising the Ceiling with a Deep Agent
 
-<!-- run: id=cs357-tut-agentframeworks-6 viz=show -->
-```python
-from langchain_core.messages import SystemMessage, HumanMessage
-
-clarifier = ChatOllama(model="llama3.2", temperature=0)
-executor  = ChatOllama(model="llama3.2", temperature=0.3)
-
-question = "Summarize why local models matter."
-
-# Agent 1: turn a vague request into a precise, self-contained brief
-brief = clarifier.invoke([
-    SystemMessage("You are a clarifier. Rewrite the user's request as a precise, "
-                  "self-contained brief: audience, length, and three points to "
-                  "cover. Output only the brief."),
-    HumanMessage(question),
-]).content
-
-# The handoff: the executor's ENTIRE context is the clarifier's output
-answer = executor.invoke([
-    SystemMessage("You are an executor. Fulfill the brief exactly as written."),
-    HumanMessage(brief),
-]).content
-print(answer)
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-6) <!-- code-viz link -->
-
-Notice what the handoff pattern controls that a shared group chat does not: the executor sees *only* the brief, not the original question, not the clarifier's system prompt.  In LangGraph terms, this is a two-node graph whose state carries a single `brief` field; in Part II's terms, it is the leak-proof version of AutoGen's shared message list.
-
-**The extended tutorial:** the course notebook [langchain_ollama_multiagent_tutorial.ipynb](https://www.billmongan.com/Ursinus-CS357/files/notebooks/langchain_ollama_multiagent_tutorial.ipynb) develops this sequence end to end: environment setup, a first raw query, the multiply tool with a single tool-call roundtrip, retrieval over a directory of documents (RAG), a supervisor pattern that exposes sub-agents as tools, and the clarifier -> executor handoff above, with exercises after each stage.
-
-## Hands-On, Raising the Ceiling with a Deep Agent
-
-In Step 2 you kept the loop; in Step 3 you wrote the handoff by hand.  **DeepAgents** (`pip install deepagents`), a LangChain-family library built on the *same* LangGraph you just used, takes both of those away and hands you an opinionated harness with four capabilities pre-installed:
-
-- a **planning tool**: the agent writes and revises its own todo list (`write_todos`) as it works;
-- **sub-agents**: it can spawn helpers that run in *isolated context windows*, so a research sub-task cannot pollute the main thread;
-- a **virtual filesystem**: it offloads long intermediate results to files (`write_file` / `read_file`) instead of carrying them in the prompt;
-- a **detailed built-in system prompt**: a long instruction set (modeled on Claude Code) that tells the model *how* to plan, delegate, and use the filesystem.
-
-You supply the tools and the instructions; the loop, the planning, and the delegation are the framework's.  This tutorial builds one up in four small steps; run each cell against the same local Ollama server from Steps 1-3.
-
-> **A note on versions (again):** DeepAgents is young and its API moves: the top-level prompt argument has changed name (`instructions` -> `system_prompt`), a sub-agent's prompt key appears in the docs as both `prompt` and `system_prompt` across releases, and sub-agents can be passed either as these dictionaries or as compiled LangGraph graphs.  The code below is pinned to *conceptual clarity*, not to an exact signature.  If an import or keyword fails, check the current reference at https://docs.langchain.com/oss/python/deepagents/subagents and the README at https://github.com/langchain-ai/deepagents rather than fighting the error.
-
-**Step 4a: the minimal deep agent.**  One call, one tool, no loop.  Notice that you never write a `for` loop or a stopping condition; the harness owns both:
+DeepAgents, built on the same LangGraph, takes the loop away. It ships a planning tool, sub-agents that run in isolated context windows, a virtual filesystem for offloading long intermediate results, and a built-in system prompt. You supply the tools and instructions; when to plan, when to spawn a sub-agent, and what to write to disk are the framework's decisions.
 
 <!-- run: id=cs357-tut-agentframeworks-7 viz=show -->
 ```python
-
-# pip install deepagents   (talks to your local Ollama, same as Steps 1-3)
+# pip install deepagents   (talks to your local Ollama)
 from deepagents import create_deep_agent
 from langchain_core.tools import tool
 
@@ -400,659 +140,394 @@ def days_between(start_iso: str, end_iso: str) -> str:
     return str((d1 - d0).days)
 
 agent = create_deep_agent(
-    model="ollama:llama3.2",              # same local server as Step 1
-    tools=[days_between],                  # YOUR tools, same @tool as Step 2
+    model="ollama:llama3.2",
+    tools=[days_between],
     system_prompt="You are a scheduling assistant. Plan before you answer.",
 )
-
 result = agent.invoke({"messages": "How many days until the final on 2026-12-07, "
                                    "and what should I study each week?"})
 print(result["messages"][-1].content)
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-7) <!-- code-viz link -->
 
-**Step 4b: watch it plan.**  The harness gave the model a `write_todos` tool without you asking.  On a multi-part request the model calls it to lay out a plan, then works the list.  You can see the plan by walking the returned message list instead of only printing the last message:
+Two things decide whether a deep agent works: the provider must be reachable and its integration installed, and the model must support tool calling, because planning and delegation are built out of tool calls. You can give a sub-agent its own model, so a small cheap model plans while a stronger one drafts.
 
-```python
-for m in result["messages"]:
-    # planning and tool calls show up as tool-call messages on the AI turns
-    for call in getattr(m, "tool_calls", []) or []:
-        print(f"[{call['name']}] {call['args']}")
+---
 
-# You will typically see a write_todos(...) call listing the sub-steps the
+# Part II: Pydantic AI, One Responsibility at a Time
 
-# agent decided on - a plan you never wrote and cannot see in your own code.
-```
+Pydantic AI sits low on the abstraction ladder. An `Agent` holds a model, instructions, and tools; `run_sync` runs the same loop you wrote by hand; a hook lets you inspect every request. Everything runs against your local Ollama server. The default model for tool calling is `qwen2.5:3b`, which calls tools far more reliably than `llama3.2`; set `MODEL=llama3.2` to compare.
 
-**Step 4c: sub-agents with isolated context.**  This is the payoff.  Recall Part II's **Researcher -> Drafter -> Critic** pipeline; there you wired three nodes (LangGraph) or three roles (CrewAI) yourself.  As a deep agent, each becomes a *sub-agent* with its own context window; the main agent decides when to delegate, and each sub-agent's scratch work never touches the others' context:
-
-```python
-research_subagent = {
-    "name": "researcher",
-    "description": "Finds and returns relevant passages for a question. "
-                   "Call this when you need sources before writing.",
-    "prompt": "You are a rigorous researcher. Return 3-5 passages with sources.",
-    "tools": [days_between],   # give sub-agents only the tools they need
-}
-critic_subagent = {
-    "name": "critic",
-    "description": "Reviews a draft and returns a bullet list of concrete revisions.",
-    "prompt": "You are a demanding editor. List gaps and unsupported claims.",
-}
-
-agent = create_deep_agent(
-    model="ollama:llama3.2",
-    tools=[days_between],
-    system_prompt=("You are a study-plan writer. First delegate to `researcher`, "
-                   "then draft a plan yourself, then delegate to `critic` and revise."),
-    subagents=[research_subagent, critic_subagent],
-)
-
-out = agent.invoke({"messages": "Write a 3-week study plan for the final on 2026-12-07."})
-print(out["messages"][-1].content)
-```
-
-Compare this to Part II's AutoGen `GroupChat`, where **every** agent saw **every** message.  Here the isolation is the default: the critic's private reasoning never lands in the researcher's context, so the cross-talk bug from Critical Thinking Question (CTQ) 5 cannot happen; the framework eliminated a whole class of leak by *construction*.
-
-**Step 4d: the virtual filesystem.**  On long tasks the agent offloads bulky intermediate output to files rather than stuffing it into the prompt.  You can seed files on the way in and read them on the way out through the `files` key of the state:
-
-```python
-out = agent.invoke({
-    "messages": "Summarize the syllabus notes and save the summary to summary.md.",
-    "files": {"syllabus.md": "Week 1: intro...\nWeek 2: agents...\n"},  # seed the FS
-})
-print(out["files"].get("summary.md", "(no file written)"))   # read what it wrote
-```
-
-**Step 4e: choosing the model and provider.**  Every cell above passed `model="ollama:llama3.2"`, but that argument is doing real work worth understanding, because **DeepAgents does not default to a local model**: out of the box it reaches for a hosted Anthropic Claude model and expects that provider's API key.  To run on your own infrastructure you set `model=` explicitly, and it accepts two forms:
-
-<!-- run: id=cs357-tut-agentframeworks-8 viz=show -->
-```python
-from deepagents import create_deep_agent
-
-# Form 1 - a "provider:model" STRING, resolved by LangChain's init_chat_model.
-
-# Requires the matching integration package (here: pip install langchain-ollama).
-agent = create_deep_agent(model="ollama:llama3.2", tools=[days_between], system_prompt="...")
-
-# other strings: "openai:gpt-4o-mini", "anthropic:claude-3-5-sonnet-latest", ...
-
-# Form 2 - a fully-constructed chat model OBJECT, when you need to set options
-
-# (base_url, temperature, context length) or point at an OpenAI-compatible server.
-from langchain_ollama import ChatOllama
-llm = ChatOllama(model="llama3.2", temperature=0, num_ctx=8192)
-agent = create_deep_agent(model=llm, tools=[days_between], system_prompt="...")
-
-# To route through OpenWebUI's OpenAI-compatible endpoint instead of Ollama-direct:
-from langchain_openai import ChatOpenAI
-llm = ChatOpenAI(base_url="http://localhost:3000/api", api_key="sk-...", model="llama3.2")
-agent = create_deep_agent(model=llm, tools=[days_between], system_prompt="...")
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-8) <!-- code-viz link -->
-
-Two things decide whether this works.  First, **the provider must be reachable and its integration installed**: a `provider:model` string only resolves if the corresponding `langchain-<provider>` package is present.  Second, **the model must support tool calling**: DeepAgents' whole architecture (planning, sub-agent delegation) is built out of tool calls, so a model without tool training will stall.  You can also override the model *per sub-agent* (give a sub-agent its own `model` key) so a small, cheap model handles planning while a stronger one drafts, which is often the practical way to keep a deep agent affordable on local hardware.
-
-**Read the whole tutorial against Step 2's ledger.**  There, the framework absorbed only *plumbing* (schema generation, formatting, parsing) while every *decision* (when to stop, what to call, whether a call is safe) stayed in your ten-line loop.  DeepAgents absorbs the decisions too: **when to plan (4b), when to spawn a sub-agent (4c), and what to write to disk (4d)** are now made inside the harness by its built-in system prompt.  That is the opposite trade.  It does a great deal of work for you on long, open-ended tasks, but when the agent plans badly or a sub-agent returns something unexpected, the behavior you must debug lives in the framework's prompt and control flow, not in your code.  Use it once you can describe precisely what it took from you.
-
-### Questions to Work Through
-
-{:start="11"}
-11.  In the Step 2 loop, list what the framework absorbed from your Local Agent Lab code and what remained yours, then answer: did LangChain absorb any *decision*, or only *plumbing*?  Why does that distinction predict where your future bugs will and will not be?
-
-    *Hint:* Absorbed: schema generation from the docstring, request/response formatting, parsing `tool_calls` into objects. Retained: the registry, the step budget, the stopping condition, execution itself. Plumbing bugs now hide inside the framework (harder to see, rarer); decision bugs are still in your ten lines (visible, yours). Which kind was more common in your Local Agent Lab debugging?
-
-12.  In the Local Agent Lab you wrote the tool's JSON schema by hand; here `@tool` generates it from the signature and docstring.  Recalling Model 1 of the Tool Use activity (schema-as-interface), what new *failure mode* does auto-generation introduce, and what practice defends against it?
-
-    *Hint:* The docstring is now dual-purpose: documentation for humans AND the model's only description of the tool. A terse or stale docstring ("helper function") silently becomes a Team-A-quality schema. Defense: write docstrings as prompt engineering, and print the generated schema (`days_between.args_schema.model_json_schema()`) to review what the model will actually see.
-
-13.  The Step 3 handoff gives the executor *only* the brief.  Connect this to CTQ 5's AutoGen scenario: which class of multi-agent bug does the handoff pattern eliminate, and what new risk does it accept in exchange?
-
-    *Hint:* Eliminated: cross-talk - the executor cannot be influenced by messages never placed in its context. Accepted: information loss - if the clarifier's brief omits something essential from the original question, the executor has no way to recover it. Explicit state passing trades leakage for bottlenecks; which failure is easier to detect in testing?
-
-14.  Return to CTQ 11's distinction between *plumbing* and *decisions*.  In Step 2, LangChain absorbed only plumbing; in Step 4, DeepAgents absorbs decisions too.  Name one decision that stayed in your Step 2 loop but is made inside the DeepAgents harness in Step 4, and explain why moving that decision into the framework relocates where your future bugs will live.
-
-    *Hint:* Candidate decisions now inside the harness: *when to write or revise the plan (todos)*, *when to spawn a sub-agent versus answer directly*, and *what to offload to the virtual filesystem*. In Step 2, a bad stopping or tool-choice decision was visible in your ten lines. In Step 4, a bad *planning* or *delegation* decision lives in the framework's built-in system prompt and control flow; you cannot see it by reading your own code, so debugging shifts from "read my loop" to "trace the harness." Which is harder for a beginner to diagnose?
-
-In the hands-on LangChain agent, which responsibility did the framework take over from the from-scratch Local Agent Lab loop?
-
-- Deciding when the loop should stop
-- Choosing which Python functions the model is allowed to execute
-- Generating the tool's JSON schema from the function signature and docstring, and parsing the model's response into typed `tool_calls` objects
-- Confirming irreversible actions with a human before execution
-
-<details markdown="1"><summary>Answer</summary>
-
-Generating the tool's JSON schema from the function signature and docstring, and parsing the model's response into typed `tool_calls` objects
-
-</details>
-
-Compared with the explicit Step 2 loop, what does the DeepAgents harness in Step 4 additionally take over?
-
-- Only the same plumbing (HTTP calls, schema generation, and response parsing) with no change in which decisions you control
-- The *decisions* as well: when to plan, when to spawn a sub-agent, and what to offload to the virtual filesystem are now made inside the framework's built-in system prompt
-- Nothing; DeepAgents is just an alias for `create_react_agent` with a different import path
-- It removes your ability to supply custom tools, forcing you to use only its built-in web search
-
-<details markdown="1"><summary>Answer</summary>
-
-The *decisions* as well: when to plan, when to spawn a sub-agent, and what to offload to the virtual filesystem are now made inside the framework's built-in system prompt
-
-</details>
-
-# Part V: Hands-On, Pydantic AI and the Context Window
-
-Every framework in this tutorial does one job underneath its abstractions: it builds a context window, sends it to the model, and acts on the reply.  System prompts, memory, skills, tools, and MCP servers look like five different features, but each one reaches the model the same way, as text placed in that window.  This part makes that visible.  You will build a small agent in [Pydantic AI](https://ai.pydantic.dev), a framework from the team behind the Pydantic validation library, add one feature at a time, and print exactly what the model received after each step.
-
-Pydantic AI suits this exercise because it stays close to the raw API.  An `Agent` holds a model, instructions, and tools; `run_sync` runs the same loop you wrote in the Local Agent Lab; and a hook lets you inspect every request before it is sent.  Nothing in this part needs a hosted model: it runs against your local Ollama server.
-
-If you have not met Pydantic AI before, read [Pydantic AI From the Loop Up]({{ site.baseurl }}/Tutorials/PydanticAI) first.  It builds the same kind of agent from the Tool Use deck's `get_today` and `days_until`, and it covers dependencies, permissions, approvals, and testing, which this part leaves out.  The `days_between` tool below is a two-argument cousin of `days_until`, so the traces line up with that tutorial's Part 1.
-
-> **A note on versions:** Pydantic AI moves quickly.  The code below was written for and tested with `pydantic-ai-slim` 2.54.0 and `fastmcp` 4.0.  If an import fails, check the current documentation at https://ai.pydantic.dev before fighting the error message; the ideas (instructions, message history, tools, toolsets, and the agent graph) have stayed stable even as names moved.
-{: .tb-warning data-title="Versions"}
-
-## Setup, and a Window Onto the Window
-
-<!-- run: id=cs357-tut-agentframeworks-9 viz=show -->
+<!-- run: id=cs357-tut-pydanticai-1 viz=show -->
 ```bash
-pip install "pydantic-ai-slim[openai,mcp]" fastmcp
-ollama pull llama3.2               # any local model trained for tool calling will do
-ollama pull qwen2.5:3b             # recommended for the tool steps (4 to 6); export MODEL=qwen2.5:3b
-export PYDANTIC_AI_NO_BANNER=1     # hides a start-up banner that otherwise prints on every run
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install "pydantic-ai-slim[openai,mcp]==2.54.0" "fastmcp==4.0.11" "pytest==8.*"
+ollama pull qwen2.5:3b
+ollama pull llama3.2
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-9) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-1) <!-- code-viz link -->
 
-The `[openai]` extra lets Pydantic AI talk to any OpenAI-compatible server, which includes Ollama's `/v1` endpoint; `[mcp]` brings the MCP client, and `fastmcp` lets you write the small MCP server in Step 5.  Save the helper below as `common.py` next to your scripts.  It does two things.  `make_model()` points Pydantic AI at your local Ollama server, the same server and model as the LangChain section above.  The `watch` hook runs just before every model request and records what is about to be sent, so `show_context()` can print it.  The sample output below comes from a tool-capable model; a reasoning model also prints `[thinking]` entries, which are its own earlier reasoning sent back to it as context.
+Save this helper as `common.py`. `make_model()` is the only place the code names a model, and `show_trace()` prints every message in a run so you can compare it with the `[tool]` lines your hand-written loop printed.
 
-<!-- run: id=cs357-tut-agentframeworks-10 viz=show -->
+<!-- run: id=cs357-tut-pydanticai-2 viz=show -->
 ```python
-# common.py: the model, plus a hook that shows exactly what goes into the context window.
+# common.py: one place that says which model the agent talks to, plus a trace printer.
 import os
-
-from pydantic_ai.capabilities import Hooks
+os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.ollama import OllamaProvider
 
-WINDOWS = []  # one entry per model request: (instructions, messages, tools)
-watch = Hooks()
-
-
-@watch.on.before_model_request
-async def record(ctx, request_context):
-    msgs = request_context.messages
-    tools = request_context.model_request_parameters.function_tools
-    instructions = getattr(msgs[-1], "instructions", None) if msgs else None
-    WINDOWS.append((instructions, list(msgs), list(tools)))
-    return request_context
-
-
 def make_model():
-    """llama3.2 on your local Ollama server, through its OpenAI-compatible endpoint."""
+    """A local Ollama model through its OpenAI-compatible endpoint. No hosted fallback."""
     provider = OllamaProvider(base_url=os.environ.get("BASE_URL", "http://localhost:11434/v1"),
                               api_key=os.environ.get("API_KEY"))
-    return OpenAIChatModel(os.environ.get("MODEL", "llama3.2"), provider=provider)
+    return OpenAIChatModel(os.environ.get("MODEL", "qwen2.5:3b"), provider=provider)
 
-
-def show_context(i=-1):
-    """Print everything the model received on request i: instructions, messages, tools."""
-    instructions, msgs, tools = WINDOWS[i]
-    n = i + 1 if i >= 0 else len(WINDOWS) + i + 1
-    print(f"--- request {n} of {len(WINDOWS)}: the context window ---")
-    if instructions:
-        print(f"[instructions] {instructions!r}")
-    for m in msgs:
+def show_trace(messages):
+    """Print every message part in a run: who wrote it, and what it said."""
+    for m in messages:
         for part in m.parts:
-            text = str(getattr(part, "content", None) or getattr(part, "args", ""))
-            print(f"[{part.part_kind}] {text[:150]!r}{' ...' if len(text) > 150 else ''}")
-    for t in tools:
-        print(f"[tool offered] {t.name}: {t.description}")
+            kind = part.part_kind
+            if kind == "tool-call":
+                print(f"  [{kind}] {part.tool_name}({part.args})")
+            elif kind in ("tool-return", "retry-prompt"):
+                print(f"  [{kind}] {getattr(part, 'tool_name', '')} -> {str(part.content)[:120]!r}")
+            elif hasattr(part, "content"):
+                print(f"  [{kind}] {str(part.content)[:120]!r}")
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-10) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-2) <!-- code-viz link -->
 
-To route through OpenWebUI instead, set `BASE_URL=http://localhost:3000/api` and `API_KEY` to your OpenWebUI key before running; nothing else changes.
+**Tools.** A decorated function's docstring and type hints become the JSON schema the model sees. The framework validates the arguments, dispatches the call, and appends the result; your program decides which functions exist and when to stop. The trace is the same protocol as the hand-written loop: a user message, a model reply that asks for a tool, a tool result your program wrote, and a final reply.
 
-> **Model choice for tools:** `qwen2.5:3b` (about 1.9 GB, `ollama pull qwen2.5:3b`) is the course's recommended model for tool calling.  It is the same size as `llama3.2` and calls tools far more reliably: in our tests, `llama3.2` sometimes wrote a tool call as plain text instead of making one, or ignored a tool's result in its answer.  `llama3.2` remains fine for plain chat.  `make_model()` reads the `MODEL` environment variable, so `export MODEL=qwen2.5:3b` switches every step without editing code.
-{: .tb-tip data-title="qwen2.5:3b for tool calling"}
-
-**Step 1: a basic request.**  An agent with instructions and nothing else:
-
-<!-- run: id=cs357-tut-agentframeworks-11 viz=show -->
+<!-- run: id=cs357-tut-pydanticai-3 viz=show -->
 ```python
-# step1_basic.py
-from pydantic_ai import Agent
-from common import make_model, show_context, watch
+# step1_paired.py: the Tool Use deck's two tools, now registered with Pydantic AI.
+from datetime import date
+from pydantic_ai import Agent, UsageLimits
+from common import make_model, show_trace
 
-agent = Agent(make_model(), instructions="You are a concise study-planning assistant.", capabilities=[watch])
-result = agent.run_sync("In one sentence: what is an agent?")
+agent = Agent(make_model(),
+    instructions="Answer date questions. Use the tools for today's date and for day counts; never guess them.",
+    model_settings={"temperature": 0.0, "seed": 42})
+
+@agent.tool_plain
+def get_today() -> str:
+    """Returns today's date in ISO format (YYYY-MM-DD)."""
+    return date.today().isoformat()
+
+@agent.tool_plain
+def days_until(target: date) -> int:
+    """Returns the number of days from today until the target date (positive means the future).
+
+    Args:
+        target: The target date, for example 2026-12-07.
+    """
+    return (target - date.today()).days
+
+result = agent.run_sync("How many days until the last day of classes, December 7, 2026?",
+                        usage_limits=UsageLimits(request_limit=4))
 print(result.output)
-show_context()
+show_trace(result.all_messages())
+print(result.usage)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-11) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-3) <!-- code-viz link -->
 
-The printout is short:
+Line the run up against the hand-written loop. The framework took the message history, the tool schema, the dispatch, the argument validation, the retry on a bad value, the loop, and the limits. It did not take the permission rule, the approval prompt, the decision to bound re-asking, or the check of the file: those stay yours. A tool call guarantees the right number reached the model; it does not guarantee the model used it, which is why arithmetic moves into code and why tests check tool results rather than final sentences.
 
-```text
---- request 1 of 1: the context window ---
-[instructions] 'You are a concise study-planning assistant.'
-[user-prompt] 'In one sentence: what is an agent?'
-```
+**Dependencies, permission, and approval.** Validation answers "is this a well-formed date?"; it does not answer "may the agent write to this file?" Those are different questions, and a framework that answers the first can make it easy to forget the second. Three checks happen in order: the framework validates the arguments; your code checks permission; a person approves the write. A bad value goes back to the model as a retry; a permitted write pauses with `ApprovalRequired` and the run ends early with `DeferredToolRequests` until a person decides. The file is the truth, not the model's description of it: check the side effect, not the sentence.
 
-Your instructions did not configure the model.  Pydantic AI pasted them into the request, ahead of your question, and the model read both as text.  A system prompt consists of those instructions as text.
-
-**Step 2: memory.**  Two kinds of memory, both of them text.  Long-term memory is a file the program reads into the instructions; short-term memory is the earlier conversation, handed back in with `message_history`:
-
-<!-- run: id=cs357-tut-agentframeworks-12 viz=show -->
+<!-- run: id=cs357-tut-pydanticai-5 viz=show -->
 ```python
-# step2_memory.py
+# step3_deps.py: typed dependencies, a validated tool, a permission check, and a human approval.
+from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
-from pydantic_ai import Agent
-from common import make_model, show_context, watch
+from pydantic_ai import (Agent, ApprovalRequired, DeferredToolRequests, DeferredToolResults,
+                         ModelRetry, RunContext, ToolDenied, UsageLimits)
+from common import make_model, show_trace
 
-Path("memory.md").write_text("- The student's name is Sam.\n- Sam is taking CS357 and Calculus II.\n")
+@dataclass
+class Deps:
+    today: date
+    notes_dir: Path
+    allowed_courses: set[str] = field(default_factory=lambda: {"CS357", "MATH211"})
 
-agent = Agent(make_model(), instructions="You are a concise study-planning assistant.", capabilities=[watch])
+agent = Agent(make_model(), deps_type=Deps, output_type=[str, DeferredToolRequests],
+    instructions="You help a student track deadlines. Use the tools; never guess dates.",
+    model_settings={"temperature": 0.0, "seed": 42})
 
-@agent.instructions
-def long_term_memory() -> str:
-    # Long-term memory is a file. Reading it here pastes it into the context.
-    return "What you remember about this student:\n" + Path("memory.md").read_text()
+@agent.tool
+def days_until(ctx: RunContext[Deps], target: date) -> int:
+    """Returns the number of days from today until the target date.
 
-first = agent.run_sync("Which two courses am I taking?")
-print(first.output)
-# Short-term memory: hand the earlier turns back in. Nothing is stored on the server.
-second = agent.run_sync("Which of those has more programming?", message_history=first.all_messages())
-print(second.output)
-show_context()
+    Args:
+        target: The target date, for example 2026-12-07.
+    """
+    if target.year > ctx.deps.today.year + 1:
+        raise ModelRetry(f"{target} is more than a year out; check the year.")
+    return (target - ctx.deps.today).days
+
+@agent.tool
+def save_deadline(ctx: RunContext[Deps], course: str, due: date, title: str) -> str:
+    """Saves a deadline to the student's notes file for one course.
+
+    Args:
+        course: A course code such as CS357.
+        due: The due date.
+        title: A short title for the deadline.
+    """
+    if course not in ctx.deps.allowed_courses:
+        return f"refused: {course} is not one of this student's courses"
+    if not ctx.tool_call_approved:
+        raise ApprovalRequired()
+    path = ctx.deps.notes_dir / f"{course}.md"
+    with path.open("a") as f:
+        f.write(f"- {due.isoformat()}: {title}\n")
+    return f"saved to {path.name}"
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-12) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-5) <!-- code-viz link -->
 
-```text
---- request 2 of 2: the context window ---
-[instructions] "You are a concise study-planning assistant.\n\nWhat you remember about this student:\n- The student's name is Sam.\n- Sam is taking CS357 and Calculus II."
-[user-prompt] 'Which two courses am I taking?'
-[text] 'You are taking CS357 and Calculus II.'
-[user-prompt] 'Which of those has more programming?'
-```
+**Structured output.** Sometimes the answer should be data, not prose. The model extracts; your code computes. A schema guarantees the shape, an output validator adds a rule the schema cannot express, and arithmetic stays in Python, where a 3B model gets it wrong and a dozen lines of code get it right.
 
-The model answered "which of those" correctly only because the first question and its answer were sent again.  Delete `message_history=...` and run it once more: the second answer falls apart, because nothing on the server remembered the first turn.  Edit `memory.md` and the agent "knows" something new on its next call, with no retraining.  This is the template view of memory from the Memory and Context tutorial, with a framework doing the string-building.
-
-**Step 3: a skill.**  A skill is a prompt the agent brings into its context when it needs it.  Make a `skills/` directory with one folder per skill, each holding a `SKILL.md` like this one (the `citation-check` skill in the code is a second, similar file):
-
-```markdown
----
-name: exam-planner
-description: Turn an exam date and a topic list into a day-by-day study plan.
----
-Count the days until the exam. Give each topic at least one day, put the hardest
-topic first, and leave the last day for a full practice exam. Answer as a numbered
-list with one line per day.
-```
-
-The agent sees a one-line menu of skills on every call and loads a skill's full text only when one fits, which is the same design the terminal coding agents opencode and pi use (see the [Agent CLIs tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs)):
-
-<!-- run: id=cs357-tut-agentframeworks-13 viz=show -->
+<!-- run: id=cs357-tut-pydanticai-7 viz=show -->
 ```python
-# step3_skill.py
+# step4_output.py: the answer as a validated object. The model extracts; your code computes.
+from datetime import date
+from pydantic import BaseModel, Field
+from pydantic_ai import Agent, ModelRetry, NativeOutput, UsageLimits
+from common import make_model
+
+class Deadline(BaseModel):
+    event: str = Field(description="What the deadline is, in a few words")
+    target: date
+
+agent = Agent(make_model(), output_type=NativeOutput(Deadline), retries=3,
+    instructions="Extract the deadline the user names.",
+    model_settings={"temperature": 0.0, "seed": 42})
+
+@agent.output_validator
+def not_in_the_past(output: Deadline) -> Deadline:
+    if output.target < date.today():
+        raise ModelRetry(f"{output.target} has already passed; re-read the year in the request.")
+    return output
+
+result = agent.run_sync("Countdown to the last day of classes, 2026-12-07.",
+                        usage_limits=UsageLimits(request_limit=4))
+print(result.output)
+print(f"{result.output.event}: {(result.output.target - date.today()).days} days left")
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-7) <!-- code-viz link -->
+
+**The loop, node by node.** `run_sync` runs a loop; `agent.iter` walks it. `ModelRequestNode` is your call to the model, `CallToolsNode` is your dispatch step, and `End` is your stopping condition. `UsageLimits` is your step budget: `request_limit` caps model calls and `tool_calls_limit` caps tool runs, and one reply can ask for several tools, so the two limits trip in different places.
+
+<!-- run: id=cs357-tut-pydanticai-8 viz=show -->
+```python
+# step5_loop.py: walk the agentic loop one node at a time, then trip each kind of limit.
+import asyncio
+from datetime import date
+from pydantic_ai import Agent, UsageLimitExceeded, UsageLimits
+from common import make_model
+
+agent = Agent(make_model(), instructions="Use the tools for dates; never guess them.",
+              model_settings={"temperature": 0.0, "seed": 42})
+
+@agent.tool_plain
+def get_today() -> str:
+    """Returns today's date in ISO format (YYYY-MM-DD)."""
+    return date.today().isoformat()
+
+@agent.tool_plain
+def days_until(target: date) -> int:
+    """Returns the number of days from today until the target date."""
+    return (target - date.today()).days
+
+QUESTION = "What is today's date, and how many days until 2026-12-07?"
+
+async def walk():
+    async with agent.iter(QUESTION, usage_limits=UsageLimits(request_limit=5)) as run:
+        async for node in run:
+            name = type(node).__name__
+            if name == "CallToolsNode":
+                calls = [p.tool_name for p in node.model_response.parts if p.part_kind == "tool-call"]
+                print(f"{name}: model asked for {calls or 'no tools (final answer)'}")
+            else:
+                print(name)
+    print(run.result.output)
+
+async def trip_limits():
+    for limits in (UsageLimits(request_limit=1), UsageLimits(tool_calls_limit=1)):
+        try:
+            await agent.run(QUESTION, usage_limits=limits)
+            print(limits, "-> finished within the limit")
+        except UsageLimitExceeded as e:
+            print(limits, "->", str(e).split(".")[0])
+
+asyncio.run(walk())
+asyncio.run(trip_limits())
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-8) <!-- code-viz link -->
+
+**Memory.** Short-term memory is the message list, handed back with `message_history`; long-term memory is the same list saved to disk. A history processor decides how much is sent on each call, so the file can grow without the window growing with it. A trimmed history must still begin with a request, and a tool call must never be separated from its result.
+
+<!-- run: id=cs357-tut-pydanticai-9 viz=show -->
+```python
+# step6_memory.py: short-term memory is the message list; saving it to disk makes it long-term.
 from pathlib import Path
-from pydantic_ai import Agent
-from common import make_model, show_context, watch
+from pydantic_ai import Agent, ModelMessagesTypeAdapter
+from pydantic_ai.capabilities import ProcessHistory
+from common import make_model
 
-SKILLS = {p.parent.name: p for p in Path("skills").glob("*/SKILL.md")}
+HISTORY = Path("history.json")
 
-def description(path: Path) -> str:
-    for line in path.read_text().splitlines():
-        if line.startswith("description:"):
-            return line.removeprefix("description:").strip()
-    return ""
+def keep_recent(messages):
+    """Send only the last six messages. The file keeps everything; the window does not."""
+    recent = messages[-6:]
+    while recent and not isinstance(recent[0], ModelRequest):   # never start on a model reply
+        recent = recent[1:]
+    return recent
 
-agent = Agent(make_model(), instructions="You are a concise study-planning assistant.", capabilities=[watch])
+agent = Agent(make_model(), instructions="You are a concise study assistant.",
+              capabilities=[ProcessHistory(keep_recent)],
+              model_settings={"temperature": 0.0, "seed": 42})
+
+history = ModelMessagesTypeAdapter.validate_json(HISTORY.read_bytes()) if HISTORY.exists() else []
+question = input("you> ") or "My name is Sam and my exam is on Friday. What is my name?"
+result = agent.run_sync(question, message_history=history)
+print("agent>", result.output)
+HISTORY.write_bytes(ModelMessagesTypeAdapter.dump_json(result.all_messages(), indent=2))
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-9) <!-- code-viz link -->
+
+**Skills.** A skill is a prompt the agent loads only when it fits. The agent sees a one-line menu on every call, and a tool returns a skill's full text on demand; the registry, not the model's string, decides what can be read. On the first request the skill costs one line; on the second its whole body sits in the window as a tool result.
+
+<!-- run: id=cs357-tut-pydanticai-10 viz=show -->
+```python
+# step7_skills.py: a skill menu in the instructions, and a tool that loads one skill on demand.
+from datetime import date, timedelta
+from pathlib import Path
+from pydantic import BaseModel
+from pydantic_ai import Agent, ModelRetry, UsageLimits
+from common import make_model, show_trace
+
+class SkillCard(BaseModel):
+    name: str
+    description: str
+
+def read_skill(path: Path) -> tuple[SkillCard, str]:
+    _, front, body = path.read_text().split("---", 2)
+    fields = dict(line.split(":", 1) for line in front.strip().splitlines())
+    return SkillCard(**{k.strip(): v.strip() for k, v in fields.items()}), body.strip()
+
+SKILLS = {p.parent.name: read_skill(p) for p in sorted(Path("skills").glob("*/SKILL.md"))}
+
+agent = Agent(make_model(), model_settings={"temperature": 0.0, "seed": 42})
 
 @agent.instructions
 def skill_menu() -> str:
-    # Only the one-line descriptions sit in the context until a skill is needed.
-    menu = "\n".join(f"- {name}: {description(p)}" for name, p in SKILLS.items())
-    return "Skills you can load with load_skill when one fits the task:\n" + menu
+    menu = "\n".join(f"- {card.name}: {card.description}" for card, _ in SKILLS.values())
+    return ("You are a concise study assistant. When a skill fits the task, call load_skill "
+            "first and follow it.\nSkills:\n" + menu)
 
 @agent.tool_plain
 def load_skill(name: str) -> str:
-    """Load the full instructions for one skill by name."""
-    body = SKILLS[name].read_text().split("---", 2)[2]  # drop the front matter
-    return body.strip()
-
-result = agent.run_sync("My calculus exam is in 4 days and covers series, integrals, and limits. Plan my studying.")
-print(result.output)
-show_context(0)   # first request: the menu only
-show_context()    # last request: the skill body has arrived as a tool result
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-13) <!-- code-viz link -->
-
-Compare the first and last requests of the run:
-
-```text
---- request 1 of 2: the context window ---
-[instructions] 'You are a concise study-planning assistant.\n\nSkills you can load with load_skill when one fits the task:\n- citation-check: Check that every factual claim in a draft names a source.\n- exam-planner: Turn an exam date and a topic list into a day-by-day study plan.'
-[user-prompt] 'My calculus exam is in 4 days and covers series, integrals, and limits. Plan my studying.'
-[tool offered] load_skill: Load the full instructions for one skill by name.
---- request 2 of 2: the context window ---
-[instructions] ... (unchanged) ...
-[user-prompt] 'My calculus exam is in 4 days and covers series, integrals, and limits. Plan my studying.'
-[tool-call] '{"name":"exam-planner"}'
-[tool-return] 'Count the days until the exam. Give each topic at least one day, put the hardest\ntopic first, and leave the last day for a full practice exam. ...'
-[tool offered] load_skill: Load the full instructions for one skill by name.
-```
-
-On the first request, the skill cost one line.  On the second, its whole body sat in the window as a tool result, and the plan the model wrote followed it (hardest topic first, practice exam last).  Pydantic AI has no special "skill" feature, and it did not need one: a decorated function for the menu and a tool that returns file contents were enough.
-
-**Step 4: a tool.**  The same `days_between` tool as the LangChain section, so you can set the two side by side:
-
-<!-- run: id=cs357-tut-agentframeworks-14 viz=show -->
-```python
-# step4_tool.py
-from datetime import date
-from pydantic_ai import Agent
-from common import make_model, show_context, watch
-
-agent = Agent(make_model(), instructions="You are a concise study-planning assistant. Use tools for date arithmetic.", capabilities=[watch])
+    """Loads the full instructions for one skill by name."""
+    if name not in SKILLS:       # the registry, not the path, decides what can be read
+        raise ModelRetry(f"No skill named {name!r}. Choose one of: {', '.join(SKILLS)}")
+    return SKILLS[name][1]
 
 @agent.tool_plain
-def days_between(start_iso: str, end_iso: str) -> int:
-    """Returns the number of days between two ISO dates (YYYY-MM-DD)."""
-    return (date.fromisoformat(end_iso) - date.fromisoformat(start_iso)).days
+def days_until(target: date) -> int:
+    """Returns the number of days from today until the target date."""
+    return (target - date.today()).days
 
-result = agent.run_sync("How many days are there from 2026-10-05 to 2026-12-14?")
+exam = (date.today() + timedelta(days=5)).isoformat()
+result = agent.run_sync(f"My calculus exam is on {exam} and covers series, integrals, and limits. Plan my studying.",
+                        usage_limits=UsageLimits(request_limit=6, tool_calls_limit=4))
 print(result.output)
-show_context()
+show_trace(result.all_messages())
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-14) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-10) <!-- code-viz link -->
 
-```text
---- request 2 of 2: the context window ---
-[instructions] 'You are a concise study-planning assistant. Use tools for date arithmetic.'
-[user-prompt] 'How many days are there from 2026-10-05 to 2026-12-14?'
-[tool-call] '{"start_iso": "2026-10-05", "end_iso": "2026-12-14"}'
-[tool-return] '70'
-[tool offered] days_between: Returns the number of days between two ISO dates (YYYY-MM-DD).
-```
+**MCP.** Move the tool out of your program and into a server process. The model still sees a description going in and a result coming back, so the window is unchanged, but the server decides for itself what its tools may do; an approval gate in your agent cannot reach inside it. Connect only servers you trust, and give them only the access their tools need.
 
-The tool reaches the model twice as text: once as a description (generated from the docstring and type hints, the schema you wrote by hand in the Tool Use activity), and once as a result.  The model never ran `days_between`; your program did, then pasted `70` into the window for the second request.
-
-**Step 5: MCP.**  Move the tool out of your program and into a server.  This one is a complete MCP server:
-
-<!-- run: id=cs357-tut-agentframeworks-15 viz=show -->
+<!-- run: id=cs357-tut-pydanticai-12 viz=show -->
 ```python
-# campus_server.py
-# campus_server.py: a tiny MCP server. Pydantic AI starts it and talks to it over stdio.
-from fastmcp import FastMCP
-
-mcp = FastMCP("campus")
-
-@mcp.tool
-def library_hours(day: str) -> str:
-    """Opening hours of the campus library for a day of the week, such as Monday or Saturday."""
-    return "8am-midnight" if day.lower() not in ("saturday", "sunday") else "10am-6pm"
-
-if __name__ == "__main__":
-    mcp.run(show_banner=False)
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-15) <!-- code-viz link -->
-
-The agent connects to it as a toolset.  Pydantic AI starts the server, asks it what tools it has, and offers them to the model:
-
-<!-- run: id=cs357-tut-agentframeworks-16 viz=show -->
-```python
-# step5_mcp.py
-from pathlib import Path
-
-from pydantic_ai import Agent
-from pydantic_ai.mcp import MCPToolset
-from common import make_model, show_context, watch
-
-campus = MCPToolset(Path("campus_server.py"))   # the server's tools are discovered at run time
-agent = Agent(make_model(), instructions="You are a concise campus assistant.", toolsets=[campus], capabilities=[watch])
-
-result = agent.run_sync("When is the library open on Saturday?")
-print(result.output)
-show_context()
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-16) <!-- code-viz link -->
-
-```text
---- request 2 of 2: the context window ---
-[instructions] 'You are a concise campus assistant.'
-[user-prompt] 'When is the library open on Saturday?'
-[tool-call] '{"day":"Saturday"}'
-[tool-return] '10am-6pm'
-[tool offered] library_hours: Opening hours of the campus library for a day of the week, such as Monday or Saturday.
-```
-
-The window looks exactly like Step 4's.  MCP changed where the tool lives and how the program discovered it, not what the model sees.  It also means every tool a connected server advertises lands in the window on every call, so a server with thirty tools costs thirty descriptions whether or not the agent uses one.  One more lesson came out of testing this step: an earlier draft of the docstring read "for a weekday name," and the model declined to call the tool for Saturday.  The description is the only thing the model knows about the tool, so it is part of your prompt.
-
-**Step 6: the agentic loop.**  `run_sync` has been running a loop all along.  `agent.iter` lets you walk it one step at a time:
-
-<!-- run: id=cs357-tut-agentframeworks-17 viz=show -->
-```python
-# step6_loop.py
+# step8_mcp.py: discover the server's tools over MCP, then hand them to an agent.
 import asyncio
-from datetime import date
+from pathlib import Path
+from fastmcp import Client
 from pydantic_ai import Agent, UsageLimits
-from common import make_model, watch
+from pydantic_ai.mcp import MCPToolset
+from common import make_model, show_trace
 
-agent = Agent(make_model(), instructions="You are a concise study-planning assistant. Use tools for date arithmetic.", capabilities=[watch])
+async def inspect_server():
+    async with Client(Path("calendar_server.py")) as client:          # starts the server over stdio
+        for tool in await client.list_tools():
+            print(f"tools/list -> {tool.name}: {tool.input_schema}")
+        result = await client.call_tool("days_until", {"target": "2026-12-07"})
+        print("tools/call ->", result.data)
 
-@agent.tool_plain
-def days_between(start_iso: str, end_iso: str) -> int:
-    """Returns the number of days between two ISO dates (YYYY-MM-DD)."""
-    return (date.fromisoformat(end_iso) - date.fromisoformat(start_iso)).days
+asyncio.run(inspect_server())
 
-async def main():
-    question = "How many days from 2026-10-05 to the 2026-12-14 final, and how many weeks is that?"
-    async with agent.iter(question, usage_limits=UsageLimits(request_limit=5)) as run:
-        async for node in run:   # one node per step of the loop
-            print(type(node).__name__)
-    print(run.result.output)
-
-asyncio.run(main())
+agent = Agent(make_model(), toolsets=[MCPToolset(Path("calendar_server.py"))],
+              instructions="Use the tools for dates; never guess them.",
+              model_settings={"temperature": 0.0, "seed": 42})
+result = agent.run_sync("How many days until 2026-12-07?", usage_limits=UsageLimits(request_limit=4))
+print(result.output)
+show_trace(result.all_messages())
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-17) <!-- code-viz link -->
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-12) <!-- code-viz link -->
 
-```text
-UserPromptNode
-ModelRequestNode
-CallToolsNode
-ModelRequestNode
-CallToolsNode
-End
-There are 70 days from 2026-10-05 to 2026-12-14.
+**Testing without a model.** `TestModel` and `FunctionModel` swap the model for a fake, so the checks that matter most run in a second with no Ollama: a bad date becomes a retry, a valid argument for the wrong course is refused, a permitted write still pauses for a person, and the two limits trip where they should.
 
-This is exactly 10 weeks.
+<!-- run: id=cs357-tut-pydanticai-13 viz=show -->
+```python
+# test_agents.py: test the plumbing with no model at all. Run with: python -m pytest -q test_agents.py
+from datetime import date
+from pathlib import Path
+import pytest
+from pydantic_ai import DeferredToolRequests, ModelResponse, TextPart, ToolCallPart, UsageLimitExceeded, UsageLimits
+from pydantic_ai.models.function import AgentInfo, FunctionModel
+from pydantic_ai.models.test import TestModel
+from step3_deps import Deps, agent as deadline_agent
+
+def deps(tmp_path: Path) -> Deps:
+    return Deps(today=date(2026, 10, 7), notes_dir=tmp_path)
+
+def test_a_bad_date_goes_back_to_the_model_as_a_retry(tmp_path):
+    def respond(messages, info: AgentInfo) -> ModelResponse:
+        return ModelResponse(parts=[ToolCallPart("days_until", {"target": "next Tuesday"})])
+    with deadline_agent.override(model=FunctionModel(respond)):
+        result = deadline_agent.run_sync("q", deps=deps(tmp_path))
+    kinds = [p.part_kind for m in result.all_messages() for p in m.parts]
+    assert "retry-prompt" in kinds and "tool-return" not in kinds
+
+def test_valid_arguments_are_not_permission(tmp_path):
+    def respond(messages, info: AgentInfo) -> ModelResponse:
+        return ModelResponse(parts=[ToolCallPart("save_deadline",
+            {"course": "HIST101", "due": "2026-11-17", "title": "essay"})])
+    with deadline_agent.override(model=FunctionModel(respond)):
+        result = deadline_agent.run_sync("q", deps=deps(tmp_path))
+    ret = [p for m in result.all_messages() for p in m.parts if p.part_kind == "tool-return"][0]
+    assert ret.content.startswith("refused") and not list(tmp_path.iterdir())
 ```
-
-Read the node names against your Local Agent Lab loop.  `ModelRequestNode` is your call to the model with the current context; `CallToolsNode` is your dispatch step, which runs any requested tools and appends their results to the context; `End` is your stopping condition.  `UsageLimits(request_limit=5)` is your step budget: the run stops with an error rather than looping forever.  Each pass through the loop adds the model's reply and any tool results to the window, which is why Step 4's second request carried a tool call and a tool result that its first request did not.
-
-## What Pydantic AI Took Over
-
-Line the six steps up against the from-scratch code you already wrote.  Pydantic AI generated tool schemas from type hints and docstrings, formatted messages for the provider, parsed tool calls, ran the loop, and enforced the budget.  It did not decide what goes into the context: you wrote the instructions, chose what memory to load, designed the skill menu, picked the tools, and chose which MCP servers to connect.  That is the plumbing-versus-decisions line from CTQ 11 again, and it explains why Pydantic AI sits low on this tutorial's abstraction ladder: a CrewAI `Agent(role=...)` writes part of the prompt for you, and a deep agent writes all of it.
-
-### Questions to Work Through
-
-{:start="15"}
-15.  In Steps 1 through 5, list every source of text that ended up in the context window, and next to each one, write whether it was sent on every call or only on some.  Which entries would you cut first if the model's window were 4,096 tokens?
-
-    *Hint:* Every call: instructions (including the memory file and the skill menu), the earlier conversation, and every tool description.  Only some calls: a loaded skill's body and tool results, which arrive after the call that requested them and then stay as part of the history.  The cheapest cut is usually tool descriptions the task does not need, which is also why Step 5 matters: you choose which servers to connect.
-
-16.  Step 3 loads a skill through a tool call.  The alternative is to paste every skill's full text into the instructions from the start.  Give one advantage of each design, and name the situation in which the paste-everything design is the better choice.
-
-    *Hint:* Loading on demand keeps the window small and lets you install many skills; pasting everything removes one round trip and guarantees the model has seen the guidance.  With one or two short skills that apply to every task, pasting wins, and at that point the "skill" is really part of the system prompt.
-
-In Step 5, what changed in the context window when the tool moved from a decorated Python function into an MCP server?
-
-- The model received the server's source code so that it could run the tool itself
-- Nothing in the shape of the window: the model still saw a tool description going in and a tool result coming back, and only the program's way of finding and calling the tool changed
-- The tool results were kept on the MCP server, so they no longer used any of the context window
-- The model connected to the MCP server directly, bypassing Pydantic AI
-
-<details markdown="1"><summary>Answer</summary>
-
-Nothing in the shape of the window: the model still saw a tool description going in and a tool result coming back, and only the program's way of finding and calling the tool changed
-
-</details>
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-pydanticai-13) <!-- code-viz link -->
 
 ---
 
-## Exercises
+# Part III: The Context Window Is the Whole Interface
 
-Everything below is optional.  Nothing here is collected and nothing here is graded; this is a tutorial, and the exercises exist so that you can build the same small agent in two frameworks rather than only read about them.  Each one ends with a check you apply yourself, so you can tell whether it worked.
-
-1.  *Framework audit.*  Choose any two frameworks from the Part I Framework Comparison table and install them in a local environment.  Write the minimal code in each to call one LLM with one tool and print the result.  Count the lines of code.  Which boilerplate problems does each framework eliminate versus require you to handle?
-
-   *What to do:* The task is a simple web-search agent: given a question, call a web search tool, pass the results to an LLM, and print the answer.  Implement this in both frameworks, count lines, and compare.
-
-   *Starter hint:*
-   ```python
-   # === Raw OpenAI SDK (maximum control, most lines) ===
-   # pip install openai
-   from openai import OpenAI
-   import json
-
-   client = OpenAI()
-
-   tools = [{
-       "type": "function",
-       "function": {
-           "name": "web_search",
-           "description": "Search the web for information",
-           "parameters": {
-               "type": "object",
-               "properties": {"query": {"type": "string"}},
-               "required": ["query"]
-           }
-       }
-   }]
-
-   def web_search(query: str) -> str:
-       return f"[Simulated results for: {query}]"  # replace with real search API
-
-   messages = [{"role": "user", "content": "Who won the 2024 Tour de France?"}]
-   response = client.chat.completions.create(model="gpt-4o-mini", tools=tools, messages=messages)
-
-   if response.choices[0].finish_reason == "tool_calls":
-       tool_call = response.choices[0].message.tool_calls[0]
-       args = json.loads(tool_call.function.arguments)
-       result = web_search(args["query"])
-       messages.append(response.choices[0].message)
-       messages.append({"role": "tool", "tool_call_id": tool_call.id, "content": result})
-       final = client.chat.completions.create(model="gpt-4o-mini", messages=messages)
-       print(final.choices[0].message.content)
-   ```
-
-   <!-- run: id=cs357-tut-agentframeworks-18 viz=show -->
-   ```python
-   # === Agno (lightweight framework) ===
-   # pip install agno duckduckgo-search
-   from agno.agent import Agent
-   from agno.models.openai import OpenAIChat
-   from agno.tools.duckduckgo import DuckDuckGoTools
-
-   agent = Agent(
-       model=OpenAIChat(id="gpt-4o-mini"),
-       tools=[DuckDuckGoTools()],
-       show_tool_calls=True
-   )
-   agent.print_response("Who won the 2024 Tour de France?")
-   ```
-   [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentframeworks-18) <!-- code-viz link -->
-
-   *You've succeeded when:* You have working code in both frameworks, a line count for each, and a written comparison table with the same columns as the Part I Framework Comparison table filled in based on your own experience.
-
-2.  *Leaky abstraction hunt.*  Take your existing agent project (or the pipeline from the Agent Loop activity) and wrap it in one framework from the Part I Framework Comparison table that you have not used before.  Identify one place where the framework's default behavior conflicts with your existing design.  Document the conflict, the fix, and what you learned about the framework's assumptions.
-
-   *What to do:* Choose a framework, install it, and port one of your existing agents.  Look for: unexpected context in the agent's prompt, unexpected tool call behavior, memory that persists when it shouldn't (or doesn't persist when it should).
-
-   *Starter hint:* A common surprise with CrewAI: if your agent's task description contains `{variable_name}` accidentally (from a dictionary key in your description text), CrewAI tries to substitute it and crashes.  With LangGraph: if you forget to include a key in the `PipelineState` TypedDict, accessing it raises a `KeyError` deep inside the graph execution.
-
-   *You've succeeded when:* You have a written description of (1) the conflict you found, (2) what the framework was doing that caused it, and (3) the specific code change that fixed it.  This is the most valuable exercise in the module; debugging abstractions builds deep understanding.
-
-3.  *Selection defense.*  For your final project, write a one-page technical memo (addressed to a hypothetical engineering manager) justifying your framework choice.  Explicitly acknowledge the strongest counterargument and rebut it.  The memo must reference at least one failure mode of your chosen framework and explain how you will mitigate it.
-
-   *What to do:* Structure the memo as: (1) Project summary in two sentences, (2) Framework recommended and three reasons, (3) Strongest counterargument (another framework that could also work), (4) Rebuttal explaining why your choice wins for this specific project, (5) Known failure mode and your mitigation.
-
-   *Starter hint:* Example structure for a CrewAI project: "We chose CrewAI because (a) our team of three student developers benefits from role-based clarity, (b) our task graph is strictly sequential with no loops, and (c) we need a demo-ready prototype in two weeks.  The strongest counterargument is LangGraph, which offers better monitoring.  We rebut this by noting that our project scope does not require production monitoring.  CrewAI's known failure mode is implicit inter-task data passing that can break if task output format changes; we will mitigate this by writing explicit output validators for each task."
-
-   *You've succeeded when:* Your memo would convince a skeptical manager who has read the comparison table above and knows the tradeoffs.
-
-4.  *Climb one rung.*  Take the three-agent pipeline from Part II (Researcher -> Drafter -> Critic) that you either read or built earlier, and re-implement it as a **single deep agent** with two sub-agents, following Step 4 of Part IV.  Then break it on purpose: give the `researcher` sub-agent a tool the `critic` should not have, and confirm from the message trace that the critic never sees the researcher's private tool calls.
-
-   *What to do:* Install `deepagents`, point `model=` at your local Ollama (`"ollama:llama3.2"`), and port Part II's roles into `create_deep_agent(..., subagents=[...])`.  Run it on one question, then walk `result["messages"]` (as in Step 4b) to see the plan and the delegation.  Finally, inspect any files the agent wrote via `result["files"]`.
-
-   *Starter hint:* Reuse the `research_subagent` / `critic_subagent` dictionaries from Step 4c verbatim; the only new work is writing a `system_prompt` for the main agent that says, in order, "delegate to `researcher`, draft, then delegate to `critic` and revise."  If the run loops or never stops, lower the model temperature and shorten the task; small local models plan less reliably than frontier models, which is itself a finding worth writing down.
-
-   *You've succeeded when:* You can point to the exact place in the message trace where (1) the agent wrote a plan you did not author, and (2) a sub-agent's context stayed isolated from the others, and you can state one thing that was *harder* to control than in your explicit Step 2 loop.
-
-5.  *Measure the window.*  Extend `show_context()` from Part V so it also prints an approximate token count for each entry (four characters per token is close enough), then run Steps 1 through 5 again.  Which source takes the most space, and how does Step 3's window change between its first and last requests?
-
-   *What to do:* Add a running total to `show_context()`, then make one change at a time: add a third skill, connect a second copy of the MCP server, or add twenty lines to `memory.md`.  Record the total for each change.
-
-   *Starter hint:* `len(text) // 4` is a rough count.  The tool descriptions appear in `tools`, and the memory file lives inside the instructions string, so both need to be counted.
-
-   *You've succeeded when:* You can state, with numbers, which change grew the window most and whether that cost applies on every call or only some.
-
-6.  *Write your own skill.*  Add a third skill to Part V's `skills/` directory for a task you do often (formatting a lab report, writing a commit message, planning a week), then write two prompts: one that should load it and one that should not.
-
-   *What to do:* Write the `description` line first, as the only text the model will see until the skill loads, then the body.  Run both prompts and use `show_context()` to check which skill, if any, was loaded.
-
-   *Starter hint:* If the skill never loads, the description is the problem, not the body: the model chooses from descriptions alone.  Make it name the situation ("when the user asks to plan study time before an exam") rather than the skill's contents.
-
-   *You've succeeded when:* The skill loads for the first prompt and not the second, and you can point to its body in the tool result of the window that produced the answer.
-
----
-
-## Reflection Prompt
-
-*Personal:* Think of a time you used a "framework" in everyday life (a planning template, a decision checklist, a standard process) that made a common task easier but got in your way when your situation was unusual.  What was the hidden assumption in that framework, and how did you discover it?  How does this experience map to choosing a software framework?
-
-*Technical:* A framework is someone else's opinion about which patterns repeat.  Every design choice in a framework reflects the designers' assumptions about what problems are most common.  Looking at CrewAI's role-based abstraction and LangGraph's state-machine abstraction, what does each reveal about what its designers thought agent systems were *for*?  Which assumption is closer to your own mental model of AI agents, and why does that matter for how you learn?
-
-*Societal:* Frameworks make it easier to build powerful AI agents quickly: a beginner can deploy a multi-agent system in an afternoon that would have taken an expert weeks to build from scratch a year ago.  Who benefits from this democratization, and who is disadvantaged?  Consider software developers, businesses, end users, and society as a whole.  What obligations do framework creators have when their tools lower the barrier to deploying consequential AI systems?
-
-> Consider who can now build a multi-agent customer service system that could previously only be built by a team of ML engineers with months of work.  Is that person a small business owner, a student, a well-resourced enterprise, or a bad actor?  The same tool reaches all of them.
-{: .tb-tip data-title="Hint"}
-
----
+Every framework feature reaches the model as text in the context window: instructions, memory, the skill menu, every connected tool, and each tool result all arrive as text on every call that carries them. A hook that runs before each request lets you print exactly what will be sent. Read the printout after each feature you add. That is why the [Memory and Context]({{ site.baseurl }}/Tutorials/MemoryAndContext) principle matters here: a server with thirty tools costs thirty descriptions whether or not the agent uses one, and a skill that is loaded sits in the window as a tool result. The framework absorbed the plumbing; what goes into the window is still yours to choose.
 
 ## Where This Goes Next
 
-You have now completed the core technical modules of this course.  The final activities focus on integrating these concepts: building a full-stack agent system that combines vector databases, a chosen model (local or API), security controls, multimodal inputs, and a framework of your choice, and presenting it for peer review.
-
----
+The [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate) builds the critique and debate loops this framework can wrap, and [Measuring Multi-Agent Patterns]({{ site.baseurl }}/Tutorials/MultiAgentMeasurement) asks whether they earn their calls. [Agent Teams]({{ site.baseurl }}/Tutorials/AgentTeams) composes these patterns into a project team.
 
 ## Further Reading
 
-- Chase, H. "LangChain Blog: LangGraph: Multi-Actor Applications with LLMs."  (2024, online).
-- Wu et al. "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation." arXiv:2308.08155 (2023).
-- CrewAI documentation.  "Core Concepts: Agents, Tasks, Crews, Processes."  (2024, online): https://docs.crewai.com/concepts/agents
-- Agno documentation.  "Quickstart and Architecture Overview."  (2025, online): https://docs.agno.com/introduction
-- Liu, J. "LlamaIndex: A Data Framework for LLM Applications."  (2023, online): https://docs.llamaindex.ai
-- LangChain documentation.  "Introduction, Chat Models, and Tools."  (online): https://python.langchain.com/docs/
-- LangChain documentation.  "ChatOllama integration."  (online): https://python.langchain.com/docs/integrations/chat/ollama/
-- LangChain.  "DeepAgents."  GitHub repository (2025, online): https://github.com/langchain-ai/deepagents
-- LangChain documentation.  "Deep Agents: planning, sub-agents, and file-system context."  (online): https://docs.langchain.com/oss/python/deepagents/overview
-- LangChain Blog.  "Deep Agents."  (2025, online): https://blog.langchain.com/deep-agents/
-- Pydantic AI documentation.  "Agents," "Function Tools," "Message History," and "MCP."  (online): https://ai.pydantic.dev
-- FastMCP documentation.  "Servers and Tools."  (online): https://gofastmcp.com
-- Course notebook: LangChain + Ollama multi-agent tutorial: [/files/notebooks/langchain_ollama_multiagent_tutorial.ipynb](https://www.billmongan.com/Ursinus-CS357/files/notebooks/langchain_ollama_multiagent_tutorial.ipynb)
-
-
-## Step Through an Example
-
-**See the loop a framework wraps.** Follow the same state through a tool call, its result, and a final answer.
-
-<!-- run: id=cs357-tut-agentframeworks-practice-viz viz=env -->
-```python
-state = {"question": "How many files?", "observation": None}
-while state["observation"] is None:
-    files = ["notes.txt", "run.py"]
-    state["observation"] = len(files)
-print("Answer:", state["observation"])
-```
-
-[Step through the code]({{ site.baseurl }}/viz/?mode=run#cs357-tut-agentframeworks-practice-viz) <!-- code-viz link -->
+- Pydantic AI documentation: [agents](https://ai.pydantic.dev/agent/), [tools](https://ai.pydantic.dev/tools/), [deferred tools and approval](https://ai.pydantic.dev/deferred-tools/), [message history](https://ai.pydantic.dev/message-history/), [MCP client](https://ai.pydantic.dev/mcp/client/), [testing](https://ai.pydantic.dev/testing/)
+- [FastMCP on PyPI](https://pypi.org/project/fastmcp/) and the [Model Context Protocol specification](https://modelcontextprotocol.io)
+- Chase, H. "LangChain Blog: LangGraph: Multi-Actor Applications with LLMs" (2024); Wu et al. "AutoGen" arXiv:2308.08155 (2023); CrewAI documentation; Agno documentation
+- LangChain documentation: [DeepAgents](https://github.com/langchain-ai/deepagents) and [deep agents overview](https://docs.langchain.com/oss/python/deepagents/overview)
+- Course notebook: [langchain_ollama_multiagent_tutorial.ipynb](https://www.billmongan.com/Ursinus-CS357/files/notebooks/langchain_ollama_multiagent_tutorial.ipynb)
