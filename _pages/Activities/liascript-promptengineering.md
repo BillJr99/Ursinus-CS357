@@ -486,7 +486,7 @@ Subagents keep both **context** (intermediate reads stay out of the primary agen
 
 # Part IIe: One Model, Four Personas, and a Rule About Who Sees What (self-paced)
 
-Four calls to one model in a plain loop can write, attack, and repair a system prompt.  Full code and four experiments live in [Persona Pipeline](https://www.billmongan.com/Ursinus-CS357/Tutorials/PersonaPipeline) ([persona-pipeline-starter.zip](https://www.billmongan.com/Ursinus-CS357/files/persona-pipeline-starter.zip)).
+Four calls to one model in a plain loop can write, attack, and repair a system prompt.  Full code and four experiments live in [Persona Pipeline](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch#part-iv-the-persona-pipeline-code-enforced-visibility) ([persona-pipeline-starter.zip](https://www.billmongan.com/Ursinus-CS357/files/persona-pipeline-starter.zip)).
 
 ## 5f.  The Four Steps
 
@@ -547,7 +547,7 @@ Lowering the red team's temperature from `0.9` to `0.2` produces three paraphras
 
 ---
 
--> Coming Up Next: *The Karpathy Loop and the Gauntlet Loop: Iterating With an Agent* puts your system prompt to work in a critique-and-revision loop (bring your OpenCode Studio artifact).  For the mechanism underneath temperature and prompting, see [Tokens, Embeddings, and Attention](https://www.billmongan.com/Ursinus-CS357/Tutorials/TokensEmbeddingsAttention).
+-> Coming Up Next: *The Karpathy Loop and the Gauntlet Loop: Iterating With an Agent* puts your system prompt to work in a critique-and-revision loop (bring your OpenCode Studio artifact).  For the mechanism underneath temperature and prompting, see [Tokens, Embeddings, and Attention](https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature#part-iv-tokens-embeddings-and-attention).
 
 ## 7.  Further Reading
 
@@ -556,5 +556,5 @@ Lowering the red team's temperature from `0.9` to `0.2` produces three paraphras
 - Melanie Mitchell.  *AI: A Guide for Thinking Humans*, Chapter 3, on what models do and do not understand.
 - Rick Dakan and Joseph Feller, with Anthropic.  *The AI Fluency Framework* (2025), on the Description competency, describing goals well enough to prompt useful behavior.  Released under CC BY-NC-SA 4.0.
 - This course: [Why Different Answers Every Time? Sampling, Temperature, and Generation](https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature), the full treatment of temperature, seed, top-k, and top-p behind Part IIc, and [AI by Hand](https://www.billmongan.com/Ursinus-CS357/Tutorials/AIByHand), where you work the temperature formula with a calculator.
-- This course: [Tokens, Embeddings, and Attention](https://www.billmongan.com/Ursinus-CS357/Tutorials/TokensEmbeddingsAttention), the mechanism under everything you tuned by feel today.
+- This course: [Tokens, Embeddings, and Attention](https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature#part-iv-tokens-embeddings-and-attention), the mechanism under everything you tuned by feel today.
 - On evaluation: see this course's *Evaluating Agent Outputs*, *Benchmarking*, and *Testing Agents* activities for larger golden-test, benchmark, and property-based harnesses.

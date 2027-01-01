@@ -338,6 +338,6 @@ The [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignme
 - [Orchestration and Multi-Agent Patterns](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-orchestrationworkshop.md), the in-class build-along
 - [Agents That Talk, Observability, and Handoff Protocols](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-observability.md), Parts II and IV
 - [Agent Skills and Plugins]({{ site.baseurl }}/Tutorials/AgentSkills), for where skills live and why every clause is a request
-- [Governing Coding Agents]({{ site.baseurl }}/Tutorials/AgentGovernance), for the read-order funnel and the `.ai/` directory
+- [Governing Coding Agents]({{ site.baseurl }}/Tutorials/AgentCaseStudies), for the read-order funnel and the `.ai/` directory
 - The [agent templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md), including `AGENT_HANDOFF_KICKOFF.md` and `SESSION.md`
 - Anthropic engineering blog, "Building Effective Agents" (2024)

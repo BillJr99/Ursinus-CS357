@@ -50,7 +50,7 @@ Work in your POGIL team (**Manager**, **Recorder**, **Presenter**, **Reflector**
 
 ## 1.  Three Foundational Patterns
 
-- **Pipeline (fixed sequence):** each stage's output is the next stage's input (`extract → draft → polish`).  Each stage gets a short prompt and sees only what it needs.  Use when you know the workflow in advance.  You built your first one in `persona_pipeline.py` ([starter](https://www.billmongan.com/Ursinus-CS357/files/persona-pipeline-starter.zip), [tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/PersonaPipeline)).
+- **Pipeline (fixed sequence):** each stage's output is the next stage's input (`extract → draft → polish`).  Each stage gets a short prompt and sees only what it needs.  Use when you know the workflow in advance.  You built your first one in `persona_pipeline.py` ([starter](https://www.billmongan.com/Ursinus-CS357/files/persona-pipeline-starter.zip), [tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch#part-iv-the-persona-pipeline-code-enforced-visibility)).
 - **Router (one decision, then dispatch):** a classifier picks one label from a closed set and dispatches to that specialist.
 - **Planner (runtime decomposition):** when steps depend on what happens during the run, a planner writes and revises the step list under a hard step budget.
 
@@ -815,8 +815,8 @@ Answer one at each level in your notebook:
 - [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement): the measurement the lab leaves out.
 - The [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate), where the budget, the fail-closed parse, and the call counts are graded.
 - [Agent Teams](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentTeams): a monolith versus a team, topology and shared state, ending with a sketch of your own project's team.
-- [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI): the RAG lab's agent caps its loop with `UsageLimits(request_limit=4)`, the same budget idea enforced by a framework instead of your own `range()`.
+- [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time): the RAG lab's agent caps its loop with `UsageLimits(request_limit=4)`, the same budget idea enforced by a framework instead of your own `range()`.
 - [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks), for frameworks that build the supervisor pattern for you, and what they move into their own prompts when they do.
-- [From Second Brain to Chief of Staff: one personal agent followed into production](https://www.billmongan.com/Ursinus-CS357/Tutorials/ProductionAssistant)
+- [From Second Brain to Chief of Staff: one personal agent followed into production](https://www.billmongan.com/Ursinus-CS357/Tutorials/OrchestrationPatterns#part-iii-production-operations)
 - Anthropic engineering blog.  "Building Effective Agents" (2024, online).  The workflow patterns in this deck.
 - Wu et al. "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation."  (2023).

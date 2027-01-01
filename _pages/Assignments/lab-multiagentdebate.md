@@ -58,7 +58,7 @@ info:
     - rtitle: "Measuring Multi-Agent Patterns (optional: calibration, reward hacking, the judge loop, the shootout, and the threshold sweep)"
       rlink: "../Tutorials/MultiAgentMeasurement"
     - rtitle: "The Local Agent Stack"
-      rlink: "../Tutorials/AgentStack"
+      rlink: "../Tutorials/AgentDebugging"
 
 tags:
   - multi-agent
@@ -150,7 +150,7 @@ Every run happens on one workbench.  Assemble it in this order.  Each piece leav
 
 1. **A contract.**  Write a one-page `AGENTS.md` in the form of [OpenCode Studio]({{ site.baseurl }}/Assignments/OpenCodeStudio#grow-agentsmd-into-a-contract), and add which agent writes and which reviews.  *Leaves:* `AGENTS.md`.
 2. **Permissions and a hook.**  In `opencode.json`, ask before every command except git, and deny `rm`, as in [Hooks as Gates]({{ site.baseurl }}/Assignments/OpenCodeStudioRun#part-3-hooks-as-gates).  *Leaves:* `opencode.json` and one transcript in which the gate refuses an action.
-3. **A handoff board.**  Keep a `kanban/` folder with one Markdown card per Part, in the card format of [How I AI]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-howiai.md) (id, title, status, owner, Goal, State, Next step, Resume notes, Log).  Claim a card before you work on it.  The rules are in [Handoff Protocols]({{ site.baseurl }}/Tutorials/HandoffProtocols).  *Leaves:* three committed cards with dated Log lines.
+3. **A handoff board.**  Keep a `kanban/` folder with one Markdown card per Part, in the card format of [How I AI]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-howiai.md) (id, title, status, owner, Goal, State, Next step, Resume notes, Log).  Claim a card before you work on it.  The rules are in [Handoff Protocols]({{ site.baseurl }}/Tutorials/OrchestrationPatterns#part-ii-handoff-through-a-durable-medium).  *Leaves:* three committed cards with dated Log lines.
 4. **A cross-model review.**  After each Part, a second agent on a different model family reviews your code and output against that Part's rubric row.  A model rates its own output more generously than another's.  *Leaves:* `reviews/part-a.md`, `-b`, and `-c`, each naming both models, the findings, and what you changed or why you did not.
 5. **A throwaway container.**  Run every command of the lab inside `docker compose run --rm cs357`, from your `.devcontainer/` folder ([Course Container]({{ site.baseurl }}/Tutorials/CourseContainer)).  Inside it, `localhost` means the container, so set `provider_url` to `http://host.docker.internal:11434/api/chat`.  *Leaves:* a readme line with the command and the `provider_url` you used.
 

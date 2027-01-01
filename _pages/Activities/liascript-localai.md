@@ -276,7 +276,7 @@ opencode reads one file, `opencode.json`, from a repository root (that project) 
 
 `npm` names the adapter for the endpoint's dialect; Ollama serves an OpenAI-compatible API, so the generic adapter works.  `baseURL` is `localhost` here and `http://host.docker.internal:11434/v1` in the container.  There is **no API key**.  A provider key and a model key join with a slash, so this block defines `ollama/llama3.2`, the identifier `/models` lists.
 
-Adding a provider is a file edit; neither the desktop app nor the TUI offers a form.  Restart opencode and type `/models`.  The full walkthrough is End-to-End OpenCode Setup at https://www.billmongan.com/Ursinus-CS357/Tutorials/OpenCodeSetup.
+Adding a provider is a file edit; neither the desktop app nor the TUI offers a form.  Restart opencode and type `/models`.  The full walkthrough is End-to-End OpenCode Setup at https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs#part-i-one-anatomy-many-tools.
 
 ## 4.  Multi-Turn Conversations: Managing the Message List
 
@@ -780,8 +780,8 @@ With `llama3.2`, the first proposal was `ls | grep python`.  With no shell, `ls`
 ## 6.  Further Reading
 
 - [The Local Model Landscape: Llama, Mistral, Phi, Gemma, and their relatives](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalModels)
-- [The Hardware Behind AI: GPUs, quantization, and the edge](https://www.billmongan.com/Ursinus-CS357/Tutorials/Hardware)
-- [End-to-End OpenCode Setup: install, providers, permissions, and GitHub](https://www.billmongan.com/Ursinus-CS357/Tutorials/OpenCodeSetup)
+- [The Hardware Behind AI: GPUs, quantization, and the edge](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalModels#hardware-what-fits-and-what-is-fast)
+- [End-to-End OpenCode Setup: install, providers, permissions, and GitHub](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs#part-i-one-anatomy-many-tools)
 - [Building a Local Agent From Scratch: Prompt, Remember, Iterate, Skill, Command](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch)
 - Ollama documentation: https://ollama.com and https://github.com/ollama/ollama/blob/main/docs/api.md
 - OpenWebUI documentation: https://docs.openwebui.com
@@ -868,7 +868,7 @@ Make it report the path rather than say it succeeded.  You are looking for `SKIL
 
 The full build, every flag explained, and the honest accounting of what running as root costs you:
 
-- [One Script Instead of an Image, and What That Convenience Costs](https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation#one-script-instead-of-an-image-and-what-that-convenience-costs)
+- [One Script Instead of an Image, and What That Convenience Costs](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell)
 
 The files, ready to download:
 

@@ -73,7 +73,7 @@ A campus has 4 agent applications (advising, library, IT helpdesk, research) and
 
 1.  Compute the worst-case adapter count without a protocol, and the count with MCP.  Show the arithmetic.
 
-   > *Hint: Multiply for bespoke; add for MCP.  Then ask: what happens if the campus adds a 5th service?*
+   > *Hint: Multiply for bespoke; add for MCP.  Then ask: what happens if the campus adds a 7th service?*
 
 2.  The library upgrades its catalog API.  In each world (bespoke vs. MCP), who must change code, and how many codebases are touched?
 
@@ -249,7 +249,7 @@ The primary value MCP adds over each team writing custom tool integrations is:
 [( )] It eliminates the need for authentication
 [( )] It runs tools inside the model for speed
 
-*(For a no-code connector comparison with Power Automate, see [Agentic OpenWebUI and No-Code Integration](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgenticOpenWebUI).)*
+*(For a no-code connector comparison with Power Automate, see [Agentic OpenWebUI and No-Code Integration](https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMServing#part-v-openwebui-as-an-agent-frontend).)*
 
 ---
 
@@ -257,7 +257,7 @@ The primary value MCP adds over each team writing custom tool integrations is:
 
 ## 2b.  Your Notes as Tools
 
-Now put an Obsidian vault (any folder of `.md` files) behind the same pattern with three tools: `search_notes`, `read_note` (refuses paths escaping the vault), and `append_daily_note` (refuses to write unless `confirm` is a strict boolean `True`).  For a real JSON-RPC FastMCP server over stdio, see Part 8 of [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI) and the [Tools and MCP lab](https://www.billmongan.com/Ursinus-CS357/Assignments/ToolsMCP).  Install Pydantic (`pip install pydantic`), point `VAULT` at your folder, and run `python3 vault_server.py`.
+Now put an Obsidian vault (any folder of `.md` files) behind the same pattern with three tools: `search_notes`, `read_note` (refuses paths escaping the vault), and `append_daily_note` (refuses to write unless `confirm` is a strict boolean `True`).  For a real JSON-RPC FastMCP server over stdio, see Part 8 of [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time) and the [Tools and MCP lab](https://www.billmongan.com/Ursinus-CS357/Assignments/ToolsMCP).  Install Pydantic (`pip install pydantic`), point `VAULT` at your folder, and run `python3 vault_server.py`.
 
 ## Code Cell: `vault_server.py`
 
@@ -368,7 +368,7 @@ print(call_remote("append_daily_note", {"text": "Tried the vault server in class
 
 7.  Predict the first line the client prints, then run it.  What does the client know about your vault at that moment, and where did the word "note" enter the program?
 
-   > *Hint: The client learns only names, descriptions, and parameter types from `/tools/list`; compare with injecting notes directly into the prompt in the [Obsidian Sync tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/ObsidianSync).*
+   > *Hint: The client learns only names, descriptions, and parameter types from `/tools/list`; compare with injecting notes directly into the prompt in the [Obsidian Sync tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#part-iii-the-vault-as-long-term-memory).*
 
 8.  The third call returns "not written" and the fourth writes.  Who decides `confirm=True`: model, client, or person?  What does the server-side check enforce that the schema description cannot?
 
@@ -483,7 +483,7 @@ TOOLS["github_issue"] = {"fn": github_issue,
 
 ## Servers You Did Not Write
 
-In Claude Code (`.mcp.json`) and OpenCode (`opencode.json`), reference secrets via `${GITHUB_PAT}` or `{env:GITHUB_PAT}` / `{file:~/.secrets/...}`, never literal values.  Scope servers narrowly (`GITHUB_TOOLSETS`, `GITHUB_READ_ONLY=1`, narrow directory args for `@modelcontextprotocol/server-filesystem`), and place per-repo servers in the project's `opencode.json` so they do not burn context in other projects (see [OpenCode Setup](https://www.billmongan.com/Ursinus-CS357/Tutorials/OpenCodeSetup) and [Read Gmail](https://www.billmongan.com/Ursinus-CS357/Tutorials/GmailReadOnly) for CLI vs. self-hosted `MCPServer` vs. hosted MCP).
+In Claude Code (`.mcp.json`) and OpenCode (`opencode.json`), reference secrets via `${GITHUB_PAT}` or `{env:GITHUB_PAT}` / `{file:~/.secrets/...}`, never literal values.  Scope servers narrowly (`GITHUB_TOOLSETS`, `GITHUB_READ_ONLY=1`, narrow directory args for `@modelcontextprotocol/server-filesystem`), and place per-repo servers in the project's `opencode.json` so they do not burn context in other projects (see [OpenCode Setup](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs#part-i-one-anatomy-many-tools) and [Read Gmail](https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents#11-wire-an-external-tool) for CLI vs. self-hosted `MCPServer` vs. hosted MCP).
 
 ```json
 { "mcpServers": { "github": {
@@ -556,16 +556,16 @@ Which statement about the trust boundary is true?
 - **Technical:** What new service or security risk do you predict within five years of universal MCP adoption?
 - **Societal:** Standards create network effects and concentrate governance power.  Who controls MCP today, and what safeguards prevent abuse?
 
--> **Coming Up Next:** *RAG: Building and Measuring a Knowledge Base* puts semantic search from [Tokens, Embeddings, and Attention](https://www.billmongan.com/Ursinus-CS357/Tutorials/TokensEmbeddingsAttention) over a whole corpus.  The [Tools and MCP lab](https://www.billmongan.com/Ursinus-CS357/Assignments/ToolsMCP) connects your client to an existing MCP server.
+-> **Coming Up Next:** *RAG: Building and Measuring a Knowledge Base* puts semantic search from [Tokens, Embeddings, and Attention](https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature#part-iv-tokens-embeddings-and-attention) over a whole corpus.  The [Tools and MCP lab](https://www.billmongan.com/Ursinus-CS357/Assignments/ToolsMCP) connects your client to an existing MCP server.
 
 ## Further Reading
 
-- [MCP, REST, and OAuth 2.0, the background for what happens when the Tools and MCP Lab has you sign in to a server](https://www.billmongan.com/Ursinus-CS357/Tutorials/MCPOAuth)
-- [GitHub Superpowers for AI Developers: gitingest, getmcp.io, deepwiki, gdagram, and github.dev, for turning a repository into something an agent can read](https://www.billmongan.com/Ursinus-CS357/Tutorials/GitHubPowerTools)
+- [MCP, REST, and OAuth 2.0, the background for what happens when the Tools and MCP Lab has you sign in to a server](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch#part-iii-mcp-rest-and-oauth-20)
+- [GitHub Superpowers for AI Developers: gitingest, getmcp.io, deepwiki, gdagram, and github.dev, for turning a repository into something an agent can read](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell)
 - Model Context Protocol specification and documentation: https://modelcontextprotocol.io
 - Hugging Face MCP Course (built with Anthropic), whose early units build and connect a compliant MCP server over JSON-RPC: https://huggingface.co/learn/mcp-course/
-- [Read Gmail with OpenCode or Oh My Pi](https://www.billmongan.com/Ursinus-CS357/Tutorials/GmailReadOnly), a read-only Gmail tool three ways: the `gws` command line, a small MCP server you run yourself on `127.0.0.1:8795`, or Google's hosted Gmail MCP server
-- *Pydantic AI From the Loop Up*, Part 8, a real FastMCP server and an agent that discovers its tools over stdio: https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI
+- [Read Gmail with OpenCode or Oh My Pi](https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents#11-wire-an-external-tool), a read-only Gmail tool three ways: the `gws` command line, a small MCP server you run yourself on `127.0.0.1:8795`, or Google's hosted Gmail MCP server
+- *Pydantic AI From the Loop Up*, Part 8, a real FastMCP server and an agent that discovers its tools over stdio: https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time
 - Roy Fielding's REST dissertation, Chapter 5 (online), for the architectural style behind web APIs.
 - Anthropic.  "Introducing the Model Context Protocol" (2024, online).
 

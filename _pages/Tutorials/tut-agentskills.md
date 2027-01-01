@@ -258,4 +258,4 @@ For each, write the test that catches it: a quote-breakout injection probe with 
 - Andrej Karpathy.  "Software 2.0."  *Medium* (2017).
 - Kent Beck.  *Test-Driven Development: By Example*.  Addison-Wesley (2002).
 - OWASP. "Top 10 for Large Language Model Applications."  https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- This course: [Coding Agents]({{ site.baseurl }}/Tutorials/AgentCLIs), [Governing Coding Agents]({{ site.baseurl }}/Tutorials/AgentGovernance), [Testing Agents]({{ site.baseurl }}/Tutorials/TestingAgents).
+- This course: [Coding Agents]({{ site.baseurl }}/Tutorials/AgentCLIs), [Governing Coding Agents]({{ site.baseurl }}/Tutorials/AgentCaseStudies), [Testing Agents]({{ site.baseurl }}/Tutorials/TestingAgents).

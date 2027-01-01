@@ -51,7 +51,7 @@ Project roles are in effect today: **Coordinator**, **Builder(s)**, **Evaluator*
 
 ### Before You Start
 
-**You need:** the judge from the Judge Pipeline Workshop (code route: `judge.py`, its `RUBRIC`, and a `grades.csv`; no-code route: your `promptfooconfig-rubric.yaml` and `grades_promptfoo.csv`), Ollama running with the model the judge was validated against, the rubric adapted to your project's outputs, and three artifacts your project produced this week in one folder.  You also need your system runnable on one laptop, your proposal, and a written list of every tool your agent can call and every source it reads.  That list is the input to Model 5; if it does not exist, writing it is the Scribe's first job while the scorers work in Model 2.  Have the SQR protocol card from the [Structured Peer Review activity](https://www.billmongan.com/Ursinus-CS357/Tutorials/PeerReview) ready for Model 1.
+**You need:** the judge from the Judge Pipeline Workshop (code route: `judge.py`, its `RUBRIC`, and a `grades.csv`; no-code route: your `promptfooconfig-rubric.yaml` and `grades_promptfoo.csv`), Ollama running with the model the judge was validated against, the rubric adapted to your project's outputs, and three artifacts your project produced this week in one folder.  You also need your system runnable on one laptop, your proposal, and a written list of every tool your agent can call and every source it reads.  That list is the input to Model 5; if it does not exist, writing it is the Scribe's first job while the scorers work in Model 2.  Have the SQR protocol card from the [Structured Peer Review activity](https://www.billmongan.com/Ursinus-CS357/Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins) ready for Model 1.
 
 **What you will have at the end:** a logged response to one SQR card, a filled disagreement table, one documented repair, and a one-page threat-model worksheet.
 
@@ -92,7 +92,7 @@ The third line is the one that matters.  A stand-up where nobody is ever blocked
 
 ## Model 1: Cross-Team Proposal Critique
 
-Pair with the team I name.  Swap proposals as they stand today: the living parts (the pre-mortem, the decision log, and the timeline) in their current form, not as submitted.  Each team reads the other's and writes one SQR card, using the protocol from the [Structured Peer Review activity](https://www.billmongan.com/Ursinus-CS357/Tutorials/PeerReview).
+Pair with the team I name.  Swap proposals as they stand today: the living parts (the pre-mortem, the decision log, and the timeline) in their current form, not as submitted.  Each team reads the other's and writes one SQR card, using the protocol from the [Structured Peer Review activity](https://www.billmongan.com/Ursinus-CS357/Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins).
 
 1.  Swap proposals; each team names the section it most wants read (the design decisions are the usual answer).
 2.  Read silently.  Reviewers read for three things: the direction declaration, each design decision's rejected alternative, and what the team has decided *not* to do.
@@ -403,8 +403,8 @@ Write a combined reflection of 150-200 words addressing at least two of the thre
 ## 5.  Further Reading
 
 - [Testing Agents: test types, a small test suite, and prompt regression, for the checks your project's CI runs](https://www.billmongan.com/Ursinus-CS357/Tutorials/TestingAgents)
-- [Red-Teaming LLMs: how attacks on a model work, for the threat-modeling half of today's session](https://www.billmongan.com/Ursinus-CS357/Tutorials/RedTeaming)
-- [Terminal and Filesystem Isolation for Agent Safety: what an agent can reach on disk, and how to narrow it](https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation)
+- [Red-Teaming LLMs: how attacks on a model work, for the threat-modeling half of today's session](https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMJudges#part-iv-red-teaming)
+- [Terminal and Filesystem Isolation for Agent Safety: what an agent can reach on disk, and how to narrow it](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell)
 - [Agent Case Studies](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCaseStudies), the article behind Model 5, with the full incident simulation and the prompt-injection extension.
 - The [Project Thread](https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread), for the stand-up, decision log, and check-in protocols used today.
 - The [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) (2023, v1.1), the source of the LLM labels in Models 3 and 4.

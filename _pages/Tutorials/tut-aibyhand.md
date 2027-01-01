@@ -238,7 +238,7 @@ The practice exercises and reflections here are optional.  You do not submit the
 
 - [Neural Network by Hand worksheet (PDF)]({{ site.baseurl }}/files/activity-neuralnets/nn_by_hand_quadratic_full.pdf), the printable forward-pass and training-step worksheet that extends Part 5.
 - Tom Yeh.  *AI by Hand*, Volume 1: https://www.scribd.com/document/726922630/AI-by-Hand-Vol-1.  Softmax, embedding, dot-product, and attention worksheets in the same style as this article.
-- [Tokens, Embeddings, and Attention]({{ site.baseurl }}/Tutorials/TokensEmbeddingsAttention), the companion concept article for Parts 1 through 3.
+- [Tokens, Embeddings, and Attention]({{ site.baseurl }}/Tutorials/SamplingAndTemperature#part-iv-tokens-embeddings-and-attention), the companion concept article for Parts 1 through 3.
 - [Sampling and Temperature]({{ site.baseurl }}/Tutorials/SamplingAndTemperature), the companion concept article for Part 4.
 - [Sentence Prediction with BERT notebook](https://www.billmongan.com/Ursinus-CS357/files/notebooks/Sentence_Prediction_with_BERT.ipynb), a runnable companion that shows contextual embeddings in action.
 - Jay Alammar.  "The Illustrated Word2Vec" (online).  A visual introduction to embedding geometry.

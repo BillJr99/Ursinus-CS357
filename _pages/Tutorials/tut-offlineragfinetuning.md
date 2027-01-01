@@ -16,7 +16,7 @@ tags:
 
 ## About This Tutorial
 
-The [RAG deck]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-rag.md) built retrieval in memory and measured it. This tutorial does it for real, on one machine, with no network after setup. You will index a small handbook into a vector store that survives a restart, answer questions with citations or an honest abstention, and put the same retrieval behind a [Pydantic AI]({{ site.baseurl }}/Tutorials/PydanticAI) agent.
+The [RAG deck]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-rag.md) built retrieval in memory and measured it. This tutorial does it for real, on one machine, with no network after setup. You will index a small handbook into a vector store that survives a restart, answer questions with citations or an honest abstention, and put the same retrieval behind a [Pydantic AI]({{ site.baseurl }}/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time) agent.
 {: .tb-lede}
 
 One sentence carries the whole tutorial: **RAG changes what the model reads; it never changes the model.** Everything below is a way of watching that sentence hold, and of watching it fail in the two places it usually fails, retrieval and generation.
@@ -360,7 +360,7 @@ Edit `corpus/equipment.md` so training is on **Thursdays** and ingest again. One
 
 ## Section C: The Same RAG System Through Pydantic AI
 
-This section reuses `common.py` from the [Pydantic AI tutorial]({{ site.baseurl }}/Tutorials/PydanticAI). Its default model is `qwen2.5:3b`, because Path 2 depends on tool calling and `qwen2.5:3b` calls tools far more reliably than `llama3.2`. **Path 1** keeps retrieval in your code, before the model is called, so it works with any model. **Path 2** offers retrieval as a typed tool and lets the model decide when to search, which only works with a model that calls tools reliably.
+This section reuses `common.py` from the [Pydantic AI tutorial]({{ site.baseurl }}/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time). Its default model is `qwen2.5:3b`, because Path 2 depends on tool calling and `qwen2.5:3b` calls tools far more reliably than `llama3.2`. **Path 1** keeps retrieval in your code, before the model is called, so it works with any model. **Path 2** offers retrieval as a typed tool and lets the model decide when to search, which only works with a model that calls tools reliably.
 
 <!-- run: id=cs357-tut-offlineragfinetuning-8 viz=show -->
 ```python

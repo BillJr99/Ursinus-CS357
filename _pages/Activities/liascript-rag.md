@@ -23,7 +23,7 @@ By the end of this activity, you can:
 3. Choose where to cut documents into chunks
 4. Score a retriever with recall@k, and use the score to find which part failed
 
-You will need all four in the [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357/Assignments/RAGKnowledgeBase).  If embeddings are new to you, read [*Tokens, Embeddings, and Attention*](https://www.billmongan.com/Ursinus-CS357/Tutorials/TokensEmbeddingsAttention) first.
+You will need all four in the [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357/Assignments/RAGKnowledgeBase).  If embeddings are new to you, read [*Tokens, Embeddings, and Attention*](https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature#part-iv-tokens-embeddings-and-attention) first.
 
 ---
 
@@ -405,7 +405,7 @@ In *RAG Worked Example: Build the Pipeline Together*, we build the lab's whole p
 
 ## 6.  Further Reading
 
-- [*Introduction to RAG*](https://www.billmongan.com/Ursinus-CS357/Tutorials/IntroductionToRAG): every step in plain Python, with nothing to install.
+- [*Introduction to RAG*](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch#part-ii-introduction-to-rag-chunk-embed-retrieve-ground-measure): every step in plain Python, with nothing to install.
 - [*Offline RAG and LoRA, End to End*](https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning): an index that survives a restart, the same search as a Pydantic AI tool, and a measured comparison of RAG and fine-tuning.
 - Melanie Mitchell.  *AI: A Guide for Thinking Humans*, Chapter 4.
 - Patrick Lewis et al. "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks."  *NeurIPS* (2020).  The original RAG paper.
