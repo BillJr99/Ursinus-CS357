@@ -50,15 +50,21 @@ Apply the **dual newspaper test**.  Describe what an accurate account of a harmf
 
 Use the ACM Code of Ethics to ask for a specific design choice and a way to verify it.
 
-| Clause | Evidence to request |
-|---|---|
-| 1.1, societal well-being | Identify people affected beyond the immediate user. |
-| 1.2, avoiding harm | Demonstrate a likely failure and the control that stops it. |
-| 1.6, privacy | Show which fields the task requires and what the system discards. |
-| 2.5, thorough evaluation | Test failure modes and report limitations. |
-| 3.1, public good | Name who can escalate a conflict with the client’s goal. |
+| Clause | Mechanism | Evidence to request |
+|---|---|---|
+| 1.1, societal well-being | Assess effects on third parties. | Identify people affected beyond the immediate user. |
+| 1.2, avoiding harm | Detect anomalies, alert a person and log incidents. | Demonstrate a likely failure and the control that stops it. |
+| 1.6, privacy | Let users decline optional data collection. | Show which fields the task requires and what the system discards. |
+| 2.5, thorough evaluation | Test adversarial inputs and break results down by group. | Test failure modes and report limitations. |
+| 3.1, public good | Require ethics review and record reasons for overrides. | Name who can escalate a conflict with the client’s goal. |
 
 A minimal footprint means asking only for the access a task needs, preferring reversible changes and asking a person when uncertain.  Compare an inbox assistant that reads and drafts with one that can also send.  Write down the extra permission, the point of confirmation and the evidence you would keep if a mistake occurred.
+
+### Who answers when an agent causes harm?
+
+An employer trains a screening tool on past hiring decisions. The tool learns a pattern in those records and filters out qualified applicants from one group. The hiring manager never sees their applications.
+
+Trace the decision backward. What could the manager have checked? Who chose to use the tool? What could the developer have tested before deployment? Who assembled the historical records? For each party, identify what they knew, what they controlled and when they could have prevented the harm. Use the table to ask for evidence before you assign responsibility.
 
 ## Can everyone use the control?
 
@@ -72,6 +78,10 @@ Try reviewing a reply with only the keyboard.  Can you reach the copy button and
 - Reading assistance can simplify language.  Check whether the meaning survived.
 - Augmentative and alternative communication (AAC) can help someone compose a message.  Let the speaker control what the system says for them.
 - Sign recognition needs examples of the people and language it is meant to serve.  Ask whose signing the training data represents.
+
+### The training data gap
+
+If training data contains little speech from a particular group, a captioning system may make more mistakes for those speakers. A high overall accuracy can hide that gap when the same speakers also make up a small share of the test set.
 
 ### Compare error rates
 
@@ -139,6 +149,16 @@ The practice record names a purpose and users.  It lacks human oversight and kno
 Sector matters too.  In healthcare investigate patient privacy under HIPAA and whether FDA software rules apply.  In finance check model risk management guidance such as SR 11-7.  In education ask which student records fall under FERPA and relevant state protections.  Use the readings below to identify questions for review.
 
 Return to the essay.  Give your recommendation, one accessible way to challenge the action and one test that could change your mind.  Separate responsibility for building the model, choosing where to deploy it and authorizing the particular action.
+
+### Which records does the agent handle?
+
+Check the duties that apply to the particular use as well as its risk category.
+
+| Rule | Duty in the example | What to check |
+|---|---|---|
+| HIPAA | Protect identifiable patient information. | Before sending intake forms to an external model provider, check for the required business associate agreement. |
+| FERPA | Restrict access to student education records. | Can a student asking for grades see another student’s record? |
+| GDPR, Article 17 | Handle requests to erase personal data where the right applies. | Can the team trace a person’s record and respond to a removal request? |
 
 ## Reflection Prompt
 
