@@ -96,7 +96,7 @@ cd ~/cs357          # go there ( ~ means your home directory )
 cat notes.md        # print a file
 less agent.log      # page through a long file ( q to quit )
 grep ERROR agent.log      # print only the lines containing ERROR
-python script.py          # run a program
+python3 script.py         # run a program (Windows: python script.py)
 ps aux | grep ollama      # is that process actually running?
 ```
 
@@ -382,7 +382,7 @@ git commit -m "Add standing instructions for the agent"
 git push
 ```
 
-Only `AGENTS.md` is new here; the other files are already committed.  The third rule is the one doing real work.  An agent that hits an authentication failure will try to fix it, because fixing things is what you asked it to do, and every repair available to it is worse than stopping.  "Stop and tell me" is not the agent's instinct.  It is a rule you give it.
+Only `AGENTS.md` is new here; the other files are already committed.  The third rule matters for your safety.  An agent that hits an authentication failure will try to fix it, because fixing things is what you asked it to do, and every repair available to it is worse than stopping.  "Stop and tell me" is not the agent's instinct.  It is a rule you give it.
 
 That file is a **system prompt you keep in version control**.  You will refine it all semester.
 
