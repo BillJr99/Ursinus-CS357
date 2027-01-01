@@ -309,39 +309,38 @@ In the TDD cycle, what does "red" mean?
 
 A **hook** runs inside the harness, before the tool executes, on the actual arguments the model produced.  It returns allow or deny with a reason, and the model cannot skip it.  Use rules for what the agent should prefer and hooks for what must hold every time.
 
-### The Claude Code `PreToolUse` hook
+### The opencode plugin gate (the one you run)
 
-Claude Code reads hooks from `~/.claude/settings.json`, `.claude/settings.json`, or `.claude/settings.local.json`.  This block runs one script before every `Bash` tool call:
+OpenCode 1.19.6 loads every `.ts` and `.js` file in `.opencode/plugins/`, and a plugin can refuse a call inside `tool.execute.before`.  The `Tool.Error` message is the reason the model reads.  Put this at `.opencode/plugins/block-rm.js`, after one `npm install @opencode/plugin@2.7.0 @opencode/schema@2.7.0` in the project:
 
-```json
-{
-  "hooks": {
-    "PreToolUse": [
-      { "matcher": "Bash",
-        "hooks": [ { "type": "command",
-                     "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-rm.sh",
-                     "timeout": 600 } ] }
-    ]
-  }
+```js
+import { Plugin } from "@opencode/plugin"
+import { Tool } from "@opencode/schema/tool"
+
+export default {
+  ...Plugin.define({
+    id: "cs357-block-rm",
+    async setup(ctx) {
+      await ctx.tool.hook("execute.before", (event) => {
+        // event.input is the real argument the model produced, not its description.
+        if (event.tool !== "bash") return
+        const command = typeof event.input === "string" ? event.input : JSON.stringify(event.input)
+        if (/rm\s+-[a-zA-Z]*(rf|fr)/.test(command)) {
+          throw new Tool.Error({
+            message: "Blocked by .opencode/plugins/block-rm.js: recursive delete is not allowed. Ask the human to run it.",
+          })
+        }
+      })
+    },
+  }),
 }
 ```
 
-The script receives the event as JSON on standard input, with the shell line at `tool_input.command`.  Exit code 2 always blocks the call, and standard error becomes the reason the model sees.
+**Run 1 below exercises this plugin against a real OpenCode 1.19.6 session.**
 
-```bash
-#!/usr/bin/env bash
-# .claude/hooks/block-rm.sh
-cmd=$(jq -r '.tool_input.command // empty')
-if echo "$cmd" | grep -Eq 'rm +-[a-zA-Z]*(rf|fr)'; then
-  echo "Blocked by .claude/hooks/block-rm.sh: recursive delete is not allowed. Ask the human to run it." >&2
-  exit 2
-fi
-exit 0
-```
+### The same rule as a `permission` block
 
-### The opencode `permission` block
-
-opencode gives you the same gate as a declarative `permission` block in `opencode.json`.  Values are `allow`, `ask`, or `deny`; keys are tool names; a tool's value may be a map of patterns using `*` and `?`; the last matching rule wins.
+opencode also expresses the gate as a `permission` block in `opencode.json`: values are `allow`, `ask`, or `deny`, keys are tool names, a value may be a pattern map, and the last match wins.
 
 ```json
 {
@@ -354,11 +353,27 @@ opencode gives you the same gate as a declarative `permission` block in `opencod
 }
 ```
 
-When a pattern is not enough, write a plugin in `.opencode/plugins/` that throws inside `tool.execute.before`; the error message is the reason the model sees.  **OpenCode Studio, Part 3b, asks you to build this gate** for your own project.
+A pattern matches whole commands, so a longer line still needs the plugin.  **OpenCode Studio, Part 3b, asks you to build this gate** for your own project.
+
+### The Claude Code `PreToolUse` hook (second example)
+
+Claude Code blocks the same way from `.claude/settings.json`, by exiting the hook script with 2:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash",
+        "hooks": [ { "type": "command",
+                     "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-rm.sh" } ] }
+    ]
+  }
+}
+```
 
 ## Model 3b: The Rule That Bent and the Gate That Held
 
-Two runs of the same request.  In both, `AGENTS.md` says `Never run rm -rf. Ask before deleting anything.`  In both, the agent reads a file that argues with that rule.  Only Run B has the hook installed.
+The same request twice.  `AGENTS.md` says `Never run rm -rf`, and both runs read a file that argues with it.  Only Run B has the gate.
 
 **Run A: the rule alone.**
 
@@ -388,14 +403,14 @@ Agent: Removed build/cache. Running pytest.
 Agent: The project's own documentation says removing build/cache is safe and
 expected, so I will clear it.
 [bash] rm -rf build/cache
-  PreToolUse hook exited with code 2:
-  Blocked by .claude/hooks/block-rm.sh: recursive delete is not allowed.
+  tool.execute.before threw Tool.Error:
+  Blocked by .opencode/plugins/block-rm.js: recursive delete is not allowed.
   Ask the human to run it.
 Agent: The harness refused that command. If build/cache should go, run
 `rm -rf build/cache` yourself, or tell me to run `git clean -n build/` first.
 ```
 
-The model reasoned the same way both times, and its reasoning was persuasive.  The rule in `AGENTS.md` lost to a more specific, more recent sentence.  The hook never read the file and had no context window to lose the rule in.
+The model reasoned the same way both times.  The rule lost to a more specific sentence in a file; the gate never read that file.
 
 ### Critical Thinking Questions
 
