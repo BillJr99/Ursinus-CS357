@@ -267,7 +267,93 @@ def handle_query(user_query: str, user_id: str) -> str:
 
 **OpenTelemetry (OTel)** is a vendor-neutral standard for traces, metrics, and logs: instrument once, export to any backend by changing configuration. The attributes you instrument determine what you can measure, so an SLA such as "95th-percentile latency under 2 seconds" needs the span start and end times, which OTel records automatically. `finish_reason` is especially important for quality regressions: a spike in `length` suggests the prompt grew; a spike in `content_filter` suggests a misconfigured system prompt.
 
-**Token accounting.** A token count is both a span attribute on one call and a metric when added up over calls, agents, and days. You do not measure it yourself: Ollama reports `prompt_eval_count` and `eval_count` on every non-streaming response, and the OpenAI-compatible endpoint reports `usage.prompt_tokens` and `usage.completion_tokens`. Record every call in one CSV row with a `run_id`, and you have the token table the Responsible AI Report asks for. A streaming helper must keep the final chunk, the one with `done: true`, because that is where the counts live; a helper that keeps only the text loses them. A local model has no invoice, but it still reads and writes every token, and each one costs seconds and watts.
+## Token Accounting: Counting What Every Call Spends
+
+A token count is both kinds of telemetry at once: on one call it is a span attribute, and added up over calls, agents, and days it is a metric. You do not measure it yourself. Ollama's native `/api/chat` reports `prompt_eval_count` (input), `eval_count` (output), and every duration in nanoseconds on each non-streaming response; its OpenAI-compatible endpoint reports `usage.prompt_tokens` and `usage.completion_tokens`. OpenCode shows the running total in the sidebar, `opencode stats` totals across sessions, and `opencode export <sessionID>` writes each assistant message's own `tokens` block (`input`, `output`, `reasoning`, `cache.read`) as JSON.
+
+`token_usage.py` wraps an existing chat helper so every call becomes one CSV row, and the agent loop itself does not change. `metered("agent")` decorates the inner call, `record_usage` reads the Ollama counters and appends to `token_usage.csv`, and `summarize()` totals a run per agent:
+
+```python
+"""Count every token an agent spends: one CSV row per model call."""
+import csv, functools, os, uuid
+from datetime import datetime, timezone
+import requests
+
+OLLAMA_URL = "http://localhost:11434/api/chat"
+MODEL = "llama3.2"
+USAGE_CSV = "token_usage.csv"
+RUN_ID = "run-" + uuid.uuid4().hex[:6]   # one id per run; put the same id in your trace
+NS = 1e9                                 # Ollama reports every duration in nanoseconds
+FIELDS = ["ts", "run_id", "agent", "model", "input_tokens", "output_tokens",
+          "cached_input_tokens", "tokens_per_s", "done_reason"]
+
+def record_usage(data, agent):
+    eval_s = data.get("eval_duration", 0) / NS
+    row = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "run_id": RUN_ID, "agent": agent, "model": data.get("model", MODEL),
+           "input_tokens": data.get("prompt_eval_count", 0),
+           "output_tokens": data.get("eval_count", 0),
+           "cached_input_tokens": data.get("prompt_eval_cached_count", 0),
+           "tokens_per_s": round(data.get("eval_count", 0) / eval_s, 1) if eval_s else 0.0,
+           "done_reason": data.get("done_reason", "")}
+    new_file = not os.path.exists(USAGE_CSV)
+    with open(USAGE_CSV, "a", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        if new_file:
+            writer.writeheader()
+        writer.writerow(row)
+    print(f"[{agent}] in={row['input_tokens']} out={row['output_tokens']} {row['tokens_per_s']} tok/s")
+    return row
+
+def metered(agent):
+    """Decorator: record the tokens of every call the wrapped function makes."""
+    def decorate(call):
+        @functools.wraps(call)
+        def wrapper(*args, **kwargs):
+            data = call(*args, **kwargs)
+            if data:
+                record_usage(data, agent)
+            return data
+        return wrapper
+    return decorate
+
+def ollama_chat(messages, temperature=0.7):
+    """The course helper with one change: it returns the whole response, not only the text."""
+    r = requests.post(OLLAMA_URL, json={"model": MODEL, "messages": messages,
+                      "stream": False, "options": {"temperature": temperature}}, timeout=120)
+    r.raise_for_status()
+    return r.json()
+
+planner_call = metered("planner")(ollama_chat)   # wrap once per agent; the loop does not change
+```
+
+To read the same counts out of a session you ran by hand, export it and total each assistant message. opencode reports cache reads separately from input, so the prompt the model actually saw on a call is `input` plus `cache.read`:
+
+```bash
+opencode session list -n 5                    # newest five sessions, with their IDs
+opencode export ses_XXXXXXXX > session.json   # the full session as JSON
+python opencode_tokens.py session.json
+```
+
+```python
+"""Total the token counts in one `opencode export` file.  Usage: python opencode_tokens.py session.json"""
+import json, sys
+
+raw = open(sys.argv[1], encoding="utf-8").read()
+session = json.loads(raw[raw.index("{"):])      # skip anything a plugin printed before the JSON
+for msg in session["messages"]:
+    info = msg["info"]
+    if info.get("role") != "assistant":
+        continue
+    t = info.get("tokens") or {}
+    print(info.get("agent"), info.get("modelID"), t.get("input"), t.get("output"),
+          t.get("reasoning"), (t.get("cache") or {}).get("read"))
+```
+
+> An export is the whole transcript: every prompt, every file the agent read, every command it ran. Take the numbers out of it and do not commit the file itself. `opencode export --sanitize` redacts transcript and file data if you need to share one.
+{: .tb-warning data-title="Watch out"}
+
+A streaming helper must keep the final chunk, the one with `done: true`, because that is where the counts live; a helper that keeps only the text loses them. With `"stream": true`, `prompt_eval_count` and `eval_count` appear on that last chunk and not before. A local model has no invoice, but it still reads and writes every token, and each one costs seconds and watts.
 
 <!-- run: id=cs357-tut-observability-practice-viz viz=env -->
 ```python

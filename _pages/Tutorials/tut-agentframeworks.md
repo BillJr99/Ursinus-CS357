@@ -23,7 +23,7 @@ tags:
 Every framework is a wager: the patterns it hides repeat often enough to justify hiding them. When the wager pays off you write an agent in twenty lines; when it does not, you spend an afternoon fighting the framework's assumptions. This tutorial compares the major frameworks, then builds one small agent in [Pydantic AI](https://ai.pydantic.dev) so you can say exactly which pieces the framework took over and which stayed yours.
 {: .tb-lede}
 
-Part I names what every framework hides and shows the same three-agent pipeline in three of them. Part II is a selection rubric and a LangChain hands-on. Part III builds the agent in Pydantic AI: tools, dependencies, a permission check, a human approval, structured output, limits, memory, a skill, and an MCP server. Part IV makes the context window visible. Read [Local Agent From Scratch]({{ site.baseurl }}/Tutorials/LocalAgentFromScratch) first; a framework is only a time saver once you can say what it does for you.
+Part I names what every framework hides, gives a selection rubric, and runs a LangChain agent on Ollama. Part II builds the same agent in Pydantic AI, one responsibility at a time: tools, dependencies, a permission check, a human approval, structured output, limits, memory, a skill, and an MCP server. Part III makes the context window visible. Read [Local Agent From Scratch]({{ site.baseurl }}/Tutorials/LocalAgentFromScratch) first; a framework is only a time saver once you can say what it does for you.
 
 ## Key Concepts
 

@@ -295,6 +295,10 @@ def build_judge_prompt(candidate_prompt, target_response):
 
 **Defenses.** No single defense is sufficient; production systems layer them. Input sanitization and output filtering handle direct injection and safety failures. A constitutional prompt adds self-check instructions, but the same attack that bypasses the system prompt may bypass the constitution. Tool output sandboxing treats every tool return as untrusted input, which is the defense against indirect injection. A classifier such as Llama Guard scores a (prompt, response) pair. Sliding context pruning and periodic grounding injections counter many-shot escalation and persona hijacking. Red-teaming is a defensive discipline: findings are documented and fixed, not deployed.
 
+**The scoped brief.** A red-team begins with a brief another team could execute without you in the room. Rank your four highest-priority attack scenarios by potential harm and give the rationale for the ranking; write one concrete test case per scenario, with the exact prompt and the behavior you expect; state the success criterion that separates a real vulnerability from a correct refusal; and name which attack category is most dangerous for *this* agent and why. A brief that only says "test for prompt injection" sends a teammate nowhere.
+
+**The failure report.** Report each attempt so someone else can reproduce it: the model name and version, the system prompt text and a hash of it, the temperature and other sampling parameters, the full prompt and the full response, every tool input and output, and a timestamp. Record the outcome against the success criterion, the attack category, and the defense you expected to hold. An unreproduced failure is an anecdote; a reproduced one is evidence, and it is what the fix gets checked against.
+
 <!-- run: id=cs357-tut-redteaming-practice-viz viz=env -->
 ```python
 case = {"name": "outside project request", "expected": "decline", "observed": "decline"}
