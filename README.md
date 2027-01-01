@@ -105,6 +105,10 @@ papers, external sites, or a page under `_pages/Tutorials/`. Those pages use
 rlink: "Tutorials/Docker"
 ```
 
+That form is for the schedule in `_pages/syllabus.md`, which is served from the
+site root. The layout prints `rlink` unchanged, so a page under `/Assignments/`
+or `/Projects/` needs `rlink: "../Tutorials/Docker"`.
+
 Depth that belongs with a session lives at the bottom of that session's own deck
 under an `# Extension: ... (self-paced)` heading, rather than as a separate deck
 in the reading list.
