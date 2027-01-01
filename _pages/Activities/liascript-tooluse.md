@@ -12,15 +12,15 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Tool Use and Function Calling
 
-In *Hallucinations and Evaluating Agent Outputs*, you matched tool use to the hallucinations it fixes: facts the model should look up rather than recall.  Today you build that tool use.  Our agent from *The Agent Loop: Perceive, Plan, Act* activity pulled `calc(...)` out of free text with a regular expression, and that worked until it did not.  Today we upgrade to **structured function calling**, also called tool use.  The model emits a machine-readable request to run a function, and your program runs it.  We cover why structure beats parsing, how to write a tool schema, native function calling with Ollama, and safety boundaries for tools that change the world.
+In *Hallucinations and Evaluating Agent Outputs*, you matched tool use to the hallucinations it fixes: facts the model should look up rather than recall.  Today you build that tool use.  Our agent from *The Agent Loop* pulled `calc(...)` out of free text with a regular expression, and that worked until it did not.  Today we upgrade to **structured function calling**: the model emits a machine-readable request to run a function, and your program runs it.  We cover why structure beats parsing, how to write a tool schema, native function calling with Ollama, and safety boundaries.
 
-This session connects to the [Local Agent lab](https://www.billmongan.com/Ursinus-CS357/Assignments/LocalAgent), and the [Tools and MCP lab](https://www.billmongan.com/Ursinus-CS357/Assignments/ToolsMCP) builds on it and on the MCP session.  Today's session covers the protocol and what it costs; the full build below is yours to run for practice.
+This session connects to the [Local Agent lab](https://www.billmongan.com/Ursinus-CS357/Assignments/LocalAgent); the [Tools and MCP lab](https://www.billmongan.com/Ursinus-CS357/Assignments/ToolsMCP) builds on it and on the MCP session.
 
 ---
 
 ## Directions and Group Roles
 
-Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Please think each model and question through on your own first, then talk it over with your group.  The Recorder posts your answers to the Class Activity Questions discussion board, and the Presenter reports out wherever you disagreed or found another approach.  After class, please respond to the reflective prompt on your own in your notebook.
+Work in your POGIL team with rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Think each model and question through on your own first, then talk it over with your group.  The Recorder posts your answers to the Class Activity Questions board; the Presenter reports out wherever you disagreed.  After class, respond to the reflective prompt on your own.
 
 ---
 
@@ -55,11 +55,11 @@ Anything marked self-paced is for outside class, and nothing graded assumes it.
 
 ## 1.  The Contract
 
-The regex approach from *The Agent Loop* activity breaks on real user input.  Structured function calling fixes it: the model returns a machine-readable JSON request instead of prose, and authority over execution moves into your code.  This part shows both halves.
+The regex approach from *The Agent Loop* activity breaks on real user input.  Structured function calling fixes it: the model returns a machine-readable JSON request instead of prose, and authority over execution moves into your code.
 
-In *The Agent Loop* activity our agent found tool calls with string patterns like `calc(3+4)`.  That works in a controlled demo and fails at once in the real world.  Users write "calculate 3 plus 4" or "what is 3+4?", and the regex matches nothing.  Worse, a model asked to call a tool in free text might write "I will now call the calculator with the arguments 3 and 4": grammatical, clear to a human, and useless to a regex.  Structured function calling gives the model a formal protocol.  Instead of burying a tool call in prose, the model returns a JSON object that your code can execute reliably.  It is the difference between telling a colleague "please send the email" and a computer sending a precisely formatted API request.
+In *The Agent Loop* our agent found tool calls with string patterns like `calc(3+4)`.  That works in a demo and fails in the real world: users write "calculate 3 plus 4" or "what is 3+4?", and the regex matches nothing.  Worse, a model asked to call a tool in free text might write "I will now call the calculator with the arguments 3 and 4": grammatical and useless to a regex.  Structured function calling gives a formal protocol: the model returns a JSON object your code can execute reliably, the difference between telling a colleague "please send the email" and a computer sending a formatted API request.
 
-A tool is a typed function the model may ask for.  You describe each tool with a schema: a name, a natural-language description, and parameters with types.  The description is not documentation for humans.  It is *the only thing the model knows about what the tool does*, so writing it clearly is prompt engineering.  Modern chat APIs, including Ollama's, accept a `tools` list.  When the model chooses to use a tool, the API returns a structured `tool_calls` field instead of prose:
+A tool is a typed function the model may ask for.  You describe each tool with a schema: a name, a natural-language description, and typed parameters.  The description is not documentation for humans; it is *the only thing the model knows about what the tool does*, so writing it clearly is prompt engineering.  Ollama accepts a `tools` list.  When the model chooses a tool, the API returns a structured `tool_calls` field instead of prose:
 
 ```
 request:  messages + tools=[{name, description, parameters}]
@@ -91,10 +91,6 @@ Two teams expose the same function with different schemas:
 2.  The model passes `course_code="the AI class"`.  Whose bug is this (the model's or the schema's), and what one schema change reduces it?
 
    > *Hint: The model is trying to be helpful by passing what the user said.  But the schema's parameter description should have told the model what *format* is expected.  Adding an example ("e.g., CS357 or BIO110") and a constraint ("must be a valid department abbreviation followed by a 3-digit number") gives the model the signal it needs to recognize that "the AI class" is not a valid argument.*
-
-3.  List the three places natural language appears in this protocol, and rank them by how much care they deserve.  (The Recorder writes a priority order with justification.)
-
-   > *Hint: Natural language appears in (a) the tool's description field, (b) the parameter description fields, and (c) the user's message.  Rank them: which one do you write, and the model read, at every call, making it the most consequential to get right?  Which one does a user write, and may be ambiguous?*
 
 ---
 
@@ -132,15 +128,11 @@ Notice the column that does not exist: none of the four guarantees that the answ
 
 ### Critical Thinking Questions
 
-1b.  The two-tool agent in Part II parses the model's output.  Which of these four modes does it use, and which specific line of its code would break first if the model answered in prose one time in fifty?
+3.  The two-tool agent in Part II parses the model's output.  Which of these four modes does it use, and which specific line of its code would break first if the model answered in prose one time in fifty?
 
    > *Hint: Look at where the code reaches into the response for a field.  What happens to that expression when the field is not there?*
 
-2b.  You have a required field with five allowed values.  JSON mode gets it right about 95 percent of the time; grammar-constrained decoding gets the format right every time.  Name a situation where you would still choose JSON mode, and say specifically what you are buying with the other five percent.
-
-   > *Hint: Grammar constraints need a runtime that supports them.  What does that cost you in portability across the hosted and local models you have used so far?*
-
-3b.  A tool call comes back with `{"days": "seven"}` where your schema declared an integer.  Which of the four guarantees was violated, which one would have caught it, and where in your agent loop should the check live so that the model gets a chance to fix it?
+4.  A tool call comes back with `{"days": "seven"}` where your schema declared an integer.  Which of the four guarantees was violated, which one would have caught it, and where in your agent loop should the check live so that the model gets a chance to fix it?
 
    > *Hint: There is a difference between rejecting the call and telling the model why you rejected it.  Only one of those lets the loop recover.*
 
@@ -150,9 +142,9 @@ The sections below go further, into schema design and a full validation pipeline
 
 ## 2.  A Two-Tool Agent
 
-In this part you run a working two-tool agent.  It knows today's date and can compute a deadline.  Watch the `[tool]` print lines as it runs.  Each one marks a moment where your Python program, not the model, ran a function and handed the result back to the model for the next step.
+In this part you run a working two-tool agent.  It knows today's date and can compute a deadline.  Watch the `[tool]` lines: each marks a moment where your program, not the model, ran a function and handed the result back.
 
-The code below defines two tools, `get_today` and `days_until`.  It describes them in JSON Schema format so that the model knows what each tool does and what arguments it expects.  Then it runs a perceive-plan-act loop: the agent receives input, decides what to do, runs a tool or answers, and repeats.  The loop calls whichever tool the model requests.
+The code below defines two tools, `get_today` and `days_until`, in JSON Schema format, then runs a perceive-plan-act loop: receive input, decide, run a tool or answer, repeat.  The loop calls whichever tool the model requests.
 
 ---
 
@@ -233,23 +225,23 @@ The model may call `get_today` first, which adds a second `[tool]` line above th
 
 ## Model 2: Trace the Protocol
 
-The message sequence is the core of how a tool-calling agent works.  If you can say exactly what each message contains and who wrote it (a human, the model, or your Python code), you understand the full control flow, and you know where to add governance at each step.  The trace is also your debugging tool.  When an agent misbehaves, find the message that holds the wrong information, and you know which component to fix.
+The message sequence is the core of a tool-calling agent.  If you can say what each message contains and who wrote it (human, model, or your code), you understand the control flow and where to add governance.  The trace is also your debugging tool: when an agent misbehaves, find the message with the wrong information.
 
 ### Critical Thinking Questions
 
-4.  List the exact sequence of messages exchanged for the question above (roles and brief content descriptions).  Which message did our Python code write, rather than a human or the model?
+5.  List the exact sequence of messages exchanged for the question above (roles and brief content descriptions).  Which message did our Python code write, rather than a human or the model?
 
    > *Hint: The sequence is: (1) user message with the question, (2) model response with a tool_call request, (3) ??? written by Python code, (4) model response with the final answer.  What does message 3 contain?  Look at the line `msgs.append({"role": "tool", "content": result})`; who wrote that line of the conversation?*
 
-5.  The registry lookup `REGISTRY[name]` is a security boundary.  What does it prevent that a Python `eval` of the model's text output would not?
+6.  The registry lookup `REGISTRY[name]` is a security boundary.  What does it prevent that a Python `eval` of the model's text output would not?
 
    > *Hint: If the model could request execution of arbitrary Python code strings (like `eval("import os; os.system('rm -rf /')")`), what would happen?  The registry only allows functions that you explicitly added to it.  What is the maximum damage a malicious or confused model can do through the registry?*
 
-6.  Add (on paper) a `send_email(to, body)` tool.  Which single line of today's code would you wrap with a human-confirmation gate, and why there rather than in the prompt?
+7.  Add (on paper) a `send_email(to, body)` tool.  Which single line of today's code would you wrap with a human-confirmation gate, and why there rather than in the prompt?
 
-   > *Hint: Find the line `result = REGISTRY[name](**args)`.  What happens immediately before this line?  What happens immediately after?  Where in this sequence would a confirmation dialog ("Are you sure you want to send this email to X?") fit?  Why is it more reliable to enforce this in code than by adding "always ask for confirmation before sending email" to the prompt?*
+   > *Hint: Find the line `result = REGISTRY[name](**args)`.  Where would a confirmation dialog fit?  Why is code more reliable than adding "always ask before sending email" to the prompt?*
 
-> **Common Misconception:** Many beginners assume the language model "executes" the tool itself, as if the model ran Python code or queried a database during its forward pass.  It does not.  The model only *describes* which function it wants called and with what arguments, in structured JSON.  Your Python program reads that description, looks up the function in the registry, calls it, and sends the result back to the model.  The model never has direct access to your file system, your network, or any other resource.  Your code mediates all of that access, and that is where governance lives.
+> **Common Misconception:** Many beginners assume the language model "executes" the tool itself.  It does not.  The model only *describes* which function it wants called, in structured JSON.  Your program reads that, looks up the function in the registry, calls it, and sends the result back.  The model never has direct access to your file system or network; your code mediates all of it, and that is where governance lives.
 
 In native function calling, the component that actually executes the function is:
 
@@ -258,17 +250,17 @@ In native function calling, the component that actually executes the function is
 [(X)] Your program, after reading the model's structured request
 [( )] The vector database
 
-> **From this loop to a framework.**  Every line of `agent()` above is something an agent framework would otherwise do for you: keep `msgs`, send `TOOLS`, look up `REGISTRY[name]`, append the `tool` message, and stop after `max_steps`.  Write it by hand first, so that you know what you are handing over.  Then read *Pydantic AI From the Loop Up* (https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI).  It runs this same `get_today` and `days_until` task in Pydantic AI and maps each line here onto what the framework took over.  It also lists what stays your job: the permission check from question 6, approval before a write, and checking that the answer is right.
+> **From this loop to a framework.**  Every line of `agent()` is something a framework would do for you: keep `msgs`, send `TOOLS`, look up `REGISTRY[name]`, append the `tool` message, stop after `max_steps`.  Write it by hand first, so you know what you are handing over.  Then read *Pydantic AI From the Loop Up* (https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI), which runs this task in Pydantic AI and lists what stays your job: the permission check, approval before a write, and checking the answer.
 
 ---
 
 ## 2b.  The Same Tools, Served Through OpenWebUI
 
-The agent above talks straight to Ollama on port `11434`.  In many of our setups, **OpenWebUI** sits in front of the model and exposes an OpenAI-compatible endpoint on port `3000`.  The tool protocol is identical.  The same `TOOLS` schema list travels in the request.  Three things change: the URL, an `Authorization: Bearer` key (from OpenWebUI's *Settings -> Account -> API Keys*), and the shape of the JSON you read back.  OpenAI-style responses nest the reply under `choices[0].message`, and each tool call's `arguments` arrives as a JSON string that you must `json.loads`, rather than the ready-made dict Ollama returns.
+The agent above talks straight to Ollama on port `11434`.  In many setups, **OpenWebUI** sits in front with an OpenAI-compatible endpoint on port `3000`.  The protocol is identical; the same `TOOLS` list travels in the request.  Three things change: the URL, an `Authorization: Bearer` key, and the response shape.  OpenAI-style responses nest the reply under `choices[0].message`, and `arguments` arrives as a JSON string you must `json.loads`.
 
-Whether native tool calling works at all still depends on the model underneath.  A tool-capable model (for example `llama3.1`/`llama3.2`, `qwen2.5`, or `mistral-nemo`) fills in `tool_calls`.  A model without tool training answers in prose, and you fall back to the week-1 parsing approach.
+Whether native tool calling works depends on the model.  A tool-capable model (`llama3.1`/`llama3.2`, `qwen2.5`, `mistral-nemo`) fills in `tool_calls`; a model without tool training answers in prose, and you fall back to the week-1 parsing.
 
-> **Which model for tool calling?**  `qwen2.5:3b` (about 1.9 GB, `ollama pull qwen2.5:3b`) is the course's recommended model for tool calling.  It is the same size as `llama3.2` and calls tools far more reliably: in our tests, `llama3.2` sometimes wrote a tool call as plain text instead of making one, or ignored a tool's result in its answer.  The agent above already uses `qwen2.5:3b`, and `llama3.2` remains the model for plain chat.
+> **Which model for tool calling?**  `qwen2.5:3b` (about 1.9 GB) is the course's recommended model for tool calling.  It is the size of `llama3.2` and calls tools more reliably: `llama3.2` sometimes wrote a tool call as plain text or ignored a result.  The agent above uses `qwen2.5:3b`; `llama3.2` remains for plain chat.
 
 ---
 
@@ -314,13 +306,13 @@ def agent_openwebui(question, max_steps=4):
 print(agent_openwebui("How many days until December 7, 2026?"))
 ```
 
-The point is the *portability of the protocol*.  You describe a function once as a schema, and the same description drives tool use against Ollama directly, against OpenWebUI, and against any other OpenAI-compatible server.  Your tool implementations and your executor loop do not change.  Only the transport does.
+The point is *portability*: you describe a function once as a schema, and the same description drives tool use against Ollama, OpenWebUI, and any other OpenAI-compatible server.  Your tools and executor loop do not change; only the transport does.
 
 ---
 
 # Part III: What a Tool Call Costs in the Context Window
 
-Part II traced the *messages* in a tool call: who writes each one and in what order.  This part traces the *tokens*.  Everything the model can see on a turn shares one fixed-size buffer, the context window (see the *Memory and the Small Context Window Principle* activity): the system prompt, the whole conversation history, every tool schema you offer, and every tool result.  Tools are not free riders in that buffer.  Knowing their token cost separates an agent that stays fast and accurate from one that slows down, costs more, and starts picking the wrong tool.  MCP, next session, changes where tool schemas come from but not where they land: every tool a connected server advertises is one more schema in this buffer.
+Part II traced the *messages* in a tool call.  This part traces the *tokens*.  Everything the model can see shares one fixed-size buffer, the context window (see *Memory and the Small Context Window Principle*): the system prompt, the history, every tool schema, and every tool result.  Tools are not free riders in that buffer.  Knowing their token cost separates an agent that stays fast and accurate from one that slows down and picks the wrong tool.  MCP, next session, changes where schemas come from, not where they land: every tool a server advertises is one more schema.
 
 ## Model 3: The Token Ledger of a Tool Call
 
@@ -338,21 +330,17 @@ Return to the message sequence from Model 2 and attach an approximate token cost
 | 5 | Second `tool`-role result | Your code | ~10 | Yes |
 | 6 | Final natural-language answer | Model | ~20 | Yes |
 
-Two facts fall out of this ledger.  First, the two tool schemas cost about 150 tokens on every single turn, whether or not either tool is used.  They are standing furniture in the prompt, exactly like the system prompt.  Offer twenty tools and you carry twenty schemas in every request for the whole conversation.  Second, each tool use is a **round-trip**: the request (row 2) and the result (row 3) both land in the history and stay there.  A tool that returns 200 tokens of search results does not cost 200 tokens once.  It costs 200 tokens on every later turn, because the whole history is re-sent each time.  This is the same token-occupancy accounting as the "Bloated Agent" ledger in the *Memory and the Small Context Window Principle* activity, now applied to tools.
+Two facts fall out of this ledger.  First, the two schemas cost about 150 tokens on every turn, used or not; they are standing furniture, like the system prompt.  Offer twenty tools and you carry twenty schemas in every request.  Second, each tool use is a **round-trip**: the request and the result both stay in the history.  A tool that returns 200 tokens of results costs 200 tokens on every later turn, because the whole history is re-sent.  This is the same accounting as the "Bloated Agent" ledger in *Memory and the Small Context Window Principle*.
 
 ### Critical Thinking Questions
 
-7.  An agent is offered 15 tools, each with a schema costing about 80 tokens, but a typical conversation only ever uses 2 of them.  How many tokens per turn go to tool schemas, and how many of those go to tools that are never called in this conversation?
+8.  An agent is offered 15 tools, each with a schema costing about 80 tokens, but a typical conversation only ever uses 2 of them.  How many tokens per turn go to tool schemas, and how many of those go to tools that are never called in this conversation?
 
    > *Hint: Every offered schema rides along every turn regardless of use. $15 \times 80$ is the standing cost; only 2 tools are used, so how many schemas' worth is pure overhead here?*
 
-8.  A research tool returns 500 tokens of retrieved text.  The agent then has a 10-turn conversation.  Roughly how many token-turns does that one result consume, and why is that different from the cost of the *request* that triggered it?
+9.  A research tool returns 500 tokens of retrieved text.  The agent then has a 10-turn conversation.  Roughly how many token-turns does that one result consume, and why is that different from the cost of the *request* that triggered it?
 
    > *Hint: A result appended to history is re-sent on every later turn.  Multiply the result size by the remaining turns.  The request is small; the result is the heavy part that lingers.*
-
-9.  Connect this to cost and latency from *Cost Optimization for AI Systems* and [Serving LLMs in Production](https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMServing): if tool schemas and results inflate the input token count on every turn, which two user-facing quantities get worse, and why?
-
-   > *Hint: More input tokens means more to bill for and more to prefill.  What happens to per-turn cost, and to time-to-first-token, as the prompt grows?*
 
 You offer an agent 12 tools but a given conversation only calls 1 of them.  What is the token cost of the other 11 tool schemas?
 
@@ -363,11 +351,11 @@ You offer an agent 12 tools but a given conversation only calls 1 of them.  What
 
 ## Model 4: Fewer Tools, Cleaner Context, and Subagents
 
-Two practices follow directly from the ledger.
+Two practices follow from the ledger.
 
-Limit the tools you offer.  Beyond the raw token cost, a long tool list *degrades tool selection*.  The model must pick the right tool from everything on offer.  The more near-duplicate or irrelevant options crowd the list, the more often it picks wrong or fills in arguments poorly.  That is the lesson of the schema-quality ablation in the Exercises, now at the level of tool *count*.  Offer the smallest set of well-described tools the task needs, not everything you have ever built.
+Limit the tools you offer.  Beyond the token cost, a long tool list *degrades tool selection*: the more near-duplicate options crowd the list, the more often the model picks wrong or fills arguments poorly.  Offer the smallest set of well-described tools the task needs.
 
-Use subagents to keep each context focused.  When a task needs many tools or produces large intermediate results, hand a narrow sub-task to a **subagent** rather than having one agent hold all of it: a separate agent that runs in its *own* context window with only the few tools and the brief it needs, and returns only the answer to the main thread.  The main context then never accumulates the sub-task's schemas and scratch work.  This course teaches that pattern in depth elsewhere: the small-context-window principle (the *Memory and the Small Context Window Principle* activity), subagents with isolated context and filesystem offload (*Agent Frameworks*), and orchestration where each stage "sees only what it needs" (the *Orchestration and Multi-Agent Patterns* activity).  The token ledger above is *why* those patterns work.
+Use subagents to keep each context focused.  When a task needs many tools or produces large intermediate results, hand a narrow sub-task to a **subagent** that runs in its *own* context window with only the tools and brief it needs, and returns only the answer.  The main context never accumulates the sub-task's schemas and scratch work.  This is the small-context-window principle (*Memory and the Small Context Window Principle*), subagents with isolated context (*Agent Frameworks*), and orchestration where each stage sees only what it needs (*Orchestration and Multi-Agent Patterns*).  The ledger above is *why* those patterns work.
 
 ### Critical Thinking Questions
 
@@ -386,68 +374,53 @@ Why does offering an agent *fewer, well-chosen* tools tend to improve tool-selec
 [( )] The model can only read the first tool in any list
 [( )] Fewer tools disable the context window limit
 
-> **Common Misconception:** It feels safe, even helpful, to give an agent *every* tool it might need, on the theory that more capability is always better.  It is not free.  Every tool you attach is a schema that occupies context on every turn (raising cost and latency) *and* one more option the model can pick by mistake.  Capability and context hygiene trade off against each other.  The professional move is to offer the minimal tool set for the task at hand and to push overflow work into subagents with their own contexts, not to hand one agent a giant toolbox and a bloated prompt.
+> **Common Misconception:** It feels safe to give an agent *every* tool it might need.  It is not free.  Every tool is a schema in the context on every turn (raising cost and latency) *and* one more option the model can pick by mistake.  Offer the minimal tool set and push overflow work into subagents, not a giant toolbox and a bloated prompt.
 
 ---
 
 # Part IV: Synthesis and Practice
 
-With the protocol understood from Parts I and II, this hands-on section has you build three tools (`get_today`, `days_until`, and the `course_lookup` from Exercise 1) and watch how the model decides which one to call from the description field alone.
+With the protocol understood, this section has you build three tools (`get_today`, `days_until`, and `course_lookup`) and watch how the model chooses from the description field alone.
 
 ## Hands-On: Build and Call a Tool
 
-The full 30-minute build (three tool definitions in OpenAI function-calling schema, the executor pattern, and the agent loop that ties them together) is practice to do on your own after class, with [Local Agent From Scratch](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch) and [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI) as worked references.  Today's session covers the *protocol* and its costs.
-
-If your team finishes the Models early, start the build above on your own machine.
+The full build (three tool definitions, the executor, and the agent loop) is practice for after class; see [Local Agent From Scratch](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch) and [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI).  Today's session covers the *protocol* and its costs.
 
 ## 3.  Exercises
 
-1.  *Third tool.*  Implement `course_lookup(course_code)` backed by a small dictionary of five courses.  Demonstrate a question that requires chaining it with `days_until`.
+1.  *Third tool.*  Implement `course_lookup(course_code)` backed by a small dictionary of five courses, and show a question that chains it with `days_until`.
 
-   - *What to do:* Add a Python dictionary like `COURSES = {"CS357": {"title": "Foundations of AI", "meets": "MWF 10am", "prereqs": "CS174"}, ...}`.  Write the function `course_lookup(course_code)` that returns the entry as a string, add it to TOOLS and REGISTRY, and ask a question like "How many days until the final exam for the AI course?" that requires the agent to first look up when CS357's final is, then compute the days remaining.
-   - *Starter hint:* `def course_lookup(course_code): return str(COURSES.get(course_code, "Course not found"))`.  The key to chaining is that the agent must call `course_lookup` first to get the final exam date, then call `days_until` with that date.  Watch whether the model chains the calls on its own.
-   - *You've succeeded when:* The agent calls both tools in sequence without you telling it to, and produces a correct final answer with the tool call trace visible in the `[tool]` print output.
+   - *What to do:* Add `COURSES = {"CS357": {"title": "Foundations of AI", "meets": "MWF 10am", "prereqs": "CS174", "final": "2026-12-16"}, ...}` and `def course_lookup(course_code): return str(COURSES.get(course_code, "Course not found"))`.  Add it to TOOLS and REGISTRY, then ask "How many days until the final exam for the AI course?" so the agent must look up the date first.
+   - *You've succeeded when:* The agent calls both tools in order without being told, and the `[tool]` trace shows the chain.
 
-2.  *Schema ablation.*  Replace both tool descriptions with the single word "tool" and rerun your test questions.  Report the tool-selection accuracy before and after, and connect the result to Model 1.
+2.  *Read-write taxonomy.*  Classify ten plausible tools as read-only, reversible-write, or irreversible-write, and propose a default policy for each class.  Keep this taxonomy: it becomes part of your project governance document.
 
-   - *What to do:* Change both description fields in TOOLS to `"tool"`.  Rerun three questions: one that should use `get_today`, one that should use `days_until`, and one that should use both.  Compare how often the correct tool is selected with correct arguments, against the runs with full descriptions.
-   - *Starter hint:* Tool selection accuracy = (correct tool choices) / (total tool decision points).  A "correct tool choice" means the model chose the right tool AND passed valid arguments.  Count each step's tool call as one decision point.
-   - *You've succeeded when:* You have accuracy numbers for both conditions (full descriptions vs. "tool"), and you can connect the drop in accuracy to what Model 1 showed about what the description field tells the model.
-
-3.  *Read-write taxonomy.*  Classify ten plausible tools as read-only, reversible-write, or irreversible-write.  Propose a default policy for each class.  Keep this taxonomy: it becomes part of your project governance document.
-
-   - *What to do:* Choose 10 tools from this list (or substitute your own): web search, calendar read, calendar write, file read, file delete, grade lookup, post to social media, send email, order pizza, book a flight reservation.  Classify each by the worst-case consequence of an unintended call.
-   - *Starter hint:* Read-only: no state changes; safe to call without confirmation.  Reversible-write: changes state but can be undone (a calendar event can be deleted, a file can be restored from backup).  Irreversible-write: cannot easily be undone (a sent email, a deleted account, a posted public message).  Your policy for each class should say who must confirm before execution and what log must be kept.
-   - *You've succeeded when:* You have a table of 10 tools with their class and your proposed policy, and you can explain why the irreversible-write class needs the strongest governance even when the agent's instructions are correct.
-
-4.  *Refusal behavior.*  Ask the agent a question no tool can answer.  Does it improvise a tool call, hallucinate an answer, or say it cannot help?  Report and explain which behavior you want and how to prompt for it.
-
-   - *What to do:* Ask a question entirely outside the tools' scope, such as "What is the capital of France?" or "Write me a poem."  Observe which of three behaviors occurs: (a) the model invents a tool call to a function that does not exist, (b) the model answers from parametric memory without any tool call, or (c) the model says it cannot help with this.  Run at least 3 different out-of-scope questions.
-   - *Starter hint:* Add to the user message: "You have access to tools.  Use them when applicable.  If no tool can answer the question, say 'I cannot help with that using my available tools.'"  Does that instruction reliably produce behavior (c)?
-   - *You've succeeded when:* You can report which behavior you observed for 3 out-of-scope questions, which behavior is most desirable and why, and what prompt change (if any) you found that produces it.
+   - *What to do:* Choose 10 tools from this list (or your own): web search, calendar read, calendar write, file read, file delete, grade lookup, post to social media, send email, order pizza, book a flight.  Classify each by the worst-case consequence of an unintended call.
+   - *Starter hint:* Read-only: no state change.  Reversible-write: can be undone.  Irreversible-write: cannot (a sent email, a deleted account, a public post).  Say who must confirm each class and what log to keep.
+   - *You've succeeded when:* You have a table of 10 tools with class and policy, and can explain why irreversible-write needs the strongest governance.
 
 ---
 
 ## Reflection Prompt
 
-*Personal:* In your notebook: with tools, an agent's words become actions.  Recall a moment when you gave an instruction (to a person or a system) that was carried out too literally and produced an unintended result.  What would "asking a clarifying question first" look like as an agent design feature, and when should an agent be required to use it?
+*Personal:* With tools, an agent's words become actions.  Recall an instruction that was carried out too literally and produced an unintended result.  What would "ask a clarifying question first" look like as an agent design feature, and when should it be required?
 
-*Technical:* The registry is a security boundary, but it is not the only one you need.  For a `send_email(to, body)` tool, list three additional safeguards you would implement at the code level (not the prompt level), and explain what attack or mistake each one prevents.
+*Technical:* The registry is a security boundary, but not the only one.  For a `send_email(to, body)` tool, list three code-level safeguards (not prompt-level) and the attack or mistake each prevents.
 
-*Societal:* Tool-calling agents can act at machine speed: sending thousands of emails, making purchases, or modifying files in seconds.  Name one professional domain (medicine, law, finance, education) where this speed is a benefit, and one where it is a serious risk.  What institution or regulatory body should set the rules for how fast AI agents are allowed to act?
+*Societal:* Tool-calling agents act at machine speed: thousands of emails, purchases, or file changes in seconds.  Name one domain (medicine, law, finance, education) where this speed helps and one where it is a serious risk.  What body should set the rules for how fast agents may act?
 
 ---
 
 ## -> Coming Up Next
 
-Your agents can now call tools reliably.  The wobble described in the *Why Different Answers Every Time?  Sampling, Temperature, and Generation* tutorial (https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature) is exactly what makes a tool call risky: a schema the model fills in a little differently on each run is a schema your parser has to survive, which is why we pinned the temperature.  Next session, in *MCP: Connecting Agents to Tools and Your Obsidian Vault*, we stop hand-wiring each tool and adopt the protocol that lets an agent discover tools on its own.  The tool schemas you wrote today feed directly into the Tools and MCP lab and the Local Agent lab.
+Your agents can now call tools reliably.  The wobble in *Why Different Answers Every Time?* (https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature) makes a tool call risky: a schema the model fills in differently on each run is one your parser must survive, which is why we pinned the temperature.  Next session, *MCP: Connecting Agents to Tools and Your Obsidian Vault* lets an agent discover tools.  The schemas you wrote feed the Tools and MCP lab.
 
-When you are ready to stop writing the loop yourself, follow this reading path:
+When you are ready to stop writing the loop yourself:
 
-1. *Pydantic AI From the Loop Up* (https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI): the same two tools in a framework.  It goes on to permissions and approval, the agentic loop and its limits, memory, skills, and a real MCP server.
-2. Part V of *Agent Frameworks* (https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks), which prints the context window that each framework feature produces.
+1. *Pydantic AI From the Loop Up* (https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI): the same two tools in a framework, then permissions, approval, memory, skills, and a real MCP server.
+2. Part V of *Agent Frameworks* (https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks), which prints the context window each framework feature produces.
 
-The Pydantic extension below is core Pydantic: it validates data and knows nothing about agents.  Pydantic AI, the framework, uses the same validation for every tool argument.
+The Pydantic extension below is core Pydantic; Pydantic AI uses the same validation for every tool argument.
 
 ---
 
@@ -456,7 +429,7 @@ The Pydantic extension below is core Pydantic: it validates data and knows nothi
 - Ollama tool-calling documentation: https://github.com/ollama/ollama/blob/main/docs/api.md
 - Schick et al. "Toolformer: Language Models Can Teach Themselves to Use Tools."  *NeurIPS* (2023).
 - Mialon et al. "Augmented Language Models: A Survey."  *TMLR* (2023).
-- [Monte Carlo retirement simulation notebook](https://www.billmongan.com/Ursinus-CS357/files/notebooks/MonteCarloRetirement.ipynb), a complete tool-calling case study: the simulation is wrapped as a schema-described tool, and an agent chooses its parameters, invokes it, and interprets the resulting chart.  It runs as-is, including the full function-calling agent loop with offline sample responses.
+- [Monte Carlo retirement simulation notebook](https://www.billmongan.com/Ursinus-CS357/files/notebooks/MonteCarloRetirement.ipynb), a complete tool-calling case study: the simulation is a schema-described tool, and an agent chooses its parameters, invokes it, and reads the chart.  It runs as-is with offline sample responses.
 
 ---
 
