@@ -135,7 +135,39 @@ def ollama_judge(artifact, rubric=RUBRIC, model="llama3.2", system=SYSTEM):
         return None, {"error": str(e)}
 ```
 
-A stand-in judge (a keyword counter) returns the same JSON shape, so the scoring, agreement, and tripwire code runs on any machine before Ollama is set up. The batch loop walks `samples/`, fails closed on a parse error, checks every quoted sentence against the file it came from, and writes `grades.csv`. An empty quote counts as not found: `"" in text` is always true, so a row with no evidence would otherwise pass. Check three things in order: no row is flagged, every `_quote_found` is true, and the totals rank `s01` above `s02` above `s03`. A rule that counts is not a reader who understands, so the stand-in's mistakes will show up as a low agreement; that is the point of the comparison.
+A stand-in judge (a keyword counter) returns the same JSON shape, so the scoring, agreement, and tripwire code runs on any machine before Ollama is set up:
+
+```python
+import re
+
+def sentences(text):
+    return [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", text.strip()) if s]
+
+def stand_in_judge(artifact, rubric=RUBRIC):
+    """A keyword counter, not a model.  It returns the JSON shape a real judge
+    must return, so the rest of the pipeline runs without Ollama."""
+    sents = sentences(artifact) or [""]
+    first = sents[0]
+    cited = [s for s in sents if re.search(r"\([^)]*\d{4}\)", s)]
+    stance = [s for s in sents if re.search(r"\bshould\b", s)]
+    engaged = [s for s in sents if re.search(r"\b(argue|critics|opponents)\b", s)]
+    but = [s for s in sents if re.search(r"\bbut\b", s)]
+    scores = {"claims_cited": (min(len(cited) + 1, 4), cited[0]) if cited else (1, first)}
+    if stance:
+        scores["directness"] = (4 if stance[0] == first else 3, stance[0])
+    else:
+        scores["directness"] = (1, first)
+    if engaged:
+        scores["counterargument"] = (4 if engaged[0] in but else 3, engaged[0])
+    else:
+        scores["counterargument"] = (2, but[0]) if but else (1, first)
+    data = {"scores": {k: {"level": l, "evidence": e} for k, (l, e) in scores.items()}}
+    return weighted_total({k: l for k, (l, e) in scores.items()}, rubric), data
+
+print(stand_in_judge(open("samples/s01.txt").read()))
+```
+
+The batch loop walks `samples/`, fails closed on a parse error, checks every quoted sentence against the file it came from, and writes `grades.csv`. An empty quote counts as not found: `"" in text` is always true, so a row with no evidence would otherwise pass. Check three things in order: no row is flagged, every `_quote_found` is true, and the totals rank `s01` above `s02` above `s03`. A rule that counts is not a reader who understands, so the stand-in's mistakes will show up as a low agreement; that is the point of the comparison.
 
 ```python
 import csv, os
