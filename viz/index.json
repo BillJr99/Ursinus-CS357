@@ -1,7 +1,7 @@
 {
  "course": "cs357",
  "site": "https://billjr99.github.io/Ursinus-CS357",
- "built": "2027-01-01 10:38",
+ "built": "2027-01-01 14:17",
  "examples": [
   {
    "id": "cs357-liascript-agentloop-1",
@@ -50,7 +50,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-biasdata.md",
-   "line": 445,
+   "line": 452,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-biasdata.md",
    "error": null,
    "steps": 19,
