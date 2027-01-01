@@ -6,7 +6,7 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: Tools and MCP, No-c
 info:
   coursenum: CS357
   points: 55
-  purpose: "The no-code route through the Tools and MCP lab: have opencode configure an existing MCP server, sign in outside the chat, and show discovery, one invocation, and a question where the tool should not fire. Part 1 is the connection; the first draft and Part 2 are the credential evidence and the writeup (due October 29 and November 5)."
+  purpose: "The no-code route through the Tools and MCP lab: have opencode configure an existing MCP server, sign in outside the chat, and show discovery, one invocation, and a question where the tool should not fire. Part 1 is the connection; the first draft and Part 2 are the credential evidence and the writeup."
   goals:
     - To have opencode add an MCP server to a project configuration and review what it wrote
     - To sign in outside the chat and find where the credential is stored

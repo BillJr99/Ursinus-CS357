@@ -6,7 +6,7 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: Local Agent, No-cod
 info:
   coursenum: CS357
   points: 55
-  purpose: "The no-code route through the Local Agent lab: configure OpenWebUI to run the loop for you, with a persona custom Model, two Tools, a JSON-forcing Model, and a five-query evaluation audited from exported chat transcripts. Part 1 is the configured agent; the draft and Part 2 are the persona, the tools, the evaluation, and the writeup (due October 6 and October 15)."
+  purpose: "The no-code route through the Local Agent lab: configure OpenWebUI to run the loop for you, with a persona custom Model, two Tools, a JSON-forcing Model, and a five-query evaluation audited from exported chat transcripts. Part 1 is the configured agent; the draft and Part 2 are the persona, the tools, the evaluation, and the writeup."
   goals:
     - To stand up and verify a private local model stack (Ollama, plus OpenWebUI on the no-code path) that you control
     - To implement the perceive, plan, act loop against a locally hosted language model

@@ -6,7 +6,7 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: Local Agent, Code R
 info:
   coursenum: CS357
   points: 55
-  purpose: "The code route through the Local Agent lab: stand up Ollama, then write the perceive-plan-act loop in Python with a config file, an action parser, two tools, and a five-task evaluation. Part 1 is the loop; the draft and Part 2 are the persona, the evaluation, and the writeup (due October 6 and October 15)."
+  purpose: "The code route through the Local Agent lab: stand up Ollama, then write the perceive-plan-act loop in Python with a config file, an action parser, two tools, and a five-task evaluation. Part 1 is the loop; the draft and Part 2 are the persona, the evaluation, and the writeup."
   goals:
     - To stand up and verify a private local model stack (Ollama, plus OpenWebUI on the no-code path) that you control
     - To implement the perceive, plan, act loop against a locally hosted language model

@@ -238,17 +238,6 @@ One line each: the symptom, where to look, and the fix.  The route pages list mo
 | `permission denied` writing in `/workspace` | Whether the container user matches your host user ([Course Container]({{ site.baseurl }}/Tutorials/CourseContainer)) | Start the container as your host user, as that tutorial shows |
 | (No-code) Three Debater or Sampler chats give the same answer word for word | The seed field on the preset | Clear the seed field and start fresh chats |
 
----|---|
-| Connection refused, or an error tagged `[lab3:...]` or `[lab4:...]` with a connection message | Whether Ollama is running on your computer, and which `provider_url` the container uses |
-| The critic says "revise" every round | The `json_parse` line and the raw reply, then the descriptors in `rubric.json` |
-| `ANSWER = None` with a `[lab4:extract_answer] WARNING` | The raw reply: how the model wrote the `ANSWER:` label |
-| All debate agents agree in round 1 every time | `temperature_schedule`, and whether the question has one obvious answer |
-| `ValueError` from `AgglomerativeClustering` about too few samples | `num_samples` |
-| Every draft lands in one cluster, or each in its own | `distance_threshold` against how far apart your drafts really are |
-| `ModuleNotFoundError` for a package the lab uses | Which Python you are running: the container's, or a virtual environment without the packages |
-| `permission denied` writing in `/workspace` | Whether the container user matches your host user ([Course Container]({{ site.baseurl }}/Tutorials/CourseContainer)) |
-| (No-code) Three Debater or Sampler chats give the same answer word for word | The seed field on the preset |
-
 ---
 
 ## Deliverables
