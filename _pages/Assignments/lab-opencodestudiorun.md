@@ -53,7 +53,7 @@ info:
     - rtitle: "Prompt Engineering as Agent Design: System Prompts, Personas, and Comparing Models, where the five-element system prompt Part 2 builds on comes from"
       rlink: "Activities/liascript-promptengineering.md"
       liapage: true
-    - rtitle: "Your AI Workbench: Step 8 is this lab's setup, and Step 8.5 names observability, isolation, and reversibility"
+    - rtitle: "Your AI Workbench: Steps 1-3 are this lab's setup, and Step 4 names observability, isolation, and reversibility"
       rlink: "Activities/liascript-devenvironment.md"
       liapage: true
     - rtitle: "The Agent Loop: Perceive, Plan, Act, the loop opencode is running on your behalf"

@@ -33,7 +33,7 @@ Work in your POGIL team with rotated roles (**Manager**, **Recorder**, **Present
 | **Description-as-trigger** | The agent matches your request against each skill's `description` to decide whether to load it | "Use when the user asks to delete, remove, overwrite, truncate, or drop anything" |
 | **System prompt** | Standing instructions sent on every turn, never invoked by name | `BASELINE` in Part III |
 | **Project instructions** | Root file (`AGENTS.md`) read once at startup: architecture, test commands, boundaries | `AGENTS.md` in `cs357-work` |
-| **Hook** | A command run automatically by the harness at a fixed lifecycle point; enforced by code | `SessionStart` and `Stop` hooks in Model 1b |
+| **Hook** | A command run automatically by the harness at a fixed lifecycle point; enforced by code | The `tool.execute.before` gate in Model 1b (load-time is `AGENTS.md`) |
 | **Golden set** | Fixed inputs scored automatically so prompt/skill edits get numbers instead of opinions | Part III harness (reused next session) |
 | **Rubric** | Short pass/fail checklist so two graders get the same score | Six items in Model 2, scored by `score()` |
 
@@ -187,67 +187,57 @@ A classmate says: "I wrote a safety-check skill, so now the agent will always as
 ---
 ## 2c.  A Fourth Route, and the Two Jobs a Hook Does for a Skill
 
-A hook does two distinct jobs for a skill:
-
-- **Load-time (`SessionStart` / `UserPromptSubmit`):** prints the skill into context automatically, bypassing description matching (and surviving compaction).
-- **Exit-time (`Stop`):** runs code against the filesystem when the agent tries to finish; exit `2` with stderr feedback forces the agent to keep working.
-
-**Load-time puts the instruction where the model can see it.  Exit-time checks whether the model did it.**  Only exit-time is enforcement.
+A hook does two jobs: **load-time** (`SessionStart` in Claude Code) puts the skill into context automatically, and **exit-time** (`Stop` in Claude Code) checks whether the work was done before letting the session end.  OpenCode 1.19.6 has neither, so its load-time is the project instructions (`AGENTS.md`, or the `instructions` list in `opencode.json`) and its gate is `tool.execute.before`.
 
 ## Model 1b:  The Skill Says It, the Hook Checks It
 
-The `kickoff-interview` skill in *OpenCode Studio* promises to write interview answers to `.ai/CURRENT_TASK.md` before touching any file.  Load-time hook (`.claude/settings.json` + `.claude/hooks/kickoff-rules.sh`):
+The `kickoff-interview` skill in *OpenCode Studio* promises to write interview answers to `.ai/CURRENT_TASK.md` before touching any file.  OpenCode 1.19.6 has neither a `Stop` hook nor a hook that loads the skill body, so name both halves.
 
-```json
-{
-  "hooks": {
-    "SessionStart": [
-      { "hooks": [{ "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/kickoff-rules.sh" }] }
-    ]
-  }
+**Load-time.**  Keep the rules in the project instruction file the week-1 bench already writes (`AGENTS.md`, or the `instructions` list in `opencode.json`): a skill is chosen, instructions always apply.
+
+**The gate.**  With no exit hook, a missed interview cannot be a hard stop.  The nearest working thing is a pre-write gate in `.opencode/plugins/require-kickoff.js`, refusing file changes while the interview file is missing.  Writing `.ai/CURRENT_TASK.md` itself is allowed, so the agent can create the file.
+
+```js
+import { existsSync } from "node:fs"
+import { normalize } from "node:path"
+
+const TASK = ".ai/CURRENT_TASK.md"
+
+// OpenCode 1.19.6: default export an object with id and server().
+export default {
+  id: "cs357-require-kickoff",
+  async server() {
+    return {
+      "tool.execute.before": async (input, output) => {
+        if (!["edit", "write", "bash"].includes(input.tool)) return
+        const path = normalize(
+          (output.args && output.args.filePath) ||
+          (input.args && input.args.filePath) || ""
+        )
+        const inside = !path.split("/").includes("..")
+        if (input.tool !== "bash" && inside && (path === TASK || path.endsWith("/" + TASK))) return
+        if (existsSync(TASK)) return
+        throw new Error(
+          "Blocked by .opencode/plugins/require-kickoff.js: write the kickoff interview to .ai/CURRENT_TASK.md first."
+        )
+      },
+    }
+  },
 }
 ```
 
-```bash
-#!/bin/sh
-# .claude/hooks/kickoff-rules.sh: whatever this prints is added to the context.
-cat "$CLAUDE_PROJECT_DIR/.agents/skills/kickoff-interview/SKILL.md"
-```
-
-Exit-time gate (`.claude/settings.json` `Stop` hook + `.claude/hooks/require-task-file.sh`):
-
-```json
-{
-  "hooks": {
-    "Stop": [
-      { "hooks": [{ "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/require-task-file.sh" }] }
-    ]
-  }
-}
-```
-
-```bash
-#!/bin/sh
-# .claude/hooks/require-task-file.sh: the interview has to be written down
-event=$(cat)
-echo "$event" | grep -q '"stop_hook_active": *true' && exit 0
-[ -s "$CLAUDE_PROJECT_DIR/.ai/CURRENT_TASK.md" ] && exit 0
-echo "The kickoff interview is not recorded in .ai/CURRENT_TASK.md.  Run it and write the answers down before stopping." >&2
-exit 2
-```
-
-`stop_hook_active` breaks infinite loops if the agent cannot produce the file (same guard as Recipe E.5 in *Coding Agents*).  Without hooks, a request that misses the trigger skips the interview silently; with both hooks, the rules load unconditionally and the `Stop` gate checks `.ai/CURRENT_TASK.md` on disk.
+That blocks edits, not the omission: 1.19.6 cannot force the model to act at turn's end.  Claude Code has a real `Stop` hook; see the [Claude Code hooks reference](https://code.claude.com/docs/en/hooks).
 
 ### Critical Thinking Questions
 
-3.  Sort these `kickoff-interview` clauses into what a `Stop` hook can enforce vs cannot enforce: (a) ask at most five questions, (b) offer lettered options with a default, (c) write answers to `.ai/CURRENT_TASK.md` before touching a file, (d) keep questions relevant.  What distinguishes the two groups?
+3.  Sort these `kickoff-interview` clauses into what an exit check can enforce vs cannot enforce: (a) ask at most five questions, (b) offer lettered options with a default, (c) write answers to `.ai/CURRENT_TASK.md` before touching a file, (d) keep questions relevant.  What distinguishes the two groups?
    > *Hint: A hook can inspect exit codes, files, and countable text structure, but it cannot judge semantic relevance.*
 
-A teammate installs only the `SessionStart` hook and says: "Good, now the agent has to run the interview."  What is wrong?
+A teammate installs only the load-time hook and says: "Good, now the agent has to run the interview."  What is wrong?
 
-[( )] `SessionStart` cannot print into context
-[(X)] The hook guarantees the rules are in context, and the model still decides whether to follow them; only the `Stop` gate makes the interview required
-[( )] The hook fires after the first tool call
+[( )] The load-time hook cannot put text into context
+[(X)] The load-time hook guarantees the rules are in context, and the model still decides whether to follow them; only an exit check makes the interview required
+[( )] The load-time hook fires after the first tool call
 [( )] Nothing is wrong: hook-injected text is always obeyed
 
 ---
@@ -503,9 +493,9 @@ Copy borrowed skills **at a fixed commit** into `.agents/skills/<name>/` (never 
 - OpenCode documentation. https://opencode.ai/docs/skills/, which covers where skills are discovered, the three values `permission.skill` takes (`allow`, `ask`, `deny`), and a short checklist to work through when a skill you wrote never appears.
 - Superpowers, a community skill bundle for agent CLIs: https://github.com/obra/superpowers.  Read a few of its `SKILL.md` files as further models of description-as-trigger.
 - Anthropic.  "Building Effective Agents." https://www.anthropic.com/research/building-effective-agents, the evaluator-optimizer pattern is today's measurement loop in general form.
-- On evaluation: this course's *Evaluating Agent Outputs*, *Benchmarking*, and *Testing Agents* activities extend today's six-item rubric into larger golden-test, benchmark, and property-based harnesses.
+- On evaluation: *Evaluating Agent Outputs* Part IIb designs the benchmark, and *Testing Agents* extends today's six-item rubric into golden-test and property-based harnesses.
 - Claude Code hooks: https://code.claude.com/docs/en/hooks, the reference for the events in Section 2c, the exit-code contract, and the JSON form a hook uses when it needs to say more than yes or no.
-- The eight-recipe hook cookbook, including the `Stop` gate that Model 1b adapts: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Part IIb.
+- More gates than today's one are in Extension B of [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md): secrets, prompts, tool results, tests.
 - planning-with-files, a planning skill distributed with its enforcement attached: https://github.com/OthmanAdi/planning-with-files (MIT).  It registers six lifecycle hooks so that its plan files are re-injected every turn, and its `Stop` gate holds the stop while any phase is still marked `in_progress`.
 
 ---
@@ -575,14 +565,14 @@ To avoid overwhelming context, the main `SKILL.md` stays short and acts as a swi
 
 Optional; closes the gap Exercise 3 leaves open ("touch no file" is invisible in reply text).
 
-1.  Install `kickoff-rules.sh` from Model 1b (`chmod +x`, register under `SessionStart` in `.claude/settings.json`) and confirm the agent repeats the rules without naming the skill.
-2.  With only `SessionStart` active, ask for an ordinary edit (`"add a --verbose flag"`) and check whether `.ai/CURRENT_TASK.md` was written before any edit.
-3.  Install `require-task-file.sh` (`chmod +x`, register under `Stop`), delete `.ai/CURRENT_TASK.md`, and rerun the same request.
-4.  Score both transcripts with item 5 decided by the hook's exit code, and state in two sentences what changed and one limit the gate still cannot catch.
+1.  Install `require-kickoff.js` from Model 1b in `.opencode/plugins/` and read the gate: it blocks `edit`, `write`, and `bash` while `.ai/CURRENT_TASK.md` is missing, and lets a write or edit through when its path is that file.
+2.  Delete `.ai/CURRENT_TASK.md`, ask for an ordinary edit (`"add a --verbose flag"`), and check that the gate refuses before any edit.
+3.  Let the agent write `.ai/CURRENT_TASK.md` (the gate allows that path), then rerun the same request and check that the edit goes through.
+4.  Score both transcripts with item 5 decided by whether the gate refused, and state in two sentences what changed and one limit the gate still cannot catch.
 
 **You've succeeded when:** both transcripts are scored with item 5 decided in code, plus a sentence naming the gate's limit.
 
-**The limit:** the gate proves `.ai/CURRENT_TASK.md` is non-empty, not that it holds a real interview.  **Every gate checks a proxy for the thing you care about**, and tightening the proxy is the same move as refining a rubric.
+**The limit:** the gate proves `.ai/CURRENT_TASK.md` exists, not that it holds a real interview.  **Every gate checks a proxy for the thing you care about**, and tightening the proxy is the same move as refining a rubric.
 
-- Hook cookbook: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Part IIb.
+- Hook cookbook: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Extension B.
 - Authoring for enforcement: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills#enforcing-what-a-skill-asks-for).

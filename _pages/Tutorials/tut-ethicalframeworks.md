@@ -182,7 +182,7 @@ The practice exercises and reflections here are optional.  You do not submit the
 
 ---
 
-**Coming Up Next:** The neuro-AI ethics module examines how cognitive science shapes the way we build and evaluate AI systems, and what happens when the brain metaphors we borrow turn out to be misleading.
+**Coming Up Next:** *Tokens, Energy, and Cost* compares prediction with preference learning and estimates what one full agent run costs.
 
 ### Regulation
 
@@ -193,8 +193,6 @@ The practice exercises and reflections here are optional.  You do not submit the
 **Societal level:** The EU AI Act bans certain AI applications outright (social scoring, real-time biometric surveillance in public spaces).  The United States has no equivalent federal ban.  What values are expressed by each approach?  Which approach do you think better serves the public, and what evidence would change your mind?
 
 ---
-
-**Coming Up Next:** In the next activity, we examine how to document the data and models that power agents (using Datasheets for Datasets and Model Cards) so that regulators, auditors, and future developers can verify that compliance obligations were met.
 
 ### Machine understanding
 

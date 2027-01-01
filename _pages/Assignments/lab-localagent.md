@@ -62,7 +62,7 @@ info:
     - rtitle: "Prompt Engineering as Agent Design: System Prompts, Personas, and Comparing Models"
       rlink: "Activities/liascript-promptengineering.md"
       liapage: true
-    - rtitle: "RESTful LLM Access, and the api/v1 endpoints"
+    - rtitle: "Serving and Calling Models, and the api/v1 endpoints"
       rlink: "../Tutorials/LLMServing#part-iv-calling-a-model-over-http"
     - rtitle: "Ollama API Documentation"
       rlink: "https://github.com/ollama/ollama/blob/main/docs/api.md"
@@ -129,12 +129,12 @@ On the no-code path, read "log" as "exported chat transcript" and "code" as "con
 - [Running Your Own AI]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-localai.md): Ollama, OpenWebUI, and the REST API.
 - [Agent Loop Activity]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-agentloop.md): the perceive, plan, act, remember cycle.
 - [Prompt Engineering as Agent Design]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-promptengineering.md): ROLE, GOAL, TOOLS, FORMAT, GUARDRAILS.
-- [Python Essentials]({{ site.baseurl }}/Tutorials/Shell): dictionaries, JSON, `try`, and `requests`, if you want a refresher.
-- [RESTful LLM Access]({{ site.baseurl }}/Tutorials/LLMServing#part-iv-calling-a-model-over-http): the HTTP call behind every step of Part 1.
+- [Shell tutorial]({{ site.baseurl }}/Tutorials/Shell): dictionaries, JSON, `try`, and `requests`, if you want a refresher.
+- [Serving and Calling Models]({{ site.baseurl }}/Tutorials/LLMServing#part-iv-calling-a-model-over-http): the HTTP call behind every step of Part 1.
 
 **Tools to install.**
 
-*Both paths.*  Ollama is a local server that runs open models on your machine; `llama3.2` (~2 GB) fits on most laptops.  If you finished the Overview assignment, you already have both.  If your computer cannot run a local model well, Step 1.1 shows the three lines to change for a hosted provider.
+*Both paths.*  Ollama is a local server that runs open models on your machine; `llama3.2` (~2 GB) fits on most laptops.  If you finished the Overview assignment, you already have both.  If your computer cannot run a local model well, the code-route page (`lab-localagent-code.md`) shows the three lines to change for a hosted provider.
 
 ```bash
 # Install Ollama (macOS/Linux).  On Windows, download the installer from https://ollama.com/download
@@ -251,4 +251,4 @@ Keep a metacognitive learning log for this lab in your readme.  In the spirit of
 
 ## Looking Ahead
 
-This lab stops at a working agent loop with reliable structured output.  Connecting an agent to tools over **MCP** is the subject of the [Tools and MCP Lab]({{ site.baseurl }}/Assignments/ToolsMCP), handed out after the tool use and MCP sessions.  Putting a tool server in a hardened container and sizing its blast radius is the subject of the [Agent Containers and Isolation]({{ site.baseurl }}/Tutorials/Docker#1-images-and-containers) tutorial.  Nothing in this lab requires either.
+This lab stops at a working agent loop with reliable structured output.  Connecting an agent to tools over **MCP** is the subject of the [Tools and MCP Lab]({{ site.baseurl }}/Assignments/ToolsMCP), handed out after the tool use and MCP sessions.  Putting a tool server in a hardened container and sizing its blast radius is the subject of the [Docker, Containers, and the Course Container]({{ site.baseurl }}/Tutorials/Docker#1-images-and-containers) tutorial.  Nothing in this lab requires either.

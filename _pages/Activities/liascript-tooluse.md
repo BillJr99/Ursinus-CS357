@@ -209,17 +209,17 @@ def agent(question, max_steps=4):
             msgs.append({"role": "tool", "content": result})
     return "step budget exceeded"
 
-print(agent("How many days until the last day of classes, December 7, 2026?"))
+print(agent("How many days until Demo Day, December 16, 2026?"))
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-tooluse-1) <!-- code-viz link -->
 
 You should see one `[tool]` line followed by a one-sentence answer that states the number of days.  The `[tool]` line has this shape, with today's count in place of the placeholder:
 
 ```text
-[tool] days_until({'target_iso': '2026-12-07'}) -> <number of days>
+[tool] days_until({'target_iso': '2026-12-16'}) -> <number of days>
 ```
 
-The model may call `get_today` first, which adds a second `[tool]` line above this one.  Both runs are correct.
+It counts days to Demo Day, 2026-12-16 (on 2026-11-16, 30).  The model may call `get_today` first, which adds a second `[tool]` line above this one.
 
 ---
 
@@ -303,7 +303,7 @@ def agent_openwebui(question, max_steps=4):
             msgs.append({"role": "tool", "tool_call_id": c.get("id", name), "content": result})
     return "step budget exceeded"
 
-print(agent_openwebui("How many days until December 7, 2026?"))
+print(agent_openwebui("How many days until Demo Day, December 16, 2026?"))
 ```
 
 The point is *portability*: you describe a function once as a schema, and the same description drives tool use against Ollama, OpenWebUI, and any other OpenAI-compatible server.  Your tools and executor loop do not change; only the transport does.
@@ -690,7 +690,7 @@ def agent(question, max_steps=4):
     return "step budget exceeded"
 
 if __name__ == "__main__":
-    print(agent("How many days until December 7?"))
+    print(agent("How many days until Demo Day, December 16, 2026?"))
 ```
 
 ## 3.  Structured Output: The Schema Goes Out, the Check Comes Back

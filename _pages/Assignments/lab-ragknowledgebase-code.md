@@ -38,7 +38,7 @@ This is the **code route** through the [RAG Knowledge Base lab]({{ site.baseurl 
 
 ## Before You Start
 
-> **Python you will use.**  Lists and dictionaries, `pathlib`, `split` and `strip`, and virtual environments are all in [Python Essentials]({{ site.baseurl }}/Tutorials/Shell).
+> **Python you will use.**  Lists and dictionaries, `pathlib`, `split` and `strip`, and virtual environments are all in [the Shell tutorial]({{ site.baseurl }}/Tutorials/Shell).
 
 **Code path:** [Pydantic AI From the Loop Up]({{ site.baseurl }}/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time) sets up the same agent and model this lab uses.  You need two Python packages and Ollama running with a model that calls tools reliably.
 

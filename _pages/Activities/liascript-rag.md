@@ -399,7 +399,7 @@ Do these after class, in Python or in Langflow.  Both prepare you for the lab.
 
 ## -> Coming Up Next
 
-In *RAG Worked Example: Build the Pipeline Together*, we build the lab's whole pipeline on a small corpus, by both routes, and measure its recall and grounding.  Have `recall_at_k` and your chunking policy from Question 10 ready.
+Next, *How I AI* (Week 8) puts a vault and charter behind agents of their own.  Later, *RAG Worked Example* builds this pipeline on a small corpus; have `recall_at_k` and your chunking policy ready.
 
 ---
 

@@ -135,10 +135,10 @@ One part decides the rest.  Change the **Check** and the Gate, the Stopping rule
 
 Model 2's opening prompt was "Implement spec.md end to end.  Run the tests.  Commit when they pass.  I'll be back in an hour."  Which parts of the anatomy does it supply?
 
-[( )] Scope and Check, but no Gate, which is why the run went wrong
-[(X)] Scope only.  It names what to change, and leaves the source of truth, the gate, the stopping rule, and the report for the agent to decide
+[(X)] A scope and a check.  Nothing says where the agent stops and waits, what it may not edit, or what it must report
+[( )] A scope only, since "run the tests" does not count as a check
 [( )] All six, badly worded
-[( )] Scope, Check, and Stopping rule, since "commit when they pass" is a stopping rule
+[( )] A scope, a check, and a gate, since "commit when they pass" makes the agent wait for you
 
 ---
 

@@ -249,7 +249,7 @@ The primary value MCP adds over each team writing custom tool integrations is:
 [( )] It eliminates the need for authentication
 [( )] It runs tools inside the model for speed
 
-*(For a no-code connector comparison with Power Automate, see [Agentic OpenWebUI and No-Code Integration](https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMServing#part-v-openwebui-as-an-agent-frontend).)*
+*(For a no-code connector comparison with Power Automate, see [OpenWebUI as an Agent Frontend](https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMServing#part-v-openwebui-as-an-agent-frontend).)*
 
 ---
 
@@ -257,7 +257,7 @@ The primary value MCP adds over each team writing custom tool integrations is:
 
 ## 2b.  Your Notes as Tools
 
-Now put an Obsidian vault (any folder of `.md` files) behind the same pattern with three tools: `search_notes`, `read_note` (refuses paths escaping the vault), and `append_daily_note` (refuses to write unless `confirm` is a strict boolean `True`).  For a real JSON-RPC FastMCP server over stdio, see Part 8 of [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time) and the [Tools and MCP lab](https://www.billmongan.com/Ursinus-CS357/Assignments/ToolsMCP).  Install Pydantic (`pip install pydantic`), point `VAULT` at your folder, and run `python3 vault_server.py`.
+Now put an Obsidian vault (any folder of `.md` files) behind the same pattern with three tools: `search_notes`, `read_note` (refuses paths escaping the vault), and `append_daily_note` (refuses to write unless `confirm` is a strict boolean `True`).  For a real JSON-RPC FastMCP server over stdio, see Part II of [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time), the `step8_mcp.py` cell and the [Tools and MCP lab](https://www.billmongan.com/Ursinus-CS357/Assignments/ToolsMCP).  Install Pydantic (`pip install pydantic`), point `VAULT` at your folder, and run `python3 vault_server.py`.
 
 ## Code Cell: `vault_server.py`
 
@@ -565,7 +565,7 @@ Which statement about the trust boundary is true?
 - Model Context Protocol specification and documentation: https://modelcontextprotocol.io
 - Hugging Face MCP Course (built with Anthropic), whose early units build and connect a compliant MCP server over JSON-RPC: https://huggingface.co/learn/mcp-course/
 - [Read Gmail with OpenCode or Oh My Pi](https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents#11-wire-an-external-tool), a read-only Gmail tool three ways: the `gws` command line, a small MCP server you run yourself on `127.0.0.1:8795`, or Google's hosted Gmail MCP server
-- *Pydantic AI From the Loop Up*, Part 8, a real FastMCP server and an agent that discovers its tools over stdio: https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time
+- *Pydantic AI From the Loop Up*, Part II (`step8_mcp.py`), a real FastMCP server and an agent that discovers its tools over stdio: https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time
 - Roy Fielding's REST dissertation, Chapter 5 (online), for the architectural style behind web APIs.
 - Anthropic.  "Introducing the Model Context Protocol" (2024, online).
 

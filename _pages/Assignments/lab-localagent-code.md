@@ -28,7 +28,7 @@ info:
     - rtitle: "Prompt Engineering as Agent Design: System Prompts, Personas, and Comparing Models"
       rlink: "Activities/liascript-promptengineering.md"
       liapage: true
-    - rtitle: "RESTful LLM Access, and the api/v1 endpoints"
+    - rtitle: "Serving and Calling Models, and the api/v1 endpoints"
       rlink: "../Tutorials/LLMServing#part-iv-calling-a-model-over-http"
     - rtitle: "Ollama API Documentation"
       rlink: "https://github.com/ollama/ollama/blob/main/docs/api.md"
@@ -173,7 +173,7 @@ def call_model(messages, config):
     ...
 ```
 
-POST the history to `config["provider_url"]` with temperature and seed.  If `api_key` is set, send it as a Bearer token.  Match the URL's shape ([RESTful LLM Access]({{ site.baseurl }}/Tutorials/LLMServing#part-iv-calling-a-model-over-http)).  Set `"stream": False` and a 60-second timeout, and wrap the call so a failure prints a located message and the traceback.
+POST the history to `config["provider_url"]` with temperature and seed.  If `api_key` is set, send it as a Bearer token.  Match the URL's shape ([Serving and Calling Models]({{ site.baseurl }}/Tutorials/LLMServing#part-iv-calling-a-model-over-http)).  Set `"stream": False` and a 60-second timeout, and wrap the call so a failure prints a located message and the traceback.
 
 Or have opencode do it:
 
