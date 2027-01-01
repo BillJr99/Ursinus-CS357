@@ -1,7 +1,7 @@
 {
  "course": "cs357",
  "site": "https://billjr99.github.io/Ursinus-CS357",
- "built": "2027-01-01 10:02",
+ "built": "2027-01-01 10:23",
  "examples": [
   {
    "id": "cs357-liascript-agentloop-1",
@@ -1116,84 +1116,6 @@
    ]
   },
   {
-   "id": "cs357-tut-containerisolation-1",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-containerisolation.md",
-   "line": 121,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ContainerIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-containerisolation-2",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-containerisolation.md",
-   "line": 221,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ContainerIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-containerisolation-3",
-   "viz": "show",
-   "lang": "dockerfile",
-   "page": "_pages/Tutorials/tut-containerisolation.md",
-   "line": 245,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ContainerIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-containerisolation-4",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-containerisolation.md",
-   "line": 267,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ContainerIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-containerisolation-5",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-containerisolation.md",
-   "line": 296,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ContainerIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-containerisolation-6",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-containerisolation.md",
-   "line": 314,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ContainerIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-coursecontainer-terminal-walkthrough",
    "viz": "session",
    "lang": "shell",
@@ -1205,84 +1127,6 @@
    "modes": [
     "simulate",
     "terminal"
-   ]
-  },
-  {
-   "id": "cs357-tut-coursecontainer-1",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-coursecontainer.md",
-   "line": 90,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/CourseContainer",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-coursecontainer-2",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-coursecontainer.md",
-   "line": 137,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/CourseContainer",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-coursecontainer-3",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-coursecontainer.md",
-   "line": 195,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/CourseContainer",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-coursecontainer-4",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-coursecontainer.md",
-   "line": 243,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/CourseContainer",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-coursecontainer-5",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-coursecontainer.md",
-   "line": 279,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/CourseContainer",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-coursecontainer-6",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-coursecontainer.md",
-   "line": 345,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/CourseContainer",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
    ]
   },
   {
@@ -1349,175 +1193,6 @@
    "modes": [
     "simulate",
     "terminal"
-   ]
-  },
-  {
-   "id": "cs357-tut-docker-1",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-docker.md",
-   "line": 143,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-docker-2",
-   "viz": "show",
-   "lang": "dockerfile",
-   "page": "_pages/Tutorials/tut-docker.md",
-   "line": 184,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-docker-3",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-docker.md",
-   "line": 217,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-docker-4",
-   "viz": "show",
-   "lang": "yaml",
-   "page": "_pages/Tutorials/tut-docker.md",
-   "line": 245,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-docker-5",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-docker.md",
-   "line": 273,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-docker-6",
-   "viz": "show",
-   "lang": "dockerfile",
-   "page": "_pages/Tutorials/tut-docker.md",
-   "line": 421,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-docker-7",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-docker.md",
-   "line": 469,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-docker-8",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-docker.md",
-   "line": 505,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-docker-9",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-docker.md",
-   "line": 531,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-docker-10",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-docker.md",
-   "line": 562,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-docker-11",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-docker.md",
-   "line": 617,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-docker-12",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-docker.md",
-   "line": 656,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-docker-13",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-docker.md",
-   "line": 678,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
    ]
   },
   {
@@ -2487,19 +2162,6 @@
    ]
   },
   {
-   "id": "cs357-tut-pythonessentials-9",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-pythonessentials.md",
-   "line": 27,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PythonEssentials",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-pythonessentials-1",
    "viz": "env",
    "lang": "python",
@@ -2508,13 +2170,8 @@
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/PythonEssentials",
    "error": null,
    "steps": 14,
-   "tours": [
-    "",
-    "walkthrough"
-   ],
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -2527,8 +2184,7 @@
    "error": null,
    "steps": 11,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -2541,8 +2197,7 @@
    "error": null,
    "steps": 6,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -2555,8 +2210,7 @@
    "error": null,
    "steps": 15,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -2569,8 +2223,7 @@
    "error": null,
    "steps": 4,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -2583,8 +2236,7 @@
    "error": null,
    "steps": 6,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -2597,8 +2249,7 @@
    "error": null,
    "steps": 12,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -2611,8 +2262,7 @@
    "error": null,
    "steps": 14,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -2701,89 +2351,11 @@
    ]
   },
   {
-   "id": "cs357-tut-setupbasics-1",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-setupbasics.md",
-   "line": 36,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/SetupBasics",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-setupbasics-2",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-setupbasics.md",
-   "line": 204,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/SetupBasics",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-setupbasics-3",
-   "viz": "show",
-   "lang": "json",
-   "page": "_pages/Tutorials/tut-setupbasics.md",
-   "line": 229,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/SetupBasics",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-setupbasics-4",
-   "viz": "show",
-   "lang": "json",
-   "page": "_pages/Tutorials/tut-setupbasics.md",
-   "line": 257,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/SetupBasics",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-setupbasics-5",
    "viz": "show",
    "lang": "yaml",
    "page": "_pages/Tutorials/tut-setupbasics.md",
    "line": 295,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/SetupBasics",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-setupbasics-6",
-   "viz": "show",
-   "lang": "yaml",
-   "page": "_pages/Tutorials/tut-setupbasics.md",
-   "line": 323,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/SetupBasics",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-setupbasics-7",
-   "viz": "show",
-   "lang": "json",
-   "page": "_pages/Tutorials/tut-setupbasics.md",
-   "line": 341,
    "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/SetupBasics",
    "error": null,
    "steps": 0,
@@ -2818,19 +2390,6 @@
    ]
   },
   {
-   "id": "cs357-tut-setupbasics-10",
-   "viz": "show",
-   "lang": "json",
-   "page": "_pages/Tutorials/tut-setupbasics.md",
-   "line": 451,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/SetupBasics",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-shell-basics",
    "viz": "session",
    "lang": "shell",
@@ -2844,290 +2403,16 @@
    ]
   },
   {
-   "id": "cs357-tut-shell-2",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-shell.md",
-   "line": 83,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-shell-1",
    "viz": "cast",
    "lang": "shell",
    "page": "_pages/Tutorials/tut-shell.md",
-   "line": 182,
+   "line": 117,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/Shell",
    "error": null,
-   "steps": 6,
+   "steps": 9,
    "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-shell-3",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-shell.md",
-   "line": 206,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-shell-4",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-shell.md",
-   "line": 284,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-shell-5",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-shell.md",
-   "line": 335,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-1",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 72,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-2",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 179,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-3",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 202,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-5",
-   "viz": "show",
-   "lang": "dockerfile",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 265,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-6",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 311,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-7",
-   "viz": "show",
-   "lang": "dockerfile",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 348,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-8",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 417,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-9",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 444,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-10",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 470,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-11",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 503,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-12",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 515,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-13",
-   "viz": "show",
-   "lang": "powershell",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 524,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-14",
-   "viz": "show",
-   "lang": "js",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 541,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-15",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 566,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-16",
-   "viz": "show",
-   "lang": "powershell",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 578,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-17",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 611,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-terminalfilesystem-18",
-   "viz": "show",
-   "lang": "yaml",
-   "page": "_pages/Tutorials/tut-terminalfilesystem.md",
-   "line": 621,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
+    "run"
    ]
   },
   {
