@@ -84,6 +84,8 @@ The repository is the durable memory; context does not survive a closed tab, so 
 >
 > Part 6 sends you back to edit earlier documents.  Editing the files from OpenCode Studio 1 is allowed in this half, as long as each change is committed so it shows in the history.  Leave an evening for it.
 
+**Project tie-in.** Carry the tie-in from OpenCode Studio 1 into the artifact: build the route you chose there, and say in the writeup how your outside partner or project track would use it.
+
 ---
 
 ## Part 3: Hooks as Gates
