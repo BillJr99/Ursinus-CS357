@@ -141,6 +141,7 @@ Answer each in a short paragraph, pointing at your own runs:
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
+| `AttributeError: 'tokenizers.Tokenizer' object has no attribute 'enable_truncation'` while indexing | A newer `tokenizers` than Chroma 1.5.9 expects | Install `tokenizers==0.20.3` in the virtual environment |
 | The answer ignores the passages | The model is not following the instructions, or never called the tool | Check for a `[tool call]` line; use `qwen2.5:3b` |
 | Old documents still show up after you edit the corpus | The `chroma_db` folder still holds the previous chunks | Delete `chroma_db` and rerun `index.py` |
 | (No-code) An Ollama node reports a refused connection | Its Base URL is `http://localhost:11434`, which inside the container is the container itself | Use `http://host.docker.internal:11434`; on Linux, see the Ollama note in Step N1 |
