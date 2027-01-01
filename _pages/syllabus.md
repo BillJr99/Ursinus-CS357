@@ -106,7 +106,6 @@ university:
   spring: []
   fallholidays:
   - date: "2026/09/07"
-  - date: "2026/10/08"
   - date: "2026/10/12"
   - date: "2026/10/13"
   - date: "2026/11/25"
@@ -485,7 +484,7 @@ schedule:
     rlink: "https://obsidian.md"
 - week: "5"
   date: "1"
-  title: "RAG Knowledge Base: Code and No-Code Routes"
+  title: "RAG Knowledge Base: Parts I and II"
   link: "Activities/liascript-rag.md"
   liapage: true
   readings:
@@ -495,7 +494,7 @@ schedule:
     rlink: "https://www.youtube.com/watch?v=rz40ukZ3krQ&t=10s"
 - week: "6"
   date: "0"
-  title: "RAG Knowledge Base: Parts I and II"
+  title: "RAG Knowledge Base: Part III: Chunking"
   link: "Activities/liascript-rag.md"
   liapage: true
   deliverables:
@@ -515,11 +514,19 @@ schedule:
     dlink: "Assignments/StakeholderBrief"
     points: "90"
     rubricpath: "_pages/Assignments/asmt-stakeholderbrief.md"
-- week: "7"
+- week: "6"
   date: "1"
-  title: "RAG Knowledge Base: Parts III and IV"
+  title: "RAG Knowledge Base: Part IV and the Citation Check"
   link: "Activities/liascript-rag.md"
   liapage: true
+- week: "7"
+  date: "1"
+  title: "How I AI: A Vault, a Charter, and Agents That Talk Through GitHub and Dropbox"
+  link: "Activities/liascript-howiai.md"
+  liapage: true
+  readings:
+  - rtitle: "Orchestration Patterns, Handoff, and Production Operations"
+    rlink: "Tutorials/OrchestrationPatterns#part-iii-production-operations"
   deliverables:
   - dtitle: "Lab: Local Agent Part 2 Due"
     dlink: "Assignments/LocalAgent"
@@ -539,8 +546,8 @@ schedule:
     rubricpath: "_pages/Assignments/asmt-stakeholderbrief.md"
 - week: "8"
   date: "0"
-  title: "How I AI: A Vault, a Charter, and Agents That Talk Through GitHub and Dropbox"
-  link: "Activities/liascript-howiai.md"
+  title: "Design First: Plan Your Agent System Before You Build It"
+  link: "Activities/liascript-designfirst.md"
   liapage: true
   deliverables:
   - dtitle: "Project: Final Project Proposal Draft Handed Out"
@@ -548,12 +555,12 @@ schedule:
     points: "2.5"
     rubricpath: "_pages/Assignments/asmt-draftproposal.md"
   readings:
-  - rtitle: "Orchestration Patterns, Handoff, and Production Operations"
-    rlink: "Tutorials/OrchestrationPatterns#part-iii-production-operations"
+  - rtitle: "Orchestration Patterns, Handoff, and Production Operations: Pipeline, Router, and Supervisor"
+    rlink: "Tutorials/OrchestrationPatterns"
 - week: "8"
   date: "1"
-  title: "Design First: Plan Your Agent System Before You Build It"
-  link: "Activities/liascript-designfirst.md"
+  title: "Orchestration and Multi-Agent Patterns, Day 1: Decomposition, Pipelines, and Routers"
+  link: "Activities/liascript-orchestrationworkshop.md"
   liapage: true
   deliverables:
   - dtitle: "Lab: Tools and MCP Part 1 Due"
@@ -565,17 +572,15 @@ schedule:
     points: "10"
     rubricpath: "_pages/Assignments/asmt-draft.md"
   readings:
-  - rtitle: "Orchestration Patterns, Handoff, and Production Operations: Pipeline, Router, and Supervisor"
-    rlink: "Tutorials/OrchestrationPatterns"
-- week: "9"
-  date: "0"
-  title: "Orchestration and Multi-Agent Patterns"
-  link: "Activities/liascript-orchestrationworkshop.md"
-  liapage: true
-  readings:
   - rtitle: "Reading Response: When does a multi-agent design help, and when does it just cost tokens?"
   - rtitle: "Agent Frameworks"
     rlink: "Tutorials/AgentFrameworks"
+- week: "9"
+  date: "0"
+  title: "Orchestration and Multi-Agent Patterns, Day 2: Loops and the Supervisor"
+  link: "Activities/liascript-orchestrationworkshop.md"
+  liapage: true
+  readings:
   - rtitle: "Measuring Multi-Agent Patterns: Calibration, Reward Hacking, the Judge Loop, and the Shootout"
     rlink: "Tutorials/MultiAgentMeasurement"
 - week: "9"

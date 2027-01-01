@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Orchestration and Multi-Agent Patterns
 
-Instead of making one agent smarter, we have several narrow agents work together.  A model with one focused job and a short prompt outperforms the same model juggling five jobs in one long context.  Today you compare **pipeline → router → planner/supervisor** on one task (a nightly club digest: five raw messages in, one short digest out, every day and time intact), measuring the two things the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate) grades: whether the loop stopped for a stated reason, and how many model calls it spent.
+Instead of making one agent smarter, we have several narrow agents work together.  A model with one focused job and a short prompt outperforms the same model juggling five jobs in one long context.  Across these two meetings you compare **pipeline → router → planner/supervisor** on one task (a nightly club digest: five raw messages in, one short digest out, every day and time intact), measuring the two things the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate) grades: whether the loop stopped for a stated reason, and how many model calls it spent.
 
 **Learning Goals:**
 - Choose the least dynamic orchestration pattern that solves a task.
@@ -42,7 +42,7 @@ Work in your POGIL team (**Manager**, **Recorder**, **Presenter**, **Reflector**
 | **Roster / Budget** | Fixed menu of allowed sub-agents and hard ceiling on turns in config | `ROSTER`, `SPAWN_BUDGET` |
 | **Fail closed** | Stop or hand off to a person when output cannot be parsed or trusted | Malformed JSON stop, `needs_human` |
 
-**Before you start:** Part V's cells run in this page (run them in order).  Parts II, IV, and VI run on your machine with local Ollama (`llama3.2`) and `requests`, or by hand in Open WebUI / Langflow on the no-code route.
+**Before you start:** Day 1 covers Parts I and II, and Day 2 covers Parts III to V. Part V's cells run in this page (run them in order). Parts II and IV run on your machine with local Ollama (`llama3.2`) and `requests`, or by hand in Open WebUI / Langflow on the no-code route.
 
 ---
 
@@ -693,7 +693,7 @@ The supervisor spent 3x the pipeline's calls for the same checked draft, and onl
 
 ---
 
-> **In-class stopping point.**  Everything above is today's class session.  Complete Part VI (on your own machine or no-code route), the Exercises, and the Reflection before the next meeting.
+> **In-class stopping point.**  Everything above ends Day 2. Complete Part VI (on your own machine or no-code route), the Exercises, and the Reflection before the next meeting.
 
 ---
 

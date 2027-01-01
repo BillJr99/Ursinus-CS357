@@ -195,4 +195,4 @@ Respond to all three levels in your notebook.
 
 ---
 
--> **Coming Up Next:** *Orchestration and Multi-Agent Patterns* (Tuesday) wires the agents you just designed into pipelines, routers, and planner-led workflows.  Commit your table, pre-mortem, and the decision-log rows from the critique to your project repository.  Your Final Project Proposal is due Thursday, November 5.
+-> **Coming Up Next:** *Orchestration and Multi-Agent Patterns* (the next two classes) wires the agents you just designed into pipelines, routers, and planner-led workflows.  Commit your table, pre-mortem, and the decision-log rows from the critique to your project repository.  Your Final Project Proposal is due Thursday, November 5.
