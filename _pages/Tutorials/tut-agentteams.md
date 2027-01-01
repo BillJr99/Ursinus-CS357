@@ -1,280 +1,37 @@
 ---
 layout: textbook
 permalink: /Tutorials/AgentTeams
-title: 'CS357: Foundations of Artificial Intelligence - Agent Teams'
+redirect_from:
+  - /Tutorials/GroupCharter
+  - /Tutorials/AgentProjectDesign
+  - /Tutorials/ProjectCoordination
+title: 'CS357: Foundations of Artificial Intelligence - Agent Teams, Project Design, and Team Coordination'
 info:
   coursenum: CS357
-  purpose: "To treat pipelines, critics, and debaters as roles, and to compose them into a team of specialists rather than one monolithic agent."
+  purpose: "To design specialist agent teams around inspectable shared state, set up an agent-ready repository with safe permission boundaries, and coordinate a human project team with a charter, timeline, decision log, and retrospectives."
   eyebrow: "Tutorial"
 tags:
 - agents
-- orchestration
 - teams
+- project
+- orchestration
+- permissions
 ---
+
 ## About This Tutorial
 
-Everything in Unit 3 converges here: the pipelines and routers of *Orchestration and Multi-Agent Patterns*, and the critics, debaters, and judges of *Critique, Consensus, and the LLM Judge* are *roles*, and an **agent team** is a deliberate composition of roles around a shared task, exactly what your final project will build.  The design thesis of this course is that **a team of small, specialized agents with focused contexts beats one monolithic agent with a giant prompt**, and today we argue it, architect with it, and stress-test it.  Here is where today goes: **the case for specialists → team topologies → shared state and handoffs → designing your project team**.
+Both human teams and multi-agent systems fail for the same reasons: unclear ownership, hidden state, and decisions that get lost between sessions.  This tutorial brings together three references used across the Final Project: specialist agent team topologies, designing a repository for agents (including permission boundaries and `--auto`), and the short coordination artifacts every human team uses each sprint.  For role rotation and grading procedures, see [Working as a Team]({{ site.baseurl }}/Projects/Teams).
 {: .tb-lede}
 
-## Key Concepts
-
-| Term | Plain-English Definition | Where You'll Meet It |
-|---|---|---|
-| **Monolith** | A single AI agent given one enormous prompt that asks it to do every job at once, resulting in a long, cluttered context where instructions crowd each other out. | One agent told to "read notes, extract actions, write minutes, write a summary, and verify accuracy" all in one prompt. |
-| **Agent team** | A group of AI agents where each agent has a narrow, clearly defined role, a small focused context, and passes structured output to the next agent. | Three agents: Extractor (pulls action items), Writer (formats minutes and summary), Checker (verifies consistency). |
-| **Handoff** | The moment when one agent finishes and passes its structured output to the next agent; the format and content of this transfer is the most important design decision in any pipeline. | The Extractor outputs `"Riley | book Olin 107 | Friday"` as a formatted line that the Writer can reliably read. |
-| **Blackboard** | A shared dictionary that all agents can read from and write to, recording the current state of the whole task so every agent knows what has happened and what still needs to happen. | `state = {"notes": "...", "actions": None, "minutes": None, "status": "extracting"}` |
-| **State machine** | A formal way of tracking which stage a system is in and which transitions are allowed, preventing agents from acting out of turn or skipping steps. | The `status` field advances from `"extracting"` to `"drafting"` to `"checking"` to `"done"` in order. |
-| **Context window** | The maximum amount of text a model can read at once; keeping each agent's context small means instructions stay near the top where the model pays most attention. | A checker agent that only sees the notes, the minutes, and the summary, not the full conversation history. |
-{: .tb-full}
-
 ---
 
-# Part I: The Case for Specialists
+## Part I: Agent Teams and the Blackboard
 
-In this section you will compare a monolithic agent (one enormous prompt doing everything) against a three-agent team, using a concrete meeting-notes task.  You will decompose the task yourself, identify where errors enter, and practice the debugging logic that makes teams more maintainable than monoliths.
+A single monolithic prompt degrades as a task accumulates conflicting roles (researcher, writer, critic, verifier).  Splitting work into **specialist agents** keeps each prompt short, focused, and independently testable.
 
-## Monolith Versus Team
-
-Think of the difference between a general practitioner (GP) and a team of specialists in a hospital.  A GP must hold the entire medical textbook in mind for every appointment, and you cannot easily blame one section when something goes wrong.  A specialist team (cardiologist, radiologist, pharmacist) each holds deep knowledge in a narrow domain, passes structured findings (lab reports, imaging reads) to the next specialist, and can each be evaluated and replaced independently.  Agent teams work the same way.  A monolith carries everything everywhere; a team carries only what each role needs.  Today we see exactly what that distinction means in code.
-
-A monolith carries everything everywhere.  One agent doing research, drafting, fact-checking, and formatting needs all four instruction sets, all intermediate state, and all retrieved evidence in one context: maximal cost (attention is $O(n^2)$), maximal distraction, and instructions stranded mid-context where attention is weakest.
-
-A team carries only what each role needs.  The researcher sees the question and search results; the writer sees verified facts and a style guide; the checker sees claims and sources; the formatter sees the approved draft.  Each context stays small, each system prompt stays unburied, and each role can be **evaluated in isolation** with the harness from the *Hallucinations and Evaluating Agent Outputs* activity, which is the property that makes teams *debuggable*.
-
-Teams also fail in new ways.  Handoffs lose information; roles deadlock awaiting each other; an upstream error launders itself into downstream confidence.  Team design is therefore interface design: what, exactly, crosses each seam.
-
-**A concrete 3-agent pipeline for meeting notes:**
-
-| Agent | Role | Input | Output | Temperature |
-|---|---|---|---|---|
-| **Extractor** | Pulls action items from raw notes into a structured list | Raw meeting notes text | Lines in format `owner \| task \| deadline` | 0.2 (accuracy matters, not creativity) |
-| **Writer** | Produces formal minutes and a public-facing summary from verified facts | Raw notes + action item list | Formal minutes (under 90 words) and one-sentence summary with no names or budget figures | 0.3 (light creativity for prose quality) |
-| **Checker** | Verifies that minutes do not contradict notes and summary does not leak private information | Notes + minutes + summary | `PASS` or `FAIL: <specific reason>` | 0.0 (deterministic verification) |
-{: .tb-full}
-
-A student org wants an agent system that turns raw meeting notes into (a) a polished minutes document, (b) an action-item list with owners, and (c) a one-paragraph public summary.
-
-### Questions to Work Through
-
-1.  Draft the monolithic system prompt (just its section headers).  How many distinct jobs is one context holding, and which job would most likely be performed poorly because the model's attention is diluted?
-
-   > *Hint: Try writing out the headers: "## Your job", "## Action item format", "## Minutes format", "## Summary rules", "## Verification steps".  Count the headers and ask yourself which would be forgotten in a long context.*
-
-2.  Decompose into the smallest sensible team.  For each role, specify its *exact* input and output; be format-precise: JSON fields, markdown, or prose.
-
-   > *Hint: The 3-agent pipeline in the table above is a starting point.  Could you break any role down further?  Could you merge any two without losing clarity?*
-
-3.  Identify the seam where a hallucinated action item would most plausibly enter, and station one of Unit 3's patterns there as a guard.
-
-   > *Hint: A "hallucinated action item" is one the model invented that does not appear in the original notes.  Which agent produces action items?  What should the Checker do if it detects one?*
-
-4.  Which single role would you evaluate *first* if the final summaries are coming out wrong, and what does that choice reveal about why decomposition aids debugging?
-
-   > *Hint: Work backwards from the output.  The summary is produced by the Writer.  But the Writer depends on the Extractor's action list.  If the action list is wrong, the Writer cannot fix it.*
-
-With the roles defined, Part II shows how to organize those roles into a running system, choosing a team topology and managing shared state so every agent knows where the task currently stands.
-
----
-
-# Part II: Topology and State
-
-In this section you will compare three ways agent teams can be arranged (hierarchical, peer-to-peer, and blackboard), and you will read the working implementation of the meeting-notes team.  The questions connect the code's state machine directly to the critique-refine and safety-control patterns you have already studied.
-
-## Team Shapes and the Blackboard
-
-Different problems call for different team shapes, just as different organizations structure themselves as flat teams, hierarchies, or project boards.  In AI agent systems, there are three main topologies.  **Hierarchical**: a supervisor decomposes the task, delegates to specialists, and integrates results; predictable and auditable, at the cost of a supervisor bottleneck.  **Peer-to-peer**: specialists hand off directly along a known workflow; lean, but the workflow must be explicit.  **Blackboard**: all agents read and write a shared, *structured* state object, and act when their preconditions are met, the most flexible topology and the most visible, because any team member (human or agent) can inspect the full state at any moment.
-
-A minimal blackboard is just a dictionary with discipline:
-
-<!-- run: id=cs357-tut-agentteams-1 viz=show -->
-```json
-state = {
-  "goal":        "...",
-  "facts":       [{"claim": "...", "source": "...", "verified": false}],
-  "draft":       null,
-  "issues":      [],
-  "status":      "researching"   # researching -> drafting -> checking -> done
-}
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentteams-1) <!-- code-viz link -->
-
-The `status` field is a tiny state machine; each agent's contract is "when status is X and my inputs exist, produce Y and advance status."  The blackboard makes the team's entire cognition *inspectable at every step*, our explainability theme made concrete.
-
-| Topology | How agents communicate | Best for | Main risk |
-|---|---|---|---|
-| **Hierarchical** | All specialists report to a supervisor who delegates and integrates results | Complex tasks where subtasks are not predictable in advance | Supervisor bottleneck; supervisor failure breaks the whole team |
-| **Peer-to-peer** | Specialists pass output directly to the next specialist in a fixed sequence | Well-understood workflows where each step's output is the next step's input | Implicit dependencies; hard to add a new step without redesigning the chain |
-| **Blackboard** | All agents read and write a shared state dictionary; each agent fires when its preconditions are met | Tasks where multiple agents may need to revisit earlier steps or work in parallel | Concurrent writes can conflict; state can become large and hard to audit |
-{: .tb-full}
-
-An agent team keeps stalling: the checker waits for verified facts while the researcher believes its job is done.  The most diagnostic artifact to inspect first is:
-
-- The model weights
-- Each agent's temperature setting
-- The shared state object and each role's precondition/postcondition contract
-- The total token count
-
-<details markdown="1"><summary>Answer</summary>
-
-The shared state object and each role's precondition/postcondition contract
-
-</details>
-
----
-
-## Code Cell
-
-The code below implements the three-agent meeting-notes team using a blackboard pattern: a shared `state` dictionary holds all the data, and a `while` loop fires whichever agent matches the current `status` field.  Read the `extractor`, `writer`, and `checker` functions in order; each one reads only the slice of the state it needs, writes its output back to a specific key, and advances the `status` to the next stage.
-
-> This cell talks to the Ollama server on your own laptop at `localhost:11434`, which a web page has no route to.  Copy it into your course container and run it there.
-{: .tb-warning data-title="Runs on your machine, not here"}
-
-```python
-import requests
-
-def llm(system, user, temperature=0.2):
-    try:
-        r = requests.post("http://localhost:11434/api/chat", json={
-            "model": "llama3.2", "stream": False,
-            "options": {"temperature": temperature, "seed": 42},
-            "messages": [{"role": "system", "content": system},
-                         {"role": "user", "content": user}]}, timeout=120)
-        return r.json()["message"]["content"].strip()
-    except Exception as e:
-        print(f"[agentteams:llm] {e}")
-        import traceback; traceback.print_exc()
-        return ""
-
-NOTES = ("Attendance: Sam, Riley, Jo. Budget: 240 dollars left. Riley will book Olin 107 "
-         "for Nov 14 by Friday. Bake sale raised 180 dollars. Jo to email the advisor "
-         "about van reservations by Monday. Next meeting Nov 5.")
-
-state = {"goal": "produce minutes, action items, and a public summary",
-         "notes": NOTES, "actions": None, "minutes": None, "summary": None,
-         "status": "extracting"}
-
-def extractor(s):
-    s["actions"] = llm("Extract action items as lines 'owner | task | deadline'. Output only the lines.",
-                       s["notes"])
-    s["status"] = "drafting"
-
-def writer(s):
-    s["minutes"] = llm("Write brief formal minutes (under 90 words) from these notes.", s["notes"])
-    s["summary"] = llm("Write a one-sentence public summary (no names, no budget figures).", s["notes"])
-    s["status"] = "checking"
-
-def checker(s):
-    verdict = llm("Do the minutes contradict the notes or the summary leak names/figures? "
-                  "Answer 'PASS' or 'FAIL: <reason>'.",
-                  f"Notes:\n{s['notes']}\n\nMinutes:\n{s['minutes']}\n\nSummary:\n{s['summary']}")
-    s["status"] = "done" if verdict.startswith("PASS") else "drafting"
-    return verdict
-
-pipeline = {"extracting": extractor, "drafting": writer}
-guard = 0
-while state["status"] != "done" and guard < 6:
-    if state["status"] in pipeline:
-        pipeline[state["status"]](state)
-    elif state["status"] == "checking":
-        print("checker says:", checker(state))
-    guard += 1
-
-print("\nACTIONS:\n", state["actions"])
-print("\nMINUTES:\n", state["minutes"])
-print("\nSUMMARY:\n", state["summary"])
-```
-
----
-
-### Questions to Work Through
-
-{:start="5"}
-5.  Trace one full pass of the `while` loop: which role fired at each `status`, and what did it write to the shared state?  The Recorder draws the state machine on paper with boxes for each status and arrows labeled with which agent causes the transition.
-
-   > *Hint: Start at `status = "extracting"`.  The `extractor` function fires.  After it runs, what is `state["status"]`?  Then which function fires next?*
-
-6.  The checker can send `status` back to `"drafting"`, creating a critique-refine loop *inside* the team.  What prevents an infinite loop, and where have you seen that same safeguard at least twice before in this course?
-
-   > *Hint: Look at the variable `guard`.  What would happen if the checker kept failing and `guard` was not there?  Where did we use a similar guard count in the debate and critique-refine modules?*
-
-7.  Each `llm` call sees only a slice of the state dictionary.  For each role (extractor, writer, checker), name one piece of state it deliberately does *not* see, and explain the specific failure that omission prevents.
-
-   > *Hint: For example, the extractor does not see `state["minutes"]` because minutes have not been written yet, but also because seeing a draft might bias the action-item extraction.  What analogous risks exist for the writer and checker?*
-
-> Students often assume that giving every agent access to the *full* state object is safer: "the more context, the better."  In practice, the opposite is often true.  An agent given irrelevant context is more likely to be distracted by it, to over-fit its output to previous stages, or to reproduce upstream errors with false confidence.  Passing only what each role needs is a deliberate design choice, rather than a technical limitation, that makes each agent's behavior more predictable and more testable in isolation.
-{: .tb-pitfall data-title="Common Misconception"}
-
-With the pattern fully understood, Part III applies it directly to your final project; this is where the activity becomes a design session for the work you will submit.
-
----
-
-# Part III: Design Your Project Team
-
-In this section you will design the agent team for your final project, choose a topology, identify your riskiest seam, and build a monolith baseline to compare against.  The artifacts you produce here are required components of your project proposal.
-
-## Exercises
-
-Everything below is optional.  Nothing here is collected and nothing here is graded; this is a tutorial, and the exercises exist so that you can design and test the agents for your own project rather than only read about them.  Each one ends with a check you apply yourself, so you can tell whether it worked.
-
-1.  *Team charter, agent edition.*
-
-   *What to do:* For your final project concept, produce the design table: one row per agent with columns for role, system-prompt summary, inputs, outputs, temperature, tools used, and the evaluation you will run on it in isolation.  This table is a required artifact of your project proposal.
-
-   *Starter hint:* Copy the 3-agent pipeline table from Model 1 and adapt it to your project domain.  For each agent, write the first sentence of its system prompt; that sentence should fully capture its role.
-
-   *You've succeeded when:* A teammate can read your table, write code that calls your agents in sequence, and produce output in the format you specified, without asking you any clarifying questions.
-
-2.  *Topology defense.*
-
-   *What to do:* State which topology (hierarchical, peer-to-peer, or blackboard) your team uses, and write a three-sentence defense referencing at least one failure mode it mitigates and one it accepts.
-
-   *Starter hint:* Most simple projects start as peer-to-peer because the workflow is linear.  Ask: does your project ever need an agent to re-run an earlier step based on later information?  If yes, you may need a blackboard.
-
-   *You've succeeded when:* Your defense acknowledges a real weakness of your chosen topology and names a concrete scenario where that weakness could appear in your project.
-
-3.  *Seam test.*
-
-   *What to do:* Pick your riskiest handoff, the one where a formatting mistake or missing field would silently corrupt all downstream output.  Write five synthetic inputs for the upstream agent and assert properties of its output format programmatically.  Report the pass rate.
-
-   *Starter hint:* "Assert properties programmatically" means writing Python like `assert "|" in output`, `assert len(output.split("\n")) >= 1`, or parsing it with `json.loads()` and checking required keys.
-
-   *You've succeeded when:* You can report a pass rate (e.g., "4 of 5 synthetic inputs produced correctly formatted output") and have identified what specifically broke in the failing case.
-
-4.  *Monolith baseline.*
-
-   *What to do:* Implement your project's core task as a single mega-prompt and keep the output.  Your final report must compare your team against this baseline using the evaluation harness.  Design the comparison now: what task set, what metric, and what protocol will you use?
-
-   *Starter hint:* The mega-prompt should ask for all outputs at once (action items, minutes, summary, verification) in a single call.  The metric could be a rubric score, factual accuracy count, or LLM-as-judge score from the next module.
-
-   *You've succeeded when:* You have a working monolith, a list of 10 test inputs, and a defined metric so that anyone could run the comparison and get the same result.
-
----
-
-## Reflection Prompt
-
-*Personal:* Your project team rotates roles so every person learns every job, yet here you gave your *agents* permanent specialties.  In your own learning, when has being forced to do every part of a task (like a monolith) helped you understand it more deeply, versus when has specialization made you more effective?
-
-*Technical:* The blackboard pattern makes team state inspectable at every step.  Describe a specific debugging scenario in your project where that inspectability would save you significant time compared to debugging a monolith.
-
-*Societal:* An agent team processing job applications might have an Extractor, a Scorer, a Ranker, and a Recommender, each responsible for only one step.  If the Scorer is biased, the Ranker faithfully ranks biased scores, and the Recommender faithfully recommends from a biased ranking.  Would you rather debug a monolith that does all four steps in one prompt, or a team where the bias is localized to one agent?  Is there a case where decomposition makes bias *harder* to detect?
-
----
-
-## Where This Goes Next
-
-In the *Visual Agent Building with Langflow* activity, we turn to visual tools (drag-and-drop builders) that let us design and share these same architectures without writing every line of code from scratch.
-
-## Further Reading
-
-- Anthropic engineering blog.  "Building Effective Agents" (2024) and "How we built our multi-agent research system" (2025, online).
-- Wu et al. "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation."  (2023).
-- Hong et al. "MetaGPT: Meta Programming for Multi-Agent Collaborative Frameworks."  *ICLR* (2024).
-
-
-## Step Through an Example
-
-**Pass work through a shared board.** The reviewer reads the draft stored by the writer, then records its own finding.
+- **Pipeline:** Fixed sequence (`A -> B -> C`); predictable and easy to debug.
+- **Hub-and-spoke (supervisor):** One coordinator routes tasks to specialists and aggregates results; enforces a turn budget so loops always terminate.
+- **Blackboard (shared state):** Agents read and write named fields on a shared board (or files in a git repo) rather than passing giant chat transcripts.  Every intermediate artifact is inspectable and reproducible.
 
 <!-- run: id=cs357-tut-agentteams-practice-viz viz=env -->
 ```python
@@ -284,5 +41,118 @@ board["review"] = "Define the output for empty input."
 print(board["draft"])
 print(board["review"])
 ```
-
 [Step through the code]({{ site.baseurl }}/viz/?mode=run#cs357-tut-agentteams-practice-viz) <!-- code-viz link -->
+
+---
+
+## Part II: Designing a Project for Agents
+
+Treat the repository as durable memory: context dies when a tab closes, so decisions, rules, and handoffs belong in tracked files.
+
+- **Four places an instruction can live:** `CHARTER.md` (mission, ranked values, non-goals), `AGENTS.md` (repo conventions and boundaries every agent reads), `SKILL.md` (reusable procedure for one recurring job), and `opencode.json` (code-enforced `permission` rules).
+- **Three safety properties:** **Observability** (you see what ran), **Isolation** (a container limits what the agent can reach), and **Reversibility** (a clean git tree lets `git checkout --` undo bad edits).
+- **Traceability and handoffs:** Link each commit or change back to a requirement or decision, and end every work session with a short handoff note naming what finished, what is verified, and the next concrete step.
+
+## Yolo mode, and the one place it belongs
+
+**Yolo mode** means running an agent with its permission gates switched off, approving its own actions without asking.  `opencode` spells it two ways:
+
+1. The one-command flag `--auto`, which auto-approves every permission that is not explicitly denied for that single run:
+
+```bash
+opencode run --auto "clean up the build"
+```
+
+2. A permissive `permission` block in `opencode.json`, which stays active across every session until you revert it:
+
+<!-- run: id=cs357-tut-agentprojectdesign-1 viz=show -->
+```json
+{
+  "permission": {
+    "*": "allow"
+  }
+}
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-agentprojectdesign-1) <!-- code-viz link -->
+
+> **Safety rule:** Neither belongs on work you care about.  Yolo mode is legitimate in **one** situation: inside a scoped container, on a clean git tree, when you are deliberately measuring what an ungated agent does.  Remove any of those three conditions and observability, isolation, and reversibility fail together.  Note that explicit `deny` rules still hold under `--auto`; put operations you never want attempted under `deny`, not `ask`.
+{: .tb-warning data-title="Watch out"}
+
+**Remote runs (`serve` and `--attach`):** You can run `opencode serve --hostname 0.0.0.0 --port 4096` (or `opencode web`) on the machine holding the repo and attach from another device with `opencode run --attach`.  Always set `OPENCODE_SERVER_PASSWORD` first: an unauthenticated agent server is an open shell on its working directory, and an unattended remote run relies entirely on your `permission` block and container.
+
+---
+
+## Part III: Team Charter and Project Coordination
+
+### Writing and Revisiting a Team Charter
+
+Teams move through predictable stages (forming, storming, norming, performing) and do their best work with **psychological safety** (everyone can flag a risk or ask a question without embarrassment).  Write a short team charter in Week 2 covering:
+
+1. **Goals and standards:** What quality bar the team commits to.
+2. **Communication and response norms:** Primary channel, expected response window, and meeting schedule.
+3. **Decision-making and conflict rules:** How disagreements are resolved (e.g., timeboxed discussion, then majority vote or instructor escalation).
+4. **Workload and AI disclosure norms:** How roles rotate and how every member discloses and verifies AI-assisted contributions.
+
+Revisit the charter at the midpoint (Week 11) to adjust any norm that stopped working.
+
+## A GANTT-Style Timeline
+
+A **GANTT chart** lays tasks out against time so you see what overlaps and what must finish first.  A plain table with one row per task and one column per sprint is enough:
+
+```text
+Task                      Owner    Needs     Sprint 1   Sprint 2   Sprint 3
+Draft evaluation set      Ana      -         XXXX
+Baseline pipeline         Ben      -         XXXX
+Add retrieval tool        Chris    baseline             XXXX
+Run evaluation            Ana      tool                 XX
+Fix top two failures      Ben      eval                    XXXX
+Final write-up            everyone fixes                           XXXX
+```
+
+Keep tasks to one or two days of work, give every task **one named owner**, list its dependencies, add slack, and update the chart at each sprint boundary.
+
+<!-- run: id=cs357-tut-projectcoordination-practice-viz viz=env -->
+```python
+done = {"draft"}
+tasks = {"review": {"draft"}, "publish": {"review"}}
+for task, needs in tasks.items():
+    print(task, "ready:", needs <= done)
+```
+[Step through the code]({{ site.baseurl }}/viz/?mode=run#cs357-tut-projectcoordination-practice-viz) <!-- code-viz link -->
+
+### Pre-Mortem, Standup, and Decision Log
+
+- **Pre-mortem:** Before Sprint 1, imagine the project failed and list top risks with likelihood, impact, and one concrete action you will take *now* (e.g., agree on a backup stakeholder, time 10 local model runs early, rotate pipeline ownership).
+- **Standup:** Short check-in answering three questions: *what did I finish, what is next, what is blocking me?*  Keep the notes as your team record.
+- **Decision log:** Record `Date | Decision | Rejected | Why | Who` whenever the team makes a choice someone could revisit later (e.g., Chroma local vs. hosted vector DB).
+
+## A Retrospective
+
+At the end of each sprint, take fifteen minutes to answer three questions: *what worked, what did not, and what will we change?*
+
+```text
+Worked:      Pairing on the evaluation found two bugs quickly.
+Did not:     We merged on the last night, and the demo broke.
+Will change: Merge by the day before.  Ana owns the check.
+```
+
+Give the last line a single named owner, and open the next retrospective by checking whether the team kept that change.
+
+---
+
+## Exercises
+
+1. **Map your project's blackboard.**  Sketch the named state keys (or repo files) your Final Project agents pass between steps.  *You've succeeded when* every step has one clear input, one output, and a deterministic check.
+2. **Draft your Sprint 1 pre-mortem and decision log.**  Record three risks with immediate mitigations and two architectural decisions with rejected alternatives.  *You've succeeded when* every team member signs off on the same table.
+
+## Reflection
+
+- **Personal:** When has rotating roles taught you more than specializing, and when did specializing make the team faster?
+- **Technical:** How does a blackboard or git-backed handoff make debugging a multi-agent system easier than reading a monolithic chat log?
+- **Societal:** If one specialist agent in a pipeline is biased (e.g., a scorer), does decomposing the system make that bias easier or harder to detect?
+
+## Further Reading
+
+- Anthropic engineering blog.  "Building Effective Agents" (2024) and "How we built our multi-agent research system" (2025, online).
+- Wu et al. "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation."  (2023).
+- Hong et al. "MetaGPT: Meta Programming for Multi-Agent Collaborative Frameworks."  *ICLR* (2024).
