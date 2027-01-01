@@ -180,7 +180,7 @@ export GH_TOKEN=github_pat_yourtokenhere
 
 The container mounts `~/.ssh` read-only, so your host key works there too.
 
-**What you should see.** `git config user.name` prints your name. `gh auth status` inside the container prints `Logged in to github.com account YOURUSERNAME`.
+**What you should see.** `git config user.name` prints your name. `gh auth status` inside the container prints `✓ Logged in to github.com account YOURUSERNAME (keyring)`.
 
 > - Pushes ask for a password: `GH_TOKEN` was not exported on the host before `docker compose run`, or the credential cache timed out. Re-export it in a fresh host terminal.
 > - `fatal: detected dubious ownership in repository at '/workspace'`: git noticed that the repository's owner (your host account) is not the user running the command (`student`). Run `git config --global --add safe.directory /workspace` inside the container and rerun the command that failed. The container's `~/.gitconfig` is recreated on every `docker compose run --rm`, so expect to run this once per session.

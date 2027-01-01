@@ -47,7 +47,7 @@ python3 -c "import requests, sklearn, numpy, sentence_transformers; print('impor
 curl http://host.docker.internal:11434/api/tags
 ```
 
-> **You should see.** `imports ok`, then a JSON list that includes `llama3.2`.  "Connection refused" means Ollama is not running on your computer.  A missing `llama3.2` means `ollama pull llama3.2` on your computer.
+> **You should see.** `imports ok`, then a JSON object whose `models` list includes `llama3.2`.  "Connection refused" means Ollama is not running on your computer.  A missing `llama3.2` means `ollama pull llama3.2` on your computer.
 
 Outside the container, make a virtual environment and install the packages into it, never into the system Python and never with `--break-system-packages`.
 

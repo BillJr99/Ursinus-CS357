@@ -225,7 +225,7 @@ gh auth login
 
 Choose **GitHub.com**, **HTTPS**, and **Git operations protocol HTTPS**, and when it asks to authenticate, choose **Login with a web browser**. Copy the one-time code it prints, open the page, paste the code, and approve.
 
-**What you should see.** `gh auth status` prints `Logged in to github.com account YOURUSERNAME`.
+**What you should see.** `gh auth status` prints `✓ Logged in to github.com account YOURUSERNAME (keyring)`.
 
 > - `gh auth login` fails on a locked-down machine: use SSH instead (the alternative at the end of this section).
 > - `gh: command not found` right after installing: reopen the terminal.
