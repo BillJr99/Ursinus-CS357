@@ -96,15 +96,17 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-ruby-3.3-gems-
 
-      - name: Set up GitHub Metadata token
-        run: echo "JEKYLL_GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }}" >> $GITHUB_ENV
+      - name: Set up environment
+        run: |
+          echo "JEKYLL_GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }}" >> $GITHUB_ENV
+          # Every later step needs the gem path, not just the install step: bundle exec
+          # looks for the jekyll executable in the same place bundle install put it.
+          echo "BUNDLE_PATH=/home/runner/gems" >> $GITHUB_ENV
 
       - name: Install Bundler
         run: gem install bundler -v 2.6.9 --no-document
 
       - name: Install dependencies
-        env:
-          BUNDLE_PATH: /home/runner/gems
         run: bundle install
 
       # jekyll build exits 0 even when it warns, so the warnings have to be
