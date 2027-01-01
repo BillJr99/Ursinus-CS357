@@ -14,62 +14,50 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Agents That Talk, Observability, and Handoff Protocols
 
-In *How I AI*, you built a vault, a charter, and a `.ai/` directory so that one agent could stop and a later one could pick up the work from files alone.  Today a second agent sits on the other end of that record.  Two agents that never share a context window can still finish one job together, if there is a place outside both of them where the work lives: a GitHub issue thread, or a plain shared folder with a claim file and an atomic rename.  Once work crosses between agents, you need to see what each one did and why, so the middle of the session is observability and traceability: logs, traces, and the rule behind every action.  Then you write all of it down as a protocol, a skill an agent must follow when it starts, when it stops, when it restarts, and when it hands work to another agent.
+Two agents that never share a context window can still finish one job together through a **durable medium** outside both of them: a GitHub issue thread or a shared folder with an atomic rename.  Once work crosses between agents, you need **observability** (what happened), **traceability** (which rule allowed it), and a written **handoff protocol** (`SKILL.md`).  Area 2 of your Final Project's Responsible AI Report requires a trace of every agent action, tool call, and handoff; this deck builds that protocol.
 
-You leave with four things: the vocabulary for how agents communicate through a durable medium and how they fail (race, stale claim, conflicted copy), a claim protocol you ran in code, a trace you can read line by line, and a `SKILL.md` draft with the checklist it is read against.  Area 2 of your Final Project's Responsible AI Report asks for a trace of every agent action, tool call, and handoff; this protocol is how you produce one.
+**Learning Goals:**
+- Explain why long contexts push state into external files (compute, lost-in-the-middle, distraction).
+- Compare message passing and shared blackboards across GitHub and a shared folder, and handle race conditions and stale claims.
+- Read and emit structured JSON-lines traces with `trace_id`, `finish_reason`, and `rule` without logging private prompt text.
+- Write a team `SKILL.md` handoff protocol covering start, stop, restart, and inter-agent claims.
 
 ---
 
 ## Directions and Group Roles
 
-Work in your POGIL (Process Oriented Guided Inquiry Learning) team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Think each model and question through on your own first, then talk it over with your group.  The Manager calls for a prediction before anyone runs a code cell.  The Recorder posts your answers to the Class Activity Questions discussion board and keeps the team's draft protocol, writing every claim rule as a path and a condition rather than a sentiment.  At report-out, the Presenter says your team's Sprint 1 goal and the one thing you will show at the sprint check, and then, if time allows, reads one rule of the protocol aloud.  The Reflector watches for any moment when the team assumes GitHub does something for free that a folder would not.  The Reflector also notes where the team disagreed about what an agent must write down before it stops.  After class, answer the reflective prompt on your own in your notebook.
-
----
+Work in your POGIL team (**Manager**, **Recorder**, **Presenter**, **Reflector**).  The **Manager** calls for a prediction before every cell runs; the **Recorder** posts team answers and drafts the protocol as paths and conditions; the **Presenter** reports your Sprint 1 goal and reads one rule aloud; the **Reflector** flags any rule assumed to be enforced that is actually only advisory.
 
 ## Key Concepts
 
-| Term | Plain-English Definition | Example You'll See Today |
-|------|--------------------------|--------------------------|
-| **Small context principle** | Each agent call gets the minimum context sufficient for its current decision: standing instructions, a compact state summary, the latest turn, and facts fetched on demand | Model 1, where a 30-step history costs about 200 times what step 1 cost |
-| **External memory** | Project state that lives in files outside the context window, so it survives the session, the tool, and the model | `.ai/SESSION.md`, a trace file, a GitHub issue |
-| **Durable medium** | Something outside both agents that survives either of them crashing, and that is the only thing the two agents share | A GitHub issue and pull request, or `handoff/inbox/` in a shared folder |
-| **Message passing and shared blackboard** | Two ways agents talk: one agent sends a structured message to another, or every agent reads and writes one shared store and nobody addresses anybody directly | A review comment on PR 17 that a second agent acts on; the `in-progress` label every agent can see |
-| **Race condition** | Two agents read the same state, both decide to act, and both write; the second write erases the first, or both do a thing that should happen once | Two agents both claim task 7 and run it twice |
-| **Claim** | A mark, visible through the medium alone, that says one agent has taken an item and others should leave it | Renaming `inbox/task-7.md` to `claimed/task-7.md`, or an assignee on the issue |
-| **Atomic rename** | A filesystem move that either fully happens or does not happen at all, so two agents racing for the same file cannot both win | `os.rename()` in the Model 3 code cell |
-| **Stale claim** | A claim whose holder probably died; the protocol says how old is too old and who may break it | A `.claim` file older than the timeout, which another agent may take over |
-| **Observability** | Being able to see what the agent did, from the outside, after the fact | The JSON-lines trace written by the code cell in Part III |
-| **Log and trace** | A log is one timestamped event with structured fields; a trace is the causally linked chain of events for one task, tied together by a shared `trace_id` | Model 4, six lines that share `trace_id` `t-77b0` |
-| **Traceability** | Being able to answer, weeks later, *why* something is the way it is: which rule allowed it, which task it served, which goal that task served | The `rule` field in the trace, and the four-link chain in Section 4 |
-| **Handoff and Next Safe Action** | A deliberate stop in which an agent writes down enough state that a different agent can continue safely, ending with the one step a brand-new agent could take without breaking anything | The last line of every `SESSION.md` entry |
+| Term | Plain-English Definition | Example Today |
+|---|---|---|
+| **Small context principle** | Give each call only the minimum context needed: instructions, compact state, latest turn, retrieved facts | Model 1 (30 steps -> ~202x attention cost) |
+| **Durable medium** | External storage surviving either agent crashing | GitHub issue/PR or `handoff/inbox/` |
+| **Message passing / Blackboard** | Addressed messages vs. a shared store everyone reads and writes | PR review comment vs. `in-progress` label |
+| **Race condition / Stale claim** | Two agents act on the same item; or a crashed holder leaves an item claimed forever | Two agents claim `task-7.md` |
+| **Atomic rename** | A single OS move that cannot half-happen on one disk | `os.rename()` in Model 3 |
+| **Observability / Traceability** | Seeing *what* happened (logs, metrics, traces) and *why* (commit -> session -> task -> rule) | `trace.jsonl` + `rule` field |
+| **Next Safe Action** | One concrete step a fresh agent can take safely with no chat history | Last line of each `.ai/SESSION.md` entry |
+
+## Today's Plan (Two Meetings)
+
+1. **Meeting 1 (*Agents That Talk: Multi-Agent Communication*):** Opening Demos, Part I (Context Limits), and Part II (Durable Media & Shared-Folder Race).  **Stop after Model 3.**
+2. **Meeting 2 (*Observability, Traceability, and Handoff Protocols*):** Part III (Logs, Metrics, Traces, Model 4) and Part IV (Start/Stop/Restart, Model 5 `SKILL.md`).  Part V and Extensions are self-paced.
+
+Have your `cs357-work` repo and [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProjectProposal) open ([sprint check](https://www.billmongan.com/Ursinus-CS357/Projects/Teams#7-sprint-check)).
 
 ---
 
-### Before You Start
+# Meeting 1: Opening Demos, Context Limits, and Durable Media
 
-**You need:** your `cs357-work` repository from *How I AI*, with its `.ai/` directory, and the two course templates linked in Part IV.  There is nothing to install today; both code cells run in this page.
+## Opening Demos: What an Agent Can See, Reach, and Leave Behind
 
-In Part IV, your team writes its own handoff skill for the project in your [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProjectProposal), so have your project repository open.  The [sprint check](https://www.billmongan.com/Ursinus-CS357/Projects/Teams#7-sprint-check) page says what you will show and how it is marked.
+> RAG and MCP decide what enters the window; a container bounds what the agent can touch; the rest of this deck is what survives.  Instructor runs these live (locally needs Ollama, `ollama pull nomic-embed-text:v1.5`, and `pip install 'mcp[cli]>=2.3,<3'`).
 
----
+### Demo 1: RAG With a Real Embedding
 
-## Today's Plan
-
-We take this in two meetings, and the stopping point is exact:
-
-1. *Agents That Talk: Multi-Agent Communication* covers the opening demos, Part I, and Part II: the small context principle, messages and blackboards, and the claim race through a shared folder, with Model 3 run in code.  Stop after Model 3.
-2. *Observability, Traceability, and Handoff Protocols* starts at Part III: logs, metrics, and traces, the trace read line by line (Model 4), then Part IV, where your team writes its own `SKILL.md` (Model 5).  Part V and the extensions are self-paced.
-
-Anything marked self-paced is for outside class, and nothing graded assumes it.
-
----
-# Opening Demos: What an Agent Can See, Reach, and Leave Behind
-
-> An agent is only as good as what it can see, what it can reach, and what it leaves behind.  RAG and MCP decide what enters the window, a container decides what the agent can touch, and the rest of today is what survives.  I run these on the projector.  To run them yourself, you need Ollama, `ollama pull nomic-embed-text:v1.5`, and `python3 -m pip install 'mcp[cli]>=2.3,<3'`.
-
-## Demo 1: RAG With a Real Embedding
-
-Save as `rag_demo.py`:
+Save as `rag_demo.py` (or run via [cs357-rag-demo-docker.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-rag-demo-docker.sh)):
 
 <!-- run: id=cs357-liascript-observability-1 viz=agent record args="'Who do I tell if I get hurt?'" -->
 ```python
@@ -114,41 +102,11 @@ if __name__ == "__main__":
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-observability-1) <!-- code-viz link -->
 
-Run `python3 rag_demo.py "Who do I tell if I get hurt?"`, then `python3 rag_demo.py "Does the co-op sell new bikes?"`.
+Run `python3 rag_demo.py "Who do I tell if I get hurt?"` (top hit `safety-1` at ~0.625 despite sharing no key word) and `"Does the co-op sell new bikes?"` (top hit ~0.642, higher despite no answer in the corpus).  **Takeaway:** similarity is not answerability; no score threshold separates these two, so grounding instructions and a golden set are required.
 
-> **You should see.**  The injury passage ranks first at about 0.625, although it shares no key word with the question.  The bikes question has no answer in the corpus, and its top score is about 0.642, which is higher.
+### Demo 2: The Same Retriever as an MCP Tool
 
-**Question.**  Could a score threshold catch the bikes question?
-
-> **Answer.**  No threshold separates these two, because any cutoff that rejects bikes also rejects a right answer.  The grounding instruction is what is supposed to catch it, and a golden set, run more than once, is how you find out whether it did.
-
-With `llama3.2:1b`, retrieval was right every time and the answers were not: over seven runs of each question, the model wrongly refused the injury question once, and on the bikes question it invented an answer once and contradicted itself once.  Retrieval working does not mean the answer is right.
-
-To run this whole demo with nothing but Docker, and have it remove everything afterward, use [cs357-rag-demo-docker.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-rag-demo-docker.sh).
-
-### How `rag_demo.py` works, piece by piece
-
-RAG has two steps: retrieve the passages closest to the question, and paste them into the prompt. The whole program is those two steps.
-
-| Piece of the code | What it does |
-|---|---|
-| `CORPUS` | Four short files, held in a dictionary so that the demo has nothing to download. Each file is split into paragraphs at the blank line. |
-| `embed(texts)` | Sends a list of strings to Ollama's `/api/embed` endpoint, and gets one vector back per string. The numbers come from the model `nomic-embed-text:v1.5`. |
-| `cosine(u, v)` | Measures the angle between two vectors: the dot product divided by the product of their lengths. A higher score means the two texts are closer in meaning, and it says nothing about whether one answers the other. |
-| `CHUNKS` | One tuple per paragraph: an ID such as `safety-1`, the file name, and the text. |
-| `VECTORS` | The embedding of every chunk, computed once when the program starts. This line is why the program fails right away if Ollama is not running. |
-| `search(question, k=3)` | Embeds the question, scores every chunk against it, sorts from high to low, and returns the top `k`. |
-| The bottom of the file | Prints the scores to standard error, so that they do not end up in the prompt, and prints the prompt to standard output. |
-
-The prompt has three parts in a fixed order: an instruction, the passages with their file names, and the question. The instruction does the grounding: "Answer using ONLY the passages below. Name the source file for each fact. If the passages do not contain the answer, say: I could not find that in your notes."
-
-Read the first run from the top. `0.625 safety-1` is the injury passage, in first place, although "hurt" and "injury" are different words. The bag-of-words retriever scored this question at zero, because it counts shared words, and an embedding places related meanings close together.
-
-Now read the bikes run. The top score is 0.642, which is higher than the score of the question that has a real answer. So similarity is not the same thing as answerability. The hours passage is the nearest thing in the corpus to a question about the co-op. Retrieval always returns its top `k`, even when none of them helps.
-
-## Demo 2: The Same Retriever as an MCP Tool
-
-Save as `notes_server.py`, next to `rag_demo.py`:
+Save `notes_server.py` next to `rag_demo.py`, then run `mcp_raw.py` (or [cs357-mcp-demo-docker.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-mcp-demo-docker.sh)):
 
 ```python
 # notes_server.py: the RAG retriever, served as a real MCP tool over stdio.
@@ -167,8 +125,6 @@ def search_notes(question: str, k: int = 3) -> list[dict]:
 if __name__ == "__main__":
     mcp.run()
 ```
-
-Save as `mcp_raw.py`, and run `python3 mcp_raw.py` to see the three messages by hand:
 
 ```python
 # mcp_raw.py: speak MCP by hand, so the three messages are visible.
@@ -195,42 +151,11 @@ rpc(3, "tools/call", {"name": "search_notes",
 server.terminate()
 ```
 
-[cs357-mcp-demo-docker.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-mcp-demo-docker.sh) runs this demo the same way.
+The four JSON-RPC messages (`initialize` -> `notifications/initialized` -> `tools/list` -> `tools/call`) let any client discover tools at runtime.  The model chooses, the client executes, and the server enforces checks.  (Path B of [Read Gmail](https://www.billmongan.com/Ursinus-CS357/Tutorials/GmailReadOnly#path-b-self-hosted-mcp) serves the same MCP protocol over HTTP.)
 
-**Question.**  Who decides to call `search_notes`?
+### Demo 3: An Agent That Can See One Folder
 
-> **Answer.**  The model chooses, the client executes, and the server is where the checks live.  The docstring became the tool's description, so that sentence is part of your prompt, and it rides in the window on every call.
-
-### How the MCP demo works, message by message
-
-The retriever has not changed. `notes_server.py` imports `search` from the RAG demo and wraps it, and each line has one job:
-
-| Line | What it does |
-|---|---|
-| `mcp = MCPServer("coop-notes")` | Creates a server with a name. In version 1 of the SDK this class was `FastMCP`, imported from `mcp.server.fastmcp`; tutorials written before 2.x still use that spelling. |
-| `@mcp.tool()` | Registers the next function as a tool that clients can discover. |
-| `def search_notes(question: str, k: int = 3)` | The type hints become the tool's input schema, and the default makes `k` optional. |
-| The docstring | Becomes the tool's description. This sentence is what a model reads when it decides whether to call the tool, so it is part of the prompt. |
-| `mcp.run()` | Serves the tool over standard input and output. `run(transport="streamable-http", ...)` serves the same tool over HTTP instead. |
-
-`mcp_raw.py` starts the server as a child process and speaks the protocol by hand, writing one JSON object per line. Nothing in the client knows about `search_notes` ahead of time.
-
-| Message | The client sends | The server answers | What it buys |
-|---|---|---|---|
-| `initialize` | The protocol version it speaks, and its own name | The version it agrees to, what it supports, and its name | The two sides agree on the rules |
-| `notifications/initialized` | A note saying setup is finished. It has no `id`, so no reply comes back | Nothing | The session can begin |
-| `tools/list` | An empty request | Every tool's name, description and input schema | Discovery: the client learns what exists at run time |
-| `tools/call` | The tool name, and the arguments as JSON | The result, as content the client can use | The work itself |
-
-A real agent adds one step between `tools/list` and `tools/call`. It puts every tool's description in the model's window, the model answers with the tool it wants and the arguments, and the client makes the call. So the model chooses, the client executes, and the server is where the checks belong. Every tool the server advertises costs tokens on every call, whether or not the model uses it.
-
-This is the same pattern as the plain HTTP `/tools/list` and `/tools/call` from earlier in the term. The difference is that everyone has agreed on the messages, so one server works with any client.
-
-The same SDK can also run a server as its own long-lived process that agents reach over HTTP, rather than as a child process the client starts. Path B of the [*Read Gmail with OpenCode or Oh My Pi* tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/GmailReadOnly#path-b-self-hosted-mcp) builds one at `http://127.0.0.1:8795/mcp`: it holds a read-only Gmail grant and returns a count, never a message. Its fixture mode sends the same `initialize` and `tools/call` messages with `curl`, with no Google account needed. The same tutorial also connects an agent to Google's own hosted Gmail MCP server and to the `gws` command line, so you can compare all three routes to one mailbox.
-
-## Demo 3: An Agent That Can See One Folder
-
-Follow *Try It: An Agent That Can See One Folder* in [Agent Containers and Isolation](https://www.billmongan.com/Ursinus-CS357/Tutorials/ContainerIsolation).  The mount is the boundary, and it opens both ways.  [cs357-agent-box.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-agent-box.sh) gives you the same box with both agents and a local model.
+Follow *Try It: An Agent That Can See One Folder* in [Agent Containers and Isolation](https://www.billmongan.com/Ursinus-CS357/Tutorials/ContainerIsolation) (or [cs357-agent-box.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-agent-box.sh)).
 
 ---
 
@@ -238,67 +163,33 @@ Follow *Try It: An Agent That Can See One Folder* in [Agent Containers and Isola
 
 ## 1.  Three Forces Against Long Contexts
 
-Giving an agent unlimited memory hurts it in three separate ways, and each one pushes state out of the context window and into files.
+1. **Compute ($O(n^2)$):** Attention scales quadratically with prompt length.  Going from step 1 (`300` system + `40` question = `340` tokens) to step 31 (`340 + 30 x 150 = 4,840` tokens) multiplies attention work by $(4840/340)^2 pprox 202	imes$.
+2. **Attention quality:** Models attend best to the beginning and end and worst to the middle ("lost in the middle", Liu et al., 2024), burying earlier steps.
+3. **Distraction:** Irrelevant history pulls the model's distribution off-task.
 
-**Compute.**  Attention, the mechanism that lets a transformer relate any token to any other token in context, costs $O(n^2)$ in context length.  An agent that appends every thought and observation pays quadratically for its own history.  In concrete terms: if step 1 processes 340 tokens and step 31 processes 4,840 tokens, step 31's attention cost is $(4840/340)^2 \approx 202$ times higher.  On a laptop, you feel this in seconds per token.
-
-**Attention quality.**  Models attend best to the edges of context (beginning and end) and worst to the middle, the "lost-in-the-middle" effect documented empirically by Liu et al. (2024).  Forty turns of history in the prompt put the critical instruction from turn 3 exactly where attention is weakest.
-
-**Distraction.**  Irrelevant context is not neutral; it pulls the model's probability distribution toward off-task continuations.  An agent reasoning about step 12 does not benefit from the verbatim text of steps 1 through 11.  It benefits from a summary of decisions made and facts established.
-
-**The principle.**  Each agent call should receive the minimum context sufficient for its current decision: its standing instructions, a compact state summary, the most recent turn, and retrieved facts on demand.  Everything else has to live somewhere the agent can read it back.  If state must leave the context window, the files it lands in have to be shareable, observable, traceable, and ready to hand off, because the next reader may be a different agent.  Those four words are the rest of today.
-
----
-
-### The context arithmetic, line by line
-
-At step 1, the prompt is the 300-token system prompt and the 40-token question, which is 340 tokens. By step 31, the 30 earlier triples have joined it, at 150 tokens each.
-
-```text
-system prompt             300
-30 triples x 150        4,500
-current question           40
-total                   4,840
-```
-
-If the work of attention grows with the square of the length, then the ratio of the costs is the square of the ratio of the lengths: 4,840 divided by 340 is about 14.2, and 14.2 squared is about 202. So step 31 costs about 202 times what step 1 cost, and the agent did not get any smarter.
-
-The three forces are compute, which that arithmetic measures; attention quality, because the model attends worst to the middle of a long prompt, which is where the 30 triples sit; and distraction, because everything irrelevant in the window competes with what matters. The response is to give each call the minimum context sufficient for its current decision: its standing instructions, a compact state summary, the most recent turn, and retrieved facts on demand. RAG and MCP were how we get the last of those.
+**Principle:** send only standing instructions, a compact state summary, the latest turn, and retrieved facts on demand.  Everything else lives in files that any next agent can read.
 
 ## Model 1: The Bloated Agent
 
-An agent has run 30 steps.  Its prompt now contains: the system prompt (300 tokens), all 30 thought-action-observation triples at 150 tokens each (4,500 tokens total), and the current question (40 tokens).  Total: 4,840 tokens.
+An agent at step 31 carries 4,840 tokens: system prompt (300), 30 thought-action-observation triples (4,500), and current question (40).
 
 ### Critical Thinking Questions
 
-1.  Where in this prompt does the system prompt sit positionally, and what does the lost-in-the-middle effect predict about the agent's continued obedience to it?
-
-   > *Hint: The system prompt is at the very beginning (tokens 1-300).  The current question is at the very end.  The 30 historical triples are in the middle (tokens 301-4,800).  Which parts of the prompt does the model "read most carefully," and what does that imply for the 30 historical triples?*
-
-2.  Estimate the cost ratio of step 31's attention computation relative to step 1's (treat prompt length as 4,840 versus 340 tokens).  Show the arithmetic.
-
-   > *Hint: Attention cost scales as $n^2$.  Step 1's cost is proportional to $340^2 = 115,600$.  Step 31's cost is proportional to $4840^2 = 23,425,600$.  Divide to get the ratio.*
-
-3.  Now suppose the agent stops after step 30 and a fresh agent with an empty context takes over at step 31.  Of the 4,500 tokens of history, what must be *written down* for the new agent to continue, and in what form?  Predict a token count for that file before you reach Part IV, and check your prediction there.
-
-**Recap.**  Long contexts cost quadratically, bury instructions in the middle, and distract.  So state must leave the window, which means the files it lands in *are* the agent's memory, and a file can be read by anyone who comes next, including a different agent.
+1. Where do the 30 historical triples sit relative to the system prompt and current question, and what does lost-in-the-middle predict?
+2. Verify the ~202x attention cost ratio between step 1 (340 tokens) and step 31 (4,840 tokens).
+3. If a fresh agent takes over at step 31, what must be written down from those 4,500 tokens?  Predict the handoff file's token count and check it in Part IV.
 
 ---
+
 # Part II: Agents That Talk Through a Durable Medium
 
-A handoff to yourself is easy because there is only ever one writer.  Real agent systems are not like that: a worker finishes a task and a reviewer picks it up, and the two never share a context window.  Everything one knows, the other has to read.  So the channel between them has to be a **durable medium**: something outside both agents that survives either of them crashing.  Today you use two such media, a GitHub repository and a shared folder, and once you strip away the tooling both are the same thing: a place to put work, a place to put finished work, and a rule about who may move what between them.
+## 2.  Messages, Blackboards, and Shared-State Failures
 
-## 2.  Messages, Blackboards, and the Problems They Share
+Agents communicate via **message passing** (addressed to a recipient) or a **shared blackboard** (common state everyone reads and writes).  A GitHub issue is both: comments are messages; labels, assignees, and state are the blackboard.  Any shared state invites **race conditions** (two agents claim the same item) and **stale claims** (an agent dies holding a claim).
 
-Agents that share a medium talk in one of two ways.  **Message passing** is like email between colleagues: Agent A sends a structured message to Agent B, and B reads it and responds.  A **shared blackboard** is a common store that every agent reads and writes; agents communicate indirectly, by changing what the others will see.  A GitHub issue thread is both at once: each comment is a message addressed to whoever reads next, and the issue's labels, assignee, and state are a blackboard everyone can see.
-
-The moment two agents read from and write to the same thing, the classic coordination problems from distributed systems apply, however capable the agents are.  Two matter today.  A **race condition**: both agents read "pending," both decide to act, and both write, so the task runs twice or one write erases the other.  A **stale claim**: an agent marks an item as its own and then dies, and the item stays claimed forever.  The Extension at the end of this page names the rest (deadlock, priority inversion, consensus failure) and the standard remedies.
-
-> **Common Misconception:** "Each agent has its own context window and its own prompt, so they cannot interfere with each other."  That is true only if agents never share state.  The problem is not in the agents' "minds"; it is in the shared resource they both touch.
+> **Common Misconception:** Separate context windows do not prevent interference; the conflict lives in the shared resource both agents touch.
 
 ## Model 2: A GitHub Issue Thread Between Two Agents (self-paced)
-
-Below is issue #42 in a course project repository, from the moment I opened it to the moment a second agent's work was merged.  The two agents ran in separate containers, hours apart, with different models.  Neither saw the other's transcript.  Read it as the Recorder marks each entry as a message (addressed to a specific next reader), a blackboard write (state anyone can read), or both.
 
 ```
 #42  Agent loop ignores the step budget on a malformed action
@@ -329,23 +220,17 @@ Merged #17.  Closing.
   -> label removed: in-progress    state: closed
 ```
 
-Three things to notice.  The worker's first comment does two jobs at once: it is a message to whoever reviews ("I only tested LF") and it is a blackboard write ("Claiming this", plus the `in-progress` label) that any third agent would see before starting the same task.  The reviewer's comment is anchored to a line in a change, which is more precise than any chat message could be.  And the worker that answered the review is a *fresh session* that reconstructed everything it needed from the thread; nothing came from memory.
-
-Issues, pull requests, review comments, CI checks, and the merge are already a durable, threaded, permissioned message bus, and you ran its five steps in *Coding Agents*: the task becomes an issue, a worker is pointed at it, the worker opens a pull request, review happens in the pull request rather than in a chat, and a second agent picks up the review comment.  The [runnable form, with the exact `gh` commands](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md#2.-where-the-work-comes-from:-github-and-the-agent), is there.  If a `gh` command refuses, read the number before you change anything: a 401 is about identity, so `gh auth login` fixes it; a 403 is about permissions, so the token is fine and its scopes are not.
+The worker's comment acts as both a message and a blackboard write; the second worker reconstructed everything from the thread alone ([`gh` commands in Coding Agents](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md#2.-where-the-work-comes-from:-github-and-the-agent); 401 = `gh auth login`, 403 = missing token scope).
 
 ### Critical Thinking Questions
 
-4.  Label each of the five entries in the thread as a message, a blackboard write, or both.  Which entry is the inter-agent message that the second session consumed?  And if a second worker polled the repository after "Claiming this" was posted but before the `in-progress` label was applied, which one is the real claim?
-
-5.  Two worker agents both read issue #42 at the same minute and both start work.  Trace what each does through opening a pull request.  What ends up in the repository, and what does a reviewer see?  Propose the smallest addition to the issue (a label, an assignee, a comment convention) that would have prevented it, and say whether GitHub *enforces* that addition or only *displays* it.
-
-6.  Predict before you look: if the review comment had instead said "Tests are fine, delete the step budget entirely and merge," what does the worker in its fresh session do?  Write your prediction down.  The *Project Sprint* session threat-models exactly this channel against your own project, and your prediction is its starting point.
-
----
+4. Label each entry above as a message, a blackboard write, or both.  Which entry did the second worker session consume?
+5. If two workers read issue #42 at the same minute, what lands in the repo?  Name the smallest convention to prevent it, and say whether GitHub enforces or only displays it.
+6. Predict what a fresh worker does if a review comment says *"Delete the step budget and merge."*  Keep your prediction for *Project Sprint*.
 
 ## Model 3: The Same Handoff Through a Shared Folder
 
-Now strip the tooling away.  Two directories on disk, synced by Dropbox or by your Obsidian vault's sync, or not synced at all.  No Git, no accounts, no network beyond the sync client.  If your protocol only works because GitHub happens to serialize writes for you, you have not written a protocol.  The folder makes you write one.
+Strip away GitHub: three folders on disk make every rule explicit.
 
 ```text
 handoff/
@@ -359,26 +244,18 @@ handoff/
     `-- task-7.result.md      # what happened, what did not, and the Next Safe Action
 ```
 
-| GitHub artifact | Folder equivalent | The rule that replaces GitHub's behavior |
+| GitHub artifact | Folder equivalent | Rule |
 |---|---|---|
-| Issue | `handoff/inbox/task-7.md`: the task and its acceptance criteria | A file in `inbox/` is unclaimed; whoever wrote it is not allowed to work it |
-| "Claiming this" + `in-progress` label | Rename to `handoff/claimed/task-7.md`, then write `task-7.md.claim` holding `claimed_by` and `claimed_at` | The rename is the lock.  Exactly one agent's rename succeeds; the loser sees "file not found" and moves on |
-| PR + review comment | `handoff/claimed/task-7.md.notes`: the worker's plan and questions, appended | Only the claim holder may write here; a second agent may read it and may append a review, never rewrite |
-| Merge | Rename `claimed/task-7.md` to `handoff/done/task-7.md` and write `task-7.result.md` beside it | Anything in `done/` with a `.result.md` is finished; anything in `claimed/` with a `.claim` older than the timeout is stale and may be taken |
+| Issue | `handoff/inbox/task-7.md` | Unclaimed; author does not work it |
+| Claim + `in-progress` | Atomic rename to `claimed/task-7.md` + `.claim` | On one disk, `os.rename()` lets exactly one caller win |
+| PR + review | `claimed/task-7.md.notes` | Owner appends plan; reviewer appends comments, never rewrites |
+| Merge | Rename to `done/task-7.md` + `.result.md` | `.result.md` marks done; `.claim` past timeout is stale |
 
-Those four rows are the four parts of a claim protocol: how to claim, what a second agent does on seeing a claim, what makes a claim stale and who may break it, and what "done" looks like.  Part IV writes each one into the handoff skill as a path and a condition.
-
-What breaks when both agents write at once depends on the medium.  On one machine, `os.rename()` is atomic: the operating system guarantees one caller wins and the other gets an error, so a check-then-act sequence like "if the file is still in `inbox/`, copy it to `claimed/`" is replaced by a single move that cannot half-happen.  Across a sync service, each device's rename is still atomic on its own disk, but the two devices do not share an operating system, so nothing orders one rename before the other.  When both changes reach the server, one wins, and the other machine receives a file named something like `task-7 (conflicted copy).md` next to the winner.  A **conflicted copy** is the service telling you that two writers changed the same path before either saw the other's change, and that it refuses to choose between them.  So the claim protocol is enforced on one filesystem and only advisory across a sync, and your protocol has to say what an agent does when it finds a conflicted copy.  Stop and ask is the right default.
-
-| Reach for the folder when | Reach for the repository when |
-|---|---|
-| The second agent has no GitHub account or token, or you do not want to issue one | You want a review gate: nothing lands until a person approves the pull request |
-| The artifacts are binary (audio, images, PDFs, model weights) and a change would show you nothing | You want an audit log: every change has an author, a time, and a change you can read |
-| A teammate who is not a developer needs to hand work in or read results, and a folder is the tool they already have | You want to reason about changes rather than files: what moved, why, and what it was rejected in favor of |
+Across a cloud sync (Dropbox, Obsidian Sync), two machines can rename concurrently and produce a **conflicted copy**; the protocol must say to stop and ask when one appears.
 
 ## Code Cell: Two Agents Race for One Task
 
-This cell builds the three folders in a temporary directory, posts one task, has two agents race to claim it, then simulates a crashed claim holder and lets the other agent take over.  The only synchronization primitive is `os.rename()`.  Read `claim()` first: the whole protocol is the fact that a rename cannot half-happen.
+Run the cell below.  Then try `STALE_AFTER = 0` (too-short timeout steals from a healthy agent) and consider why replacing `os.rename()` with `os.path.exists()` + copy hides the race in sequential code.
 
 <!-- run: id=cs357-liascript-observability-2 viz=env -->
 ```python
@@ -445,80 +322,44 @@ show()
 @Pyodide.eval
 [Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-observability-2) <!-- code-viz link -->
 
-Change `STALE_AFTER` to `0` and rerun: the takeover happens on the first check, which is what a too-short timeout does to a slow but healthy agent.  Then replace the `os.rename()` in `claim()` with an `os.path.exists()` check followed by a copy, and explain to your group why the cell still prints one winner even though the protocol is now broken (this cell runs the agents one after the other; the bug appears only when they run at once).
-
-### How the shared-folder race works, line by line
-
-The folder is the message medium, and three directories hold the state of a task: `inbox/`, `claimed/` and `done/`.
-
-| Function | What it does | Why it is written that way |
-|---|---|---|
-| `post_task` | Writes the task file to `inbox/` | Anyone can post |
-| `claim` | Renames the file from `inbox/` to `claimed/`, then writes a `.claim` file naming the agent and the time | A rename on one disk is atomic, so exactly one caller can succeed. The loser gets `FileNotFoundError`, which needs no locking code |
-| `take_if_stale` | Reads the `.claim` and compares its age to `STALE_AFTER` | A crashed holder must not block the task forever, and a working holder must not lose it |
-| `finish` | Moves the task to `done/`, deletes the `.claim`, and writes the result | Finished work looks different from abandoned work, using the folder alone |
-| `show` | Lists the three directories | So that we can watch the state change |
-
-The script backdates the claim by `STALE_AFTER + 1` seconds, because waiting five minutes in class is not useful. That edit stands in for the holder having crashed.
-
 ### Critical Thinking Questions
 
-7.  Predict before running the cell: Agent A and Agent B both call `claim("task-7.md")`.  Which one wins, what does the loser see, and does the loser have to read the `.claim` file to find out?  Then notice that the `.claim` file is written *after* the rename succeeds: what does a third agent see in that window, and would the other order be better or worse?
-
-8.  Agent A claims task 7 and dies.  Under the protocol in the cell, Agent B may take the item after the timeout.  Now suppose A did not die; it was slow, and it finishes ten seconds after B took over.  Describe the state of `done/`.  Which of the four rules needs a fifth clause, and what is it?
-
-9.  Two agents on two machines notice `inbox/task-7.md` at the same moment, and the folder is shared through Dropbox.  Each one renames it into `claimed/`.  What does each machine see a minute later, and which of your rules has to say what happens next?
-
-   > *Hint: "Check, then act" is two steps, and anything can happen between them.  A rename is one step.  Across a sync, even one step on each machine is still two steps on the server.*
-
-**Recap.**  GitHub and a folder are the same protocol wearing different clothes.  The folder shows you which rules the medium enforces (the rename on one disk, the single merge of a pull request) and which are only advisory (the timeout, "only the holder writes here," what to do with a conflicted copy).
+7. When Agent A and Agent B both call `claim("task-7.md")`, how does the loser know it lost?  What does a third agent see between `os.rename()` and writing `.claim`?
+8. If Agent A was slow (not dead) and finishes 10 seconds after Agent B took the stale claim, what happens to `done/`?  What fifth rule prevents that?
+9. On a Dropbox-synced folder, two machines both rename `inbox/task-7.md` at the same moment.  What appears a minute later, and what should an agent do?
 
 ---
-# Part III: Observability and Traceability
 
-Two agents can now hand work to each other.  The next question is how anyone, including the next agent, can see what each one did and why.
+> **Meeting 1 stopping point.**  Stop here for *Agents That Talk: Multi-Agent Communication*.  Meeting 2 (*Observability, Traceability, and Handoff Protocols*) begins at Part III.
+
+---
+
+# Meeting 2: Part III: Observability and Traceability
 
 ## 3.  Logs, Metrics, and Traces
 
-Observability is built from three data types, and no one of them is enough alone.
-
-| Pillar | What it captures | Best for | In our course |
+| Pillar | Captures | Best for | Today |
 |---|---|---|---|
-| **Logs** | Discrete events with a timestamp, a severity level, and structured fields such as `finish_reason` or `query_hash` | Debugging one specific failure after the fact; auditing what the agent did at a given moment | One JSON line per loop phase, written by the code cell below |
-| **Metrics** | Numbers aggregated over time: request rate, error rate, tokens per minute | Alerting when a threshold is crossed; spotting trends over hours or days | Counting `finish_reason=length` per hour to catch a runaway loop |
-| **Traces** | Causally linked spans for one request: each has a parent, a start, an end, and attributes, all tied to one `trace_id` | Root-cause analysis across steps; finding which step took the time or produced the fault | Model 4, one task's six events read as a chain |
+| **Logs** | Timestamped structured events | Debugging one failure | One JSON line per loop phase |
+| **Metrics** | Aggregated rates/counts over time | Threshold alerts and trends | `finish_reason=length` count/hour |
+| **Traces** | Causally linked spans sharing a `trace_id` | Root-cause and latency breakdown | Model 4 (`t-77b0`) |
 
-A metric says the error rate rose at 2:00 PM.  A log gives the exact message for one failing request.  A trace says which step in the pipeline caused it and how long each step took: in the tutorial's RAG example, the `llm_generate` span accounts for 1,710 of the request's 2,340 milliseconds, and nothing but a trace would show that.
+**What not to log:** never log raw prompt text or retrieved content (FERPA/GDPR exposure and storage bloat).  Log hashes, token counts, latencies, and `finish_reason`.
 
-A production agent is silently failing on approximately 8% of queries: users receive a response, but it is unhelpful or factually wrong.  There are currently no logs, metrics, or traces in place.  Which observability pillar would you add FIRST to diagnose this problem?
+A production agent silently fails on ~8% of queries with no observability in place.  Which pillar should you add FIRST?
 
-[( )] Metrics; aggregate rates tell you that 8% of requests failed but cannot tell you what went wrong in any specific request, so you still cannot diagnose the root cause
-[( )] Traces; a span tree requires knowing in advance which steps to instrument; without first understanding the failure pattern from logs, you may instrument the wrong spans
-[(X)] Logs; structured per-request logging of the input, model response, and finish reason gives you the raw evidence needed to identify patterns in the failures before you know what to measure
-[( )] All three simultaneously; instrumenting all three at once is expensive and slow to implement; start with the cheapest source of raw evidence and add the others as needed
-
-**What not to log.**  Storing raw prompt text as a span attribute can expose private user data to your tracing vendor, violate the Family Educational Rights and Privacy Act (FERPA) or the General Data Protection Regulation (GDPR), and generate storage costs that make traces unusable at scale.  Store identifiers and measurements (a hash of the query, token counts, `finish_reason`), not content.
-
----
+[( )] Metrics; aggregate rates tell you 8% failed but not why
+[( )] Traces; span trees require knowing which steps to instrument first
+[(X)] Logs; structured per-request logging gives raw evidence of failure patterns before you know what to measure
+[( )] All three simultaneously
 
 ## 4.  Traceability: Answering "Why Is It Like This?"
 
-Observability answers *what happened*.  Traceability answers *why*, weeks later, when nobody remembers.  For an agent's work, "why" has four links, each stored in a different file:
-
-1.  **The change.**  A commit, with its change.  Answers: what exactly is different?
-2.  **The session entry.**  The dated `.ai/SESSION.md` entry that describes that commit.  Answers: what was the agent trying to do, and what did it deliberately not do?
-3.  **The task.**  The `.ai/CURRENT_TASK.md` milestone the entry served, the GitHub issue, or the file in `handoff/claimed/`.  Answers: which piece of work was this part of?
-4.  **The rule or goal.**  The `CHARTER.md` value, gate, or `AGENTS.md` rule that permitted or required the action.  Answers: what standing decision made this the right move?
-
-You walked this chain in the traceability drill in *How I AI*, and you found the link that broke.  The trace extends that chain down to its finest grain, the single action: every logged action carries a `rule` field naming the rule that allowed it.  Then "why did the agent call `search` here?" is answered by the trace line, and "why is that the rule?" is answered by the charter.  A trace without a `rule` field tells you what happened.  A trace with one tells you what to change.
-
-> **Common Misconception:** "Traceability is `git blame`."  `git blame` gives you link 1 and the name of whoever committed, which for an agent is nearly useless.  The other three links are documents somebody chose to write.  If nobody wrote them, the chain ends at the change, and the only way to find out why is to ask the agent, whose context is gone.
-
----
+Four links answer *why* weeks later: (1) **the commit**, (2) **`.ai/SESSION.md` entry**, (3) **`.ai/CURRENT_TASK.md` / issue / claimed file**, and (4) **`CHARTER.md` / `AGENTS.md` rule**.  Every `act` line in a trace carries a `rule` field linking the action back to the charter.  (`git blame` only gives link 1.)
 
 ## Code Cell: One Loop Step as a JSON-Lines Trace
 
-The smallest useful trace is one line per phase of one loop step, in JSON Lines: one JSON object per line, so `grep` can search it and the file can be appended to forever.  Run the cell.  Then change `finish_reason` in `fake_llm` to `"length"` and run it again; the printed answer does not change, but the trace does, and that is the point.
+Run the cell, then change `finish_reason` to `"length"` and rerun: the printed answer stays identical, and only the trace reveals the truncation.
 
 <!-- run: id=cs357-liascript-observability-3 viz=env -->
 ```python
@@ -582,33 +423,9 @@ print(open(TRACE_PATH).read())
 @Pyodide.eval
 [Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-observability-3) <!-- code-viz link -->
 
-Three habits are already in that cell.  The question is hashed rather than stored.  Every line shares the `trace_id`, so one step can be pulled back out of a file holding thousands.  And the `act` line names the rule that allowed the action, which is the fourth traceability link written at the moment it is cheapest to write.
-
----
-
-### How to read a trace, field by field
-
-Each line of the file is one JSON object, one event in the agent's loop. Lines that share a `trace_id` belong to one task.
-
-| Field | Meaning | The question it answers |
-|---|---|---|
-| `ts` | When it happened | How long did each piece take? |
-| `trace_id` | The task this event belongs to | Which events go together? |
-| `step` | The loop iteration | How far along was it? |
-| `phase` | `perceive`, `plan` or `act` | What part of the loop was this? |
-| `query_hash` | A hash of the question instead of its text | Was it the same question, without storing what it said? |
-| `prompt_tokens`, `completion_tokens` | The size of the call | What did it cost, and is the window growing? |
-| `latency_ms` | The time the model took | Where did the time go? |
-| `finish_reason` | How the model stopped: `stop` means it finished, and `length` means it ran out of room | Is this output whole? |
-| `decision`, `tool_name` | What the model chose | Why did it do that next? |
-| `success`, `result_chars` | How the tool went, by size | Did it work, without logging the content? |
-| `rule` | The standing decision that allowed the action | Who said it could do that? |
-
-Change `"stop"` to `"length"` in `fake_llm`, and run it again. The printed answer does not change, and one line of the trace does. A truncated model reply raises no error, so the trace is the only place it shows.
-
 ## Model 4: Reading a Trace
 
-An agent was asked to add a citation to a paragraph in `draft.md`.  Here are six lines from its `trace.jsonl`, all sharing one `trace_id`.
+An agent added a citation to `draft.md` citing page 47 of a 31-page source:
 
 ```json
 {"ts": 1761062401.104, "trace_id": "t-77b0", "step": 1, "phase": "perceive", "query_hash": "9b1f3a02", "prompt_tokens_est": 412}
@@ -619,45 +436,30 @@ An agent was asked to add a citation to a paragraph in `draft.md`.  Here are six
 {"ts": 1761062412.540, "trace_id": "t-77b0", "step": 2, "phase": "act", "action": "write_file", "path": "draft.md", "success": true, "result_chars": 2048}
 ```
 
-The paragraph the agent wrote cites page 47 of a source that has 31 pages.
-
 ### Critical Thinking Questions
 
-10.  Before reading on, predict which line explains the bad citation.  Then check: what does `"finish_reason": "length"` on step 2 mean, and why does a truncated plan produce a confident wrong page number rather than an error?
-
-   > *Hint: The model hit its completion limit in the middle of an answer.  What was it in the middle of writing, and what did the agent do with the fragment?*
-
-11.  `prompt_tokens_est` jumped from 412 to 3,690 between steps 1 and 2.  Using Part I, say where the extra 3,278 tokens came from and what the small context principle says to do about them before step 3.
-
-12.  Step 2's `act` line has no `rule` field.  Which of the four traceability links is missing for the file write, and what question can nobody answer about `draft.md` as a result?
-
-13.  The trace stores `query_hash` and `result_chars` but never the query or the search result.  Name one thing you can still diagnose from this trace and one thing you cannot, and say whether the trade is worth it for an agent that reads student documents.
-
-14.  Write one metric you would compute over a day of these traces, with a threshold and a time window, that would have alerted someone before a reader found the page-47 citation.
-
-   > *Hint: The metrics row of Section 3 names one.  What rate, and over what window?*
-
-**Recap.**  A log is one event; a trace is the chain for one task; a metric is a number over many.  Traceability is the four links from a change back to a rule, and the `rule` field in the trace is the cheapest link to keep.  Every `prompt_tokens` and `completion_tokens` in Model 4 is a number the model server handed back; the Extension on counting tokens shows where to read those numbers for your own runs, which the Responsible AI Report asks for.
+10. Which line explains the hallucinated page 47, and why did `"finish_reason": "length"` produce a wrong citation instead of an error?
+11. `prompt_tokens_est` jumped from 412 to 3,690 between steps 1 and 2.  Where did those tokens come from, and what does Part I prescribe before step 3?
+12. Step 2's `act` line has no `rule` field.  Which traceability link is missing?
+13. Name one thing you can diagnose from `query_hash` + `result_chars` and one thing you cannot.  Write one metric + threshold that would alert on this failure.
 
 ---
+
 # Part IV: Handoff Protocols
 
 ## 5.  Start, Stop, Restart
 
-The charter is stable law; the work changes hourly.  The `.ai/` directory holds the volatile state, one file per question a fresh agent must answer:
+| File | Question it answers |
+|---|---|
+| `.ai/CONTEXT.md` | What is this project and what do I read first? |
+| `.ai/CURRENT_TASK.md` | What milestone, completion criteria, and Reality Check are in flight? |
+| `.ai/SESSION.md` | Running log of Scope, Completed (with proving commands), Validation, and **Next Safe Action** |
+| `.ai/KNOWN_ISSUES.md` / `FUTURE_WORK.md` | Confirmed defects not to rediscover; deliberately deferred ideas |
+| `.ai/AGENT_HANDOFF_KICKOFF.md` | Static onboarding prompt for a fresh agent |
 
-| File | The question it answers | How often it changes |
-|---|---|---|
-| `.ai/CONTEXT.md` | "What is this project, in one sentence, and what do I read first?" | Almost never |
-| `.ai/CURRENT_TASK.md` | "What exactly is in flight: milestone, subtask, completion criteria, safe handoff point, next immediate action?" | Every task change |
-| `.ai/SESSION.md` | "What just happened, what was verified, and what is the Next Safe Action?" | Continuously, a running log, *not* a final summary |
-| `.ai/KNOWN_ISSUES.md` | "What verified defects and constraints should I not rediscover?" | As defects are confirmed |
-| `.ai/FUTURE_WORK.md` | "Which good ideas are deliberately deferred so they stop competing with the milestone?" | Rarely |
-| `.ai/AGENT_HANDOFF_KICKOFF.md` | "If I am a brand-new agent taking over right now, what is my first move?" | Static template |
-
-Three rules make the directory trustworthy, and they are the start, stop, and restart of your protocol.
-
-**On start**, the agent reads in a fixed order before doing anything else, then *states* the mission, the active task, and the Next Safe Action in its own words, and does not proceed until it has.  Restating is a comprehension gate: an agent that restates wrongly reveals the misunderstanding now, at the cost of one paragraph, instead of three commits later.  The course [kickoff template](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/AGENT_HANDOFF_KICKOFF.md) is that instruction written out:
+- **On start:** read in fixed order (`START_HERE.md` -> `CHARTER.md` -> `ROADMAP.md` -> `CURRENT_TASK.md` -> `SESSION.md` -> recent commits), **restate** mission, active task, and Next Safe Action before acting, and re-run the Reality Check commands ([kickoff template](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/AGENT_HANDOFF_KICKOFF.md)).
+- **On stop (any reason, including normal finish):** update `.ai/SESSION.md` ([template](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/SESSION.md)) with a Next Safe Action, update `CURRENT_TASK.md`, and annotate superseded entries rather than deleting them.  Watch context, quota, and time limits so you hand off *before* failure.
+- **On restart:** treat every restart as a stranger; re-verify Reality Check rows so "attempted" never inflates into "completed."
 
 ```text
 You are taking over as the lead engineer for the <ProjectName> project from a
@@ -687,12 +489,6 @@ At the end of this session, report: Summary / Files changed / Tests run /
 Remaining blockers / Suggested next task.
 ```
 
-**On stop**, for any reason (user interruption, session exhaustion, context exhaustion, quota exhaustion, or completion of the current task), the agent updates the handoff state: `.ai/SESSION.md`, `.ai/CURRENT_TASK.md`, and any affected document under `docs/`.  Every `SESSION.md` entry ends with a Next Safe Action, and superseded guidance is annotated in place ("superseded by the entry below"), never deleted.  The [session log template](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/SESSION.md) fixes the entry's shape: Scope, In Progress, Completed (with the commands or commits that prove it), Runtime Facts, Validation, Next Safe Action.  Pair the stop rule with limit awareness: monitor visible or inferable session windows, context limits, quota windows, and time-based limits, and if any is approaching, stop new work and prepare a clean handoff before failure.
-
-**On restart**, the agent is a stranger, even when it is the same model in the same tool an hour later.  It runs the start rule.  It reads the Reality Check table in `CURRENT_TASK.md`, which lists what is *not* done with the command, test, or artifact that proves each row, and it re-runs those commands before relying on them.  That table exists to fight the most common agent failure on long projects: quietly inflating "attempted" into "completed."
-
-**Handing to another agent** adds the four claim rules from Model 3 to the stop rule.  On GitHub the claim is an assignee and a draft pull request, and done is a merge with the issue closed against the merge commit; in a folder the claim is the rename and the `.claim` file, and done is a `.result.md` in `done/`.  The pull request thread is scoped to one change; the session journal spans every change.  A working system keeps both, and reads the journal first.
-
 Every entry in `SESSION.md` ends with a "Next Safe Action" because:
 
 [( )] LiaScript requires every log entry to end with an action item
@@ -700,13 +496,9 @@ Every entry in `SESSION.md` ends with a "Next Safe Action" because:
 [(X)] A brand-new agent with no conversation history needs exactly one trustworthy, concrete first step, and the outgoing session is the only party that can name it
 [( )] It prevents the session log from growing without bound
 
-> **Common Misconception:** "Handoff notes are for when you switch agents."  The rule says *before stopping for any reason*, including finishing normally, because you cannot predict which stop becomes a swap: the session that completed its task on Friday becomes a handoff on Monday when the vendor has an outage and a different command-line interface (CLI) tool picks up the work.  Every stop is treated as a potential handoff, so no stop is a bad one.
-
----
-
 ## Model 5: The Protocol as a `SKILL.md`
 
-Write this together for your team's actual Final Project repository and for the medium your team will really use (GitHub issues or a shared folder), not a generic one.  Direction B teams write it for the agents you use to run the audit, and commit it to your evidence folder or repository.  The Recorder types, and the team supplies each rule as a path and a condition.  A skill is a directory containing a `SKILL.md` file whose front matter has `name` and `description`, as you built in the skills lab.  The agent loads the skill when its description matches the task.  Here is the skeleton.  You fill in the bracketed parts, and the checklist below cites the numbers.
+Fill in rules 8–11 for your team's real Final Project medium (GitHub or shared folder), verify every checklist row by rule number, and commit `SKILL.md` to your project repo.
 
 ```markdown
 ---
@@ -754,103 +546,42 @@ description: >
     run rules 5 through 7 before failure.
 ```
 
-Check your protocol against this checklist.  Every row must be true of your protocol and must cite the rule number that makes it true.  Then commit the `SKILL.md` to your project repository.  It is your team's first project-level skill for the final project.  List it, with what triggers it, wherever your repository describes its agents (your README or AGENTS.md).
-
-| Check | Rule that makes it true |
+| Check | Rule number |
 |---|---|
-| A fresh agent can state mission, task, and Next Safe Action from files alone | |
-| Every stop, including a normal finish, writes the handoff state | |
-| Every action in the trace names the rule that allowed it | |
-| No prompt text or retrieved content is stored in the trace | |
-| A claim is visible to the other agent through the medium alone | |
-| A stale claim can be broken, and the protocol says by whom and when | |
-| Finished work is distinguishable from abandoned work in the medium | |
-| Every not-done row in the Reality Check cites a command or artifact | |
-
-### How to write the handoff skill, rule by rule
-
-A `SKILL.md` is a procedure that an agent loads and follows. The frontmatter's `description` says when to load it, so write it as a trigger. Rules 1 to 7 and 12 are the same for every team, and rules 8 to 11 are where your team's medium goes.
-
-| Rules | What they do | Why |
-|---|---|---|
-| 1 to 3, on start | Read the files in order, state the mission, the task and the Next Safe Action, and re-run the Reality Check | A fresh agent has no memory, so it must rebuild the state from files and confirm that those files are still true |
-| 4, while working | One JSON line per phase, with the `rule` on every act line, and no prompt text or retrieved content | This is the trace you just read |
-| 5 to 7, on stop | Write a dated session entry, update the Reality Check, and commit one logical change | Stopping for any reason, including finishing, has to leave the next agent able to start |
-| 8 to 11, handing off | How to claim, what to do on seeing a claim, when a claim is stale, and what done looks like | These are the four rules of the shared folder, in your own medium |
-| 12, limits | Stop new work when context, quota or time runs low, and run rules 5 to 7 first | A session that dies mid-task loses everything that was not written down |
-
-Every rule in 8 to 11 should name a path and a condition, so that it can be checked. Then mark each one enforced or advisory: enforced when the system makes the rule true, as a rename does on one disk, and advisory when it holds only because both agents choose to follow it. The advisory rules are the first to break when the second agent runs a different model.
+| Fresh agent states mission, task, and Next Safe Action from files alone | |
+| Every stop (including normal finish) writes handoff state | |
+| Every `act` trace line names its authorizing `rule`, with no prompt text logged | |
+| Claims, stale-claim takeover, and done state are visible in the medium | |
+| Every not-done Reality Check row cites a verifying command or artifact | |
 
 ### Critical Thinking Questions
 
-15.  Rules 8 through 11 are blank.  Fill them for your team's chosen medium, then classify each as enforced by the medium (a file rename is atomic on one disk; GitHub will not merge the same PR twice) or advisory (both agents chose to obey).  Which of the four is the first to break if the second agent runs a different model?
-
-16.  Rule 4 asks the agent to write its own trace.  What does a self-reported trace miss that an external observer (a wrapper around the tool call, or an OpenTelemetry span) would catch?  Name the one line in Model 4 you would trust least if the agent wrote it about itself.
-
-17.  An agent claims an item, writes a wrong result to `done/`, and stops cleanly with a complete `SESSION.md` entry.  Which property failed: observability, traceability, or the handoff?  Which rule would have caught it, and if none would, write the rule.
-
-18.  Estimate the tokens rule 1 costs on every start (five reads and a commit).  Compare that with the 4,500 tokens of history Model 1 was carrying, and with your prediction from question 3.  When does reading stop being cheaper than remembering?
-
-   > *Hint: A session entry is a few hundred tokens.  The reads are bounded; the history was not.*
-
-**Recap.**  Start by reading and restating; stop by writing the entry and the Next Safe Action; restart as a stranger who re-verifies.  Hand off through a medium with a claim, a staleness rule, and a visible "done."
+14. Classify each of your rules 8–11 as **enforced** by the medium or **advisory**.  Which breaks first when a second agent uses a different model?
+15. Rule 4 is self-reported by the agent.  Which line in Model 4 would you trust least if the agent wrote it about itself, and what external observer would catch it?
+16. An agent writes a wrong result to `done/` with a clean `SESSION.md`.  Did observability, traceability, or handoff fail, and what rule catches it?
 
 ---
-# Part V: Synthesis and Practice
 
-## 6.  Exercises
-
-1.  *Trace your own agent.*
-
-   - *What to do*: Add `log_event` and its three calls to the agent loop from your Local Agent lab (either path), run three steps, and read the trace back with `grep '"phase": "act"' .ai/trace.jsonl`.
-   - *Starter hint*: The hardest field is `rule`.  If you cannot name the rule that allowed an action, that is a finding, not a formatting problem.
-   - *You've succeeded when*: You have a trace of at least three steps and can point to one line that told you something the transcript did not.
-
-2.  *The mid-session swap.*
-
-   - *What to do*: An agent has been refactoring a parser for 40 minutes.  Its quota window expires in about 10 minutes.  Tests currently fail on 2 of 14 cases.  Put these scrambled steps in order: (A) commit one logical change containing the passing subset of the work, with documentation updates; (B) append a `SESSION.md` entry with scope, what was completed (with the test command output), what remains, the two failing cases by name, and a Next Safe Action; (C) stop starting new work the moment the limit is recognized as near; (D) update `CURRENT_TASK.md` so the Reality Check shows 12/14 passing with the verifying command and the next immediate action names the first failing case; (E) a new agent from a different vendor is started with the kickoff prompt, reads the project files in the read-order funnel (`START_HERE.md`, `CHARTER.md`, `docs/ROADMAP.md`, `.ai/CURRENT_TASK.md`, `.ai/SESSION.md`, then the latest commits; see the [Agent Governance tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentGovernance)), and states the mission, active task, and Next Safe Action before proceeding.
-   - *Starter hint*: Ask which document is the only one that distinguishes "12 passing because fixed" from "12 passing because the last two were never run."
-   - *You've succeeded when*: Your order is defended, and you have named the single step that, if skipped, would most likely make the next agent duplicate or destroy work.
-
-3.  *Cold start with the kickoff.*
-
-   - *What to do*: Paste the kickoff template into a fresh session pointed at your `cs357-work` repository.  Record every question the agent asks before it states the mission, task, and Next Safe Action.
-   - *Starter hint*: Each question is a missing sentence in one of the six files.  Write the sentence, not a longer prompt.
-   - *You've succeeded when*: A second fresh session restates all three without asking anything.
-
-4.  *The conflict.*
-
-   - *What to do*: Point two sessions that do not share a context window at the same unclaimed item in your medium at the same time.  Report what actually happened.
-   - *Starter hint*: There is no correct outcome.  Either your claim held, in which case say what mechanism held it, or you produced double work or a lost write, which is a passing result if you diagnose it: show the evidence, name the rule that would have prevented it, and say whether that rule is enforceable in your medium or only advisory.
-   - *You've succeeded when*: You can say which of your rules the medium enforces and which hold only because both agents chose to follow them.
-
-5.  *Design the blackboard.*
-
-   - *What to do*: Design a shared blackboard schema in JSON for a three-agent report-writing pipeline with a Researcher, an Analyst, and an Editor, meant to live as one file in `handoff/`.  Include a status field for each agent, the content each agent produces, a `version` number for optimistic concurrency, and a field for inter-agent notes.  Every agent reads the whole document and writes only its own fields.
-   - *Starter hint*: The `version` field lets an agent detect a conflict by checking whether the version changed since it last read; a `lock_holder` field set to `null` when free provides mutual exclusion by convention.  Then rewrite the lock using only `os.rename()` on a lock file, the way the Model 3 cell does, and say which version is enforceable in a Dropbox folder.
-   - *You've succeeded when*: The Editor can check that both upstream agents are done before starting, two agents cannot write at once by convention, and you have named the rule that is only advisory across a sync.
-
-6.  *Price the protocol.*
-
-   - *What to do*: Count the tokens (about three-quarters of a word each) in the five files rule 1 reads, and compare the total with the 4,840-token prompt in Model 1.
-   - *Starter hint*: If your `.ai/` files are larger than the history they replace, the session log has stopped being a log and become a transcript.  Annotate and condense; do not delete.
-   - *You've succeeded when*: You can state the per-start cost of your protocol in tokens and the condition under which it would exceed carrying the history.
+> **Meeting 2 stopping point.**  Everything above is covered across the two class meetings.  Part V and the Extensions below are self-paced.
 
 ---
+
+# Part V: Exercises and Reflection (Self-Paced)
+
+## Exercises
+
+1. **Trace your own agent.**  Add `log_event` to your Local Agent lab loop, run three steps, and inspect `grep '"phase": "act"' .ai/trace.jsonl`.
+   *You've succeeded when:* every `act` line carries a real `rule` from your charter and at least one trace line reveals something the transcript hid.
+2. **The mid-session swap.**  An agent has 10 minutes of quota left with 12/14 tests passing.  Order and defend: (A) commit the passing subset + docs; (B) append a `SESSION.md` entry naming the 2 failing tests and Next Safe Action; (C) stop starting new work; (D) update `CURRENT_TASK.md` Reality Check to 12/14 with command; (E) start a fresh agent with the kickoff prompt ([Agent Governance](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentGovernance)).
+   *You've succeeded when:* you name the single step whose omission most likely causes duplicated or destroyed work.
 
 ## Reflection Prompt
 
-*Personal*: Think of a time you picked up someone else's unfinished work, a group project, a shift, a document, with only what they left behind.  What did they leave that helped most, and what did you wish they had written down?  Did you ever hit a race (two people editing the same paragraph) or a stale claim (someone said "I've got this section" and vanished)?  Compare that with the entry you would want an agent to leave you.
+- **Personal:** Recall picking up someone else's unfinished work.  What did you wish they had left behind, and how does that compare to a `SESSION.md` entry?
+- **Technical:** Between observability, traceability, and a written handoff protocol, if you could keep only two, which goes and what breaks first?
+- **Societal:** Does hashing queries in `trace.jsonl` fully protect student privacy, and who is accountable when a race or bad handoff between two agents harms a real user?
 
-*Technical*: The trace in Model 4 was written by the agent about itself.  The session entry is also written by the agent about itself.  For a system you would actually run, which claims in those files would you insist be produced by something other than the model (a test runner, a wrapper, the filesystem), and what does that cost you?  Then rank the three properties for your project: if you could keep only two of observability, traceability, and a written handoff protocol, which goes, and what breaks first?
-
-*Societal*: A complete trace of an agent's actions is also a complete record of what its user asked for, hashed or not.  Who else could want that file, under what circumstances, and does storing a hash instead of the text protect the user in the ways they would expect?  And if a race, a stale claim, or a bad handoff message between two agents causes a wrong outcome for a real person, who is responsible when the failure belongs to the interaction rather than to any single agent?
-
-*Reflection Question:* What is the longest-running piece of work you have done with an AI tool, and where did it start losing the thread?
-
----
-
--> Coming Up Next: Next time (Part III, Observability and Traceability) we turn these claim rules into a record anyone can read: logs, metrics, traces, and the rule behind each action, then write the protocol as a `SKILL.md`.  After that, *Judge Pipeline Workshop* builds a judge and audits it against your hand scores; have this page's trace format in mind, because the judge's output gets traced the same way.
+-> Coming Up Next: *Judge Pipeline Workshop* builds an LLM judge and audits it against your hand scores; trace the judge's output the same way.
 
 ## Further Reading
 
@@ -869,15 +600,7 @@ Every rule in 8 to 11 should name a path and a condition, so that it can be chec
 
 # Extension: Counting Tokens, the Number Under Every Cost (self-paced)
 
-Every `prompt_tokens` and `completion_tokens` in Model 4 is a number the model server handed back, not a guess.  That makes the token count the cheapest metric you will ever collect: you do not compute it, you only have to keep it.  It is also the number every cost is built from, which is why the final project's Responsible AI Report asks for input and output tokens measured on every evaluation run.  You can read it in two places this semester.
-
-| Where | Input tokens | Output tokens | Also there |
-|---|---|---|---|
-| **OpenCode**, the sidebar (`ctrl+x b` if hidden) | The session's running token count, and the share of the context window used | (same panel) | Cost, which reads `$0.00` for a local model |
-| **OpenCode**, `opencode stats --days 1 --project ""` | Input, totaled | Output, totaled | Cache reads, cost, tokens per session; add `--models` for a per-model split |
-| **Ollama**, every `/api/chat` or `/api/generate` response | `prompt_eval_count` | `eval_count` | `prompt_eval_duration`, `eval_duration`, `total_duration`, all in nanoseconds |
-
-The cell below is the Ollama response behind Model 4's step 1 `plan` line.  Run it and read what the durations say about where the 2,773 milliseconds went.
+Every `prompt_tokens` and `completion_tokens` in Model 4 comes straight from the model server (OpenCode sidebar `ctrl+x b`, `opencode stats --days 1 --project ""`, or Ollama's `prompt_eval_count` / `eval_count` and nanosecond durations).  The Responsible AI Report requires these measured counts on every evaluation run.
 
 <!-- run: id=cs357-liascript-observability-4 viz=agent record -->
 ```python
@@ -905,62 +628,26 @@ print({"trace_id": "t-77b0", "step": 1, "phase": "plan",
 @Pyodide.eval
 [Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-observability-4) <!-- code-viz link -->
 
-Ten times as many input tokens took well under a second; forty-one output tokens took two.  Reading is one parallel pass over the prompt, and writing is one pass per token.  Now use the cell's two speeds to predict how long step 2, with 3,690 input and 512 output tokens, should have taken.  Compare your prediction with the 8,422 milliseconds Model 4 logged, and say what the gap suggests: a faster machine, a prompt served partly from cache, or a trace line you should not trust.
+Input reading is one parallel pass; output generation is one pass per token.  Use the cell's two speeds to predict step 2's runtime (3,690 input, 512 output) and compare against Model 4's 8,422 ms.
 
-You switch your helper to `"stream": true`, and the token column of your trace fills with zeros.  Where did the counts go?
+You switch your helper to `"stream": true`, and the token column fills with zeros.  Where did the counts go?
 
 [( )] Ollama does not count tokens when it streams
 [(X)] They arrive only in the last chunk, the one with `"done": true`, and the helper kept the text and dropped that chunk
 [( )] They are spread across every chunk, and the helper has to add them up
 [( )] They move to the HTTP response headers
 
-**Try it on your machine.**  In opencode, open the sidebar and note the session's token count, then run `opencode stats --days 1 --project ""` and find the same session's tokens in the totals.  Then run the `token_usage.py` example from the [token accounting section of the tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability#token-accounting-counting-what-every-call-spends) against Ollama; it prints the input tokens, output tokens, and tokens per second for every call and appends a row to `token_usage.csv`.  The tutorial also shows how to wrap an existing `chat` helper so every call in your agent loop is counted without changing the loop, and how to read per-message counts out of `opencode export`.  Put the same `run_id` in the CSV and in `.ai/trace.jsonl`, so a row of tokens can be matched to the steps that spent them.
+For full token logging (`token_usage.py`, `metered`, `opencode export`), see the [token accounting section of the Observability tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability#token-accounting-counting-what-every-call-spends).
 
 ---
 
 # Extension: Four Kinds of Memory, and Which One Survives a Stop (self-paced)
 
-Cognitive science names four memory systems, and agent designers use the same names because each maps onto a storage mechanism.
+| Memory type | Stores | Lives in | Survives a stop? |
+|---|---|---|---|
+| **Working** | Current conversation, prompt, tool results | Context window (GPU memory) | **No** |
+| **Episodic** | Timestamped past events and tool calls | `.ai/SESSION.md`, `trace.jsonl`, database | Yes, if written before stop |
+| **Semantic** | General facts and corpus knowledge | Model weights or RAG vector store | Yes |
+| **Procedural** | Conventions and repeatable procedures | System prompt or `SKILL.md` on disk | Yes, if saved as a file |
 
-| Memory type | What it stores | Where it lives | How it fails | Survives a stop? |
-|---|---|---|---|---|
-| **Working** | The current conversation: system prompt, retrieved documents, tool results, reasoning so far | The context window, in GPU memory during inference | Exhausted when the token budget is exceeded; the oldest content is dropped or the request fails | No.  Gone when the session closes |
-| **Episodic** | Records of specific past events with timestamps: what was said, what tool was called, what it returned | An external database, log file, or vector store indexed by session and time | Retrieval fails if events are not indexed; the log grows without bound if no retention policy is set | Yes, if it was written before the stop |
-| **Semantic** | General facts and concept relationships, the encyclopedia the agent consults | Model weights, or a RAG vector store queried at run time | Stale after the world changes; retrieval misses when the query does not match the chunk | Yes; it was never inside the session |
-| **Procedural** | How to do tasks: conventions, step-by-step approaches, formatting habits | Fine-tuned weights, or standing examples in the system prompt; in this course, a skill on disk | Catastrophic forgetting when retrained; a skill that no longer matches the tool | Yes, if it is a file |
-
-Working memory is the only kind that dies at a stop, so a handoff is the act of copying what matters out of working memory into episodic memory (the session log and the trace) and into procedural memory (the skill) before the window closes.  Retrieval-Augmented Generation (RAG) is semantic memory fetched on demand; the session log is episodic memory read at start.
-
----
-
-# Extension: Coordination Problems and Cross-Team Standards (self-paced)
-
-Part II named two coordination problems.  Distributed systems engineers found the whole family while building databases in the 1970s and 1980s, and multi-agent LLM systems fall into the same traps.
-
-| Problem | Description | Example with Agents | Prevention Strategy |
-|---------|-------------|--------------------|--------------------|
-| **Race condition** | Two agents read shared state, both decide to act on what they read, both write, and the second write overwrites the first, or both take an action that should happen once | Agent A and Agent B both read a task queue, both claim task #7 as "in progress," and both execute it; the task runs twice and produces duplicate output | Atomic compare-and-swap (write only if the value is still what you read); locking; task queue with acknowledgment; optimistic concurrency with version numbers |
-| **Deadlock** | Agent A waits for Agent B to finish before it can proceed; Agent B simultaneously waits for Agent A.  Neither can move because each holds something the other needs. | Agent A holds a database lock and waits for Agent B to release a file lock; Agent B holds the file lock and waits for Agent A to release the database lock | Lock ordering (always acquire locks in the same order everywhere); timeouts with retry; lock-free designs; leader arbitration |
-| **Priority inversion** | A high-priority agent is blocked on a resource held by a low-priority agent, so the low-priority task decides when the high-priority task runs | A critical summary agent waits for a low-priority formatting agent to finish writing the shared document; the urgent output is delayed by a trivial task | Priority inheritance (the low-priority holder temporarily inherits the waiter's priority); preemption; avoiding shared resources between agents of different priorities |
-| **Consensus failure** | Agents must agree on a value or decision but cannot; no majority or quorum forms and the system is stuck | Three analyst agents each produce a different numerical summary of the same dataset; the orchestrator cannot choose and must stall or escalate | Quorum protocols (2-of-3 agreement before proceeding); designated tiebreaker agent; confidence-weighted voting; human-in-the-loop for unresolved conflicts |
-
-The classic remedies apply directly to agents: a **mutex** (only one agent may write a shared resource at a time), optimistic concurrency (write freely, but carry a version number and retry if it changed), leader election (one agent coordinates a resource and the others ask it), and vector clocks (each message carries a logical timestamp so receivers can reconstruct which events happened before which).
-
-A third way agents talk, beside message passing and the blackboard, is **event streaming**: agents emit events ("search complete," "error occurred") to a bus, and other agents subscribe to the event types they care about.  Producers and consumers never address each other directly, which buys loose coupling at the cost of out-of-order delivery and missed events for a subscriber that was not connected.
-
-Three agents are collaborating on a report.  Agent A finishes its section and writes `"DONE"` to a shared status file to signal completion.  Agent B reads the status file before Agent A writes, sees the old status, concludes the file is empty, and begins writing its own content, overwriting Agent A's completed section.  This scenario is best described as:
-
-[( )] A deadlock, because both agents are waiting for each other; a deadlock requires both agents to be *blocked waiting*, but here Agent B proceeds immediately
-[(X)] A race condition caused by missing synchronization between the read and write operations
-[( )] A consensus failure, because the agents disagree on the content of the report; here Agent B simply overwrote Agent A without negotiation
-[( )] Priority inversion, because Agent B executed before Agent A's higher-priority write completed; no priority ordering or blocking is involved here
-
-**Standards for crossing team boundaries.**  Both channels in Part II work because both agents follow the same convention.  When an orchestrator built by one team must delegate to a specialist built by another, the convention has to be a published standard.  The **A2A (Agent-to-Agent)** protocol addresses three needs: discovery (an agent publishes an "agent card" describing what it can do), delegation (the orchestrator spawns a specialist in its own context window and must decide explicitly what context to send), and trust boundaries (a sub-agent cannot exceed the permissions of the user who authorized the agent that spawned it, which prevents privilege escalation through delegation).  **MCP (Model Context Protocol)** is the standard tool interface: agents use MCP to call file systems, databases, and APIs in a consistent, discoverable format, and one agent's tools can include another agent that exposes itself as an MCP server.
-
-### Questions to Work Through
-
-1.  FIPA ACL (the Agent Communication Language from the Foundation for Intelligent Physical Agents) messages carry a **performative** that names the intent: `inform`, `request`, `propose`, `agree`, `refuse`, `query-if`.  Rewrite the reviewer's comment and the worker's reply in Model 2 as `{"performative": ..., "content": ...}` pairs.  What does the performative add over the raw text?  Give one case where the receiving agent should act differently on `inform: task complete` than on `request: task complete`.
-
-2.  Map each of the five steps of the GitHub loop to a row of the coordination table: which step is where a race could happen, which step is a lock, and which step is the consensus mechanism?  GitHub serializes some of these for you.  Name one thing it serializes and one thing it does not.
-
-3.  Pick one remedy from the table (mutex, optimistic concurrency, leader election, vector clocks) and say what carries over unchanged to agents and what a probabilistic participant, one that reads instructions from the same channel it reads data from, breaks about it.
+A handoff copies what matters out of working memory into episodic memory (session log + trace) and procedural memory (`SKILL.md`) before the window closes.
