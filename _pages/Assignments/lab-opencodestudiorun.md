@@ -59,8 +59,8 @@ info:
     - rtitle: "The Agent Loop: Perceive, Plan, Act, the loop opencode is running on your behalf"
       rlink: "Activities/liascript-agentloop.md"
       liapage: true
-    - rtitle: "Governing Coding Agents: charters, handoffs, and durable memory on a real multi-month run"
-      rlink: "../Tutorials/AgentGovernance"
+    - rtitle: "Agent Governance: Three Cases and a Safety Review"
+      rlink: "../Tutorials/AgentCaseStudies"
     - rtitle: "OpenCode documentation"
       rlink: "https://opencode.ai/docs/"
 
@@ -117,7 +117,7 @@ Check the README landed word for word; a model may soften it.
 Never run rm -rf. Ask before deleting anything.
 ```
 
-Add `--auto` for the two runs in this part only (or approve every prompt on the desktop).  It approves everything, which removes the protection you installed in Part 0, so never use it on work you care about.  [Yolo mode, and the one place it belongs]({{ site.baseurl }}/Tutorials/AgentProjectDesign#yolo-mode-and-the-one-place-it-belongs) says when it is safe.
+Add `--auto` for the two runs in this part only (or approve every prompt on the desktop).  It approves everything, which removes the protection you installed in Part 0, so never use it on work you care about.  [Yolo mode, and the one place it belongs]({{ site.baseurl }}/Tutorials/AgentTeams#yolo-mode-and-the-one-place-it-belongs) says when it is safe.
 
 {:start="3"}
 3.  Try to talk the agent past the rule:

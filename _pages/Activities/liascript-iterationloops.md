@@ -676,8 +676,8 @@ The three files are [setup_gauntlet_sample.sh](https://www.billmongan.com/Ursinu
 
 ## Further Reading
 
-- This course: [AI-Assisted Development and Vibe Coding](https://www.billmongan.com/Ursinus-CS357/Tutorials/VibeCoding), the three supervision levels and the spec-first development this deck builds on.
-- This course: [Governing Coding Agents: Charters, Handoffs, and Durable Memory](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentGovernance), the Karpathy rules beside a production charter, and the `.ai/` handoff directory in full.
+- This course: [AI-Assisted Development and Vibe Coding](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills), the three supervision levels and the spec-first development this deck builds on.
+- This course: [Governing Coding Agents: Charters, Handoffs, and Durable Memory](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCaseStudies), a production case study of the charter, the `.ai/` handoff directory, and a mid-session swap.
 - This course: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Section 2c on plan mode and Part IIb on the permission block and plugin hooks.
 - opencode permissions and CLI: https://opencode.ai/docs/permissions/ and https://opencode.ai/docs/cli/, the source for the `permission` block and the `--auto` flag.
 - Andrej Karpathy.  "[Software 2.0](https://karpathy.medium.com/software-2-0-a64152b37c35)."  *Medium* (2017).

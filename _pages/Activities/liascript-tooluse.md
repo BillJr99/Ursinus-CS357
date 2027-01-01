@@ -250,7 +250,7 @@ In native function calling, the component that actually executes the function is
 [(X)] Your program, after reading the model's structured request
 [( )] The vector database
 
-> **From this loop to a framework.**  Every line of `agent()` is something a framework would do for you: keep `msgs`, send `TOOLS`, look up `REGISTRY[name]`, append the `tool` message, stop after `max_steps`.  Write it by hand first, so you know what you are handing over.  Then read *Pydantic AI From the Loop Up* (https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI), which runs this task in Pydantic AI and lists what stays your job: the permission check, approval before a write, and checking the answer.
+> **From this loop to a framework.**  Every line of `agent()` is something a framework would do for you: keep `msgs`, send `TOOLS`, look up `REGISTRY[name]`, append the `tool` message, stop after `max_steps`.  Write it by hand first, so you know what you are handing over.  Then read *Pydantic AI From the Loop Up* (https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time), which runs this task in Pydantic AI and lists what stays your job: the permission check, approval before a write, and checking the answer.
 
 ---
 
@@ -384,7 +384,7 @@ With the protocol understood, this section has you build three tools (`get_today
 
 ## Hands-On: Build and Call a Tool
 
-The full build (three tool definitions, the executor, and the agent loop) is practice for after class; see [Local Agent From Scratch](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch) and [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI).  Today's session covers the *protocol* and its costs.
+The full build (three tool definitions, the executor, and the agent loop) is practice for after class; see [Local Agent From Scratch](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch) and [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time).  Today's session covers the *protocol* and its costs.
 
 ## 3.  Exercises
 
@@ -417,7 +417,7 @@ Your agents can now call tools reliably.  The wobble in *Why Different Answers E
 
 When you are ready to stop writing the loop yourself:
 
-1. *Pydantic AI From the Loop Up* (https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI): the same two tools in a framework, then permissions, approval, memory, skills, and a real MCP server.
+1. *Pydantic AI From the Loop Up* (https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time): the same two tools in a framework, then permissions, approval, memory, skills, and a real MCP server.
 2. Part V of *Agent Frameworks* (https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks), which prints the context window each framework feature produces.
 
 The Pydantic extension below is core Pydantic; Pydantic AI uses the same validation for every tool argument.

@@ -518,7 +518,7 @@ Copy borrowed skills **at a fixed commit** into `.agents/skills/<name>/` (never 
 - Anthropic.  "Building Effective Agents." https://www.anthropic.com/research/building-effective-agents, the evaluator-optimizer pattern is today's measurement loop in general form.
 - On evaluation: this course's *Evaluating Agent Outputs*, *Benchmarking*, and *Testing Agents* activities extend today's six-item rubric into larger golden-test, benchmark, and property-based harnesses.
 - Claude Code hooks: https://code.claude.com/docs/en/hooks, the reference for the events in Section 2c, the exit-code contract, and the JSON form a hook uses when it needs to say more than yes or no.
-- The eight-recipe hook cookbook, including the `Stop` gate that Model 1b adapts: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Part E.
+- The eight-recipe hook cookbook, including the `Stop` gate that Model 1b adapts: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Part IIb.
 - planning-with-files, a planning skill distributed with its enforcement attached: https://github.com/OthmanAdi/planning-with-files (MIT).  It registers six lifecycle hooks so that its plan files are re-injected every turn, and its `Stop` gate holds the stop while any phase is still marked `in_progress`.
 
 ---
@@ -579,8 +579,8 @@ Five habits break the small-model failure chain (drifting notes -> skipped check
 
 To avoid overwhelming context, the main `SKILL.md` stays short and acts as a switchboard loading one of its sixteen reference docs only for the active phase, and explicitly documents what it cannot do.  Try it on a 6-7 step task in Part III's with/without harness.
 
-- Technical treatment: [A Skill That Scaffolds a Small Model](https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation#a-skill-that-scaffolds-a-small-model)
-- Container run: [One Script Instead of an Image, and What That Convenience Costs](https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation#one-script-instead-of-an-image-and-what-that-convenience-costs)
+- Technical treatment: [A Skill That Scaffolds a Small Model](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell)
+- Container run: [One Script Instead of an Image, and What That Convenience Costs](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell)
 
 ---
 
@@ -597,5 +597,5 @@ Optional; closes the gap Exercise 3 leaves open ("touch no file" is invisible in
 
 **The limit:** the gate proves `.ai/CURRENT_TASK.md` is non-empty, not that it holds a real interview.  **Every gate checks a proxy for the thing you care about**, and tightening the proxy is the same move as refining a rubric.
 
-- Hook cookbook: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Part IIb and Part E.
+- Hook cookbook: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Part IIb.
 - Authoring for enforcement: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills#enforcing-what-a-skill-asks-for).

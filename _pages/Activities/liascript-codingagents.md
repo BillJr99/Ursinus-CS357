@@ -23,7 +23,7 @@ By the end of this activity, you can:
 3. Put a gate in the harness that holds where a rule in the prompt does not.
 4. Read an action log and find a defect the tests missed.
 
-The [Agentic CLI Tools](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs) tutorial compares opencode with Claude Code, Codex, Gemini CLI, and pi.  The [AI Coding Agent Security](https://www.billmongan.com/Ursinus-CS357/Tutorials/CodingAgentSecurity) tutorial explains what a poisoned repository can do to an agent that trusts what it reads.
+The [Agentic CLI Tools](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs) tutorial compares opencode with Claude Code, Codex, Gemini CLI, and pi.  The [AI Coding Agent Security](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentDebugging#part-i-why-agent-debugging-is-hard) tutorial explains what a poisoned repository can do to an agent that trusts what it reads.
 
 ---
 
@@ -600,7 +600,7 @@ The hook in Part IIb blocks one shape of command.  The same mechanism covers the
 | A tool result that needs scrubbing | A `PostToolUse` hook that rewrites an MCP tool's result before the model reads it |
 | Tests that must pass before the agent stops | A `Stop` hook that runs the suite and exits 2 while it is red |
 
-Every one of these has an edge.  A scrubber catches what has a pattern and misses a person's name in running text.  A `Stop` hook cannot tell a needed delete from a harmful one.  The [AI Coding Agent Security](https://www.billmongan.com/Ursinus-CS357/Tutorials/CodingAgentSecurity) tutorial works through the threat model.
+Every one of these has an edge.  A scrubber catches what has a pattern and misses a person's name in running text.  A `Stop` hook cannot tell a needed delete from a harmful one.  The [AI Coding Agent Security](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentDebugging#part-i-why-agent-debugging-is-hard) tutorial works through the threat model.
 
 ---
 

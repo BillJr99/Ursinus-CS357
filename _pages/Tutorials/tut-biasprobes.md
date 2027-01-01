@@ -378,9 +378,9 @@ Write a combined reflection of 150-250 words addressing at least two of the thre
 - [Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-biasdata.md), the pronoun probe, the sign-test question, and the byline-swap drill.
 - [Judge Pipeline Workshop: Build and Audit a Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-rubricworkshop.md), Section 5, "One Bias Probe: Padding."
 - [Critique, Consensus, and the LLM Judge](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-critiqueconsensusjudge.md), on position and verbosity bias.
-- [Red-Teaming LLMs](https://www.billmongan.com/Ursinus-CS357/Tutorials/RedTeaming), for probing a model on purpose before users do.
+- [Red-Teaming LLMs]({{ site.baseurl }}/Tutorials/LLMJudges#part-iv-red-teaming), for probing a model on purpose before users do.
 - [Sampling and Temperature](https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature), on `temperature` and `seed`.
-- [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability), on logging runs you can reconstruct.
+- [Agent Observability and Tracing]({{ site.baseurl }}/Tutorials/MultiAgentMeasurement#part-vii-observability), on logging runs you can reconstruct.
 - Gebru et al. "Datasheets for Datasets."  *Communications of the ACM* 64(12), 2021. https://dl.acm.org/doi/10.1145/3458723
 - Mitchell et al. "Model Cards for Model Reporting."  *FAccT 2019*. https://dl.acm.org/doi/10.1145/3287560.3287596
 - Hugging Face Model Cards documentation: https://huggingface.co/docs/hub/model-cards

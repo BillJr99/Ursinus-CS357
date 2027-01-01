@@ -40,8 +40,8 @@ info:
     - rtitle: "The Agent Loop: Perceive, Plan, Act, the loop opencode is running on your behalf"
       rlink: "Activities/liascript-agentloop.md"
       liapage: true
-    - rtitle: "Governing Coding Agents: charters, handoffs, and durable memory on a real multi-month run"
-      rlink: "../Tutorials/AgentGovernance"
+    - rtitle: "Agent Governance: Three Cases and a Safety Review"
+      rlink: "../Tutorials/AgentCaseStudies"
     - rtitle: "OpenCode documentation"
       rlink: "https://opencode.ai/docs/"
 
@@ -57,7 +57,7 @@ This is the first half of the OpenCode Studio lab: **OpenCode Studio 1: Write th
 
 This lab inverts the order: write the instruction layer first, then let an agent build one artifact.  In this half you end with a configured opencode project, a charter, a contract, a system prompt, and an acceptance rubric written before any agent runs.  The second half adds the harness-enforced gate, the artifact, and the proof that a fresh session can resume from the repository.  Work individually.
 
-The repository is the durable memory; context does not survive a closed tab, so files in version control fix that.  Read the [Designing a Project for Agents tutorial]({{ site.baseurl }}/Tutorials/AgentProjectDesign) before Part 0.
+The repository is the durable memory; context does not survive a closed tab, so files in version control fix that.  Read the [Designing a Project for Agents tutorial]({{ site.baseurl }}/Tutorials/AgentTeams#part-ii-designing-a-project-for-agents) before Part 0.
 
 > **Time budget.** About three and a half to four hours: an hour to wire the project and permissions, one to one and a half hours to choose the route and write the charter, an hour for the specification, contract, and system prompt, and half an hour for the writeup.
 

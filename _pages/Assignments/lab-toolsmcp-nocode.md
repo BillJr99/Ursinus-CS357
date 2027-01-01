@@ -18,7 +18,7 @@ info:
     - rtitle: "Hugging Face MCP Course (built with Anthropic): protocol, building a server, connecting clients"
       rlink: "https://huggingface.co/learn/mcp-course/"
     - rtitle: "Optional background: MCP, REST, and OAuth 2.0, for what happens behind the sign-in page"
-      rlink: "../Tutorials/MCPOAuth"
+      rlink: "../Tutorials/LocalAgentFromScratch#part-iii-mcp-rest-and-oauth-20"
 
 tags:
   - lab
@@ -34,7 +34,7 @@ This is the **no-code route** through the [Tools and MCP lab]({{ site.baseurl }}
 
 ## Before You Start
 
-- **No-code route:** opencode installed and working (the [OpenCode setup tutorial]({{ site.baseurl }}/Tutorials/OpenCodeSetup) covers this), and a fresh, empty project folder to run it in.  For the OneNote example, also Node.js, so that `npx --version` prints a version.  (`npx` downloads a Node.js package and runs it in one step; `uvx`, from the uv tool, does the same for Python packages.  Several servers in the table on the [main page]({{ site.baseurl }}/Assignments/ToolsMCP#step-1-pick-a-server) start this way.)
+- **No-code route:** opencode installed and working (the [OpenCode setup tutorial]({{ site.baseurl }}/Tutorials/AgentCLIs#part-i-one-anatomy-many-tools) covers this), and a fresh, empty project folder to run it in.  For the OneNote example, also Node.js, so that `npx --version` prints a version.  (`npx` downloads a Node.js package and runs it in one step; `uvx`, from the uv tool, does the same for Python packages.  Several servers in the table on the [main page]({{ site.baseurl }}/Assignments/ToolsMCP#step-1-pick-a-server) start this way.)
 
 ---
 

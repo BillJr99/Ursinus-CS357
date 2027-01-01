@@ -450,13 +450,13 @@ print(published)
 ## Reflection
 
 - **Personal:** Which of these four boundaries (allowlist, grounding check, OAuth scope, or `sees` list) most changed how you design an agent?
-- **Technical:** Where does a framework like [Pydantic AI]({{ site.baseurl }}/Tutorials/PydanticAI) take over plumbing, and which checks still belong in your own code?
+- **Technical:** Where does a framework like [Pydantic AI]({{ site.baseurl }}/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time) take over plumbing, and which checks still belong in your own code?
 - **Societal:** When a hosted assistant holds your history file and OAuth refresh tokens, who decides retention and revocation?
 
 ## Further Reading
 
 - [Tool Use deck]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-tooluse.md) and [MCP deck]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-mcp.md)
-- [Pydantic AI From the Loop Up]({{ site.baseurl }}/Tutorials/PydanticAI) and [Agent Frameworks]({{ site.baseurl }}/Tutorials/AgentFrameworks)
+- [Pydantic AI From the Loop Up]({{ site.baseurl }}/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time) and [Agent Frameworks]({{ site.baseurl }}/Tutorials/AgentFrameworks)
 - [Hugging Face MCP Course](https://huggingface.co/learn/mcp-course/) (built with Anthropic)
 - [GitHub OAuth App Scopes](https://docs.github.com/en/developers/apps/scopes-for-oauth-apps)
 

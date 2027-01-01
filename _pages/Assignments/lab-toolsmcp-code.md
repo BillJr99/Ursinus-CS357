@@ -18,7 +18,7 @@ info:
     - rtitle: "Hugging Face MCP Course (built with Anthropic): protocol, building a server, connecting clients"
       rlink: "https://huggingface.co/learn/mcp-course/"
     - rtitle: "Optional background: MCP, REST, and OAuth 2.0, for what happens behind the sign-in page"
-      rlink: "../Tutorials/MCPOAuth"
+      rlink: "../Tutorials/LocalAgentFromScratch#part-iii-mcp-rest-and-oauth-20"
 
 tags:
   - lab
@@ -34,7 +34,7 @@ This is the **code route** through the [Tools and MCP lab]({{ site.baseurl }}/As
 
 ## Before You Start
 
-> **Python you will use.**  The client uses `async` and `await`, which [Python Essentials]({{ site.baseurl }}/Tutorials/PythonEssentials#async-and-await) explains in a few lines.
+> **Python you will use.**  The client uses `async` and `await`, which [Python Essentials]({{ site.baseurl }}/Tutorials/Shell#async-and-await) explains in a few lines.
 
 - **Code route:** make a virtual environment, which gives this lab its own Python and packages.  Then install the official MCP Python SDK with `pip` (Python's package installer) and confirm that it imports.  The examples below were tested with version 2.2 of the SDK.
 
