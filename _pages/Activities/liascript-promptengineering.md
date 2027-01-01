@@ -86,8 +86,11 @@ None of the three is a separate input.  All three sit in the same context window
 ### Critical Thinking Questions
 
 1.  List every behavioral commitment Prompt B makes that Prompt A leaves to chance (length, tone, structure, audience, format).
+   > *Hint: Walk through Prompt B phrase by phrase and check whether it constrains length, tone, structure, audience, or format.*
 2.  Why does specifying the format make quality measurable by a program?
+   > *Hint: Compare what a grading script could check in Prompt A's free-form reply versus Prompt B's fixed structure.*
 3.  Prompt B constrains tone and structure, not correctness.  What single instruction would push the model toward factual accuracy?  (*Hint: uncertainty signaling or citation.*)
+   > *Hint: Think about instructing the model to flag uncertainty or cite a source rather than guessing.*
 
 ---
 
@@ -189,7 +192,9 @@ for name, system in personas.items():
 ### Critical Thinking Questions
 
 5.  Which differences across the three outputs are *formatting*, which are *tone*, and which (if any) are *substance* (different facts)?
+   > *Hint: Formatting is structure (bullets, JSON); tone is word choice and hedging; substance is the actual factual claims.*
 6.  `json_bot` is the only output a program can reliably consume.  Sketch the two Python lines that extract `confidence` (`json.loads`), and explain what breaks if the model adds `"Sure!"` before the `{`.
+   > *Hint: Try `data = json.loads(output); confidence = data["confidence"]` and see what `json.loads` raises when text precedes `{`.*
 
 > **Common Misconception:** An authoritative persona ("world-leading expert") does not improve accuracy.  It raises confidence in phrasing and often suppresses useful uncertainty signals.
 
@@ -257,7 +262,9 @@ evaluate(specific, "v2 specific")
 ### Critical Thinking Questions
 
 7.  The vague prompt often names the right capital inside a full sentence yet scores FAIL.  Is the model wrong, or the metric?  What does that tell you about exact-match scoring?
+   > *Hint: Separate whether the model knew the fact from whether it obeyed the format; each is a different failure with a different fix.*
 8.  If you tune the prompt until it scores 5/5 on these five countries, what risk arises on an unseen sixth country, and how do you guard against it?  (*Hint: overfitting; held-out test set.*)
+   > *Hint: That is overfitting to your test set; keep a held-out set of countries you never tune on.*
 
 ---
 
@@ -282,7 +289,9 @@ A resilient persona has three nested layers:
 ### Critical Thinking Questions
 
 9.  What happens if Layer 1 ("formal academic advisor") contradicts Layer 2 ("use casual slang")?  How should a designer prevent that?
+   > *Hint: Models anchor on early system-prompt text, so resolve conflicts explicitly and state which rule wins.*
 10.  How can a well-meaning persona ("always positive and encouraging") create a safety risk on student code?
+   > *Hint: Consider a student submitting code with a security bug or wrong logic while the persona avoids saying no.*
 
 ## Persona Consistency and Failure Modes
 
@@ -323,6 +332,7 @@ A course assistant persona is instructed to be "always positive and encouraging.
 ### Critical Thinking Questions
 
 11.  How does explicit format specification (Principle 3) reduce hallucination risk, and what operational problem does a version/date stamp (Principle 6) solve?
+   > *Hint: Without a format ceiling, models pad to sound thorough (inventing detail); a version stamp lets a future maintainer trace when behavior changed.*
 
 ---
 
@@ -356,7 +366,9 @@ Run one geography-plus-medical prompt on `llama3.2` and `llama3.2:1b` at `temper
 ### Critical Thinking Questions
 
 12.  Compare run-to-run variation *within* one pinned model against variation *between* two pinned models.  What does each tell you?  (*Hint: serving-stack noise vs model weights/size.*)
+   > *Hint: Within-model spread is serving noise; between-model spread shows how much your prompt relies on one model's habits.*
 13.  If one model adds preamble before JSON, would you fix the prompt (add a few-shot bare-JSON example) or the parser (find the first `{`), and why?
+   > *Hint: Compare changing the prompt (cleaner output, still probabilistic) against hardening the parser (deterministic, works across models).*
 
 ## Code Cell
 
