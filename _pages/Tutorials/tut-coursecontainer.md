@@ -22,21 +22,34 @@ You need Docker Desktop installed (step A1) and a clone of `cs357-work` (the Git
 
 ## A1. Install Docker Desktop
 
-Download Docker Desktop from [docker.com](https://www.docker.com/products/docker-desktop/) for macOS, Windows or Linux, run the installer, and start the application. Confirm the installation:
+Download Docker Desktop from [docker.com](https://www.docker.com/products/docker-desktop/) for macOS, Windows or Linux, run the installer, and start the application.
+
+> **Disk note.** Docker Desktop plus the course image (the ML libraries are hefty) needs roughly **8-10 GB** free, on top of Ollama's models. Clear space now, not mid-download.
+
+**Windows only: install Ubuntu on WSL2 first.** Docker Desktop on Windows runs containers inside WSL2. Open **PowerShell as Administrator** and run `wsl --install -d Ubuntu`, reboot if it asks, then launch **Ubuntu** from the Start menu and set the UNIX username and password it prompts for. Do the rest of this page from the Ubuntu terminal. If `wsl --install` is not recognized, update Windows or follow Microsoft's manual WSL2 install steps.
+
+**Windows only, after Docker Desktop is installed: check two settings.** Open Docker Desktop's **Settings** and verify both rows:
+
+| Docker Desktop setting | Where to find it | Must be |
+|---|---|---|
+| Use the WSL 2 based engine | **Settings > General** | Checked |
+| WSL Integration for Ubuntu | **Settings > Resources > WSL Integration** | The **Ubuntu** toggle **on**, then **Apply & Restart** |
+
+Confirm the installation:
 
 ```bash
 docker run hello-world
 ```
 
-You should see `Hello from Docker!` and a message that the installation works.
+**What you should see.** `Hello from Docker!` and a message that the installation works.
 
-> - `docker: command not found`: the installer has not run, or the terminal predates it. Reopen the terminal.
+> - `docker: command not found`: the installer has not run, the terminal predates it, or on Windows the WSL Integration toggle above is off. Reopen the terminal and check the setting.
 > - `Cannot connect to the Docker daemon`: open Docker Desktop and wait for it to finish starting.
 > - On Windows, the first start asks you to enable WSL2 or Hyper-V. Accept and restart when asked.
 
 ## A2. Create and Clone `cs357-work`
 
-Create the repository on GitHub from the course template, then clone it:
+Create the repository in the setup tutorial's Git section ([create `cs357-work` and clone it]({{ site.baseurl }}/Tutorials/Shell#create-cs357-work-and-clone-it)) if you have not already, then clone it:
 
 ```bash
 cd ~
@@ -45,11 +58,21 @@ cd cs357-work
 git remote -v
 ```
 
-`git remote -v` prints an `origin` fetch and push line pointing at your repository.
+**What you should see.** `git remote -v` prints an `origin` fetch and push line pointing at your repository.
 
-> - `repository not found`: the clone URL has the wrong username or the repository is private and you are not signed in. Run `gh auth status`.
+> - `repository not found`: the clone URL has the wrong username, or the repository is private and you are not signed in. Run `gh auth status`.
 
 ## A3. Add the Course Container Files
+
+The course container is defined by three small files, which you keep in a `.devcontainer/` folder inside your clone. Read them; each one is commented line by line.
+
+| File | What it does |
+|---|---|
+| [Dockerfile]({{ site.baseurl }}/files/devcontainer/Dockerfile) | The recipe for the course image; every package is commented with the lab that uses it |
+| [docker-compose.yml]({{ site.baseurl }}/files/devcontainer/docker-compose.yml) | One-command build/run, the workspace bind mount, and the Linux `host.docker.internal` fix |
+| [devcontainer.json]({{ site.baseurl }}/files/devcontainer/devcontainer.json) | VS Code Dev Containers configuration |
+
+Run these from your clone:
 
 ```bash
 cd ~/cs357-work
@@ -59,15 +82,43 @@ curl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS35
 curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/docker-compose.yml
 curl -fsSL -o devcontainer.json https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/devcontainer.json
 cd ..
+ls -la .devcontainer
+```
+
+**What you should see.** The three files, under exactly those names:
+
+```
+cs357-work/
+  .devcontainer/
+    Dockerfile
+    docker-compose.yml
+    devcontainer.json
+  README.md
+```
+
+Open the Dockerfile and read it, then commit the files:
+
+```bash
 git add .devcontainer
 git commit -m "Add course dev container configuration"
 ```
 
-You should have `.devcontainer/Dockerfile`, `docker-compose.yml` and `devcontainer.json` inside `cs357-work`.
+**What you should see.** `git commit` prints a line beginning `[main` with your message.
 
-> - `curl: (6) Could not resolve host`: you are offline, or the repository path moved. Check the URL against the course materials.
+> - `curl: command not found` on native Windows means you are in Command Prompt; use PowerShell or the Ubuntu terminal.
+> - If `git commit` asks who you are, run `git config user.name "Your Name"` and `git config user.email "you@example.com"` in this folder and commit again. A6 says why per-repository is the right scope.
+> - Browsers sometimes save `Dockerfile` as `Dockerfile.txt`, and Docker will not find it under that name. Check the names.
 
 ## A4. Build and Enter the Container
+
+Build and enter by either front door. Both use the same Dockerfile, and you can switch anytime.
+
+| Front door | Pick it if | How you enter |
+|---|---|---|
+| **VS Code Dev Containers** | You already use VS Code | Install the **Dev Containers** extension, open the `cs357-work` folder, and run **Dev Containers: Reopen in Container** from the command palette |
+| **Plain Docker Compose** | You use any other editor, or want to see every step | Run the three commands below from the `.devcontainer/` folder |
+
+For the plain Docker Compose route:
 
 ```bash
 cd ~/cs357-work/.devcontainer
@@ -75,22 +126,40 @@ docker compose build
 docker compose run --rm cs357
 ```
 
-Your prompt changes to something like `student@a1b2c3d4e5f6:/workspace$`: you are inside.
+**What you should see.** When the build finishes, a prompt like `student@a1b2c3d4e5f6:/workspace$`. You are the non-root user `student`, in `/workspace`, which is your `cs357-work` clone (`ls -la` shows `.git`, `.devcontainer` and `README.md`). Exit anytime with `exit` or Ctrl-D; `--rm` deletes the container but never your files.
 
-> - `docker compose build` fails on a download: reopen Docker Desktop and retry once; a corporate proxy may need the Docker Desktop network settings.
+> - A build that cannot find the Dockerfile is the `Dockerfile.txt` problem from A3, or you ran `docker compose` from somewhere other than `.devcontainer/`.
+> - An empty `/workspace` on Windows means the clone lives somewhere Docker Desktop does not share.
+> - A build that dies with a network error resumes from the failed step when you rerun `docker compose build`.
 > - The container prompt never appears: run `docker compose ps`, then `docker compose logs` and read the last lines.
 
 ## A5. Verify the Tools Inside
 
+Three commands, each proving one tool is in the image. The fourth thing the container must do, reach Ollama on your host, is the Overview's Step 3 Route A subsection.
+
+| Check | Command | What you should see | What it proves |
+|---|---|---|---|
+| 1 | `promptfoo --version` | `0.x.x` | Node.js and promptfoo are wired correctly (the evaluation lab's harness) |
+| 2 | `python3 -c "import spacy; nlp = spacy.load('en_core_web_sm'); print('spacy OK:', nlp('Agents plan and act.')[0].pos_)"` | `spacy OK: NOUN` | The NLP model the explainability directions use is loaded |
+| 3 | `opencode --version` | `opencode x.x.x` | The coding agent is baked into the image |
+| optional | `node --version` | `v24.21.0` | The image pins an exact Node release; run it first when promptfoo misbehaves. Not graded |
+| optional | `omp --version` | a version string | Oh My Pi is in the image too. Not graded |
+| optional | `herdr --version` | a version string | herdr is in the image too. Not graded |
+| optional | `gh --version` | `gh version 2.x.x` | The GitHub CLI is in the image as well |
+
+Run the three graded checks at the container prompt:
+
 ```bash
 promptfoo --version
-opencode --version
 python3 -c "import spacy; nlp = spacy.load('en_core_web_sm'); print('spacy OK:', nlp('Agents plan and act.')[0].pos_)"
+opencode --version
 ```
 
-Each prints a version, or `spacy OK: VERB`.
+**What you should see.** All three print output, and the spacy line reads `spacy OK: NOUN`.
 
-> - A module error inside the container: the image is out of date. Update it with the appendix below.
+> - `ExperimentalWarning: DecompressInterceptor is experimental` above the promptfoo version is harmless noise; the version string underneath it is what counts.
+> - `command not found` for any of the three means an older build of the course image. Rerun `docker compose build` from your `.devcontainer/` folder.
+> - `permission denied` writing files in `/workspace` on a Linux host means the container's `student` user does not match your host UID. Run the container with `docker compose run --rm --user "$(id -u):$(id -g)" cs357`.
 
 ## A6. Git Identity and a Push Credential
 
@@ -111,7 +180,11 @@ export GH_TOKEN=github_pat_yourtokenhere
 
 The container mounts `~/.ssh` read-only, so your host key works there too.
 
+**What you should see.** `git config user.name` prints your name. `gh auth status` inside the container prints `Logged in to github.com account YOURUSERNAME`.
+
 > - Pushes ask for a password: `GH_TOKEN` was not exported on the host before `docker compose run`, or the credential cache timed out. Re-export it in a fresh host terminal.
+> - `fatal: detected dubious ownership in repository at '/workspace'`: git noticed that the repository's owner (your host account) is not the user running the command (`student`). Run `git config --global --add safe.directory /workspace` inside the container and rerun the command that failed. The container's `~/.gitconfig` is recreated on every `docker compose run --rm`, so expect to run this once per session.
+> - `gh auth setup-git` makes `git push` over HTTPS use the same token, which replaces the credential-cache line above. Inside the container, either works.
 > - Never paste a token into chat or a file you commit. Print the variable name, never its value.
 
 ## Appendix: Updating Your Container
@@ -127,6 +200,9 @@ docker compose run --rm cs357
 ```
 
 You should be back at the `student@...:/workspace$` prompt with the current image.
+
+> - `docker compose build` fails: reopen Docker Desktop and retry once.
+> - If you use VS Code Dev Containers, run **Dev Containers: Rebuild Container**; plain **Reopen in Container** reuses the old image.
 
 ## Further Reading
 

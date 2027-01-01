@@ -6,7 +6,7 @@ redirect_from:
 title: 'CS357: Foundations of Artificial Intelligence - Docker, Containers, and the Course Container'
 info:
   coursenum: CS357
-  purpose: "To explain images, containers, ports, volumes and isolation well enough to run the course's local AI stack, and to build and enter the single course container with opencode, Oh My Pi and herdr."
+  purpose: "To explain images, containers, ports, volumes and isolation well enough to run the course's local AI stack, and to point at the page that builds and enters the course container."
   eyebrow: "Tutorial"
   numbering: false
 tags:
@@ -18,9 +18,9 @@ tags:
 
 ## About This Tutorial
 
-Session 5 brings the single course container. This tutorial explains what a container is, how Docker's core verbs work, how ports and volumes behave, what isolation does and does not protect, and then walks the six steps that build and enter the course container. Work in order and run every block as you meet it. Each step says what to do, what you should see, and one line per failure.
+Session 5 brings the single course container. This tutorial explains what a container is, how Docker's core verbs work, how ports and volumes behave, and what isolation does and does not protect. The six steps that build and enter the course container are in [The Course Container]({{ site.baseurl }}/Tutorials/CourseContainer). Work in order and run every block as you meet it. Each step says what to do, what you should see, and one line per failure.
 
-You need Docker Desktop installed (step A1). Week 1 does not: the [setup tutorial]({{ site.baseurl }}/Tutorials/CourseContainer) covers the shell, Git and direct installs without any of this.
+You need Docker Desktop installed (A1 of the Course Container tutorial). Week 1 does not: the [setup and shell tutorial]({{ site.baseurl }}/Tutorials/Shell) covers the shell, Git and direct installs without any of this.
 
 ## 1. Images and Containers
 
@@ -47,7 +47,7 @@ docker run hello-world
 
 You should see `Hello from Docker!` and a message that the installation works.
 
-> - `docker: command not found`: Docker Desktop is not installed or not on `PATH`. Install it in A1 and reopen the terminal.
+> - `docker: command not found`: Docker Desktop is not installed or not on `PATH`. Install it in A1 of the Course Container tutorial and reopen the terminal.
 > - `Cannot connect to the Docker daemon`: Docker Desktop is not running. Open the application and wait for the whale icon to settle.
 > - On Windows, the first start asks you to enable WSL2 or Hyper-V. Accept the prompt and restart when it asks.
 
