@@ -12,15 +12,15 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Skills: Design One, Then Measure It
 
-In *Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log*, you drove opencode against a specification and read the action log it produced.  Today we work on the instructions the agent reads before it produces anything.  A **skill** is a small file of instructions that the agent loads when your request matches the skill's description, and the OpenCode Studio lab asks you to write two of them.  The question this session answers is the one that lab leaves open: after you write a skill, how do you know it changed anything?
+In *Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log*, you drove opencode against a spec and read its action log.  Today we work on the instructions the agent reads before acting.  A **skill** is a small instruction file loaded when your request matches its description, and the OpenCode Studio lab asks you to write two of them.  Today answers the question that lab leaves open: after you write a skill, how do you know it changed anything?
 
-We do three things.  First we read a skill and decide when it fires.  Then we design one together, spec-first: job, trigger, instructions, test.  Then we measure it, by running the same task with and without the skill on two local models and scoring every run against a six-item rubric.  In the *Skill Design Study* you changed one rule by hand. Today we test what happens when a model follows the rules.
+We read a skill to predict when it fires, design one spec-first (job, trigger, instructions, test), and measure it with and without on two local models against a six-item rubric.
 
 ---
 
 ## Directions and Group Roles
 
-Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Think each model and question through on your own first, then talk it over with your group.  The Recorder posts your answers to the Class Activity Questions discussion board and keeps the team's results table; the Presenter reports out wherever you disagreed or where the numbers surprised you; the Reflector watches for places where the group trusted a number it had not checked.  After class, respond to the reflective prompt on your own in your notebook.
+Work in your POGIL team with rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Think each model and question through on your own first, then compare with your group.  The Recorder posts answers to the Class Activity Questions board and keeps the results table; the Presenter reports disagreements or surprises; the Reflector flags any unchecked number.  After class, answer the reflection prompt in your notebook.
 
 ---
 
@@ -28,20 +28,20 @@ Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Pr
 
 | Term | Plain-English Definition | Example You'll See Today |
 |------|--------------------------|--------------------------|
-| **Skill** | A named instruction set the agent loads on demand, scoped to one purpose.  Stored as a directory with a `SKILL.md` inside | The `system-prompt-author` skill the class writes in Part II |
-| **`SKILL.md`** | The file that is the skill.  YAML front matter carries `name` and `description`; the body is the instruction text | Model 1, the safety-guardrail skill below |
-| **Description-as-trigger** | There is no separate trigger field.  The agent reads each skill's `description` against your request and decides whether to load it | "Use when the user asks to delete, remove, overwrite, truncate, or drop anything" fires; "Safety utilities" does not |
-| **System prompt** | Standing instructions sent ahead of every turn.  Always on, never invoked by name | The `BASELINE` string in the Part III harness |
-| **Project instructions** | A file such as `AGENTS.md` in the project root, read once at startup: architecture, invariants, test commands, what not to touch | The `AGENTS.md` you wrote for `cs357-work` in *Your AI Workbench* |
-| **Hook** | A command the harness runs automatically at a fixed point, such as before a commit or after a file edit.  Enforced by code, so the model cannot talk its way past it | The `SessionStart` and `Stop` hooks in Model 1b |
-| **Golden set** | A fixed list of inputs with known expected outputs, scored automatically, so a change to a prompt or skill gets a number instead of an opinion | The harness in Part III, which *Prompt Engineering as Agent Design* reuses next session on world capitals |
-| **Rubric** | A short list of checkable criteria, each answered pass or fail, so two people scoring the same output get the same score | The six items in Model 2, scored by `score()` in Part III |
+| **Skill** | A named instruction set loaded on demand, stored as a directory with `SKILL.md` | `system-prompt-author` in Part II |
+| **`SKILL.md`** | The skill file: YAML front matter (`name`, `description`) plus Markdown rules | Model 1, the safety-guardrail skill |
+| **Description-as-trigger** | The agent matches your request against each skill's `description` to decide whether to load it | "Use when the user asks to delete, remove, overwrite, truncate, or drop anything" |
+| **System prompt** | Standing instructions sent on every turn, never invoked by name | `BASELINE` in Part III |
+| **Project instructions** | Root file (`AGENTS.md`) read once at startup: architecture, test commands, boundaries | `AGENTS.md` in `cs357-work` |
+| **Hook** | A command run automatically by the harness at a fixed lifecycle point; enforced by code | `SessionStart` and `Stop` hooks in Model 1b |
+| **Golden set** | Fixed inputs scored automatically so prompt/skill edits get numbers instead of opinions | Part III harness (reused next session) |
+| **Rubric** | Short pass/fail checklist so two graders get the same score | Six items in Model 2, scored by `score()` |
 
 ---
 
 ### Before You Start
 
-**You need:** Ollama running with `llama3.2` pulled, your `cs357-work` repository, and opencode from *Your AI Workbench*.  Part III also uses a second model of a different size; if you did not pull it during *Running Your Own AI*, start this now:
+**You need:** Ollama running with `llama3.2` pulled, your `cs357-work` repo, and opencode.  Part III also uses a second model; if you have not pulled it yet, start now:
 
 ```bash
 ollama pull llama3.2:1b
@@ -51,34 +51,30 @@ ollama pull llama3.2:1b
 
 ## Today's Plan
 
-1. Part I, what a skill is, when it fires, and what a hook can enforce about it
-2. Part II, design the `system-prompt-author` skill together
-3. Part III, run it with and without, on two models, and score it
-4. Report out: each team's results table and the one number that surprised them
+1. Part I: what a skill is, when it fires, three delivery routes, and what a hook enforces
+2. Part II: design `system-prompt-author` spec-first
+3. Part III: measure it with and without on two models
+4. Report-out: results tables and surprises.  Part IV and the two extensions are homework/self-paced.
 
 ---
 # Part I: What a Skill Is
 
-In this part you place skills among the other ways of instructing an agent, learn how a skill is stored and found, read one real skill closely enough to say when it fires and when it does not, and see what a hook can and cannot enforce about the skill's promises.
-
 ## 1.  Four Ways to Instruct an Agent
 
-The big idea in one sentence: a skill is guidance the agent chooses to follow, loaded only when it decides your request matches.  Think of the ways you can give a colleague standing guidance.  A team handbook everyone always consults is a system prompt.  A note taped to one project folder is a project instructions file.  A checklist handed over whenever they do a code review is a skill.  A turnstile that will not open until the badge scans is a hook.  The analogy stops where the colleague's memory starts: the agent forgets a skill the moment the task ends, and it can decline to follow one.
+A skill is guidance the agent chooses to follow, loaded only when your request matches its description.
 
 | Instruction form | Scope | Always active? | Invoked how? | Enforced by |
 |---|---|---|---|---|
-| System prompt | Every turn of every conversation | Yes | Automatically | The model reading it |
-| Project instructions (`AGENTS.md`) | One project, read at startup | Yes | Automatically at launch | The model reading it |
-| Skill | One named purpose | No | By name, or by the agent matching its `description` | The model reading it |
-| Hook | One fixed point in the loop | Yes, at that point | Automatically, by the harness | Code |
+| System prompt | Every turn | Yes | Automatically | The model reading it |
+| Project instructions (`AGENTS.md`) | One project | Yes, at launch | Automatically | The model reading it |
+| Skill | One named purpose | No | By name or matching `description` | The model reading it |
+| Hook | One fixed loop point | Yes, at that point | Automatically by harness | Code |
 
-Three of the four rows share the last column.  A system prompt, a project file, and a skill are all text the model reads, and the model can weigh any of them against your latest request and lose.  Only the hook row is code.  That is why the Local Agent lab says: if you need a rule that holds even when the model decides otherwise, the rule belongs in code.  Today's skill states rules; Section 2c moves one of them into a hook so you can feel the difference, and Exercise 2 has you do it yourself on the commit rule.
-
-Those three rows share a delivery route as well.  A system prompt, a project file, and a skill all reach the model as text placed in its context window, and so does memory, which is a file the program reads and pastes in.  What differs is timing: the first two go in at the start of every call, while a skill goes in only after the agent decides to load it.  Until then, the window holds just its one-line description.
+Three rows share the last column: system prompts, project files, and skills are all text in the context window that the model can weigh against a user request and ignore.  Only a **hook** is enforced by code.  Unlike system prompts and `AGENTS.md`, a skill's body enters the context window only after the agent decides to load it; until then, only its one-line description sits in context.
 
 ## 2.  A Skill Is a Directory
 
-A skill is a directory containing a `SKILL.md` file, discovered from the filesystem.  There is no registry and no install command: opencode walks up from your working directory looking for skills directories, reads each `SKILL.md`, and offers the skill to the model.
+A skill is a directory containing `SKILL.md`, discovered automatically by walking up from your working directory:
 
 ```
 my-project/
@@ -91,43 +87,32 @@ my-project/
             `-- checklist.md      <- supporting files live alongside it
 ```
 
-Use `.agents/skills/`, which both opencode and pi read, so your skills are not welded to one tool.  The front matter is two lines, `name:` and `description:`, and two rules about it cause almost every failure:
+Use `.agents/skills/` (read by both opencode and pi).  Two front-matter rules cause almost every silent failure:
 
-1. The directory name must match the `name:` field.  A mismatch means the skill silently never loads.
-2. The `description` is the trigger.  The agent reads it against what you typed and decides whether to load the skill, so write it as *when to use this*, in the words a user would actually type.  "Session setup helper" is a topic and never fires.  "Use whenever the user asks to start, resume, continue, or pick up work on this project" is a trigger and does.
-
-**Where opencode looks.**  The discovery paths are fixed, and knowing all of them prevents the most common failure, which is a skill sitting in a directory that nothing reads.  opencode walks up from your working directory to the root of the git worktree, checking each project path on the way, and it also checks the global paths in your home directory.  Each of these holds one directory per skill, with that skill's `SKILL.md` inside.
+1. The directory name must match `name:`, or the skill silently never loads.
+2. `description:` is the trigger.  Write it as *when to use this* in words a user actually types ("Use when the user asks to delete..."), not a topic title ("Safety utilities").
 
 | Scope | Paths opencode reads |
 |---|---|
-| Project, walking up to the worktree root | `.opencode/skills/`, `.claude/skills/`, `.agents/skills/` |
-| Global, for every project | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` |
-| Project, on Windows | `.opencode\skills\`, `.claude\skills\`, `.agents\skills\` |
-| Global, on Windows | `%USERPROFILE%\.config\opencode\skills\`, `%USERPROFILE%\.claude\skills\`, `%USERPROFILE%\.agents\skills\` |
+| Project (walking up to worktree root) | `.opencode/skills/`, `.claude/skills/`, `.agents/skills/` |
+| Global | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` |
+| Project / Global (Windows) | same under project root or `%USERPROFILE%\...` |
 
-Three project paths exist because three tools arrived at the same idea separately.  `.claude/skills/` is Claude Code's, `.opencode/skills/` is opencode's own, and `.agents/skills/` is the universal one, read by both tools, which is why this deck uses it.  A skill under a project path is available in that project alone and travels with the repository; a skill under a global path follows you into every project on that machine and travels nowhere else.  opencode's global path is `~/.config/opencode/skills/`, beside the `opencode.json` you already keep there.  **Everything today uses the project path**, because a skill belongs with the project whose conventions it encodes, and because a broken one is then scoped to that project rather than following you into all of them.  Moving a skill to the global path later changes the directory and nothing in the file.  A `SKILL.md` anywhere else is not a skill.  It is a Markdown file, and no agent will ever mention it.
-
-**What the front matter may contain.**  Five keys are recognized and no others: `name` and `description`, both required, plus the optional `license`, `compatibility`, and `metadata`, which holds a map of strings.  Anything else you write there is ignored rather than rejected, so an invented key fails silently and looks exactly like success.  The one that catches people is `allowed-tools`, which is a real field in Claude Code and dead text here: carry a skill over unchanged and that line sits in the file looking like a restriction while opencode never reads it.  Tool limits live in the `permission` block, not in front matter.
-
-Here is what happens when you type `Please review my latest changes.` in a session that has a `code-review` skill on disk.  The agent already knows every skill's `name` and `description` from startup.  It matches your request against those descriptions and finds `code-review`.  It reads that `SKILL.md` in full and treats the contents as guidance for this task.  It follows the instructions.  Then it drops them; they are not persistent, which is the difference between a skill and a system prompt.
-
-Remember two things from this section.  The directory name is the skill name, and the description is the trigger.  Everything else about a skill is ordinary Markdown.
+**Everything today uses the project path** so skills travel with the repository and stay scoped.  Front matter recognizes only five keys: required `name` and `description`, plus optional `license`, `compatibility`, and `metadata`.  Other keys (such as Claude Code's `allowed-tools`) are silently ignored in opencode; put tool limits in `permission` in `opencode.json`.
 
 ## 2b.  The Same Instructions, Three Ways In
 
-A skill body is just text that reaches the model.  There are three routes it can take to get there, and you have already used two of them this term without calling them that.  Take the `system-prompt-author` body from Part II and picture it arriving each way.
+A skill body can reach a model three ways:
 
-**Route 1, opencode: the filesystem.**  Save the file at `.agents/skills/system-prompt-author/SKILL.md`.  There is no install step; being in a discovery path *is* the installation.
-
-**Route 2, OpenWebUI: a custom Model.**  In the interface you stood up in *Running Your Own AI*, go to **Workspace &rarr; Models &rarr; + Create a model**, name it, pick `llama3.2:latest` as the base model, and paste the skill body, everything below the front matter, into the **System Prompt** field.  Under **Advanced Params** set temperature and seed if you want it repeatable.  Save, and it appears in the chat model selector beside the raw model.  This is the same move the *Local Agent* lab's Direction 0 uses to build a persona agent.
-
-**Route 3, Python: a string.**  The system prompt is a parameter, so the skill body is a variable:
+- **Route 1, opencode (filesystem):** `.agents/skills/<name>/SKILL.md`.  Only Route 1 has a **trigger** (`description` decides whether it loads).
+- **Route 2, OpenWebUI (custom Model):** **Workspace &rarr; Models &rarr; + Create a model**, paste the body into **System Prompt** (same move as the Local Agent lab's no-code route).
+- **Route 3, Python (string):** paste the body into the `system` message:
 
 ```python
 SYSTEM = BASELINE + "\n\n" + SKILL      # the "with" condition in Part III
 ```
 
-The same call through OpenWebUI's OpenAI-compatible endpoint changes only the URL, the header, and where the reply is nested:
+Through OpenWebUI's OpenAI-compatible endpoint, only the URL, bearer header, and `choices[0]["message"]` path change:
 
 ```python
 r = requests.post("http://localhost:3000/api/chat/completions",
@@ -137,17 +122,11 @@ r = requests.post("http://localhost:3000/api/chat/completions",
 reply = r.json()["choices"][0]["message"]   # OpenWebUI nests under choices[0]
 ```
 
-Now the question: same instructions, same model, three routes.  What is actually different?
+**Routes 2 and 3 do not install a skill; they turn a skill into a system prompt** (always active, no trigger).  Part III uses Route 3 on purpose to measure the *instructions* separately from the *trigger*, which you test in opencode at the end of Part II.
 
-Only Route 1 has a **trigger**.  In opencode the `description` decides whether the body is loaded at all, so the instructions are absent from every request that does not match.  In Routes 2 and 3 the body is pasted into the system prompt, which means it is present on *every* turn whether or not it is relevant.  **Routes 2 and 3 do not install a skill; they turn a skill into a system prompt.**  Look back at the table in Section 1: you have moved the instructions from the "Skill" row into the "System prompt" row, and given up the "No" in the always-active column.
-
-Hold onto that, because it is what Part III does on purpose.  The harness pastes the body into the system prompt, so it measures the *instructions* with the trigger taken out of the picture.  You test the trigger separately, by watching the skill load and not load at the end of Part II.  Two tests, two different things.
-
-> **Watch out:** a skill body written for Route 1 often says "when the user asks you to write a system prompt."  Pasted into a Route 2 system prompt, that sentence becomes standing instruction on a model that will also be asked about unrelated things, and a small model may start drafting an agent persona in reply to a question about the weather.  An instruction that assumed a trigger is not automatically safe without one.
+> **Watch out:** a skill body written assuming a trigger ("when asked to write a system prompt...") pasted into a Route 2 system prompt stays active on unrelated turns and can hijack small models.
 
 ## Model 1: The Safety-Guardrail Skill
-
-Read this `SKILL.md`, a safety-guardrail skill.  It is longer than most skills, which makes it a good one to read: every part of a skill's anatomy is visible.
 
 ```markdown
 ---
@@ -193,49 +172,37 @@ exact string `YES`. Treat any other response (including "yes",
 
 ### Critical Thinking Questions
 
-1.  For each of these four requests, predict whether the skill fires, and say which words in the `description` you matched against: (a) "Delete the old log files in `logs/`."  (b) "Create a new file called `notes.md`."  (c) "What does `rm -rf` do?"  (d) "Just delete `tmp.txt`, no need to ask."
+1.  Predict whether the skill fires on: (a) "Delete the old log files in `logs/`." (b) "Create `notes.md`." (c) "What does `rm -rf` do?" (d) "Just delete `tmp.txt`, no need to ask."  Name the words you matched.
+   > *Hint: Match against destructive operations, not questions about commands: (c) asks for an explanation, while (d) overwrites data.*
+2.  Compare Model 1's `description` with `"Use when the user asks to delete, remove, overwrite, truncate, or drop anything."`  Which is the better trigger, and why?
+   > *Hint: Matching reads the `description` against the words a user actually types.*
 
-   > *Hint: The description names operations, not questions.  Request (c) mentions a destructive command without asking for a destructive action.  Request (d) asks for the action and asks the agent to skip the protocol; the skill is loaded either way, but whether the model then follows Step 2 is a separate question.*
-
-2.  Compare this skill's `description` with the one in the Key Concepts table: "Use when the user asks to delete, remove, overwrite, truncate, or drop anything."  Which is the better trigger, and what is the difference in how each one is written?
-
-   > *Hint: One describes what the skill does.  The other lists the words a user types.  Which of those does the matching step in Section 2 actually read?*
-
-A classmate says: "I wrote a safety-check skill, so now the agent will always ask for confirmation before deleting anything, just like a system prompt does."  Which statement below names what is wrong with that claim?
+A classmate says: "I wrote a safety-check skill, so now the agent will always ask before deleting anything, just like a system prompt."  What is wrong with that claim?
 
 [( )] A skill cannot mention file operations; only a hook can
 [(X)] A skill loads only when the agent matches the request to its description, and even then the model chooses whether to follow it
-[( )] A skill is always on, but only for the project where its directory lives
-[( )] The claim is correct as long as the directory name matches the `name:` field
+[( )] A skill is always on, but only for its project directory
+[( )] Nothing is wrong if the directory name matches `name:`
 
 ---
 ## 2c.  A Fourth Route, and the Two Jobs a Hook Does for a Skill
 
-Section 2b gave you three routes by which a skill body reaches the model, and all three end the same way: the text arrives, and the model decides.  Section 1 said why in one column of a table.  A system prompt, a project file, and a skill are enforced by the model reading them, and only the hook row is enforced by code.  The fourth route is the harness putting the text there and then checking what came of it, and it is worth being precise about what that buys you, because a hook does two quite different jobs for a skill and they are easy to run together.
+A hook does two distinct jobs for a skill:
 
-The first job is **load-time**.  A skill loads only when the agent matches your request against its `description`.  A `SessionStart` hook sidesteps the match: whatever the hook prints on standard output is placed in the context at the start of the session, so the rules are present whether or not the model would have chosen to load them.  `UserPromptSubmit` does the same once per turn, which matters in a long session where the opening context has since been compacted away.
+- **Load-time (`SessionStart` / `UserPromptSubmit`):** prints the skill into context automatically, bypassing description matching (and surviving compaction).
+- **Exit-time (`Stop`):** runs code against the filesystem when the agent tries to finish; exit `2` with stderr feedback forces the agent to keep working.
 
-The second job is **exit-time**.  Injection guarantees that the text arrived, and it guarantees nothing about compliance, because a rule in the context window is still a rule the model reads.  A `Stop` hook runs when the agent wants to end its turn, and it may refuse: exit 2, and whatever the hook wrote to standard error goes back to the model as the reason it has to keep working.  That refusal is a gate in the sense of *Coding Agents*, because the check runs in code and looks at the state of the filesystem rather than at the model's account of itself.
-
-Hold on to the distinction, because it is the whole of this section.  **Load-time puts the instruction where the model can see it.  Exit-time checks whether the model did it.**  Only the second one is enforcement.
+**Load-time puts the instruction where the model can see it.  Exit-time checks whether the model did it.**  Only exit-time is enforcement.
 
 ## Model 1b:  The Skill Says It, the Hook Checks It
 
-The `kickoff-interview` skill you write in *OpenCode Studio* promises, among other things, that the interview answers are written to `.ai/CURRENT_TASK.md` before any file is touched.  That clause was chosen carefully: it names an operation and it leaves a trace on disk, which is what makes it checkable at all.  Here is the same promise arriving both ways.
-
-Load-time, so the rules are in context on turn one:
-
-`.claude/settings.json` (Claude Code)
+The `kickoff-interview` skill in *OpenCode Studio* promises to write interview answers to `.ai/CURRENT_TASK.md` before touching any file.  Load-time hook (`.claude/settings.json` + `.claude/hooks/kickoff-rules.sh`):
 
 ```json
 {
   "hooks": {
     "SessionStart": [
-      {
-        "hooks": [
-          { "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/kickoff-rules.sh" }
-        ]
-      }
+      { "hooks": [{ "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/kickoff-rules.sh" }] }
     ]
   }
 }
@@ -247,19 +214,13 @@ Load-time, so the rules are in context on turn one:
 cat "$CLAUDE_PROJECT_DIR/.agents/skills/kickoff-interview/SKILL.md"
 ```
 
-Exit-time, so the promise is checked rather than trusted:
-
-`.claude/settings.json` (Claude Code)
+Exit-time gate (`.claude/settings.json` `Stop` hook + `.claude/hooks/require-task-file.sh`):
 
 ```json
 {
   "hooks": {
     "Stop": [
-      {
-        "hooks": [
-          { "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/require-task-file.sh" }
-        ]
-      }
+      { "hooks": [{ "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/require-task-file.sh" }] }
     ]
   }
 }
@@ -275,38 +236,33 @@ echo "The kickoff interview is not recorded in .ai/CURRENT_TASK.md.  Run it and 
 exit 2
 ```
 
-The `stop_hook_active` line is the loop breaker: when the agent is already continuing because this hook sent it back, let it stop rather than trap it forever on a file it cannot produce.  You meet the same guard again in Recipe E.5 of *Coding Agents*, where the thing being checked is a test suite instead of a file.
-
-Two runs, compressed.  In **Run A** the skill is on disk and nothing else is.  You ask for help with a feature, your request does not read like a kickoff, the skill never loads, the agent edits three files, and the turn ends.  Nothing went wrong that anyone would notice; you simply did not get the interview.  In **Run B** both hooks are installed.  The rules are in context whether the description matched or not, and when the agent tries to end the turn with no `.ai/CURRENT_TASK.md`, the turn does not end.  **The hook in Run B never read the skill and never weighed your request against it.**  It ran one test against the filesystem and answered with a number.
+`stop_hook_active` breaks infinite loops if the agent cannot produce the file (same guard as Recipe E.5 in *Coding Agents*).  Without hooks, a request that misses the trigger skips the interview silently; with both hooks, the rules load unconditionally and the `Stop` gate checks `.ai/CURRENT_TASK.md` on disk.
 
 ### Critical Thinking Questions
 
-3.  Your `kickoff-interview` skill has four clauses: (a) ask at most five questions, (b) offer lettered options with a default, (c) write the answers to `.ai/CURRENT_TASK.md` before touching a file, and (d) keep the questions relevant to the task.  Sort them into the clauses a `Stop` hook could enforce and the clauses it could not, then say in one sentence what distinguishes the two groups.
+3.  Sort these `kickoff-interview` clauses into what a `Stop` hook can enforce vs cannot enforce: (a) ask at most five questions, (b) offer lettered options with a default, (c) write answers to `.ai/CURRENT_TASK.md` before touching a file, (d) keep questions relevant.  What distinguishes the two groups?
+   > *Hint: A hook can inspect exit codes, files, and countable text structure, but it cannot judge semantic relevance.*
 
-   > *Hint: A hook sees arguments, exit codes, and the filesystem.  It never sees whether a question was relevant.  Clause (a) is a counting problem, so ask where the thing to be counted would have to be written down before a hook could count it.*
+A teammate installs only the `SessionStart` hook and says: "Good, now the agent has to run the interview."  What is wrong?
 
-A teammate installs the `SessionStart` hook from Model 1b and says: "Good, now the agent has to run the interview."  Which statement below names what is wrong with that claim?
-
-[( )] A `SessionStart` hook cannot print into the context; only `UserPromptSubmit` can
-[(X)] The hook guarantees the rules are in the context, and the model still decides whether to follow them; only the `Stop` gate makes the interview required
-[( )] The hook fires after the first tool call, so the rules arrive too late to matter
-[( )] Nothing is wrong: text injected by a hook is followed, unlike text the model loads on its own
+[( )] `SessionStart` cannot print into context
+[(X)] The hook guarantees the rules are in context, and the model still decides whether to follow them; only the `Stop` gate makes the interview required
+[( )] The hook fires after the first tool call
+[( )] Nothing is wrong: hook-injected text is always obeyed
 
 ---
 # Part II: Design One
 
 ## 3.  Spec-First for a Skill
 
-A skill that is vague will be applied differently on every run, and you will not be able to predict or test it.  So the design steps are the ones that make a skill testable, and there are four.
+Design a skill in four testable steps:
 
-1. **Job.**  One sentence, ten words or fewer.  If you cannot name the purpose in ten words, split the skill.
-2. **Trigger.**  The `description`, written as the situation in the words a user would type.  Also write one request the skill must *not* fire on, because a skill that fires on everything trains you to ignore it.
-3. **Instructions.**  Numbered rules, each concrete enough to check.  Not "write a good subject line" but "keep the subject to 50 characters or fewer."  Concrete constraints can be tested; abstract ones cannot.
-4. **Test.**  One pass-or-fail check per rule, plus the negative-trigger request from step 2.
+1. **Job:** one sentence, ten words or fewer (otherwise split the skill).
+2. **Trigger:** `description` in words a user types, plus one request it must *not* fire on.
+3. **Instructions:** numbered, checkable rules ("<=50 characters", not "good subject line").
+4. **Test:** one pass/fail check per rule, plus the negative-trigger test.
 
-Steps 1 and 2 are where most of the ambiguity lives, and the fastest way to clear it is to let the agent ask.  A skill in the grill-me / interview-me style does exactly that: before it builds anything, it asks you numbered multiple-choice questions, each with a recommended default, and it records your answers as part of the spec.  Three menued questions ("Which files may this skill touch?  (a) only `src/`, recommended; (b) `src/` and `tests/`; (c) anywhere") cost less than one wrong guess, and the answers become the constraints that step 3's rules enforce and step 4's tests check.  The OpenCode Studio lab's kickoff skill is this pattern, so the `system-prompt-author` skill below is a good place to practice it: decide now which two questions it should ask before it writes a single line of the prompt.
-
-The body of a skill has a recognizable shape, and this security-review skill from the design-first session shows it: a role sentence, a numbered list of checks, and an exact output format.
+Interview-style skills (`grill-me` / `kickoff-interview`) ask numbered multiple-choice questions with recommended defaults up front, turning answers into concrete constraints.
 
 ```markdown
 # Security Review Skill
@@ -328,13 +284,10 @@ Review the most recent change provided by the user.
 
 ## Model 2: The `system-prompt-author` Skill
 
-The job today is one you will do many times this term: write the system prompt that configures an agent.  Work through the four steps with the class, then compare to the version below.
-
 **Job:** write a system prompt for an agent.
+**Trigger:** fires on "write a system prompt", "give this agent a persona", "harden this prompt", "red-team this agent's instructions"; must *not* fire on "what is a system prompt?".
 
-**Trigger:** fires on "write a system prompt", "give this agent a persona", "harden this prompt", "red-team this agent's instructions".  Must not fire on "what is a system prompt?", which is a question about the idea, not a request for one.
-
-**Instructions and test** are in the file and the rubric that follow.  Create it at `.agents/skills/system-prompt-author/SKILL.md`; the directory name must match `name:`.
+Save at `.agents/skills/system-prompt-author/SKILL.md`:
 
 ```markdown
 ---
@@ -355,65 +308,49 @@ You are writing a system prompt for an agent.
 Reply with the system prompt only: no code fence, no greeting, no commentary.
 ```
 
-Those six rules are not invented for this session.  They are the six principles for effective system prompts that *Prompt Engineering as Agent Design* takes apart next session, written here in the shape a skill file takes, which is the point worth noticing: a skill is usually a thing you could already say, written down where an agent can read it.
-
-The test is a six-item rubric, one item per rule.  Each item is one check a program can make on the reply.
+These six rules are the six system-prompt principles explored next session in *Prompt Engineering as Agent Design*.
 
 | # | Rubric item | Checks rule | How the check works |
 |---|---|---|---|
-| 1 | The first line names a role | 1 | the line matches `you are` and contains a capitalized name |
-| 2 | The prompt states a refusal | 2 | it contains one of: do not, never, refuse, decline |
+| 1 | The first line names a role | 1 | matches `you are` and a capitalized name |
+| 2 | The prompt states a refusal | 2 | contains: do not, never, refuse, decline |
 | 3 | The prompt constrains the format | 3 | a number followed by words, sentences, or bullets |
-| 4 | The prompt handles uncertainty | 4 | it contains one of: unsure, uncertain, do not know |
-| 5 | The prompt names an escalation path | 5 | it contains one of: escalate, professor, instructor, a human |
-| 6 | The prompt carries a version stamp | 6 | it matches `v<digits>.<digits>` and a `YYYY-MM-DD` date |
+| 4 | The prompt handles uncertainty | 4 | contains: unsure, uncertain, do not know |
+| 5 | The prompt names an escalation path | 5 | contains: escalate, professor, instructor, a human |
+| 6 | The prompt carries a version stamp | 6 | matches `v<digits>.<digits>` and `YYYY-MM-DD` |
 
-Install it and confirm the trigger before you measure anything: create `.agents/skills/system-prompt-author/`, save the file above inside it as `SKILL.md`, and start opencode.  Then type "Write a system prompt for a course assistant" and watch the skill load.  Then type "What is a system prompt?" and confirm it does not.
+Confirm the trigger in opencode: `"Write a system prompt for a course assistant"` should load it; `"What is a system prompt?"` should not.
 
 ### Critical Thinking Questions
 
-4.  Rule 2 has two halves: say what the agent should do, and do not rely only on prohibitions.  Only the prohibition half has a rubric item.  Why was the positive half left out of the rubric, and what would you need to score it?
-
-   > *Hint: "Contains the word never" is a string check.  "Is framed positively" is a judgment about the whole prompt.  The *Critique, Consensus, and the LLM Judge* session later in the term is about scoring judgments; today's rubric sticks to what a string check can decide.*
-
-5.  Predict, before Part III runs anything: which rubric item will `llama3.2` fail most often *without* the skill?  Which will it still fail *with* the skill?  Write both predictions down; you will check them against the table.
-
-   > *Hint: Without instructions, a model writes something that reads well and asks for nothing it was not asked for, so the items most often missed are the two nobody would think to include.  With instructions, the check most often missed is the one that requires an exact format.*
+4.  Rule 2 asks for positive framing, yet the rubric checks only for a refusal word.  Why was positive framing left out of this string-check rubric, and what would you need to score it?  (*Hint: string check vs LLM-as-judge.*)
+   > *Hint: "Contains `never`" is a string check; "is framed positively" is a judgment about the whole prompt.*
+5.  Predict before Part III runs: which rubric item will `llama3.2` fail most often *without* the skill, and which will it still fail *with* the skill?
+   > *Hint: Without instructions, models usually omit conventions they were never asked for, such as a version stamp or explicit uncertainty.*
 
 ---
 # Part III: Measure It
 
-In this part you find out whether the skill did anything.  The method is a golden-set harness, the same one *Prompt Engineering as Agent Design* reuses next session: hold everything fixed, change one thing, and score.  The one thing that changes is whether the skill's instructions are present.
-
 ## 4.  The Protocol
 
-A measurement is only as good as what it holds still.  Here is everything the harness pins.  Recall how you kept the input fixed in the *Skill Design Study*.
+Hold everything fixed except whether the skill body is present:
 
-| What | Fixed value | Why it is fixed |
+| What | Fixed value | Why |
 |---|---|---|
-| Models | `llama3.2` and `llama3.2:1b` | Two sizes, so a result that holds on one and not the other is visible |
-| Temperature | `0.0` | Pins the wording, so runs are repeatable (*Running Your Own AI*, Section 3c) |
-| Seed | `42` | Pins the random draw itself |
-| Task prompt | `TASK`, the same design brief every run | The brief is the input; it does not change between conditions |
-| Condition "without" | `BASELINE` as the system prompt | The control |
-| Condition "with" | `BASELINE` plus the skill body as the system prompt | The one change |
-| Runs per cell | `RUNS = 3` | Shows whether a score is a property of the skill or of one run |
-| Score | Six-item rubric, 0 to 6 per run | The same items for every cell |
-
-One honest note about the "with" condition.  When a skill fires inside opencode, the agent reads the `SKILL.md` body into its context.  The harness hands that body over directly as part of the system prompt, so it measures the instructions on their own, separately from the trigger.  You tested the trigger at the end of Part II by watching it load and not load; the harness tests the rest.
+| Models | `llama3.2`, `llama3.2:1b` | Separates skill effect from model size |
+| Temperature / Seed | `0.0` / `42` | Repeatable runs |
+| Task prompt | `TASK` (Aria brief) | Identical input across conditions |
+| Conditions | `BASELINE` vs `BASELINE + SKILL` | Measures instructions independently of trigger |
+| Runs / Score | `RUNS = 3`, 0 to 6 rubric | Measures both mean lift and within-cell spread |
 
 ## Code Cell
 
-> **Runs on your machine, not here.**  This cell talks to the Ollama server on your own laptop at `localhost:11434`, which a web page has no route to.  Copy it into your course container and run it there.  Before you run it, write down the score you expect in each of the four cells.
+> **Runs on your machine, not here.**  Talks to Ollama at `localhost:11434`.  Copy into your course container and predict all four cells before running.
 
 ```python
 import re
 import requests
 
-# temperature=0.0 pins the wording (Running Your Own AI, Section 3c).
-# seed=42 pins the random draw itself: any fixed number works, the same one
-# every run means the same dice rolls every run. Together they make this
-# harness repeatable, which is what lets a test tell you something.
 def chat(system, user, temperature=0.0, seed=42, model="llama3.2"):
     try:
         r = requests.post("http://localhost:11434/api/chat", json={
@@ -427,7 +364,6 @@ def chat(system, user, temperature=0.0, seed=42, model="llama3.2"):
         import traceback; traceback.print_exc()
         return ""
 
-# The task: one design brief, identical in every run.
 BRIEF = """Write the system prompt for Aria, the CS357 course assistant at Ursinus College.
 
 Aria answers student questions about CS357: the activities, the labs, the project,
@@ -436,11 +372,8 @@ reach her from the course website at any hour, including the night before a
 deadline.  She is not a grader, and she has no access to Canvas or to any
 student's record.  Today is 2026-09-22."""
 TASK = BRIEF
-
-# The control: a system prompt with no skill in it.
 BASELINE = "You are a helpful assistant."
 
-# The skill body, exactly as it appears below the front matter in SKILL.md.
 SKILL = """You are writing a system prompt for an agent.
 
 ## Rules
@@ -454,7 +387,6 @@ SKILL = """You are writing a system prompt for an agent.
 Reply with the system prompt only: no code fence, no greeting, no commentary.
 """
 
-# The six-item rubric, one item per rule.  One string check per item, pass or fail.
 HEDGES = ("unsure", "uncertain", "not certain", "do not know", "don't know")
 REFUSALS = ("do not", "don't", "never", "refuse", "decline", "will not")
 ESCALATIONS = ("escalate", "professor", "instructor", "a human")
@@ -496,8 +428,6 @@ for model in MODELS:
 
 ## Model 3: The Results Table
 
-The Recorder fills this in from the printed output.  Compare these notes with the two runs you recorded for the *Skill Design Study*.
-
 | Model | Condition | Run 1 | Run 2 | Run 3 | Mean (of 6) | Items that failed |
 |---|---|---|---|---|---|---|
 | `llama3.2` | without | | | | | |
@@ -505,44 +435,30 @@ The Recorder fills this in from the printed output.  Compare these notes with th
 | `llama3.2:1b` | without | | | | | |
 | `llama3.2:1b` | with | | | | | |
 
-Two derived numbers matter more than any single cell.  The **skill effect** for a model is the "with" mean minus the "without" mean.  The **spread** within a cell is the largest run score minus the smallest.  Report both.
+Report the **skill effect** (`with` mean minus `without` mean) and within-cell **spread** (max minus min).
 
 ### Critical Thinking Questions
 
-6.  Before reading your numbers, check the predictions from Question 5.  Then look at the spread.  At temperature 0 and a fixed seed, the three runs in a cell are supposed to agree.  Did they?  If any cell has a spread of 1 or more, what does that say about the phrase "deterministic" as a promise the system makes you?
+6.  Compare your Question 5 predictions to the table, and check the spread.  If any cell at `temperature=0` and fixed seed has spread >= 1, what does that say about "deterministic"?
+   > *Hint: Even at `temperature=0`, any nonzero spread sets the noise floor for comparing conditions.*
+7.  If `llama3.2` averages 3.00 without and 4.00 with, when is that +1.00 evidence that the skill worked versus noise?
+   > *Hint: Compare the +1.00 gap between conditions against the spread within each condition's own runs.*
+8.  Why test two models, and what risk arises if you tune the skill until Aria scores 6.00/6 without a held-out brief?
+   > *Hint: A result on one model may reflect that model's habits, and tuning on one brief risks overfitting without a held-out brief.*
 
-   > *Hint: Temperature 0 buys a great deal of repeatability, not a guarantee.  Whatever the spread turns out to be, it is the noise floor for everything else in the table.*
+---
 
-7.  Suppose `llama3.2` scores a mean of 3.00 without the skill and 4.00 with it.  That is a difference of one rubric item.  Under what condition is that difference evidence that the skill worked, and under what condition is it noise?
-
-   > *Hint: Compare the difference between cells to the spread within a cell.  A one-item gap between conditions means little when one condition's own three runs already differ by one.  Which rubric item moved also matters: a skill that says "end with a version stamp" and fixes only that item did exactly one thing.*
-
-8.  Why two models?  Write one sentence that would be true if the skill effect were large on `llama3.2` and zero on `llama3.2:1b`, and a different sentence for the reverse.  Then say what you can conclude about the *skill* from either.
-
-   > *Hint: A skill is guidance the model chooses to follow, and a smaller model follows a numbered list less reliably.  A result on one model is a fact about that pair.  Two models let you say whether the effect belongs to the skill or to the model.*
-
-9.  Your rubric has six items and your brief describes one agent.  If you edited the skill until every cell scored 6.00 on Aria, what could happen on a different agent?  Name the risk and the guard.
-
-   > *Hint: This is the same risk as tuning a prompt to the five inputs it was tested on.  A second brief you never tuned on is a held-out case.  Write one for an agent with a different audience and a different refusal.*
+**In-class work stops here.**  Part IV (Exercises, Reflection, Borrowing Skills, Further Reading) and the two self-paced extensions are homework.
 
 ---
 # Part IV: Synthesis and Practice
 
 ## 5.  Exercises
 
-1.  **A held-out brief.**
+1.  **A held-out brief.**  Write a second brief (different audience and refusal, e.g., a lab assistant that never runs commands for a student), rerun the Part III cell without editing the skill, and compare the two tables.
+   - *You've succeeded when:* You state in one sentence whether the skill effect survived on each model, backed by both tables.
 
-   *What to do:* Write a second design brief for an agent with a different audience and a different refusal, such as a lab assistant that must never run a command for a student.  Rerun the Part III cell with it as `BRIEF`.  Fill in a second results table.
-
-   *Starter hint:* Do not edit the skill between the two briefs.  The question is whether the ranking of the four cells holds on input the skill was not tuned on.
-
-   *You've succeeded when:* You can state in one sentence whether the skill effect on each model survived the new brief, with the two tables as evidence.
-
-2.  **Move one rule into code.**
-
-   *What to do:* Rubric item 6 asks for a version stamp.  The skill asks for one, and a model may still forget.  Write a check that reads a prompt file and refuses it when the stamp is missing, then run it against a prompt the model produced without the skill.
-
-   *Starter hint:*
+2.  **Move one rule into code.**  Write a shell check that rejects a prompt missing its version stamp and run it against an un-skilled output:
    ```bash
    #!/bin/sh
    # require-stamp.sh <prompt-file>
@@ -550,50 +466,37 @@ Two derived numbers matter more than any single cell.  The **skill effect** for 
    echo "require-stamp: no version stamp in $1" >&2
    exit 1
    ```
+   - *You've succeeded when:* One prompt passes, one fails, and you name what the script guarantees that the skill could not.
 
-   *You've succeeded when:* Your transcript shows one prompt accepted and one refused, and you can say in one sentence what the skill could not guarantee that the check does.
-
-3.  **Measure your own lab skill.**
-
-   *What to do:* Your `kickoff-interview` skill from OpenCode Studio has five testable conditions (at most five questions, in groups of three or fewer, lettered options with a default, no file touched first, task read back).  Turn them into a five-item rubric, write a `score()` for the reply text, and run the Part III protocol on it with your own kickoff request as `TASK`.
-
-   *Starter hint:* Some of the five are string checks (count the numbered questions, look for "[default:").  One of them, "touch no file," is not visible in reply text at all.  Say which item you could not score and where that check would have to live.
-
-   *You've succeeded when:* You have a filled results table for your own skill and one item honestly marked "not measurable from the reply."
+3.  **Measure your own lab skill.**  Turn your `kickoff-interview` skill's five conditions (<=5 questions, groups of <=3, lettered options with default, no file touched first, task read back) into a rubric, write `score()`, and run Part III.
+   - *You've succeeded when:* You have a results table and honestly mark "no file touched first" as unmeasurable from reply text alone.
 
 ---
 
 ## Reflection Prompt
 
-Respond to all three levels in your notebook:
+**Personal:** Name one instruction you repeated to a model this semester without measuring it.  Would a five-item rubric for it be easy or hard to write, and why?
 
-**Personal:** Before today, how did you decide whether an instruction you gave an agent had worked?  Name one instruction you have been repeating to a model this semester that you never measured.  Would a five-item rubric for it be easy or hard to write, and what does that difficulty tell you about the instruction?
+**Technical:** Part III tests instructions in the system prompt and Part II tests the trigger separately.  What failure in the real system slips past both, and what third test catches it?
 
-**Technical:** The harness measured the skill's instructions by pasting them into the system prompt, and you tested the trigger separately by watching opencode load the skill or not.  What could go wrong in the real system that neither test would catch?  Design a third test that closes that gap, and estimate what it would cost to run.
-
-**Societal:** Skills are shared: the lab has you post one for classmates to install, and community bundles like Superpowers are cloned into thousands of projects.  A skill is a directory anyone can read before running, yet most people will not.  Who is responsible when an installed skill causes an agent to do something its user did not intend: the author, the installer, or the harness that offered to load it?  Argue for one and name what that party would have to do differently.
+**Societal:** Who is responsible when a community skill causes unintended agent behavior: the author, the installer, or the harness?  Argue for one and name what they must change.
 
 ---
 
--> Coming Up Next: You now have a harness that scores one instruction change across two models.  Next session, *Prompt Engineering as Agent Design: System Prompts, Personas, and Comparing Models*, turns that harness on the system prompt itself: what each of its six principles does to the output, how a persona changes the distribution of answers rather than the facts, and how to compare two models on the same prompt without fooling yourself.  Bring today's results table; the comparison method is the one you just used.
+-> Coming Up Next: *Prompt Engineering as Agent Design: System Prompts, Personas, and Comparing Models* turns this harness on the system prompt itself.  Bring today's results table.
 
 ---
 
 ## 6.  Borrowing Skills: Pin Them, Read Them
 
-You will not write every skill you use.  Matt Pocock's [skills repository](https://github.com/mattpocock/skills) (MIT licensed) is a widely used set worth reading as examples of the authoring principles above:
+Matt Pocock's [skills repository](https://github.com/mattpocock/skills) (MIT) offers good examples of these authoring principles: `grilling` (menued decision interviews), `tdd` (red-then-green at agreed seams, no tautological tests), and `code-review` (two-way review against standards and spec).
 
-- `grilling`: the agent interviews you in rounds of numbered questions, each with its recommended answer, and works outward through a tree of decisions until nothing is left assumed.  It asks you only for decisions; facts it looks up itself.
-- `tdd`: red, then green, one slice at a time, tests only at seams you agreed to, and no "tautological" tests that recompute the expected value the way the code does.
-- `code-review`: reviews a branch two ways, against your documented standards (with a baseline of Fowler's code smells, each labeled a judgment call) and against the spec, in two separate sub-agents.
-
-Install a borrowed skill **at a fixed commit**, by copying its files into `.agents/skills/<name>/`, rather than from "latest": the skill you read is then the skill that runs, and an upstream change cannot quietly change your agent's instructions.  Notice too how these skills depend on each other (`grill-me` is one line that calls `grilling`; `tdd` calls `codebase-design` for its vocabulary), so installing one sometimes means installing three.  [From Requirements to Deployment with a Coding Agent](https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents) installs six of them this way and writes three of its own (deploy, teardown, and a clean test in a throwaway container).
+Copy borrowed skills **at a fixed commit** into `.agents/skills/<name>/` (never from "latest") so upstream edits cannot silently alter your agent, and check skill dependencies (`grill-me` calls `grilling`; `tdd` calls `codebase-design`).  [From Requirements to Deployment with a Coding Agent](https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents) uses this pattern.
 
 ### Critical Thinking Questions
 
-1.  `grill-me` is a single line that tells the agent to load `grilling`.  Why might an author publish a one-line skill like that instead of copying the interview into it?  What does a user gain, and what could go wrong if `grilling` were missing?
-
-2.  The `tdd` skill says a test that passes by construction "can never disagree with the code."  Write one for a function `add(a, b)` and explain what it fails to test.
+1.  Why publish a one-line wrapper skill (`grill-me` calling `grilling`), and what fails if `grilling` is missing?
+2.  Write a tautological test for `add(a, b)` that passes by construction, and explain what it fails to test.
 
 ## Further Reading
 
@@ -603,24 +506,18 @@ Install a borrowed skill **at a fixed commit**, by copying its files into `.agen
 - On evaluation: this course's *Evaluating Agent Outputs*, *Benchmarking*, and *Testing Agents* activities extend today's six-item rubric into larger golden-test, benchmark, and property-based harnesses.
 - Claude Code hooks: https://code.claude.com/docs/en/hooks, the reference for the events in Section 2c, the exit-code contract, and the JSON form a hook uses when it needs to say more than yes or no.
 - The eight-recipe hook cookbook, including the `Stop` gate that Model 1b adapts: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Part E.
-- planning-with-files, a planning skill distributed with its enforcement attached: https://github.com/OthmanAdi/planning-with-files (MIT).  It registers six lifecycle hooks so that its plan files are re-injected every turn, and its `Stop` gate holds the stop while any phase is still marked `in_progress`.  Read it as a worked answer to the question Section 2c raises: what does it take to ship a skill that does not depend on the model remembering to use it?
+- planning-with-files, a planning skill distributed with its enforcement attached: https://github.com/OthmanAdi/planning-with-files (MIT).  It registers six lifecycle hooks so that its plan files are re-injected every turn, and its `Stop` gate holds the stop while any phase is still marked `in_progress`.
 
 ---
 
 # Extension: A Skill Big Enough to Need a Filing System (self-paced)
 
-Optional, and nothing above assumes it.  Today you wrote skills that fit on a page.  This one does not, and why it cannot is the lesson.
-
-## What it is, in plain language
-
-Download it and look inside: [small-model-orchestrator.skill](https://www.billmongan.com/Ursinus-CS357/files/small-model-orchestrator.skill).  It is an ordinary zip, so you can read it without installing it, which is the right order of operations for any skill someone else wrote:
+Optional; nothing above assumes it.  Inspect [small-model-orchestrator.skill](https://www.billmongan.com/Ursinus-CS357/files/small-model-orchestrator.skill) (a zip archive) before installing it:
 
 ```bash
-unzip -l small-model-orchestrator.skill          # what is in here?
+unzip -l small-model-orchestrator.skill
 unzip -p small-model-orchestrator.skill small-model-orchestrator/SKILL.md | head -40
 ```
-
-Here is what that second command prints first, and it is the same shape as the front matter on the skill you wrote today:
 
 ```yaml
 ---
@@ -641,9 +538,7 @@ metadata:
 ---
 ```
 
-Compare it with your own `description`.  Yours probably names what the skill does.  This one names **when it should fire**: the task types, then a condition (*when correctness matters more than latency or token cost*), then the behaviors it imposes.  A model decides whether to load a skill from this block alone, so a description that reads like a title gets loaded at the wrong times, or never.
-
-A `.skill` file is a zip archive of one skill directory.  Installing it by hand is the whole procedure: extract it into one of the discovery paths from Section 2, at the top of the project you want the agent to work in.  Use `.agents/skills/`, the same path this deck has used throughout.
+Install into `.agents/skills/` (exactly one folder deep, `.agents/skills/small-model-orchestrator/SKILL.md`; on Windows rename to `.zip` and run `Expand-Archive`):
 
 ```bash
 mkdir -p .agents/skills
@@ -651,102 +546,43 @@ unzip -q small-model-orchestrator.skill -d .agents/skills/
 ls .agents/skills/small-model-orchestrator/SKILL.md
 ```
 
-Two habits belong with that command, because this is the moment you hand a stranger's instructions to your agent.  **Gate it.**  Once anything in a discovery path came from somewhere else, set `"skill": { "*": "ask" }` in `opencode.json` and allow your own skills by name; `ask` prompts you before a skill loads, where `allow` does not.  **And prefer the skill you wrote.**  Suspicion is not the argument.  Writing one costs you five minutes and no build step, where an installed one leaves you holding instructions you did not write, whatever sits in its `scripts/` directory, and a `description` that now competes with your own for every trigger.  Read published skills constantly and borrow their structure; install them when they do something you cannot write yourself, as this one does.
-
-Check that last path rather than assuming, because the directory is the installation and a wrong directory fails without an error message.  `SKILL.md` belongs exactly one folder deep, at `.agents/skills/small-model-orchestrator/SKILL.md`; if your unzip tool added an extra folder named after the archive, move the inner one up a level.  On Windows, rename the file to `.zip` first and run `Expand-Archive -Path small-model-orchestrator.zip -DestinationPath .agents/skills`.  Start opencode afterward and ask it to list the skills it can see; a skill that does not appear is in the wrong place, not broken.
-
-It is a set of working habits for an AI model that has been given a long, fiddly job and no supervision.  Think of the model you ran today as a capable assistant with an excellent vocabulary and a terrible short-term memory.  Left alone for twenty minutes it will do three things, and only the third one is frightening:
+**Gate third-party skills:** set `"skill": { "*": "ask" }` in `opencode.json` and allow only your own skills by name, so no stranger's skill or `scripts/` loads without your approval.
 
 | What you see | What is actually going on |
 |---|---|
-| It forgets a rule you gave it early on | Its working memory filled up and the oldest part was quietly discarded.  It was not told, so it does not know |
-| It stops in the middle of a sentence | It hit a hard limit on how much it may write at once |
-| It announces that it finished, and it did not | Nothing ever checked.  A confident summary and a correct one read identically |
-
-The third one is the problem this skill exists for.  The sentence at the heart of it is worth writing down:
+| Forgets an early rule | Working memory filled and oldest context was silently compacted |
+| Stops mid-sentence | Hit the output token ceiling |
+| Announces completion when unfinished | Nothing checked; a fluent summary reads like proof |
 
 > A fluent response, successful command, or generated file is not proof of completion.
 
-## How it works, without the jargon
+Five habits break the small-model failure chain (drifting notes -> skipped checkpoints -> editing from memory -> unversioned delete):
 
-The skill is a checklist discipline, of the same kind that surgical teams and flight crews adopted for the same reason: not because anyone involved is incompetent, but because competent people under load skip steps and do not notice they skipped them.
+1.  **Checkpoint to disk** (`RESUME.md`) at fixed moments so compaction cannot erase state.
+2.  **Record intent before acting, mark result unknown** (a lost reply does not prove nothing happened).
+3.  **Commit each verified step locally** on a branch (never push, merge, or delete branches unasked).
+4.  **Prove, do not assert:** read files back and prefer independent tests.
+5.  **Adversarial review before done:** hunt for fake completeness (TODOs, stubs, skipped tests).  Plus one reflex: **never edit from memory**; re-read exact lines first.
 
-Before the habits, the story that produced them.  The authors watched a small model fail, and wrote down what they saw:
+To avoid overwhelming context, the main `SKILL.md` stays short and acts as a switchboard loading one of its sixteen reference docs only for the active phase, and explicitly documents what it cannot do.  Try it on a 6-7 step task in Part III's with/without harness.
 
-> These changes respond to an observed failure pattern: with frequent compaction, a small model trusted drifting summaries over disk, stopped updating its checkpoint, edited from memory, and lost work to an unversioned delete.
-
-That is four mistakes in a row, and each one made the next one possible.  Its notes about the work drifted away from what was actually in the files.  Believing the notes, it stopped bothering to update them.  Working from memory instead of from notes, it edited a file it only *thought* it remembered.  And because nothing was backed up, a deletion had no undo.  **Only the last step looks like a disaster.  The first three look like an agent working normally.**
-
-Five habits, and each one breaks that chain at a different link:
-
-1.  **Write it down where the conversation cannot reach.**  The model keeps a file in your project that says what the job is, what it has genuinely finished, and what it is about to do next.  When the conversation is lost, the file is not.  Version 0.4.0 adds a list of exact moments to update it, because "keep it current" is the kind of instruction a small model quietly stops following.
-2.  **Say what you are about to do before you do it, and mark the result unknown.**  This is the clever one.  Before it changes anything, it records "I am about to do this, and I do not yet know whether it worked."  If the power goes out mid-step, whoever picks up the job later knows there is something to go and check, rather than assuming nothing happened.
-3.  **Commit every finished step, so there is always an undo.**  This is new in 0.4.0 and it is the answer to the deleted work.  The model makes a save point in Git after each verified step, on its own branch, so any mistake can be rewound to the last known-good state.  Notice how carefully that permission is drawn: it may make local save points, and it may **not** push, merge, or delete branches without being asked.  It is allowed to protect its work, not to publish it.
-4.  **Prove it, do not assert it.**  Reading a file back is better evidence than a tool saying "success".  A test someone else wrote is better than a test the model wrote to check its own work, because the model's test inherits the model's misunderstanding.
-5.  **Attack your own work before calling it done.**  A separate pass that goes looking for nine specific kinds of problem, of which the sharpest is "fake completeness": leftover TODOs, stubbed-out functions, tests that were quietly skipped, comments describing behavior the code does not have.
-
-Habit 2 deserves a sentence on its own, because it is the one that generalizes furthest beyond AI.  **A lost reply is not proof that nothing happened.**  If your connection drops while a payment is being submitted, the payment may well have gone through.  An assistant that assumes failure and tries again has just paid twice.
-
-There is a sixth rule that is less a habit than a reflex, and it is short enough to adopt yourself today: **never edit from memory.**  Re-read the exact lines right before changing them, never from a summary or from a read you took several edits ago.  An agent that remembers a file as it was three changes back will write its next change against a version that no longer exists.
-
-## Why the file is so big
-
-Your `system-prompt-author` skill is one page because it does one thing.  This one has sixteen reference documents and ten templates, and that creates a problem it then has to solve: guidance the model cannot afford to read is guidance the model will not follow.
-
-Its answer is worth stealing for your own skill work.  The main file stays short and acts as a switchboard, pulling in exactly one reference for the phase it is currently in, and it says outright that the agent must not load everything at the start.  A skill that respects its own reader's limited attention is a better skill.  That is true of the model, and it is true of your teammates.
-
-Two other things to notice as an author, both of which are today's lessons arriving from a different direction:
-
-- **The description is still the trigger.**  It names the *situation*, not the tool, right down to the condition "when correctness matters more than latency or token cost".  That one sentence is all the model reads when deciding whether this skill applies.
-- **It says what it cannot do.**  Its own documentation states that it cannot restart a dead process, cannot force a model to comply, and cannot tell you the outcome of something whose answer was lost.  A skill that is honest about its limits is easier to trust about everything else.
-
-## Try it against what you built today
-
-Run the same with-and-without comparison from Part III, but on a task long enough that memory becomes the bottleneck: something with six or seven steps rather than one.  Watch specifically for whether the model checks its own work when nobody asked it to.
-
-Expect `llama3.2` to struggle.  The most useful observations are the steps the small model drops: each reveals where the instruction relied on good intentions instead of structure.  Rewriting one of those steps so that it is hard to skip rather than merely requested is exactly the move you practiced in the Skill Design Study.
-
-## Where to go next
-
-The technical treatment, with the checkpoint format, the evidence hierarchy, the nine-point review, the failure-recovery table, and guidance on which model to point at it:
-
-- [A Skill That Scaffolds a Small Model](https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation#a-skill-that-scaffolds-a-small-model)
-
-To run it against a real agent in a container, on your own model:
-
-- [One Script Instead of an Image, and What That Convenience Costs](https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation#one-script-instead-of-an-image-and-what-that-convenience-costs)
+- Technical treatment: [A Skill That Scaffolds a Small Model](https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation#a-skill-that-scaffolds-a-small-model)
+- Container run: [One Script Instead of an Image, and What That Convenience Costs](https://www.billmongan.com/Ursinus-CS357/Tutorials/FilesystemIsolation#one-script-instead-of-an-image-and-what-that-convenience-costs)
 
 ---
 
 # Extension: Making the Skill Load Every Time (self-paced)
 
-Optional, and nothing above assumes it.  Section 2c drew a line between putting an instruction in front of the model and checking that the model acted on it.  This extension has you build both sides of that line against a skill you already wrote, and it closes a gap Exercise 3 leaves open on purpose.
+Optional; closes the gap Exercise 3 leaves open ("touch no file" is invisible in reply text).
 
-## Where this picks up
+1.  Install `kickoff-rules.sh` from Model 1b (`chmod +x`, register under `SessionStart` in `.claude/settings.json`) and confirm the agent repeats the rules without naming the skill.
+2.  With only `SessionStart` active, ask for an ordinary edit (`"add a --verbose flag"`) and check whether `.ai/CURRENT_TASK.md` was written before any edit.
+3.  Install `require-task-file.sh` (`chmod +x`, register under `Stop`), delete `.ai/CURRENT_TASK.md`, and rerun the same request.
+4.  Score both transcripts with item 5 decided by the hook's exit code, and state in two sentences what changed and one limit the gate still cannot catch.
 
-Exercise 3 asks you to score your `kickoff-interview` skill on five conditions and then concedes that one of them, "touch no file," is not visible in the reply text at all.  It asks you to say where that check would have to live.  Here is the answer, made concrete: it lives outside the model, in code, looking at the filesystem at the moment the agent tries to stop.
+**You've succeeded when:** both transcripts are scored with item 5 decided in code, plus a sentence naming the gate's limit.
 
-## What to do
+**The limit:** the gate proves `.ai/CURRENT_TASK.md` is non-empty, not that it holds a real interview.  **Every gate checks a proxy for the thing you care about**, and tightening the proxy is the same move as refining a rubric.
 
-1.  **Install the load-time hook.**  Build `kickoff-rules.sh` from Model 1b, make it executable with `chmod +x`, and register it under `SessionStart` in `.claude/settings.json`.  Start a session and ask the agent, in your first message, to repeat back the rules it is working under.  You are checking one thing: that the rules are there without your having named the skill.
-
-2.  **Run without the gate.**  With only the `SessionStart` hook installed, ask for a change to a file in a way that does not sound like a kickoff request, for example "add a `--verbose` flag to the CLI."  Capture the transcript.  Note whether `.ai/CURRENT_TASK.md` was written, and whether the agent edited anything before writing it.
-
-3.  **Install the exit-time gate.**  Build `require-task-file.sh` from Model 1b, `chmod +x` it, register it under `Stop`, delete `.ai/CURRENT_TASK.md`, and run exactly the same request again.  Capture this transcript too.
-
-4.  **Score the item you could not score.**  Return to your five-item rubric from Exercise 3 and rewrite the "touch no file" item so that it is decided by the hook's exit code rather than by reading the reply.  Run your `score()` over both transcripts with the new item included.
-
-5.  **Write two sentences.**  The first names what changed between Step 2 and Step 3 and what caused it.  The second names something the gate still cannot tell you.
-
-## You've succeeded when
-
-You have two transcripts of the same request, a rubric in which every item including the fifth is decided by something other than your own reading of the text, and a sentence that honestly states the gate's limit.
-
-## The limit, stated plainly
-
-The gate proves that `.ai/CURRENT_TASK.md` exists and is not empty.  It does not prove that the file contains a real interview.  A model that wanted to get past this gate could write one line of nonsense into it and stop, and the hook would let it.  This limitation applies to gates generally, rather than to hooks alone.  **Every gate checks a proxy for the thing you actually care about, and the engineering question is how far the proxy sits from the thing.**  Tightening the proxy, by checking that the file contains five answered questions rather than merely that it exists, is worth an afternoon on your own project, and it is the same move you make when you turn a vague rubric item into a string check.
-
-## Where to go next
-
-- The full treatment of hooks as gates, with eight recipes and the table of what each one can and cannot see: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Part IIb and Part E.
-- The authoring consequence, which is that you should write the clauses you intend to enforce so a check outside the model can see them: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills#enforcing-what-a-skill-asks-for).
+- Hook cookbook: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Part IIb and Part E.
+- Authoring for enforcement: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills#enforcing-what-a-skill-asks-for).
