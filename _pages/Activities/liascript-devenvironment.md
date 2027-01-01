@@ -78,7 +78,7 @@ Anything marked self-paced is for outside class, and nothing graded assumes it.
 
 Every step below, and every lab this semester, is typed into a **shell**.  If `cd`, `|`, and `$PATH` are already comfortable, skim the table and go to Step 1.  If they are not, this section is what makes everything after it make sense instead of feeling like incantation.
 
-A shell is not complicated.  It reads one line of text, runs the command named at the front of it, and prints what comes back.  That is the entire contract.  Everything else is vocabulary.  The full beginner's treatment, with files, pipes, redirection, environment variables, and processes, is the [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell).
+A shell is not complicated.  It reads one line of text, runs the command named at the front of it, and prints what comes back.  That is the entire contract.  Everything else is vocabulary.  The full beginner's treatment, with files, pipes, redirection, environment variables, and processes, is the [Setup and Shell tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell).
 
 | Term | What it means | How you see it |
 |------|---------------|----------------|
@@ -96,7 +96,7 @@ cd ~/cs357          # go there ( ~ means your home directory )
 cat notes.md        # print a file
 less agent.log      # page through a long file ( q to quit )
 grep ERROR agent.log      # print only the lines containing ERROR
-python3 script.py         # run a program
+python script.py          # run a program
 ps aux | grep ollama      # is that process actually running?
 ```
 
@@ -159,7 +159,33 @@ Note the address you just used: `localhost:11434`.  Hold that thought.  In Step 
 
 Your lab work lives in a private GitHub repository named `cs357-work`, the folder you will keep versioned and pushed all semester.
 
-1.  Install the GitHub CLI if you do not have it yet (`brew install gh` on a Mac with Homebrew, `winget install --id GitHub.cli` on Windows, or the apt recipe on [cli.github.com](https://cli.github.com/) for Ubuntu or WSL2).  Confirm with `gh --version`.
+**Git comes first.**  Check that it is installed:
+
+```bash
+git --version
+```
+
+If that fails, install it for your system:
+
+| System | Install Git |
+|---|---|
+| macOS | Run any `git` command and accept the offer to install the developer tools, or `brew install git` |
+| Windows | `winget install --id Git.Git -e`, then open a new PowerShell window |
+| Ubuntu or WSL2 | `sudo apt install git` |
+
+Then set your identity once; every commit records it:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global --get user.name
+```
+
+Expected: `git --version` prints a version such as `git version 2.43.0`, and the last command prints the name you just set.
+
+> - `fatal: unable to auto-detect email address` or `Please tell me who you are` at the first commit: you skipped the two `git config --global` lines.  Run them, then commit again.
+
+1.  Install the GitHub CLI (`brew install gh` on a Mac with Homebrew, `winget install --id GitHub.cli` on Windows, or the apt recipe on [cli.github.com](https://cli.github.com/) for Ubuntu or WSL2).  Confirm with `gh --version`.
 2.  Sign in once.  Look for a key you already trust first:
 
 ```bash
@@ -219,7 +245,7 @@ opencode --version
 
 That first command pipes a script off the internet into a shell, which is the thing Step 0 told you to think twice about.  Two reasons it is defensible: the URL is the project's own documented installer, and you can read it first with `curl -fsSL https://opencode.ai/install` before piping.
 
-> - `opencode: command not found` right after the installer succeeded: the binary is in `~/.local/bin`, which is not on your `PATH` yet.  Run `export PATH="$HOME/.local/bin:$PATH"` and add the same line to `~/.bashrc`.
+> - `opencode: command not found` right after the installer succeeded: the installer puts the binary in `~/.opencode/bin`, which is not on your `PATH` yet.  Reopen the terminal (the installer adds a PATH line to your shell config), or run `export PATH="$HOME/.opencode/bin:$PATH"` for this session.
 
 ### 3.2 Point it at your own model
 
@@ -227,7 +253,7 @@ OpenCode reads a file called `opencode.json`, and the name matters: it is not `c
 
 ```bash
 cd ~/cs357-work
-cat > opencode.json <<'JSON'
+cat > opencode.json <<'JSON'   # PowerShell: notepad opencode.json, paste what stands between the two markers, save
 {
   "provider": {
     "ollama": {
@@ -254,7 +280,7 @@ Then type `/models` and confirm your Ollama provider is listed.  **Tab** cycles 
 
 ### 3.3 Write a first program that crosses to the model
 
-Before the agent touches anything, make one small file yourself, so you know what the starting state looks like:
+Before the agent touches anything, make one small file yourself, so you know what the starting state looks like.  PowerShell: `notepad hello_agent.py`, paste what stands between the two markers, save.
 
 ```bash
 cat > hello_agent.py <<'PYEOF'
@@ -275,6 +301,17 @@ python3 hello_agent.py
 
 Expected: one short model-generated greeting.  A sentence of text means success; a `ConnectionError` means revisit Step 1.  The `requests` library may need installing first; the Overview assignment's Step 4 has the three supported ways.
 
+Commit both files before any agent runs, so `git checkout` has something to restore and the tree is clean when the agent starts:
+
+```bash
+git status --short
+git add opencode.json hello_agent.py
+git commit -m "Add the first agent files"
+git push -u origin main
+```
+
+Expected: `git status --short` shows `?? hello_agent.py` and `?? opencode.json`; the commit prints a line beginning `[main`; the push ends with `main -> main`.  The first push in an empty repository needs `-u origin main`; if your branch has another name, run `git branch -M main` first.
+
 ### 3.4 Hand the agent one small job
 
 With `hello_agent.py` sitting there, still in `~/cs357-work`:
@@ -294,6 +331,7 @@ Watch what happens, and *watch it deliberately*.  The agent shows you what it in
 
 ```bash
 git status --short     # which files it touched
+git diff               # read what the agent changed before you stage it
 python3 hello_agent.py
 git add hello_agent.py
 git commit -m "First coding-agent edit"
@@ -307,7 +345,7 @@ Scroll back through the action log before you leave the session.  That record, e
 
 ### 3.5 Leave it standing instructions, and stand up the environment
 
-Every tool in this family reads a project instruction file so you stop retyping context.  For OpenCode the file is `AGENTS.md` in your project root:
+Every tool in this family reads a project instruction file so you stop retyping context.  For OpenCode the file is `AGENTS.md` in your project root.  PowerShell: `notepad AGENTS.md`, paste what stands between the two markers, save.
 
 ```bash
 cat > AGENTS.md <<'MD'
@@ -339,10 +377,12 @@ Never ask me to paste a token, key, or password into this conversation, and
 never print one into your output. If a task needs a secret, stop and tell me
 which environment variable should hold it, then assume it is set.
 MD
-git add AGENTS.md hello_agent.py && git commit -m "First coding-agent session"
+git add AGENTS.md
+git commit -m "Add standing instructions for the agent"
+git push
 ```
 
-Rule 3 is the one doing real work.  An agent that hits an authentication failure will try to fix it, because fixing things is what you asked it to do, and every repair available to it is worse than stopping.  "Stop and tell me" is not the agent's instinct.  It is a rule you give it.
+Only `AGENTS.md` is new here; the other files are already committed.  The third rule is the one doing real work.  An agent that hits an authentication failure will try to fix it, because fixing things is what you asked it to do, and every repair available to it is worse than stopping.  "Stop and tell me" is not the agent's instinct.  It is a rule you give it.
 
 That file is a **system prompt you keep in version control**.  You will refine it all semester.
 
@@ -359,6 +399,15 @@ uv run python -c "import requests; print(requests.__version__)"
 ```
 
 Expected: `Installed` lines that include `requests`, then a version number.
+
+Three files now exist in the repository: `pyproject.toml` and `uv.lock` belong in version control, and `.venv/` does not.  Add one line to `.gitignore` and commit:
+
+```bash
+echo ".venv/" > .gitignore      # PowerShell: notepad .gitignore with the single line .venv/
+git add .gitignore pyproject.toml uv.lock
+git commit -m "Ignore the virtual environment"
+git push
+```
 
 ---
 
@@ -395,7 +444,7 @@ Week 1 runs natively on purpose: fewer moving parts while you learn the shell an
 
 The idea is **isolation**: the container sees exactly one folder of your machine, mounted as its workspace, and the agent inside it cannot reach the rest.  Inside that container, `localhost` means *the container*, not your machine, so your code reaches the host Ollama server at `http://host.docker.internal:11434`.  That one hostname is the whole difference between the two addresses you have seen today.
 
-When the session arrives, the [Course Container tutorial]({{ site.baseurl }}/Tutorials/CourseContainer) builds and enters it, and the [Docker tutorial]({{ site.baseurl }}/Tutorials/Docker) explains images, ports, volumes, and isolation from first principles.  Nothing in this week assumes it.
+When the session arrives, the [Course Container tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/CourseContainer) builds and enters it, and the [Docker tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker) explains images, ports, volumes, and isolation from first principles.  Nothing in this week assumes it.
 
 ---
 
@@ -441,7 +490,7 @@ The entries are in step order.  Find the step you are on and work down its entri
 
 **Step 2: `git@github.com: Permission denied (publickey)`.**  `ssh-add -l` lists loaded keys and `ssh-add ~/.ssh/id_ed25519` loads yours; confirm the contents of `id_ed25519.pub` appear under Settings -> SSH and GPG keys, then retest with `ssh -T git@github.com`.
 
-**Step 3.1: `opencode: command not found` right after the installer succeeded.**  The installer places the binary in `~/.local/bin`, which is not on your `PATH` by default.  `export PATH="$HOME/.local/bin:$PATH"` fixes the current session; add the same line to `~/.bashrc` to make it stick.
+**Step 3.1: `opencode: command not found` right after the installer succeeded.**  The installer places the binary in `~/.opencode/bin`.  It also adds a PATH line to your shell config, so reopening the terminal usually fixes it; otherwise run `export PATH="$HOME/.opencode/bin:$PATH"`.
 
 **Step 3.2: OpenCode starts but reports no provider or no models.**  Nine times out of ten the config is named `config.json` instead of `opencode.json`.  Check the file name first, then the location, then that the JSON parses with `python3 -m json.tool opencode.json`.
 
@@ -464,9 +513,9 @@ The entries are in step order.  Find the step you are on and work down its entri
 | Standing instructions for the agent | `AGENTS.md` in the repo root, committed |
 | Undo whatever the agent did | `git checkout .` (or `git checkout <file>`) |
 | Reproducible Python | `uv init`, `uv venv`, `uv add <package>`, `uv run python ...` |
-| Container in session 5 | [Course Container tutorial]({{ site.baseurl }}/Tutorials/CourseContainer) |
-| How the container works | [Docker tutorial]({{ site.baseurl }}/Tutorials/Docker) |
-| Shell, in full | [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell) |
+| Container in session 5 | [Course Container tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/CourseContainer) |
+| How the container works | [Docker tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker) |
+| Shell, in full | [Setup and Shell tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell) |
 
 ---
 
@@ -474,12 +523,12 @@ The entries are in step order.  Find the step you are on and work down its entri
 
 **Codespaces.** If your machine cannot run the tools, or you are on a lab machine you cannot install on, GitHub Codespaces runs the same course in a cloud development container.  Create a codespace on your `cs357-work` repository and run the same commands there.  Give the first boot ten minutes.
 
-**NAIRR Classroom.** The course is preparing an application to NAIRR Classroom for shared GPU capacity for students whose laptops cannot run a local model.  The application is submitted in May or June 2027; watch the course channel.  Until then, use a lab machine or Codespaces.
+**Shared GPU time.** If your laptop cannot run a local model, use Codespaces or a lab machine and tell me in the first week.  If the course gets shared GPU time, I announce it in class.
 
 ---
 
 ## Further Reading
 
-- [The Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell): the terminal, files, pipes, environment variables, and processes, in full
-- [The Course Container tutorial]({{ site.baseurl }}/Tutorials/CourseContainer): session 5's single container, built and verified
-- [The Docker tutorial]({{ site.baseurl }}/Tutorials/Docker): images, containers, ports, volumes, and isolation
+- [The Setup and Shell tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell): the terminal, files, pipes, environment variables, and processes, in full
+- [The Course Container tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/CourseContainer): session 5's single container, built and verified
+- [The Docker tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker): images, containers, ports, volumes, and isolation

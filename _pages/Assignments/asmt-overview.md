@@ -57,6 +57,11 @@ Two administrative notes.  Your team charter is **not** part of this assignment;
 
 > **Time budget.** About four and a half to six hours: two to two and a half hours for the tool setup (Ollama, the model pull, the REST API check, the Python call, and the coding agent), one to one and a half hours for the command-line, git, and uv checkpoint, and one to one and a half hours for the baseline reflection.  The model pull is about 2 GB and is the longest wait, so start it first and write the reflection while it runs.
 
+## What a Strong Submission Looks Like
+
+1.  **The transcript is complete and honest.**  It shows the actual terminal output (version numbers, model names, the API response), copied faithfully; a made-up or paraphrased transcript earns nothing.
+2.  **The reflection is personal and specific.**  It names a real AI tool you used, describes a real moment of surprise or confusion, and takes an actual position on agency and trust.
+
 ---
 
 ## Before You Start
@@ -298,7 +303,7 @@ Then start `opencode`, type `/models`, and confirm your Ollama provider is liste
 
 **Paste.**  The version string, and the question with the agent's answer.
 
-> - `opencode: command not found` right after the installer succeeded: the installer put the binary in `~/.local/bin`, which is not on your `PATH` yet.  Run `export PATH="$HOME/.local/bin:$PATH"` for this session, and add the same line to `~/.bashrc` to make it stick.  Restart the terminal if that does not work.
+> - `opencode: command not found` right after the installer succeeded: the installer puts the binary in `~/.opencode/bin`, which is not on your `PATH` yet.  Reopen the terminal (the installer adds a PATH line to your shell config), or run `export PATH="$HOME/.opencode/bin:$PATH"` for this session.
 > - An empty provider list means the file name or location is wrong.  Check the name first, then the location, then that the JSON parses with `python3 -m json.tool opencode.json`.
 
 #### Part 1B Checklist
@@ -339,7 +344,27 @@ grep -n "localhost" notes.txt
 
 ### Step 2. Authenticate to GitHub with `gh`, then commit and push
 
-You will push to GitHub every week, so set authentication up once, now.
+You will push to GitHub every week, so set authentication up once, now.  Git itself comes first.
+
+**Install Git and set your identity.**  Check `git --version`; if it is missing, install it:
+
+| System | Install Git |
+|---|---|
+| macOS | Run any `git` command and accept the offer to install the developer tools, or `brew install git` |
+| Windows | `winget install --id Git.Git -e`, then open a new PowerShell window |
+| Ubuntu or WSL2 | `sudo apt install git` |
+
+Then set your identity once; every commit records it:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global --get user.name
+```
+
+> **What you should see:** `git --version` prints a version such as `git version 2.43.0`, and the last command prints the name you just set.
+>
+> - `fatal: unable to auto-detect email address` or `Please tell me who you are` at the first commit: you skipped the two `git config --global` lines.  Run them, then commit again.
 
 | Sub-step | What you do | Command | Paste it? |
 |---|---|---|---|
@@ -438,6 +463,8 @@ uv add requests
 uv run python -c "import requests; print(requests.__version__)"
 ```
 
+> **Note.**  Skip `uv init` if you already ran it in Step 4; uv refuses with `Cannot initialize a project ... pyproject.toml already exists`.
+
 > **What you should see:** `uv add` prints `Installed` lines that include `requests`, and the last command prints a version number such as `2.32.3`.
 
 **Paste.**  The output of all four commands.
@@ -497,7 +524,7 @@ Work down this table before you post in the course channel.  If none of it helps
 | 4 | `error: externally-managed-environment` from `pip install` | Ubuntu and Debian protect the system Python from pip, and you installed outside a virtual environment | `python3 -m venv ~/cs357/.venv`, `source ~/cs357/.venv/bin/activate`, then rerun the install and the script in that terminal; or use `uv` from Part 1.5, Step 3 |
 | 4 | PowerShell: `Activate.ps1 cannot be loaded because running scripts is disabled on this system` | The default execution policy blocks the activation script | `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once, then rerun `.\.venv\Scripts\Activate.ps1` |
 | 5 | `opencode` reports no provider or no models | Almost always the config **file name**: it must be `opencode.json`, not `config.json` | Fix the name, then check the location, then check that the JSON parses with `python3 -m json.tool opencode.json` |
-| 5 | `opencode: command not found` right after the installer succeeded | The installer put the binary in `~/.local/bin`, which is not on your `PATH` yet | `export PATH="$HOME/.local/bin:$PATH"`, and add the same line to `~/.bashrc` to make it stick |
+| 5 | `opencode: command not found` right after the installer succeeded | The installer puts the binary in `~/.opencode/bin`, which is not on your `PATH` yet | Reopen the terminal (the installer edits your shell config), or `export PATH="$HOME/.opencode/bin:$PATH"` |
 | 7 | `gh: command not found`, or `'gh' is not recognized` | Not installed, or the terminal predates the install | Install it from the 2a table, then open a new terminal |
 | 7 | `gh auth status` says you are not logged in, or a `gh` command returns 401 | The sign-in lapsed or the token expired | `gh auth login` signs you back in.  Tokens do expire, so expect this once or twice a semester |
 | 7 | `git push` rejected, "authentication failed" | GitHub no longer accepts account passwords over HTTPS | `gh auth login` and then `gh auth setup-git` gives git a credential over HTTPS, or move the remote to SSH |
@@ -535,7 +562,7 @@ Submit a single PDF or markdown file containing:
 
 **Codespaces.** If your machine cannot run the tools, or you are on a lab machine you cannot install on, GitHub Codespaces runs the same course in a cloud development container: create a codespace on your `cs357-work` repository and run the commands there.  Give the first boot ten minutes.
 
-**NAIRR Classroom.** The course is preparing an application to NAIRR Classroom for shared GPU capacity for students whose laptops cannot run a local model; it is submitted in May or June 2027.  Until then, use a lab machine or Codespaces.
+**Shared GPU time.** If your laptop cannot run a local model, use Codespaces or a lab machine and tell me in the first week.  If the course gets shared GPU time, I announce it in class.
 
 **Session 5: the course container.** The single container (OpenCode, Oh My Pi, and `herdr`) arrives alongside Local AI in session 5, and nothing in Week 1 assumes it.  Then the [Course Container tutorial]({{ site.baseurl }}/Tutorials/CourseContainer) builds it, and the [Docker tutorial]({{ site.baseurl }}/Tutorials/Docker) explains images, ports, volumes, and isolation.  Inside it, your code reaches the host Ollama server at `http://host.docker.internal:11434` instead of `localhost`.
 
