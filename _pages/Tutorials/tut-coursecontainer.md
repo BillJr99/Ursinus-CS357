@@ -473,7 +473,23 @@ Use the terminal simulator for the version checks and the virtual environment st
 
 In your notebook: which stage of the pipeline was easiest to extend, and what property made it easy? Which design decision would you reverse with one more sprint?
 
-## 13. Further Reading
+## 13. Appendix: Updating Your Container
+
+When a newer course image is announced, refresh the container files in `~/cs357-work` and rebuild:
+
+```bash
+cd ~/cs357-work/.devcontainer
+curl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/Dockerfile
+git add Dockerfile && git commit -m "Update course container"
+docker compose build
+docker compose run --rm cs357
+```
+
+You should be back at the `student@...:/workspace$` prompt with the current image.
+
+> - `docker compose build` fails: reopen Docker Desktop and retry once.
+
+## 14. Further Reading
 
 - MIT, *The Missing Semester of Your CS Education*: the shell lectures.
 - William Shotts, *The Linux Command Line* (free PDF online).
