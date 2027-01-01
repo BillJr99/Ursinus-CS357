@@ -9,36 +9,42 @@ info:
   tilt:
     task: "Write three questions about a small folder of your own documents before you index anything.  Then index the folder in a local vector store, connect it to a model that searches it before it answers (a Pydantic AI agent with a search tool on the code path, or a Langflow flow on the no-code path), and check each answer against your files."
     criteria: "I assess a working index, an agent that retrieves before it answers and names its sources, your three questions with a check on each answer, and a short writeup.  The rubric below gives the full breakdown."
-  points: 100
+  points: 90
   goals:
     - To split a set of documents into chunks and store them in a vector database that can search them by meaning
     - To connect a model to a retrieval step, as an agent tool in code or as a node on a Langflow canvas, so that it looks up evidence before it answers
     - To decide what a right answer is before you see any answers, and then check the agent against it
   rubric:
-    - weight: 30
+    - weight: 27.77777777777778
       description: "Corpus and Index"
       preemerging: "No index is built."
       beginning: "An index is built, but from placeholder text instead of documents you chose, or the submitted script does not run (on the no-code path, the exported flow)."
       progressing: "At least five documents you chose are split into chunks and stored in a Chroma collection, and the indexing script reports how many chunks it stored."
       proficient: "As progressing, and the readme says what the corpus is, why you chose it, and one thing about how the documents are written that made chunking easier or harder.  On the no-code path, a File, Text Splitter, Ollama Embeddings, and Chroma flow over the same documents earns this row on equal terms, with the stored chunk count read from the Chroma node's inspection view."
-    - weight: 30
+    - weight: 27.77777777777778
       description: "Retrieval Agent"
       preemerging: "No agent, or an agent with no retrieval tool (on the no-code path, no flow, or a flow with no search step)."
       beginning: "An agent exists and a search tool is defined, but the agent answers without calling it, or the tool's result never reaches the answer.  On the no-code path: the flow runs, but the search results are not wired into the prompt."
       progressing: "A Pydantic AI agent calls a search tool over your collection, and its answers use the returned passages.  On the no-code path: a Langflow flow searches your Chroma collection and passes the results into the Prompt node, and its answers use them."
       proficient: "As progressing, and the answers name the source file for each fact, the agent says it could not find an answer when the passages do not contain one, and an exception handler wraps every call to Chroma or the model and prints a located message and a traceback.  On the no-code path, the same source naming and abstention earn this row on equal terms, with every node setting (models, Base URL, chunk size, number of results, temperature, prompt text) recorded in the readme in place of the exception handlers."
-    - weight: 25
+    - weight: 22.22222222222222
       description: "Golden Questions and Checks"
       preemerging: "No questions, or no saved runs."
       beginning: "Fewer than three questions, questions written after the index was built, or saved runs that do not show the tool calls (on the no-code path, the retrieved chunks)."
       progressing: "Three questions written in the readme before indexing, two that your files answer and one that they do not, each with a saved run that shows the tool call and the answer.  On the no-code path each run is a Playground conversation, with a screenshot or copy of the chunks the search step returned."
       proficient: "As progressing, and each answer has a one-line check: was it right, and does the file it named actually say that?  For the question your files do not answer, the agent says \"I could not find that\" instead of inventing an answer, or the check says plainly that it did not."
-    - weight: 15
+    - weight: 16.666666666666664
       description: "Writeup and Reproducibility"
       preemerging: "No writeup, or one that cannot be followed."
       beginning: "A writeup exists, but a reader could not rebuild the index and rerun the questions from it."
       progressing: "The model, package versions, commands, and corpus are recorded well enough to rerun.  On the no-code path: the exported flow JSON, the Langflow version, and the node settings."
       proficient: "Fully reproducible, with the two writeup questions answered and an AI-use disclosure."
+    - weight: 5.555555555555555
+      description: "Using the Draft Feedback"
+      preemerging: "The final submission does not mention the draft feedback."
+      beginning: "The feedback is named, but the final work does not show the changes it prompted."
+      progressing: "The final work shows some of the feedback applied, with a note naming the changes."
+      proficient: "The final submission names the draft feedback that changed the work and shows the change in the index, the agent, the checks, or the writeup."
   readings:
     - rtitle: "RAG: Building and Measuring a Knowledge Base"
       rlink: "Activities/liascript-rag.md"
@@ -62,9 +68,22 @@ tags:
 
 Ask a local model when your office hours are, and it will answer.  It will sound sure of itself, and it will be making the answer up, because nothing about your course was in its training data.  **Retrieval-augmented generation (RAG)** fixes this in the simplest way: before the model answers, your code finds the passages in your own documents that match the question and gives them to the model as evidence.  The model then answers from those passages and can say where each fact came from.
 
-In this lab you build a small, complete version of that.  You write three questions about a folder of documents you care about, index the folder, give a Pydantic AI agent one tool that searches it, and check its answers against your files.  When you finish, you have an agent that answers from your notes and says so when your notes do not have the answer.  If you want to see each step on its own first, with a retrieval-off comparison, work through the [Introduction to RAG]({{ site.baseurl }}/Tutorials/IntroductionToRAG) tutorial.
+In this lab you build a small, complete version of that.  You write three questions about a folder of documents you care about, index the folder, give a Pydantic AI agent one tool that searches it, and check its answers against your files.  When you finish, you have an agent that answers from your notes and says so when your notes do not have the answer.  The [RAG: Building and Measuring a Knowledge Base]({{ site.baseurl }}/Activities/liascript-rag.md) deck and the [RAG Worked Example]({{ site.baseurl }}/Activities/liascript-ragworkshop.md) build these steps end to end; the [Introduction to RAG]({{ site.baseurl }}/Tutorials/IntroductionToRAG) tutorial shows each step on its own, with a retrieval-off comparison.
 
-> **Time budget.** About two hours: thirty minutes to gather a corpus and write your questions, an hour to index it and build the agent, and the rest for the runs and the writeup.
+## Two Deliverables
+
+This lab has two hand-ins, and the lab is worth 100 points in all. The [course schedule]({{ site.baseurl }}/) lists the date of each one. Each hand-in has its own rubric: the [first draft rubric]({{ site.baseurl }}/Assignments/Draft) (10 points, all or nothing), and the rubric rows above for the final (90 points).
+
+| Deliverable | What you hand in | Points | Rubric |
+|---|---|---|---|
+| First draft | A complete attempt at the whole lab: the corpus and index, the agent, the three golden questions with their checks, and the writeup | 10 | All or nothing, on the first draft page |
+| Final | The revised lab, with a short note on how the draft feedback changed the work | 90 | The rubric rows above |
+
+The first draft is graded all or nothing: a complete attempt earns the 10 points, an incomplete or late draft earns zero. I return written feedback on it, and the final is graded partly on how you used that feedback. The rules are on the [first draft page]({{ site.baseurl }}/Assignments/Draft).
+
+**Project tie-in.** Use your team's stakeholder material (interview notes, your partner's public documents, your evidence folder) as the corpus, where your partner agreed to share it, and say in the writeup how the agent would help them. The lab is a first step toward the project, not a separate exercise. Leave out personal details about the people you interviewed.
+
+> **Time budget.** Across the two hand-ins, about two hours: thirty minutes to gather a corpus and write your questions, an hour to index it and build the agent, and the rest for the runs and the writeup.
 
 ---
 
@@ -85,7 +104,7 @@ Steps 1 and 4, the writeup, and the deliverables apply to both paths.  On the no
 
 **Goal:** a folder of five to twenty documents whose answers you can check yourself, and three questions about them written before anything is indexed.
 
-Make a folder named `corpus` next to where your scripts will go.  Put in `.md` or `.txt` files you know well: your own course notes, the syllabus pages of a class you are taking, a club's handbook, the documentation for a tool you use.  You may also use your team's stakeholder material (interview notes, your partner's public documents, your evidence folder), so that the lab also moves your project forward.  If you do, use only material your partner agreed to share, and leave out personal details about the people you interviewed.  You need to know the answers, because in Step 4 you check the agent against them.
+Make a folder named `corpus` next to where your scripts will go.  Put in `.md` or `.txt` files you know well: your own course notes, the syllabus pages of a class you are taking, a club's handbook, the documentation for a tool you use.  You need to know the answers, because in Step 4 you check the agent against them.
 
 > **Watch out.** Do not index anything private you would not want stored in a file on disk, such as passwords, health records, or other people's messages.  The index is an ordinary folder, and anyone with your laptop can read it.
 
@@ -134,16 +153,20 @@ Answer each in a short paragraph, pointing at your own runs:
 
 | File or artifact | What it shows | Rubric row |
 |---|---|---|
-| `corpus/`, `index.py`, and its output (no-code: the chunk count from the Chroma node) | Your documents, chunked and stored | Corpus and Index (30) |
-| `rag_agent.py` (no-code: the exported flow JSON and your node settings) | An agent that searches before it answers and names its sources | Retrieval Agent (30) |
-| Your three golden questions with expected answers, the three saved runs, and your one-line checks (no-code: Playground conversations with the retrieved chunks) | Whether the agent was right, question by question | Golden Questions and Checks (25) |
+| The first draft (the corpus and index, the agent, the three golden questions with their checks, and the writeup) | A complete attempt at the whole lab, submitted on time | All or nothing, on the first draft page |
+| `corpus/`, `index.py`, and its output (no-code: the chunk count from the Chroma node) | Your documents, chunked and stored | Corpus and Index (25) |
+| `rag_agent.py` (no-code: the exported flow JSON and your node settings) | An agent that searches before it answers and names its sources | Retrieval Agent (25) |
+| Your three golden questions with expected answers, the three saved runs, and your one-line checks (no-code: Playground conversations with the retrieved chunks) | Whether the agent was right, question by question | Golden Questions and Checks (20) |
 | A readme with your path, the corpus description, commands, model and package (or Langflow) versions (on Docker, the image tag in your `compose.yaml`), the two writeup answers, and an AI-use disclosure | A reader could rerun everything | Writeup and Reproducibility (15) |
+| The draft-feedback note (final) | What the draft feedback changed in the index, the agent, the checks, or the writeup | Using the Draft Feedback (5) |
 
 ---
 
 ## Self-Check Before You Submit
 
 - [ ] Your readme names your path, code or no-code.
+- [ ] The first draft (a complete attempt at the whole lab) is submitted on time.
+- [ ] The final is revised using the draft feedback, with a note naming the feedback that changed the work.
 - [ ] At least five documents you chose are indexed, and `index.py` (or the Chroma node) reports the chunk count.
 - [ ] Your three golden questions, with expected answers, were in the readme before you built the index.
 - [ ] Every agent run shows a `[tool call]` line before the answer (no-code: the retrieved chunks).
