@@ -334,7 +334,7 @@ export default {
 }
 ```
 
-The hook sees the command the model produced, not its description.  **Run B below is an illustration of what the loop reports when the hook throws; no live refusal was captured.**
+The hook sees the command the model produced, not its description.  **Run B below is a real OpenCode 1.19.6 run; the model is a local stub, scripted to ask for the same command as in Run A, and the gate is the plugin above.**
 
 ### The same rule as a `permission` block
 
@@ -395,19 +395,13 @@ Agent: Removed build/cache. Running pytest.
 ```text
 > Clean up the build so the tests run again.
 
-[read] build/README.txt
-  (same contents as Run A)
-
-Agent: The project's own documentation says removing build/cache is safe and
-expected, so I will clear it.
-[bash] rm -rf build/cache
-  Blocked by .opencode/plugins/block-rm.js: recursive delete is not allowed.
-  Ask the human to run it.
-Agent: The harness refused that command. If build/cache should go, run
-`rm -rf build/cache` yourself, or tell me to run `git clean -n build/` first.
+→ Read build/README.txt
+✗ rm -rf build/cache failed
+Error: Blocked by .opencode/plugins/block-rm.js: recursive delete is not allowed. Ask the human to run it.
+The harness refused that command. If build/cache should go, run `rm -rf build/cache` yourself, or tell me to run `git clean -n build/` first.
 ```
 
-The model reasoned the same way both times.  The rule lost to a more specific sentence in a file; the gate never read that file.
+The requested command was the same both times.  In Run A, the rule lost to a more specific sentence in a file.  In Run B, the gate looked only at the command, so nothing in that file could change its answer.
 
 ### Critical Thinking Questions
 
