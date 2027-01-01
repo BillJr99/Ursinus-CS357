@@ -1,482 +1,628 @@
 ---
 layout: textbook
 permalink: /Tutorials/Shell
-title: 'CS357: Foundations of Artificial Intelligence - The Shell, in Full'
+redirect_from:
+  - /Tutorials/SetupBasics
+  - /Tutorials/FilesystemIsolation
+  - /Tutorials/GitHubPowerTools
+  - /Tutorials/PythonEssentials
+title: 'CS357: Foundations of Artificial Intelligence - Setup and the Shell'
 info:
   coursenum: CS357
-  purpose: "To take you from your first terminal prompt to fluent command-line work, so that you can read and supervise every shell command an agent proposes to run on your behalf."
+  purpose: "To set up a beginner's machine for week 1 without Docker: open a terminal, move and save files, install Python, clone with Git and GitHub, read the shell an agent proposes, and install OpenCode directly."
   eyebrow: "Tutorial"
   numbering: false
 tags:
-- shell
-- tooling
 - setup
+- shell
+- git
+- python
+- reference
 ---
 
 ## About This Tutorial
 
-Your coding agent this semester, **opencode**, lives in the **terminal**, and when it acts, it acts by running shell commands on your behalf.  You cannot supervise what you cannot read.  This tutorial takes you from your very first prompt to fluent command-line work, assuming nothing.  We move from **what a shell is**, to **moving around**, to **working with files**, to **pipes and redirection**, to **environment and PATH**, to **processes**, and finally to **the terminal inside VS Code**.
-{: .tb-lede}
+Week 1 needs no container. You install OpenCode directly on your own machine, learn the shell it runs in, put Python and Git in place, and make a GitHub token. The single course container (opencode, Oh My Pi and herdr together) arrives with Local AI in session 5; the [Docker tutorial]({{ site.baseurl }}/Tutorials/Docker) covers it then.
 
-### If you are here from the Overview assignment
+**Week 1, in order:** open a terminal and save a file; work with files, pipes and redirection; install Python and pip; install Git, sign in to GitHub, and clone `cs357-work`; set environment variables and `PATH`; learn the Python the labs use; and install OpenCode against your local Ollama model. Everything after OpenCode works is under **Later in the course** at the end.
 
-Part 1.5 of the [Overview assignment]({{ site.baseurl }}/Assignments/Overview) needs four things from this page, and nothing else on it is required for that checkpoint:
+Work through the sections in order and run every code block as you meet it. Each step says what to do, what you should see, and one line per failure with its fix.
 
-| The Overview asks you to | Read |
-|---|---|
-| Make a directory, enter it, and list it (`mkdir`, `cd`, `pwd`, `ls -la`) | Section 2, *Moving Around*, and the first two rows of the table in Section 3 |
-| Create a small file and print it (`printf ... > notes.txt`, `cat`) | Section 4, *Pipes and Redirection*, for `>`, and Section 3 for `cat` |
-| Search the file with `grep -n` | Section 4, the first pipe example, and the *Try it* box at the end of that section |
-| Understand `command not found` after an install | Section 5, *Environment Variables and PATH* |
+## 1. Open a Terminal and Save a File {#opening-a-terminal-moving-around-and-saving-a-file}
 
-Each of Sections 2 through 6 ends with a **Try it** box that names the command to run and the output to expect, so you can tell when you have what you came for.
+Every setup step happens at a terminal, and several ask you to save a file.
 
-## Key Concepts
+**1. Open a terminal.**
 
-These terms turn up all through this tutorial.  Read them once before you start; they are the vocabulary you need to decode everything else.
-
-| Term | Plain-English Definition | Where You'll Meet It |
+| System | How to open it | What the prompt looks like |
 |---|---|---|
-| **Shell** | A program that reads a line of text you type, runs the named command, and prints the result back to you; think of it as a conversation between you and the operating system. | `bash` or `zsh` running inside your terminal window |
-| **Terminal** | The window or application that hosts the shell and displays its text; the shell is the engine, the terminal is the dashboard. | Terminal.app on macOS; Windows Terminal on Windows; any terminal emulator on Linux |
-| **Working Directory** | The folder the shell considers your current location; every relative file path is measured from here. | Shown in the prompt as `~/projects`; confirmed by running `pwd` |
-| **PATH** | An ordered list of directories the shell searches, left to right, whenever you type a command name; if a program is not in any of those directories, the shell says "command not found." | `echo $PATH` reveals something like `/usr/local/bin:/usr/bin:/bin` |
-| **Pipe** | The `|` character that connects two commands by routing the first command's output directly into the second command's input, without saving anything to a file in between. | `grep "ERROR" agent.log \| wc -l` counts error lines |
-| **Environment Variable** | A named value stored in the shell's memory and passed automatically to every program the shell launches, the standard way to supply configuration and secrets without hardcoding them. | `OLLAMA_HOST=http://localhost:11434` tells the Ollama tools where the model server is |
-{: .tb-full}
+| macOS | Press Cmd+Space, type `Terminal`, press Enter (also in **Applications > Utilities**) | `you@laptop ~ %` |
+| Windows, PowerShell | Start menu, type `PowerShell`, press Enter (not Command Prompt). On Windows 11, right-clicking Start and choosing **Terminal** opens it too | `PS C:\Users\you>` |
+| Windows, WSL2 Ubuntu | Start menu, type `Ubuntu`, press Enter | `you@laptop:~$` |
+| Linux | Press Ctrl+Alt+T, or open Terminal from the applications menu | `you@laptop:~$` |
+| VS Code, any system | Press Ctrl+\` (backtick), or **View > Terminal**. It opens in the folder you have open | one of the above |
 
----
-
-### Before You Start
-
-**What you need:** A terminal.  macOS and Linux have one.  On Windows, use PowerShell (Windows 10 and 11 include it) or WSL2 Ubuntu; both are supported, and where a PowerShell command differs from the Unix one, the PowerShell form appears beside it.  Nothing else installed.
-
-**What you will have at the end:** the handful of shell moves every later lab assumes, practiced rather than read.
-
-Please go through the sections in order, and run each code block as you hit it.  Reading past them will cost you later.
-
----
-
-# Part I: Reading a Command Before You Run It
-
-In this Part, you will learn what a shell is, how to navigate the filesystem, and how to read and decode a compound shell command before running it.  By the end, you will be able to look at any agent-proposed command and explain what it does, the first requirement for safe agent supervision.
-
-## 1.  What a Shell Actually Is
-
-Think of the terminal as your agent's native language, like learning to read blueprints instead of just looking at buildings.  A finished building (a GUI application) hides all the structural decisions; blueprints (shell commands) expose every beam, pipe, and wire.  When you can read blueprints, you can verify that what your agent proposed is safe before any concrete is poured.  This section teaches you to read the blueprints.
-
-A shell is a program that reads a line of text, runs the command it names, and shows you the result.  The window the shell lives in is the **terminal** (on macOS, Terminal.app or iTerm2; on Windows, Windows Terminal running PowerShell or WSL2 with Ubuntu; on Linux, any terminal emulator).  The shell we assume is **bash** or its close cousin **zsh** (the macOS default); their everyday commands are identical.  PowerShell accepts many of the same names (`pwd`, `ls`, `cd`, `cat`, `mkdir`, `rm`, `echo`) as aliases for its own commands, and the differences that matter are called out as they come up.
-
-**Opening a terminal.**  On macOS, press Cmd+Space, type `Terminal`, and press Enter.  On Windows, open the Start menu and type `PowerShell` (not "Command Prompt"), or type `Ubuntu` if you have installed WSL2.  On Linux, press Ctrl+Alt+T.  In VS Code on any system, press Ctrl+` (backtick) or choose **View > Terminal**, and the terminal opens in the folder you have open.
-
-**Anatomy of the prompt.**  When you open a terminal you see something like `bill@laptop:~/projects$`.  Read it as a sentence: user `bill`, machine `laptop`, current directory `~/projects` (the `~` means your home directory), and `$` meaning "I am ready."  Everything you type until Enter is one command: a program name, then **arguments**, separated by spaces.  Options (also called flags) usually begin with `-` or `--`.
-
-**Why agents make this matter.**  When opencode proposes `rm -rf build/` and asks for permission, the permission gate is only as good as your ability to read that line.  The shell is the contract language between you and your agent; this tutorial teaches you to read contracts before signing them.
-
-## 2.  Moving Around
-
-Before you can read or modify files, you need to know where you are and how to move around.  The following six commands cover almost all navigation you will ever do in the shell.
-
-Three commands carry most navigation.  The following snippet shows each command alongside a comment explaining what it does; run each one in your terminal and observe the output before moving on.  Pay special attention to how `cd ..` and `cd -` complement each other: one moves you up the tree, the other undoes the last move.
+**2. Find where you are and move.** Run each line and watch the output.
 
 <!-- run: id=cs357-tut-shell-2 viz=show -->
 ```bash
-pwd                  # print working directory: where am I right now?
-ls                   # list all files and folders here
-ls -la               # list everything including hidden files, with full details (size, owner, date)
-cd projects          # change directory INTO the folder named "projects"
-cd ..                # go UP one level to the parent folder
-cd ~                 # jump directly to your home directory, no matter where you are
-cd -                 # jump back to wherever you just were (like a browser Back button)
+pwd               # print the folder you are in
+ls                # list what is here (ls -la also shows hidden files)
+cd projects       # change directory INTO the folder named "projects"
+cd ..             # go UP one level to the parent folder
+cd ~              # jump directly to your home directory
+cd -              # jump back to wherever you just were (like a browser Back button)
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-shell-2) <!-- code-viz link -->
 
-[Simulate this session](https://billjr99.github.io/Ursinus-CS357/viz/?mode=simulate#cs357-tut-shell-basics) <!-- code-viz simulate link -->
+`~` is your home folder: `/Users/you` on macOS, `C:\Users\you` in PowerShell, `/home/you` in WSL2 Ubuntu. From WSL2 your Windows files are under `/mnt/c/Users/you`. Do the course's work in `~/cs357`, or in the `cs357-work` clone from Section 4. Press **Tab** to finish a name you started typing, and the up arrow to recall the last command. `history` lists what you typed.
 
-The filesystem is a tree.  Paths beginning with `/` are **absolute** (measured from the root of the entire tree); paths without a leading `/` are **relative** (measured from where you stand right now). `.` means "the current directory"; `..` means "the parent directory."  Press **Tab** to autocomplete names (the single biggest speed upgrade available), and the up arrow to recall previous commands. `history` shows everything you have typed, which is also how you will audit what an agent typed.
+In PowerShell, `pwd`, `ls`, `cd` and `mkdir` work as written. Two differ: `ls -la` becomes `Get-ChildItem -Force` (or `dir -Force`), and `cd -` has no equivalent, so type the path instead. `history` becomes `Get-History`.
 
-**In PowerShell**, `pwd`, `ls`, `cd projects`, `cd ..`, and `cd ~` all work as written.  Two differ: `ls -la` becomes `Get-ChildItem -Force` (or `dir -Force`), and `cd -` has no equivalent, so type the path instead.  `history` becomes `Get-History`.
+> **Try it.** Run `mkdir -p ~/cs357 && cd ~/cs357 && pwd` (PowerShell: `mkdir ~/cs357; cd ~/cs357; pwd`). You should see a path ending in `cs357`.
+>
+> - `pwd` prints nothing recognizable: you are not in a shell. Open a terminal from the table above.
+> - `mkdir` says the folder exists: that is fine; `cd` into it and continue.
+> - In older PowerShell, `&&` is not understood: use `;` between commands.
 
-> Run `mkdir -p ~/cs357 && cd ~/cs357 && pwd && ls -la` (in PowerShell: `mkdir ~/cs357; cd ~/cs357; pwd; ls`).  Expected: `pwd` prints a path ending in `cs357`, and the listing is empty apart from `.` and `..`.  That is the first half of the Overview's Part 1.5, Step 1.
-{: .tb-example data-title="Try it"}
+**3. Save a file.** When a step says "save this as `notes.txt`," `cd` into the folder it belongs in, then use one of these.
 
----
+| Editor | Where it works | How to save |
+|---|---|---|
+| **nano** | macOS, Linux, WSL2 | `nano notes.txt`, paste (Cmd+V on macOS; right-click or Ctrl+Shift+V in Ubuntu), **Ctrl+O** then **Enter**, **Ctrl+X** to exit |
+| **vim** | Every Unix system | `vim notes.txt`, press **i**, paste, **Esc**, type `:wq` and **Enter**. Stuck: **Esc**, `:q!`, **Enter** leaves without saving |
+| **VS Code** | Any system | `code .` from the folder, **File > New File**, paste, **Ctrl+S** (Cmd+S on macOS); type the full name with its extension and check the editor did not add `.txt` |
+| **Notepad** | PowerShell without nano | `notepad notes.txt`, click **Yes**, paste, save, close. For one line, `Set-Content notes.txt "model: llama3.2"` writes it directly |
 
-## Read Before You Run
+Confirm with `ls` (the name appears) and `cat notes.txt` (the contents appear).
 
-Think of the terminal as your agent's native language, like learning to read blueprints instead of just looking at buildings.  This model asks you to study one compound command the way an architect reads a blueprint (word by word, symbol by symbol) before allowing any construction to begin.  Your agent will propose lines like this one routinely; the skill of parsing them before approving them is the core competency of this course.
+> - `ls` does not show the file: you saved into another folder. `pwd` tells you which one.
+> - The editor changed the name or added `.txt`: rename with `mv notes.txt.txt notes.txt`.
 
-An agent proposes the sequence below.  Decode every line before you run any of it:
+### Where am I typing? {#where-am-i-typing}
+
+Read the prompt before every command.
+
+| Your prompt looks like | You are on | What `localhost` means there |
+|---|---|---|
+| `you@laptop ~ %`, `you@laptop:~$`, or `PS C:\Users\you>` | Your host: macOS, Linux, WSL2 Ubuntu or PowerShell | Your laptop, where Ollama listens |
+| `student@a1b2c3d4e5f6:/workspace$` | Inside the course container (session 5) | The container itself, where nothing listens |
+
+On a command that names Ollama's address, leave `localhost:11434` on your host. Inside the container, replace `localhost` with `host.docker.internal`; that substitution belongs to the Docker tutorial.
+
+## 2. Files, Pipes, and Reading a Command
+
+**Working with files.** These ten commands cover almost everything the labs ask for.
+
+| Command | What it does | Example |
+|---|---|---|
+| `mkdir lab1` | Creates an empty directory | `mkdir lab1` |
+| `touch notes.md` | Creates an empty file, or updates its timestamp | `touch notes.md` |
+| `cp notes.md backup.md` | Copies a file | `cp notes.md backup.md` |
+| `mv backup.md old/` | Moves a file, or renames it | `mv old.txt new.txt` |
+| `cat notes.md` | Prints the whole file | `cat notes.md` |
+| `less big.log` | Pages a large file; `q` quits, `/keyword` searches | `less big.log` |
+| `head -5 data.csv` | Prints the first five lines | `head -20 data.csv` |
+| `tail -f agent.log` | Follows a growing log; **Ctrl+C** stops | `tail -f agent.log` |
+| `rm scratch.txt` | Deletes permanently, with no undo | `rm scratch.txt` |
+| `rm -r scratch_dir/` | Deletes a directory and everything inside it | treat it like a chainsaw |
+
+In PowerShell, `touch` is `New-Item notes.md`, `less` is `more`, `head` is `Get-Content data.csv -Head 5`, `tail -f` is `Get-Content agent.log -Wait`; the rest match. `rm` and `rm -r` are just as permanent in PowerShell.
+
+> **Try it.** Run `touch notes.txt`, then `ls -la`. You should see `notes.txt` with size 0.
+
+**Pipes and redirection.** A pipe `|` sends one command's output into the next command's input. Read each line as a sentence and predict the output before running it.
+
+<!-- run: id=cs357-tut-shell-1 viz=cast -->
+```bash
+grep "ERROR" agent.log | wc -l          # error count
+ls -la | sort -k5 -n | tail -3          # the three largest files
+cat results.csv | grep "fail" | head -10
+```
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-shell-1) <!-- code-viz link -->
+
+Redirection writes to files instead of the screen: `>` overwrites, `>>` appends, `2>` captures errors.
+
+<!-- run: id=cs357-tut-shell-3 viz=show -->
+```bash
+python run_eval.py > results.txt      # OVERWRITES results.txt
+python run_eval.py >> results.txt     # appends
+python run_eval.py > out.txt 2> err.txt   # stdout and stderr separately
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-shell-3) <!-- code-viz link -->
+
+Memorize four names: `grep` searches text, `wc` counts, `sort` sorts, `find` locates files (`find . -name "*.json"`). Everything else can be looked up. In PowerShell they are `Select-String`, `Measure-Object -Line`, `Sort-Object` and `Get-ChildItem -Recurse -Filter *.json`.
+
+> - Running the same command twice loses the first output: `>` truncates the file. Use `>>` when you mean to keep it, or name files by run number.
+> - Nothing in `out.txt` after a crash: the traceback went to the error stream. Use `2>` as well.
+
+**Read a compound command before you run it.** An agent will propose lines like this one:
 
 ```bash
 cd ~/projects/demo && ls -la && cat config.json | head -20
 ```
 
-Breaking it down piece by piece:
+`cd` changes folder, `&&` runs the next command only if the previous one succeeded, `ls -la` lists everything, `cat` prints the file, and `| head -20` keeps the first twenty lines.
 
-- `cd ~/projects/demo`: change into the folder `demo` inside your home directory's `projects` subfolder
-- `&&`: only run the next command if the previous one succeeded (exit code 0)
-- `ls -la`: list all files in the new directory, with details and hidden files shown
-- `cat config.json`: print the entire contents of `config.json` to the screen
-- `| head -20`: pass that output through a pipe and show only the first 20 lines (`head` takes `-N` where N is the number of lines)
+> - `command not found`: the program is missing or not on `PATH` (Section 3).
+> - A fast-scrolling chained line hides its middle commands: approve one plain command at a time while you learn.
 
-### Questions to Work Through
+## 3. Install Python and pip {#installing-python-and-pip}
 
-1.  Translate the entire line into one plain English sentence.  What does `&&` appear to do, and what would you predict happens to `ls -la` and `cat config.json | head -20` if `cd ~/projects/demo` fails because the directory does not exist?
+The Overview assignment runs a Python script early, and every lab assumes a working Python. Check what you already have:
 
-   *Hint:* Run `cd /this-does-not-exist && echo "I ran!"` in your terminal and observe whether `echo` executes.  The exit code of `cd` controls whether `&&` continues.
-
-2.  The agent could have proposed three separate commands on three separate lines.  Name one concrete advantage and one concrete risk of chaining all three with `&&` from a supervision standpoint; think about what you see in the approval dialog versus what you can catch line by line.
-
-   *Hint:* Consider how many approval prompts you receive for one chained line versus three separate lines, and whether a fast-scrolling terminal makes the middle command easier or harder to spot.
-
-3.  Find the part of the line you could not fully explain after reading the breakdown above, and resolve it by running `man head` or `head --help` in your terminal.  Write down the flag or concept you looked up and what you learned.  The manual is the ground truth, and reading it is a professional skill, not an admission of weakness.
-
-   *Hint:* Type `man head` and press `q` to quit when done.  If `man` is unavailable (some Windows setups), try `head --help` instead.
-
----
-
-# Part II: Files, Pipes, and Plumbing
-
-In this Part, you will learn the commands for creating, reading, moving, and deleting files, and the critical pipe (`|`) and redirection operators that connect commands into powerful one-liners.  You will also encounter the two shell commands that deserve the most caution: `rm` and `rm -rf`.
-
-## 3.  Working with Files
-
-The table below covers the ten commands you will use most often when working with files in the shell.  Pay special attention to `rm` and `rm -r`; unlike most commands, they are permanent and irreversible.
-
-| Command | What It Does | Example Command | PowerShell form, where it differs |
-|---|---|---|---|
-| `mkdir lab1` | Creates a new empty directory named `lab1` in the current location | `mkdir lab1` creates `./lab1/` | same |
-| `touch notes.md` | Creates an empty file if it does not exist; updates its modification timestamp if it does | `touch notes.md`, safe to run on an existing file | `New-Item notes.md` |
-| `cp notes.md backup.md` | Copies `notes.md` to a new file named `backup.md`; both files exist afterward | `cp notes.md backup.md` | same |
-| `mv backup.md old/` | Moves `backup.md` into the `old/` directory; also used to rename: `mv old.txt new.txt` | `mv backup.md old/` | same |
-| `cat notes.md` | Prints the entire contents of `notes.md` to the screen at once | `cat notes.md` | same |
-| `less big.log` | Pages through a large file one screen at a time; press `q` to quit, `/keyword` to search forward | `less big.log` | `more big.log` |
-| `head -5 data.csv` | Prints only the first 5 lines of `data.csv`; change `5` to any number | `head -20 data.csv` shows the first 20 lines | `Get-Content data.csv -Head 5` |
-| `tail -f agent.log` | Follows a file as it grows, printing new lines as they arrive; essential for watching live logs; press `Ctrl+C` to stop | `tail -f agent.log` | `Get-Content agent.log -Wait` |
-| `rm scratch.txt` | Permanently deletes `scratch.txt`; there is NO undo and NO trash can | `rm scratch.txt` | same |
-| `rm -r scratch_dir/` | Recursively deletes `scratch_dir/` and everything inside it; treat this like a chainsaw | `rm -r scratch_dir/` | `rm -r scratch_dir` (same, and just as permanent) |
-{: .tb-full}
-
-**Saving a file from the terminal.**  A step that says "save this as `notes.txt`" means: `cd` into the folder the file belongs in, then use one of these.
-
-- **nano** (macOS, Linux, WSL2, and the course container): `nano notes.txt`, paste (Cmd+V on macOS; right-click or Ctrl+Shift+V in Ubuntu), **Ctrl+O** then **Enter** to write, **Ctrl+X** to exit.
-- **vim** (every Unix system): `vim notes.txt`, press **i**, paste, press **Esc**, type `:wq`, press **Enter**.  Stuck?  **Esc**, then `:q!` and **Enter** leaves without saving.
-- **VS Code** (any system): `code .` from the folder, **File > New File**, paste, **Ctrl+S** (Cmd+S on macOS), and type the full name with its extension.
-- **PowerShell without nano**: `notepad notes.txt`, click **Yes** to create it, paste, save, close.  For one line, `Set-Content notes.txt "model: llama3.2"` writes the file directly.
-
-Confirm with `ls`, which must show the name, and `cat notes.txt`, which must show the contents.  If `ls` does not show it, you saved somewhere else; `pwd` says where you are.
-
-**The two commands that deserve fear.** `rm` is permanent, and `rm -rf` (force + recursive, often combined) is the chainsaw of the shell.  The `-f` flag suppresses all confirmation prompts.  Our course governance principle applies to you exactly as it applies to your agents: destructive actions get a pause, a re-read, and ideally a backup first. `tail -f` is the opposite: a gift, and the standard way to watch a container or agent log scroll by in real time.
-
-> In your `~/cs357` folder, run `touch notes.txt` (PowerShell: `New-Item notes.txt`), then `ls -la` (PowerShell: `ls`).  Expected: `notes.txt` appears with a size of 0.  An empty file is fine here; the next section fills it, because a search over an empty file finds nothing.
-{: .tb-example data-title="Try it"}
-
-## 4.  Pipes and Redirection: The Unix Superpower
-
-Pipes and redirection let you compose simple commands into powerful one-liners without ever saving intermediate results to a file.  This is the same composition idea that underlies agent pipelines: small, focused tools chained together to produce complex results.
-
-**A pipe `|` sends one command's output into the next command's input**, composing small tools into pipelines.  The three examples below each build a chain from left to right; read each one as a sentence ("search for X, then count the results") and predict the output before running it in your terminal.
-
-<!-- run: id=cs357-tut-shell-1 viz=cast -->
 ```bash
-grep "ERROR" agent.log | wc -l
-
-# grep searches agent.log for lines containing "ERROR" and passes them to wc
-
-# wc -l counts the number of lines received; result is the total error count
-
-ls -la | sort -k5 -n | tail -3
-
-# ls -la lists files with details; sort -k5 -n sorts by the 5th column (file size) numerically
-
-# tail -3 keeps only the last 3 lines; result is the three largest files
-
-cat results.csv | grep "fail" | head -10
-
-# cat prints results.csv; grep keeps only lines containing "fail"
-
-# head -10 keeps only the first 10 of those; result is the first ten failures
+python3 --version
+python3 -m pip --version
 ```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-shell-1) <!-- code-viz link -->
 
-Redirection sends output to files instead of the screen.  Use `>` to overwrite, `>>` to append, and `2>` to capture error messages separately.  Read the comments in the block below carefully before running any of these; the difference between `>` and `>>` is one character but the consequences are very different, and the `2>` line is the one you will reach for every time a script crashes silently.
+In PowerShell spell them `python --version` and `python -m pip --version`. If both print a version, and the first is 3.11 or later, you are done. Otherwise install Python from the row for your system; pip comes with it.
 
-<!-- run: id=cs357-tut-shell-3 viz=show -->
+| System | How to install Python | Then |
+|---|---|---|
+| macOS with Homebrew | `brew install python@3.12` (install [Homebrew](https://brew.sh/) first if needed) | Open a new terminal window |
+| macOS without Homebrew | Download the installer from [python.org/downloads](https://www.python.org/downloads/) and run it | Open a new terminal window |
+| Windows, PowerShell | Download the installer from [python.org/downloads](https://www.python.org/downloads/) and check **Add Python to PATH** on the first screen, or run `winget install --id Python.Python.3.12 -e` | Open a new PowerShell window so `PATH` loads |
+| WSL2 Ubuntu or Linux | `sudo apt update && sudo apt install python3 python3-pip python3-venv` | Nothing; it works in the same window |
+
+**What you should see.** `python3 --version` prints `Python 3.12.x`, and `python3 -m pip --version` prints a pip version and the path of the Python it belongs to.
+
+> - `python3: command not found` right after installing: the terminal predates the install. Open a new one.
+> - On Windows, typing `python` opens the Microsoft Store: close it and run the installer; afterwards, open **Manage app execution aliases** and turn off the `python.exe` and `python3.exe` entries.
+> - `No module named pip`: `python3 -m ensurepip --upgrade` on macOS and Windows, `sudo apt install python3-pip` on Ubuntu.
+> - `error: externally-managed-environment` on Ubuntu or Debian: use a virtual environment (Section 6), never `--break-system-packages`.
+
+**Why every pip command starts with `python3 -m`.** A machine can hold several Pythons, and a bare `pip install` may target a different one than the `python3` you run scripts with. `python3 -m pip install requests` runs pip from inside the Python you name, so the library lands where that Python looks for it.
+
+## 4. Git and GitHub
+
+You need Git itself, a GitHub account signed in through `gh`, a clone of `cs357-work`, and a token. Do these in order.
+
+### Install Git
+
+Check what you have:
+
 ```bash
-python run_eval.py > results.txt
-
-# Runs run_eval.py and saves ALL standard output to results.txt
-
-# WARNING: this OVERWRITES results.txt entirely if it already exists
-
-python run_eval.py >> results.txt
-
-# Same, but APPENDS to results.txt instead of overwriting; safe for accumulating runs
-
-python run_eval.py > out.txt 2> err.txt
-
-# Saves normal output to out.txt AND saves error messages to err.txt separately
-
-# The "2>" targets file descriptor 2, which is the error stream
+git --version
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-shell-3) <!-- code-viz link -->
 
-The four workhorses worth memorizing by name are `grep` (search text for a pattern), `wc` (count lines, words, or characters), `sort` (sort lines), and `find` (search for files by name or type: `find . -name "*.json"` finds all JSON files under the current directory).  Everything else can be looked up as needed.
+If it prints a version, you are done. Otherwise install it for your system:
 
-**In PowerShell**, `>`, `>>`, and `2>` work as written, and `|` pipes the same way.  The four workhorses have different names: `grep "ERROR" agent.log` is `Select-String "ERROR" agent.log`, `wc -l` is `Measure-Object -Line`, `sort` is `Sort-Object`, and `find . -name "*.json"` is `Get-ChildItem -Recurse -Filter *.json`.  Running the tutorial from WSL2 or Git Bash keeps every command as written.
+| System | How to install Git |
+|---|---|
+| macOS with Homebrew | `brew install git` (or run `git` once and accept Apple's Command Line Tools offer) |
+| macOS without Homebrew | Download the installer from [git-scm.com](https://git-scm.com/) and run it |
+| Windows, PowerShell | Download from [git-scm.com](https://git-scm.com/), or run `winget install --id Git.Git -e` |
+| WSL2 Ubuntu or Linux | `sudo apt update && sudo apt install git` |
 
-A teammate runs `python eval.py > results.txt` twice in a row with different settings, intending to compare the two runs.  What happened to the first run's results?
+**What you should see.** `git version 2.x.x`.
 
-- They appear above the second run's results in the file; this is how `>>` (append) works, but `>` does not accumulate output; it overwrites from the first byte of the new run
-- They were overwritten and are gone, because > truncates the file before writing; >> would have appended
-- They were automatically backed up to `results.txt.bak` by the shell; the shell provides no automatic backup mechanism; silent overwrite is the default behavior and there is no undo
-- The second run failed silently because the file already existed; `>` does not check whether the destination file exists; it opens, truncates, and writes unconditionally
+> - `git: command not found` right after installing: the terminal predates the install. Open a new one.
+> - On Windows, the installer asks where to put Git on `PATH`; accept the default, **Git from the command line and also from 3rd-party software**.
 
-<details markdown="1"><summary>Answer</summary>
+### Set your Git identity
 
-They were overwritten and are gone, because > truncates the file before writing; >> would have appended
+Git stamps every commit with a name and email. Set both once, for your whole machine:
 
-</details>
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
 
----
+**What you should see.** Nothing. Check it with `git config user.name` and `git config user.email`, which print what you set.
 
-> Many beginners read `>` as "send output to" and assume it accumulates, the way a chat window adds new messages.  It does not.  The `>` operator truncates (erases) the destination file to zero bytes before writing the first byte of new output.  If you run `python eval.py > results.txt` a second time, the first run's data is gone before the second run even finishes.  Always use `>>` when you intend to keep previous results, and consider naming output files by run number or timestamp (e.g., `results_run1.txt`, `results_run2.txt`) when you need to compare them later.
-{: .tb-pitfall data-title="Common Misconception"}
+> - `git commit` says `*** Please tell me who you are` or `fatal: unable to auto-detect email address`: run both commands above, then commit again.
 
----
+### Install `gh` and sign in
 
-### Questions to Work Through
+**Install `gh`.** macOS with Homebrew: `brew install gh`. Windows: download from [cli.github.com](https://cli.github.com/). Ubuntu or WSL2: `sudo apt install gh`.
 
-{:start="4"}
-4.  Write a single pipeline that searches `agent.log` for lines containing the word `WARN`, counts them, and also saves just those `WARN` lines to a file called `warnings.txt`, all in one command.  (Hint: `tee` is a command that sends output to both a file and to standard output simultaneously.  Try `grep "WARN" agent.log | tee warnings.txt | wc -l`.)
+**Sign in:**
 
-   *Hint:* The exact command syntax is `grep "WARN" agent.log | tee warnings.txt | wc -l`.  Run it and confirm that `warnings.txt` exists and contains the expected lines.
+```bash
+gh auth login
+```
 
-5.  Explain in one sentence why `python run_eval.py > out.txt 2> err.txt` is more useful for debugging an agent script than `python run_eval.py > out.txt` alone.
+Choose **GitHub.com**, **HTTPS**, and **Git operations protocol HTTPS**, and when it asks to authenticate, choose **Login with a web browser**. Copy the one-time code it prints, open the page, paste the code, and approve.
 
-   *Hint:* Ask yourself: when a Python script crashes, where does the traceback go, to standard output or to the error stream?  Run `python -c "raise ValueError('test')" > out.txt` and check whether anything appears in `out.txt`.
+**What you should see.** `gh auth status` prints `Logged in to github.com account YOURUSERNAME`.
 
-6.  A teammate proposes `rm -rf logs/ 2> /dev/null` to silently delete the logs directory and suppress any error messages.  Before approving this in an agent permission dialog, what two things would you want to verify?
+> - `gh auth login` fails on a locked-down machine: use SSH instead (the alternative at the end of this section).
+> - `gh: command not found` right after installing: reopen the terminal.
 
-   *Hint:* Consider (a) whether `logs/` might contain files that cannot be recreated, and (b) what `/dev/null` does to error messages that would otherwise warn you the deletion failed.
+### Create `cs357-work` and clone it {#create-cs357-work-and-clone-it}
 
-> Put three lines into the file from Section 3 and search it.  This is the second half of the Overview's Part 1.5, Step 1:
->
-> ```bash
-> printf 'model: llama3.2\nhost: http://localhost:11434\nagent: opencode\n' > notes.txt
-> cat notes.txt
-> grep -n "localhost" notes.txt
-> ```
->
-> Expected: `cat` prints the three lines, and `grep -n` prints `2:host: http://localhost:11434`, the line number and the matching line.  In PowerShell, `Set-Content notes.txt "model: llama3.2","host: http://localhost:11434","agent: opencode"` writes the file and `Select-String localhost notes.txt` searches it.
-{: .tb-example data-title="Try it"}
+Create the repository on GitHub, then clone it. One way:
 
----
+1. On [github.com](https://github.com/), click **New repository**, name it `cs357-work`, choose **Private**, check **Add a README file**, and click **Create repository**.
 
-*You now know how to navigate and compose file operations.  Before launching any agent tool, you need to understand environment variables (the mechanism that supplies configuration and API keys to those tools) and PATH, which controls whether the shell can find them at all.*
+**What you should see.** Your repository page at `github.com/YOURUSERNAME/cs357-work`.
 
-## 5.  Environment Variables and PATH
+Then clone it. Replace `YOURUSERNAME` with your GitHub username:
 
-**Environment variables** are named values the shell stores in memory and passes automatically to every program it launches, so programs can read configuration without hardcoded paths or secrets; think of them as the shell's global settings.  They are how this course's tools receive configuration and credentials without you having to hardcode those values into your code.  The following block shows the four most important environment variable operations for this course.  Note that `export` is what makes a variable visible to child processes such as `ollama` and `opencode`; without it, the variable exists only in your current shell session and the tool cannot see it.
+```bash
+cd ~
+git clone https://github.com/YOURUSERNAME/cs357-work.git
+cd cs357-work
+git remote -v
+```
+
+**What you should see.** `git remote -v` prints an `origin` fetch and push line pointing at your repository:
+
+```
+origin  https://github.com/YOURUSERNAME/cs357-work.git (fetch)
+origin  https://github.com/YOURUSERNAME/cs357-work.git (push)
+```
+
+> - `repository not found`: the clone URL has the wrong username, or the repository is private and you are not signed in. Run `gh auth status`.
+> - A prompt for a username and password: the repository is private and your host has no GitHub credential yet. Finish the token below, or use GitHub Desktop.
+
+### The daily Git loop
+
+This is the loop you will use every lab. Run it in `~/cs357-work`:
+
+```bash
+git status                                  # what changed?
+git add notes.txt                           # stage one file (git add . stages everything)
+git commit -m "Add notes"                   # save a snapshot with a message
+git push                                    # send it to GitHub
+```
+
+**What you should see.** `git status` lists your changed files; `git commit` prints a line beginning `[main` and your message; `git push` ends with `main -> main`.
+
+> - `fatal: not a git repository`: you are not inside the clone. `cd ~/cs357-work` and try again.
+> - `rejected ... failed to push some refs`: someone else pushed first. Run `git pull --rebase`, then `git push` again.
+> - A password prompt: paste your GitHub token, not your account password. If it keeps asking, export `GH_TOKEN` (below) or use the SSH alternative.
+> - `git commit` without `-m` drops you into an editor. If it is `vim`, type `:q!` and press **Enter** to leave; always pass `-m`.
+
+### Make a token, and put it in your environment {#making-a-token-and-putting-it-in-your-environment}
+
+A later lab and every tool you point at GitHub need a token. Go to [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new) and create a **fine-grained** token with *Only select repositories*, the narrowest permissions that do the job (**Contents: Read and write** at minimum), and an expiration at or beyond the end of the semester.
+
+**What you should see.** The token is displayed once, and it begins with `github_pat_`. Copy it before you leave the page.
+
+**Put the token in your environment.** A configuration file names a variable; the shell holds the value.
+
+| System | For this terminal | To make it stick |
+|---|---|---|
+| macOS (zsh), Linux, WSL2 Ubuntu | `export GITHUB_PAT=github_pat_yourtokenhere` | Add the same line to `~/.zshrc` on macOS, or `~/.bashrc` on Linux and WSL2, then open a new terminal |
+| Windows, PowerShell | `$env:GITHUB_PAT = "github_pat_yourtokenhere"` | `[Environment]::SetEnvironmentVariable("GITHUB_PAT", "github_pat_yourtokenhere", "User")`, then open a new PowerShell window |
+
+Check it without printing it:
+
+```bash
+[ -n "$GITHUB_PAT" ] && echo set
+```
+
+PowerShell: `if ($env:GITHUB_PAT) { "set" }`.
+
+**What you should see.** `set`.
+
+> - Never paste a token into chat, into an agent prompt, or into a file you commit. Print the variable name, never its value.
+> - `gh` reads `GH_TOKEN` (or `GITHUB_TOKEN`), not `GITHUB_PAT`. Export `GH_TOKEN` too if a tool asks for it: `export GH_TOKEN="$GITHUB_PAT"`.
+
+**Other ways to clone (choose at most one).**
+
+| Tool | Best for | Verify with |
+|---|---|---|
+| VS Code | Anyone already working in VS Code: Source Control (Ctrl+Shift+G) > **Clone Repository**, or **Git: Clone** from the Command Palette | `git log --oneline` in the integrated terminal |
+| GitHub Desktop | Anyone who would rather not type git commands yet: install [GitHub Desktop](https://desktop.github.com/), sign in, add the local folder, publish | `git log --oneline` from Repository > Open in terminal |
+
+GitHub Desktop bundles Git for Windows but not `gh`; signing in to Desktop does not sign in `gh`. Do both anyway, because the coding-agent sessions drive GitHub from a terminal.
+
+### Alternative: do it by hand, with `ssh-keygen` {#alternative-do-it-by-hand-with-ssh-keygen}
+
+`gh auth login` automates a three-step exchange that is worth seeing once, and if `gh` will not install on your machine you need it anyway.
+
+**Check for a key you already have.**
+
+```bash
+ls -al ~/.ssh
+```
+
+If `id_ed25519.pub` (or `id_rsa.pub`) is listed and you know its passphrase, skip to registering it.
+
+**Create one.** Use the email address tied to your GitHub account:
+
+```bash
+ssh-keygen -t ed25519 -C "you@example.com"
+```
+
+Press Enter for the default location, and set a passphrase. Then load it into the agent:
+
+```bash
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+```
+
+**Register the public half with GitHub.** Print the `.pub` file, which is the public one:
+
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+
+Add it at [github.com/settings/keys](https://github.com/settings/keys) as an **Authentication Key**, test with `ssh -T git@github.com`, and clone with `git clone git@github.com:YOURUSERNAME/cs357-work.git`.
+
+> - Never paste or send the file without the `.pub` extension, which is the private key.
+> - `ssh-add` says the agent is not running: run `eval "$(ssh-agent -s)"` first, or on Windows start the OpenSSH Authentication Agent service.
+
+## 5. Environment Variables and PATH
+
+Environment variables are named values the shell passes to every program it launches. `export` makes one visible to child processes such as `ollama` and `opencode`.
 
 <!-- run: id=cs357-tut-shell-4 viz=show -->
 ```bash
 echo $HOME
-
-# Prints the value of the HOME variable, your home directory path
-
 export OLLAMA_HOST=http://localhost:11434
-
-# Creates (or overwrites) the variable OLLAMA_HOST and marks it for export
-
-# "export" means child processes (like the ollama command) will inherit this value;
-# the course container sets this same variable to the host.docker.internal address
-
 export OLLAMA_MODELS=$HOME/ollama-models
-
-# Tells the Ollama server where to keep downloaded models, if your home disk is small
-
 env | grep OLLAMA
-
-# env lists ALL current environment variables; grep filters to only OLLAMA ones
-
-# Use this to confirm your variables are set correctly before launching a tool
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-shell-4) <!-- code-viz link -->
 
-Variables set with `export` last only until the terminal closes; to make them permanent, append the export lines to `~/.bashrc` (or `~/.zshrc` on macOS) and run `source ~/.bashrc` to reload the file in the current session.  **Never paste a real secret into a file that might be committed to git**; we return to secret handling in the publishing module.
+Variables set with `export` vanish when the terminal closes. To keep one, append the export line to `~/.zshrc` (macOS) or `~/.bashrc` (Linux, WSL2), then open a new terminal. In PowerShell, set one with `$env:OLLAMA_HOST = "http://localhost:11434"` and make it permanent by adding the line to the file named by `$PROFILE`.
 
-**In PowerShell**, the syntax differs: `$env:OLLAMA_HOST = "http://localhost:11434"` sets a variable for the current window, `echo $env:HOME` (or `$env:USERPROFILE`) prints one, and `Get-ChildItem env: | Select-String OLLAMA` lists the matching ones.  To make one permanent, add the assignment line to the file named by `$PROFILE`.
+`PATH` is the ordered list of directories the shell searches for commands. `which python3` shows where a command resolves (PowerShell: `Get-Command python`), and `echo $PATH` shows the list (PowerShell: `$env:Path -split ";"`).
 
-PATH is the list of directories the shell searches to find commands.  When you type `opencode` and the shell says `command not found`, the diagnosis is almost always one of two things: the tool is not installed, or it is installed somewhere not on your PATH. `which python3` shows where a command resolves (PowerShell: `Get-Command python`); `echo $PATH` shows the search list (PowerShell: `$env:Path -split ";"`).  This single concept explains most installation frustration you will ever feel.
+> - `command not found` after an install: the tool is installed somewhere not on `PATH`. Reopen the terminal, then check `echo $PATH`.
+> - Two teammates get different `python3 --version` output: `PATH` is searched left to right and stops at the first match, so an earlier directory wins.
 
-> Run `which ollama` (PowerShell: `Get-Command ollama`).  Expected: a path such as `/usr/local/bin/ollama`.  If you get nothing, and you installed Ollama, open a new terminal and try again; the Overview's Troubleshooting table has the next step.
-{: .tb-example data-title="Try it"}
+## 6. Python Basics
 
-### Questions to Work Through
+The labs' code uses a small, repeatable set of Python ideas. Each example runs in a file or at `python3`.
 
-{:start="7"}
-7.  Run `echo $PATH` in your terminal and count how many directories are listed (they are separated by `:`).  Now run `which python3`.  Which directory in your PATH contains `python3`?
+**Keep packages per project with `venv`.**
 
-   *Hint:* The exact command is `echo $PATH | tr ':' '\n'`; the `tr ':' '\n'` part replaces each `:` separator with a newline so you can read one directory per line.  Then compare each directory to the output of `which python3`.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+python3 -m pip install requests numpy
+```
 
-8.  Explain why two teammates might type `python3 --version` and see different version numbers, even though they are on the same course server.
+Install `requests` and `numpy` in the virtual environment before the examples that import them. Run the `source` line again in each new terminal, because activating lasts only as long as the terminal does.
 
-   *Hint:* The PATH is searched left to right and stops at the first match.  If one teammate has `/home/alice/.local/bin` earlier in their PATH than `/usr/bin`, and that directory contains a different `python3`, that version wins.  Run `echo $PATH` on both machines and compare the order.
+> - `ensurepip is not available`: on Ubuntu or WSL run `sudo apt install python3-venv`, delete the partial folder with `rm -rf .venv`, and start again.
+> - `externally-managed-environment`: your operating system manages its own Python. The virtual environment is the fix; never use `--break-system-packages`.
 
-*With environment variables and PATH understood, you can launch agent tools and know they will find their configuration.  The final piece is managing the programs themselves: how to run them in the background, check on them, and stop them when needed.*
+**Lists and dictionaries.**
 
-## 6.  Processes
+```python
+words = ["agent", "", "tool", "loop", ""]
+print([w.upper() for w in words if w])      # ['AGENT', 'TOOL', 'LOOP']
 
-Every running program is a **process** (a running instance of a program, assigned a unique process ID number, PID, by the operating system so it can be tracked and stopped independently of other programs).  The controls you need.  The sequence below covers the full lifecycle: starting a process in the foreground, interrupting it, launching one in the background, finding it by name, and stopping it gracefully or forcibly, in that order.
+message = {"role": "user", "content": "Hello"}
+print(message["role"])                      # user
+```
+
+**Strings and files.**
+
+```python
+name, score = "planner", 0.8765
+print(f"{name} scored {score:.2f}")          # planner scored 0.88
+
+from pathlib import Path
+folder = Path("demo_notes")
+folder.mkdir(exist_ok=True)
+(folder / "note.txt").write_text("hello")
+print((folder / "note.txt").read_text())     # hello
+```
+
+**JSON and errors.** A model's reply is only text, so it is not always valid JSON. Parse it inside a `try`:
+
+```python
+import json
+
+text = "Sure! Here is the JSON"
+try:
+    data = json.loads(text)
+except json.JSONDecodeError as error:
+    print("not JSON:", error.msg)
+    data = {}
+print(data)                                 # {}
+```
+
+**What you should see.** `not JSON: Expecting value` and then `{}`. With a valid string such as `'{"ok": 1}'`, `json.loads` returns a dictionary and the except block is skipped.
+
+**A model call over HTTP.**
+
+```python
+import requests
+response = requests.post(
+    "http://localhost:11434/v1/chat/completions",
+    json={"model": "llama3.2",
+          "messages": [{"role": "user", "content": "Say hello in one sentence."}]},
+    timeout=30,
+)
+print(response.json()["choices"][0]["message"]["content"])
+```
+
+This needs Ollama running with `llama3.2` pulled. The reply varies.
+
+**Regular expressions, counting, arrays and async.**
+
+```python
+import re
+from collections import Counter
+text = "SCORE: 3\nreasoning\nSCORE: 5"
+print(re.findall(r"SCORE: (\d+)", text))    # ['3', '5']
+print(Counter(["red", "blue", "red"]))      # Counter({'red': 2, 'blue': 1})
+
+import numpy as np
+vectors = np.array([[3.0, 4.0], [0.0, 2.0]])
+print(vectors / np.linalg.norm(vectors, axis=1, keepdims=True))
+```
+
+### async and await {#async-and-await}
+
+`async def` defines a coroutine, `await` pauses it until a result arrives, and `asyncio.run` starts the outermost one. The labs use this shape for concurrent model calls.
+
+## 7. OpenCode, Installed Directly
+
+The course container arrives in session 5, but you install the agent now and use it on your host. The model it talks to in week 1 is `llama3.2` from your local Ollama server, the same model the Overview assignment pulls.
+
+**Install OpenCode** for your system, from [opencode.ai](https://opencode.ai/):
+
+| System | Install |
+|---|---|
+| macOS, Linux, or WSL | `curl -fsSL https://opencode.ai/install \| bash` |
+| Any system with Node.js 20 or newer | `npm i -g opencode-ai` |
+| Native Windows, in PowerShell | `choco install opencode` or `scoop install opencode` |
+
+Then in a project folder save this as `opencode.json` to point it at your local Ollama server:
+
+<!-- run: id=cs357-tut-setupbasics-3 viz=show -->
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama",
+      "options": { "baseURL": "http://localhost:11434/v1" },
+      "models": { "llama3.2": { "name": "llama3.2", "tools": true } }
+    }
+  },
+  "model": "ollama/llama3.2"
+}
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-setupbasics-3) <!-- code-viz link -->
+
+**What you should see.** `opencode --version` prints a version string. Start `opencode` in that folder, type `/models`, and confirm your Ollama provider is listed; then ask it one question, such as "what files are in this directory?" It answers from `llama3.2`.
+
+Run `opencode` in that folder, type a request, and press **Tab** to switch between **Build** and **Plan**; Plan cannot change files. Useful prompts: `@file` attaches a file, `!ls -la` runs a shell command in the message, `/init` writes an `AGENTS.md`, `/models` changes the model, `/compact` shrinks a long conversation.
+
+> - `opencode: command not found`: reopen the terminal, or finish the install from the OpenCode page.
+> - It lists no models: confirm Ollama is running (`ollama list`) and that `baseURL` ends in `/v1`.
+> - An empty provider list: check the file is named `opencode.json`, not `config.json`, and that the JSON parses with `python3 -m json.tool opencode.json`.
+
+## Later in the course
+
+Everything from here is optional in week 1. Install or read it when the work calls for it.
+
+### Processes
+
+A running program is a process with a PID. The lifecycle commands:
 
 <!-- run: id=cs357-tut-shell-5 viz=show -->
 ```bash
-some_long_command
-
-# Runs in the foreground; your prompt disappears and waits until the command finishes
-
-Ctrl+C
-
-# Sends an interrupt signal to the foreground process; politely asks it to stop immediately
-
-some_server &
-
-# The & at the end runs the command in the background; your prompt returns immediately
-
-# The shell prints the background job's PID (process ID number) so you can track it
-
-ps aux | grep ollama
-
-# ps aux lists every running process on the system with details
-
-# grep ollama filters to only lines mentioning "ollama"; shows PID, CPU, memory
-
-kill 12345
-
-# Sends a polite termination signal (SIGTERM) to process number 12345
-
-# Replace 12345 with the actual PID from ps aux
-
-kill -9 12345
-
-# Sends an immediate, uncatchable kill signal (SIGKILL); use only if kill 12345 fails
-
-# The process cannot clean up after itself, so use this as a last resort
+some_long_command        # foreground; the prompt waits
+Ctrl+C                   # interrupt it
+some_server &            # background; the prompt returns and prints a PID
+ps aux | grep ollama     # find a process
+kill 12345               # polite stop
+kill -9 12345            # last resort; the process cannot clean up
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-shell-5) <!-- code-viz link -->
 
-When a port is "already in use" (a constant companion in the Docker module), `lsof -i :3000` names the process holding port 3000, and now you know how to evict it.
+PowerShell: `Get-Process ollama`, `Stop-Process -Id 12345` (add `-Force` for the `kill -9` form), `Get-NetTCPConnection -LocalPort 3000` for a port.
 
-**In PowerShell**, `Get-Process ollama` lists the process, `Stop-Process -Id 12345` stops it (add `-Force` for the `kill -9` equivalent), `Get-NetTCPConnection -LocalPort 3000` names what holds a port, and a background job is started with `Start-Job { ollama serve }` rather than `&`.
+> - Closing a terminal does not kill a background server. Check with `ps aux | grep ollama` in a new terminal and `kill <PID>` it.
+> - `command not found` after an install: the tool is installed somewhere not on `PATH`. Reopen the terminal, then check `echo $PATH`.
 
-> With Ollama running, run `ps aux | grep ollama` (PowerShell: `Get-Process ollama`).  Expected: at least one line naming the `ollama` server, with its PID in the second column.  That PID is what `kill` would take; do not kill it now, because the Overview's Step 2 needs the server up.
-{: .tb-example data-title="Try it"}
+### Permissions for an Agent's Folders
 
-### Questions to Work Through
+Give each agent its own folders with tight modes:
 
-{:start="9"}
-9.  A teammate's agent started a local model server in the background with `ollama serve &`.  Ten minutes later they close the terminal; is the server still running?  How would you check, and how would you stop it?
+```bash
+mkdir -p ~/agents/researcher/{config,memory,logs,workspace}
+chmod 700 ~/agents/researcher                 # only the owner enters
+mkdir -p ~/agents/knowledgebase
+chmod 755 ~/agents/knowledgebase             # others may read, not write
+mkdir -p ~/agents/out
+chmod 750 ~/agents/out                       # group may read, others nothing
+```
 
-   *Hint:* Closing a terminal does not automatically kill background processes.  Run `ps aux | grep ollama` in a new terminal to check.  If it is running, copy the PID from the second column and run `kill <PID>`.
+`chmod 700` gives the owner read, write and enter and nobody else anything. `755` lets everyone read and enter but only the owner write. `750` adds group read. Without tight modes, another user on the machine could read an agent's memory and logs. When you mount a folder into a container in session 5, `-v "$HOME/agents/project:/work"` is read-write and `-v "$HOME/notes:/reference:ro"` is read-only.
 
-10.  Explain in one sentence why `kill -9` is described as a "last resort" rather than the default way to stop a process.
+### Oh My Pi
 
-    *Hint:* Think about what a server process might need to do before it exits: closing database connections, flushing write buffers, saving state. A SIGKILL prevents all of that. Try looking up "SIGTERM vs SIGKILL" if you want the full picture.
+Oh My Pi (`omp`) is a second coding agent, so that later you can give two agents one task and compare them. Install from [omp.sh](https://omp.sh/): macOS, Linux and WSL2 with `curl -fsSL https://omp.sh/install | sh`; native Windows in PowerShell with `irm https://omp.sh/install.ps1 | iex`. Then save `~/.omp/agent/models.yml`:
 
----
+<!-- run: id=cs357-tut-setupbasics-5 viz=show -->
+```yaml
+providers:
+  ollama:
+    baseUrl: http://localhost:11434/v1
+    api: openai-completions
+    auth: none
+    models:
+      - id: "llama3.2"
+        name: "llama3.2"
+        reasoning: false
+        input: [text]
+        contextWindow: 16384
+        maxTokens: 4096
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-setupbasics-5) <!-- code-viz link -->
 
-*You can now navigate, manage files, compose pipelines, set environment variables, and control processes.  Part III brings all of this together in the tool you will use every day: VS Code's integrated terminal, where your agent runs in one pane while you review its changes in another.*
+Make it the default in `~/.omp/agent/config.yml` with `modelRoles: { default: "ollama/llama3.2" }`, and check with `omp models ollama`. Type `/plan` (or Alt+Shift+P) for read-only planning and `/mcp list` to see connected tools.
 
-# Part III: The Terminal in VS Code, and Practice
+> - `omp: command not found`: reopen the terminal, or finish the install from the Oh My Pi page.
 
-In this Part, you will bring everything together in the tool you will use every day this semester: VS Code's integrated terminal.  Understanding how the editor and terminal share a workspace is what lets you supervise agent edits in one pane while reading their file changes in another, the exact workflow the rest of the course depends on.
+### Optional: Install OpenWebUI, the chat interface over Ollama {#optional-install-openwebui-the-chat-interface-over-ollama}
 
-## 7.  VS Code Is a Terminal with an Editor Attached
+OpenWebUI is a private web front end over your Ollama server. Nothing graded needs it, but the Local Agent lab's no-code path assumes it.
 
-VS Code's integrated terminal puts your agent's command output and its file edits side by side in one window, so you never need to switch between the terminal and the editor to see what an agent proposal actually changes.
+Route 1, Docker (session 5 or later):
 
-Open VS Code's integrated terminal with **Ctrl+`** (backtick). It is a full shell, opened in your project's folder automatically, which is exactly where a coding agent wants to be launched: `opencode` starts in the current directory and treats it as its workspace. The split is natural: the agent runs in the terminal pane while you read its edits in the editor pane above, with VS Code's change coloring showing every change the agent makes the moment it makes it. The agent CLI module builds on this layout; today, just confirm you can open the panel, run `pwd`, and see your project path.
+<!-- run: id=cs357-tut-setupbasics-8 viz=show -->
+```bash
+docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway \
+  -v open-webui:/app/backend/data --name open-webui --restart always \
+  ghcr.io/open-webui/open-webui:main
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-setupbasics-8) <!-- code-viz link -->
 
-### Questions to Work Through
+Route 2, pip (works now, no Docker):
 
-{:start="11"}
-11.  Open the VS Code integrated terminal and run `pwd`.  Does the path it prints match the folder you have open in the VS Code Explorer sidebar?  If not, what command would bring the terminal to the same location?
+<!-- run: id=cs357-tut-setupbasics-9 viz=show -->
+```bash
+python3 -m venv owui
+source owui/bin/activate        # PowerShell: .\owui\Scripts\Activate.ps1
+python3 -m pip install open-webui
+open-webui serve
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-setupbasics-9) <!-- code-viz link -->
 
-    *Hint:* The terminal opens in VS Code's "workspace root", the top-level folder you opened with `File > Open Folder`. If they differ, `cd` to the correct path, or close and reopen the terminal after opening the right folder.
+Then browse to `http://localhost:3000` (Docker) or `http://localhost:8080` (pip), create the admin account, and confirm `llama3.2` appears in the model selector.
 
----
+> - Empty model dropdown on the Docker route: open **Admin Panel > Settings > Connections** and set the Ollama URL to `http://host.docker.internal:11434`.
+> - `externally-managed-environment` during the pip install: the virtual environment is the fix; do not use `--break-system-packages`.
 
-## 8.  Exercises
+### Optional 5d: connect a hosted endpoint, if you are given one {#optional-5d-connect-a-hosted-endpoint-if-you-are-given-one}
 
-Everything below is optional.  Nothing here is collected and nothing here is graded; this is a tutorial, and the exercises exist so that you can drive the shell until the pipeline is yours rather than only read about it.  Each one ends with a check you apply yourself, so you can tell whether it worked.
+If you are given an OpenAI-compatible address and key, install the auto-models plugin by asking opencode to `install this opencode plugin https://github.com/BillJr99/opencode-auto-models`, restart, add a second provider entry to `opencode.json` with only its `baseURL`, then store the key with `/connect` under **Other**. Paste the key only at the `/connect` prompt, never into a normal message.
 
-1.  **Treasure hunt.**
+### Optional: install herdr while you are here {#optional-install-herdr-while-you-are-here}
 
-   *What to do:* In your terminal, create a directory tree `lab/{data,logs,out}` (three subdirectories inside `lab/` all at once), create three `.md` files inside `data/`, then write a single pipeline that counts how many `.md` files exist anywhere under `lab/`.  Record the pipeline and the count.
+herdr is an agent-aware terminal multiplexer; the later labs assume it. Install with `curl -fsSL https://herdr.dev/install.sh | sh` on macOS, Linux and WSL2; `brew install herdr` with Homebrew; native Windows `powershell -ExecutionPolicy Bypass -c "irm https://herdr.dev/install.ps1 | iex"`. Confirm with `herdr --version`. The course container already contains it.
 
-   *Starter hint:* Begin with `mkdir -p lab/{data,logs,out}` (the `-p` flag creates parent directories as needed and does not error if they already exist).  Then `touch lab/data/a.md lab/data/b.md lab/data/c.md`.  For the count pipeline, start from `find lab/ -name "*.md" | wc -l`.
+### GitHub reading tools
 
-   *You have succeeded when:* `find lab/ -name "*.md" | wc -l` prints `3` and you can explain each piece of the pipeline to a teammate.
+The syllabus reading *GitHub Superpowers for AI Developers* and the MCP deck both send you to these domain-swap tools, which turn a repository into something you or an agent can read:
 
-2.  **Log triage.**
+- `github.dev`: press `.` on any GitHub repository page to open a full VS Code editor in the browser.
+- `gitingest.com`: flatten a repository into one AI-readable text block with a token count.
+- [deepwiki.com](https://deepwiki.com/): generate Wikipedia-style documentation and answer questions about a repository.
 
-   *What to do:* Download [`sample-agent.log`]({{ site.baseurl }}/files/sample-agent.log) from the course site (from a terminal, `curl -fsSL -o sample-agent.log https://www.billmongan.com/Ursinus-CS357/files/sample-agent.log`).  Using only `grep`, `wc`, `head`, `tail`, and pipes: (a) count the total number of ERROR lines, (b) show the last five WARN lines, and (c) save all ERROR lines to a file called `errors.txt`.  Use three commands or fewer.
+The live-MCP half of that reading, `getmcp.io`, lives in the MCP deck, not here.
 
-   *Starter hint:* For (a): `grep "ERROR" sample-agent.log | wc -l`.  For (b): `grep "WARN" sample-agent.log | tail -5`.  For (c): `grep "ERROR" sample-agent.log > errors.txt`.  If you want to do (a) and (c) in one command, try `grep "ERROR" sample-agent.log | tee errors.txt | wc -l`.
+### Command-Line Survival: reference (use as needed, not required reading cover-to-cover) {#command-line-survival-reference-use-as-needed-not-required-reading-cover-to-cover}
 
-   *You have succeeded when:* `errors.txt` exists and contains only ERROR lines, the WARN count you report matches what a teammate independently counted, and you used no more than three commands total.
+| Resource | What it is for |
+|---|---|
+| [The Docker tutorial]({{ site.baseurl }}/Tutorials/Docker) | Images, containers, ports, volumes, isolation, the course container |
+| [tldr pages](https://tldr.sh/) | Plain-language cheat sheets (`tldr tar`) |
+| [explainshell](https://explainshell.com/) | Paste a command and read each flag |
+| [ShellCheck](https://www.shellcheck.net/) | Finds bugs in shell scripts |
+| `curl`, [HTTPie](https://httpie.io/), [jq](https://jqlang.github.io/jq/) | JSON APIs such as Ollama and MCP |
 
-3.  **PATH forensics.**
+### Walkthrough and Reflection
 
-   *What to do:* Run `echo $PATH | tr ':' '\n'` to list every directory in your PATH one per line.  Then run `which python3` to find where `python3` lives.  Write one sentence explaining why two teammates on different machines might type `python3 --version` and see different version numbers.
+Use the terminal simulator for the navigation and virtual-environment steps:
+[simulate the shell basics](https://billjr99.github.io/Ursinus-CS357/viz/?mode=simulate#cs357-tut-shell-basics).
 
-   *Starter hint:* The key command is `echo $PATH | tr ':' '\n'` to list directories clearly, then `which python3` to see which one wins.  If you want to see every `python3` on your system (not just the first), try `type -a python3`.
+### Further Reading
 
-   *You have succeeded when:* You can point to the specific directory in your PATH output that contains `python3`, and your one-sentence explanation mentions that PATH is searched left to right and stops at the first match.
-
-4.  **Permission rehearsal.**
-
-   *What to do:* Write one shell line that looks innocent on a quick glance but is actually destructive or has a surprising side effect.  Take turns reading each line aloud as a team and giving a verdict: "approve" or "deny," with one sentence of reasoning.  This is the exact skill the agent permission gate requires of you every time an agent proposes a command.
-
-   *Starter hint:* Examples of deceptive-looking lines include: `cat file.txt > important.txt` (silently overwrites `important.txt`), `find . -name "*.log" -delete` (deletes files without showing them first), or `mv * /tmp/` (moves everything in the current directory to `/tmp/`).  Try to write one that would fool a teammate reading quickly.
-
-   *You have succeeded when:* Every teammate can articulate the exact danger in each line and would not need to look it up, meaning the pattern is memorized, not just recognized.
-
-5.  **Dotfile setup.**
-
-   *What to do:* Add one quality-of-life improvement to your `~/.bashrc` (Linux) or `~/.zshrc` (macOS); in PowerShell, the equivalent file is the one named by `$PROFILE`, and an alias is `Set-Alias ll Get-ChildItem`.  Good options: an alias like `alias ll='ls -la'` so `ll` gives you a detailed listing, or an alias like `alias gs='git status'`, or a PATH addition for a tool you installed that keeps saying "command not found."  Run `source ~/.bashrc` (or `~/.zshrc`) to load the change, verify it works in the current terminal, then open a brand-new terminal and verify it persists.
-
-   *Starter hint:* Open the file with `nano ~/.bashrc`, scroll to the bottom, add your alias on a new line, press `Ctrl+X` then `Y` then `Enter` to save.  Then run `source ~/.bashrc` and type your new alias to confirm it works.
-
-   *You have succeeded when:* Your alias or PATH change works in a freshly opened terminal (not just the one where you ran `source`), proving the file was saved correctly and not just applied to the current session.
-
----
-
-## Reflection Prompt
-
-In your notebook, respond at three levels:
-
-**Personal level:** The shell gives no warnings, no confirmations, and no undo, yet you probably use apps every day that ask "are you sure?" for every deletion.  How does that contrast make you feel about working in the terminal?  Did today's session shift that feeling at all, and if so, what changed?
-
-**Technical level:** The permission-gated contract our agent tools offer (the agent proposes, you approve or deny) is a deliberate layer added on top of the raw shell.  Based on today's session, name two specific shell behaviors (redirection, `rm -rf`, background processes, PATH resolution, or something else you encountered) that you would want an agent's permission gate to highlight or warn about, and explain why those two in particular.
-
-**Societal level:** Professionals who can read and write shell commands have historically had significant power over systems and data that non-technical users cannot see or audit.  As agent tools extend shell access to people who never learned the command line, what responsibilities do the builders of those permission gates carry?  Who should decide what counts as "dangerous enough to require approval"?
-
-> Consider two analogies: (1) a car's power steering makes driving easier without exposing the hydraulics, but driving instructors still teach the underlying mechanics.  (2) A bank's mobile app lets non-experts move money without understanding ACH transfers, but regulators set limits on what the app can do without extra authentication.  Which analogy fits agent shell tools better, and what does the better-fit analogy imply about where the "dangerous enough" threshold should be set and who should set it?
-{: .tb-tip data-title="Hint"}
-
----
-
-## Coming Up Next
-
-Now that you can navigate the filesystem, manage files, compose pipelines, and interpret environment variables, you have the vocabulary to read everything an agent proposes before approving it.  The next module puts this vocabulary to immediate use: you will launch opencode in VS Code's integrated terminal, walk through the permission dialog for a real multi-step coding task, and read the shell operations it proposes line by line.  The habits you built today (pause, read the full line, check for `&&` chains and redirections, verify PATH) are exactly the habits the next module will stress-test.
-
----
-
-## 9.  Further Reading
-
-- MIT, "The Missing Semester of Your CS Education" (online): the shell lectures, a superb deeper pass.
-- William Shotts.  *The Linux Command Line* (free PDF online): the patient book-length treatment.
-- `man bash`, sections on pipelines and redirection, once you are brave.
+- MIT, *The Missing Semester of Your CS Education*: the shell lectures.
+- William Shotts, *The Linux Command Line* (free PDF online).
+- [GitHub CLI manual](https://cli.github.com/manual/).
