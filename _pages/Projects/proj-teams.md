@@ -14,9 +14,9 @@ tags:
 
 ## Why This Page
 
-Everything your team does together runs through this page. Read it once when your team forms, then use it each milestone.
+Use steps 1 through 4 to form your team.  Follow steps 5 through 7 during the project and step 8 at the end.  Use the templates in step 9 throughout.
 
-Your project roles are **Coordinator**, **Builder**, **Evaluator**, and **Scribe**. They rotate at every sprint boundary, so everyone practices every job. The rotation belongs to the charter.
+Rotate **Manager**, **Recorder**, **Presenter** and **Reflector** within POGIL class sessions.  Record the project rotation in your charter.  Rotate **Coordinator**, **Builder**, **Evaluator** and **Scribe** weekly until the midpoint review so everyone practices every job before the final project.  From the proposal through Demo Day, rotate at each sprint boundary and record your roles in your contribution statements.  Everyone must take every role.  You cannot trade them away.
 
 Tuckman (1965) found that teams pass through forming, storming, norming, and performing. Storming is a stage, not a malfunction. Edmondson (1999) found that psychological safety, the belief that you can speak up without punishment, is what lets a team surface problems early.
 
@@ -68,13 +68,13 @@ On September 8, name the partner liaison and identify two possible partners, the
 
 ## 4. Ownership Table
 
-Kept in your team repository, as `OWNERS.md` or as issues. A sprint starts with it and ends with it.
+At the start and end of each sprint, update `OWNERS.md` or the issues in your team repository.
 
 | Task | Owner | Reviewer (not the owner) | Due | Link to result | State |
 |---|---|---|---|---|---|
 | | | | | | |
 
-No task without one name. "Everyone" is no owner.
+Name one owner for each task and a different person to review it.
 
 ## 5. Check-Ins
 
@@ -101,6 +101,7 @@ The prompts change with the stage your team is in:
 **Your private part, five minutes, individual, in Canvas.** Write what you finished, with a link, and one thing each teammate did, with evidence.
 
 At Check-In 2 and at the Sprint Check, also rate yourself and each teammate from 1 to 5 on five points, adapted from CATME: contributing to the team's work, interacting with teammates, keeping the team on track, expecting quality, and having relevant knowledge and skills. Any 1 or 2 needs one sentence of evidence.
+At each of the three sprint boundaries, send me the same five ratings in a direct Canvas message.  The December 1 sprint check includes the Sprint 3 pulse.
 
 Only I read the private pulse. I never quote it back. It guides our conversation about individual contributions. The ratings never enter your grade. The pulse itself carries no points. The two scheduled check-ins earn credit for submission.
 
@@ -130,6 +131,7 @@ One combined check, **ten minutes at the start of class**, for all teams, after 
 
 1. I pick one member of your team at random, and that person has **90 seconds** to show one thing running. Direction B teams show one cited finding instead. Every member should be ready to show it, whoever built it, and I may ask about a piece that person did not build.
 2. Your **Coordinator** says what is next and what is blocking you. Write those same two lines into that week's team note.
+3. The Coordinator names any agent skill (`SKILL.md`) the team adopted since the last check, where it lives and what triggered it.
 
 Before the check, every member's latest standup in the team note includes an **evidence line**: the "Since last time I" line, with a link to the commit, issue, or document that shows the work. The check also carries the private part described under the check-ins above, submitted by each member in Canvas.
 
