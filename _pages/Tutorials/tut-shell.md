@@ -1,6 +1,11 @@
 ---
 layout: textbook
 permalink: /Tutorials/Shell
+redirect_from:
+  - /Tutorials/SetupBasics
+  - /Tutorials/FilesystemIsolation
+  - /Tutorials/GitHubPowerTools
+  - /Tutorials/PythonEssentials
 title: 'CS357: Foundations of Artificial Intelligence - Setup and the Shell'
 info:
   coursenum: CS357

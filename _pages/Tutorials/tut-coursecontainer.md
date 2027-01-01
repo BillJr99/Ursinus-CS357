@@ -1,8 +1,6 @@
 ---
 layout: textbook
 permalink: /Tutorials/CourseContainer
-redirect_from:
-  - /Tutorials/SetupBasics
 title: 'CS357: Foundations of Artificial Intelligence - The Course Container'
 info:
   coursenum: CS357
