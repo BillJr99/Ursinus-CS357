@@ -42,6 +42,21 @@ You finish with three tokens.  No rule joins `th` and `ing`.  If you got two tok
 
 Byte-pair encoding (BPE) learns a list like this by repeatedly joining the most frequent adjacent pair in training text.  Once learned, the rules stay fixed during generation.  Try removing the last rule and count again.
 
+### What if the tokenizer has never seen the word?
+
+Train a second tokenizer on five copies of `low`, two of `lower`, six of `newest` and three of `widest`. Mark each word ending with `</w>`. Both `e s` and `s t` occur nine times. Break the tie by taking the first pair you encounter. Learn three merges, then stop training.
+
+Now try `lowest`. It never appeared in the training text. Follow the learned rules in order.
+
+| Step | Pieces left |
+|---|---|
+| Start with characters and the end marker. | `l o w e s t </w>` |
+| Join `e` and `s`. | `l o w es t </w>` |
+| Join `es` and `t`. | `l o w est </w>` |
+| Join `est` and the end marker. | `l o w est</w>` |
+
+You can recognize the ending from `newest` and `widest`. The three letters in `low` still take three tokens because none of the three rules joins them. Count the ending as one more token. You have represented an unfamiliar word in four familiar pieces.
+
 ## Part 2. Compare two embeddings
 
 An embedding is a row of weights learned from text.  For example, token 464 could look up the row `[0.2, -1.1, 0.7, 0.3]`.  The ID itself tells you nothing about similarity.  Cosine similarity compares the directions of two rows.
