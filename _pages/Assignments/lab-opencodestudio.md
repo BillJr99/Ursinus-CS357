@@ -61,6 +61,8 @@ The repository is the durable memory; context does not survive a closed tab, so 
 
 > **Time budget.** About three and a half to four hours: an hour to wire the project and permissions, one to one and a half hours to choose the route and write the charter, an hour for the specification, contract, and system prompt, and half an hour for the writeup.
 
+**Project tie-in.** Choose the artifact route and one guardrail that your team's outside partner or project track could use, and say in the writeup how the instruction layer would help them. The studio is a first step toward the project, not a separate exercise.
+
 ---
 
 ## Before You Start
