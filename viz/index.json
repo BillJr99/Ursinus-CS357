@@ -1,7 +1,7 @@
 {
  "course": "cs357",
  "site": "https://billjr99.github.io/Ursinus-CS357",
- "built": "2027-01-01 10:00",
+ "built": "2027-01-01 10:02",
  "examples": [
   {
    "id": "cs357-liascript-agentloop-1",
@@ -381,27 +381,27 @@
    ]
   },
   {
-   "id": "cs357-tut-agentcasestudies-1",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentcasestudies.md",
-   "line": 691,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCaseStudies",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-agentcasestudies-practice-viz",
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-agentcasestudies.md",
-   "line": 748,
+   "line": 23,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/AgentCaseStudies",
    "error": null,
    "steps": 8,
+   "modes": [
+    "run"
+   ]
+  },
+  {
+   "id": "cs357-tut-agentgovernance-practice-viz",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-agentcasestudies.md",
+   "line": 65,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/AgentCaseStudies",
+   "error": null,
+   "steps": 6,
    "modes": [
     "run"
    ]
@@ -667,19 +667,6 @@
    ]
   },
   {
-   "id": "cs357-tut-agentgovernance-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentgovernance.md",
-   "line": 389,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/AgentGovernance",
-   "error": null,
-   "steps": 6,
-   "modes": [
-    "run"
-   ]
-  },
-  {
    "id": "cs357-tut-agentprojectdesign-1",
    "viz": "show",
    "lang": "json",
@@ -901,44 +888,14 @@
    ]
   },
   {
-   "id": "cs357-tut-aiaccessibility-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-aiaccessibility.md",
-   "line": 228,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/AIAccessibility",
-   "error": null,
-   "steps": 7,
-   "modes": [
-    "run"
-   ]
-  },
-  {
-   "id": "cs357-tut-aibyhand-6",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-aibyhand.md",
-   "line": 111,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AIByHand",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-aibyhand-1",
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-aibyhand.md",
-   "line": 200,
+   "line": 72,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/AIByHand",
    "error": null,
    "steps": 11,
-   "tours": [
-    "",
-    "walkthrough"
-   ],
    "modes": [
     "run",
     "explain"
@@ -949,7 +906,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-aibyhand.md",
-   "line": 318,
+   "line": 103,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/AIByHand",
    "error": null,
    "steps": 27,
@@ -963,10 +920,38 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-aibyhand.md",
-   "line": 478,
+   "line": 132,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/AIByHand",
    "error": null,
    "steps": 19,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs357-tut-aibyhand-5",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-aibyhand.md",
+   "line": 162,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/AIByHand",
+   "error": null,
+   "steps": 25,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs357-tut-textgen2nn-1",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-aibyhand.md",
+   "line": 185,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/AIByHand",
+   "error": null,
+   "steps": 91,
    "modes": [
     "run",
     "explain"
@@ -982,22 +967,7 @@
    "error": null,
    "steps": 264,
    "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-aibyhand-5",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-aibyhand.md",
-   "line": 637,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/AIByHand",
-   "error": null,
-   "steps": 25,
-   "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
@@ -1014,17 +984,56 @@
    ]
   },
   {
+   "id": "cs357-tut-datacards-practice-viz",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-biasprobes.md",
+   "line": 37,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/BiasProbes",
+   "error": null,
+   "steps": 9,
+   "modes": [
+    "run"
+   ]
+  },
+  {
    "id": "cs357-tut-biasprobes-4",
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-biasprobes.md",
-   "line": 327,
+   "line": 222,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/BiasProbes",
    "error": null,
    "steps": 106,
    "modes": [
     "run",
     "explain"
+   ]
+  },
+  {
+   "id": "cs357-tut-explainabilitydeep-practice-viz",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-biasprobes.md",
+   "line": 268,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/BiasProbes",
+   "error": null,
+   "steps": 10,
+   "modes": [
+    "run"
+   ]
+  },
+  {
+   "id": "cs357-tut-explainability-practice-viz",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-biasprobes.md",
+   "line": 292,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/BiasProbes",
+   "error": null,
+   "steps": 5,
+   "modes": [
+    "run"
    ]
   },
   {
@@ -1277,19 +1286,6 @@
    ]
   },
   {
-   "id": "cs357-tut-datacards-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-datacards.md",
-   "line": 217,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/DataCards",
-   "error": null,
-   "steps": 9,
-   "modes": [
-    "run"
-   ]
-  },
-  {
    "id": "cs357-tut-peerreview-practice-viz",
    "viz": "env",
    "lang": "python",
@@ -1529,7 +1525,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-ethicalframeworks.md",
-   "line": 276,
+   "line": 36,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/EthicalFrameworks",
    "error": null,
    "steps": 10,
@@ -1538,40 +1534,40 @@
    ]
   },
   {
-   "id": "cs357-tut-explainability-practice-viz",
+   "id": "cs357-tut-aiaccessibility-practice-viz",
    "viz": "env",
    "lang": "python",
-   "page": "_pages/Tutorials/tut-explainability.md",
-   "line": 212,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/Explainability",
+   "page": "_pages/Tutorials/tut-ethicalframeworks.md",
+   "line": 91,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/EthicalFrameworks",
    "error": null,
-   "steps": 5,
+   "steps": 7,
    "modes": [
     "run"
    ]
   },
   {
-   "id": "cs357-tut-explainabilitydeep-1",
-   "viz": "show",
+   "id": "cs357-tut-philosophyai-practice-viz",
+   "viz": "env",
    "lang": "python",
-   "page": "_pages/Tutorials/tut-explainabilitydeep.md",
-   "line": 229,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/ExplainabilityDeep",
+   "page": "_pages/Tutorials/tut-ethicalframeworks.md",
+   "line": 106,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/EthicalFrameworks",
    "error": null,
-   "steps": 0,
+   "steps": 7,
    "modes": [
-    "explain"
+    "run"
    ]
   },
   {
-   "id": "cs357-tut-explainabilitydeep-practice-viz",
+   "id": "cs357-tut-regulation-practice-viz",
    "viz": "env",
    "lang": "python",
-   "page": "_pages/Tutorials/tut-explainabilitydeep.md",
-   "line": 316,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/ExplainabilityDeep",
+   "page": "_pages/Tutorials/tut-ethicalframeworks.md",
+   "line": 139,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/EthicalFrameworks",
    "error": null,
-   "steps": 10,
+   "steps": 11,
    "modes": [
     "run"
    ]
@@ -1743,20 +1739,6 @@
    "steps": 4,
    "modes": [
     "run"
-   ]
-  },
-  {
-   "id": "cs357-tut-llmpretraining-1",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-llmpretraining.md",
-   "line": 213,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/LLMPretraining",
-   "error": null,
-   "steps": 800,
-   "modes": [
-    "run",
-    "explain"
    ]
   },
   {
@@ -2466,19 +2448,6 @@
    ]
   },
   {
-   "id": "cs357-tut-philosophyai-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-philosophyai.md",
-   "line": 243,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/PhilosophyAI",
-   "error": null,
-   "steps": 7,
-   "modes": [
-    "run"
-   ]
-  },
-  {
    "id": "cs357-tut-publishing-npm-pack",
    "viz": "session",
    "lang": "shell",
@@ -2641,33 +2610,6 @@
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/PythonEssentials",
    "error": null,
    "steps": 14,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-regulation-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-regulation.md",
-   "line": 208,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/Regulation",
-   "error": null,
-   "steps": 11,
-   "modes": [
-    "run"
-   ]
-  },
-  {
-   "id": "cs357-tut-rlhf-1",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-rlhf.md",
-   "line": 207,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/RLHF",
-   "error": null,
-   "steps": 91,
    "modes": [
     "run",
     "explain"
@@ -3215,20 +3157,6 @@
    ]
   },
   {
-   "id": "cs357-tut-textgen2nn-1",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-textgen2nn.md",
-   "line": 253,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/TextGenToNN",
-   "error": null,
-   "steps": 91,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-tokensembeddings-2",
    "viz": "show",
    "lang": "python",
@@ -3242,15 +3170,30 @@
    ]
   },
   {
-   "id": "cs357-tut-tokensenergycost-3",
-   "viz": "show",
-   "lang": "shell",
+   "id": "cs357-tut-llmpretraining-1",
+   "viz": "env",
+   "lang": "python",
    "page": "_pages/Tutorials/tut-tokensenergycost.md",
-   "line": 68,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/TokensEnergyCost",
+   "line": 41,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/TokensEnergyCost",
    "error": null,
-   "steps": 0,
+   "steps": 800,
    "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
+   "id": "cs357-tut-rlhf-1",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-tokensenergycost.md",
+   "line": 174,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/TokensEnergyCost",
+   "error": null,
+   "steps": 91,
+   "modes": [
+    "run",
     "explain"
    ]
   },
@@ -3259,7 +3202,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-tokensenergycost.md",
-   "line": 159,
+   "line": 334,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/TokensEnergyCost",
    "error": null,
    "steps": 186,
@@ -3277,7 +3220,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-tokensenergycost.md",
-   "line": 256,
+   "line": 394,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/TokensEnergyCost",
    "error": null,
    "steps": 42,
