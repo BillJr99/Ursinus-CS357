@@ -1,6 +1,10 @@
 ---
 layout: textbook
 permalink: /Tutorials/FullStackWithAgents
+redirect_from:
+  - /Tutorials/GmailReadOnly
+  - /Tutorials/Cloudflare
+  - /Tutorials/Publishing
 title: 'CS357: Foundations of Artificial Intelligence - From Requirements to Deployment with a Coding Agent'
 info:
   coursenum: CS357

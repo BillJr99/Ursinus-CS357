@@ -1,6 +1,9 @@
 ---
 layout: textbook
 permalink: /Tutorials/MemoryAndContext
+redirect_from:
+  - /Tutorials/SecondBrain
+  - /Tutorials/ObsidianSync
 title: 'CS357: Foundations of Artificial Intelligence - Memory, Context, and the Vault'
 info:
   coursenum: CS357
