@@ -268,6 +268,19 @@ Training consumes compute to change weights.  Inference uses those weights each 
 
 Estimate storage by multiplying the parameter count by the bits per weight and dividing by eight.  Float32 uses 32 bits, float16 uses 16, int8 uses eight and int4 uses four.  Quantization saves memory at the risk of losing accuracy.  Compare a 13-billion-parameter model at each precision with a laptop’s 16 GB.  Check quality on the same tasks before choosing a smaller representation.
 
+### Choose a precision
+
+Start with the same seven billion weights in each row. Which representation leaves room on your machine? Use decimal GB for this comparison.
+
+| Format | Weight storage | When to try it |
+|---|---|---|
+| Float32 | 28 GB | Use full precision as a reference when it fits. |
+| Float16 | 14 GB | Try half the storage and compare the outputs with the reference. |
+| Int8 | 7 GB | Try eight bits if the floating-point weights take too much memory. |
+| Int4 | 3.5 GB | If memory is still tight, test whether four bits preserve the quality you need. |
+
+These figures count weights alone. A model that just fits on paper may run out of memory during generation.
+
 ## Read one usage record
 
 The server counts tokens.  In OpenCode open the sidebar with `ctrl+x b` to see context use.  A local price of $0.00 tells you about billing.  You still used electricity.  In an exported session, distinguish input, cache reads and output.  Add input and cache reads to reconstruct how much prompt the model saw.
@@ -435,6 +448,15 @@ The first run reports token-based carbon and lists missing assumptions.  Leave u
 ### Check the scale before reporting
 
 For 3,000 queries a day over 30 days, a rate of 0.24 Wh per query gives 21.6 kWh.  At 3 Wh it gives 270 kWh.  These published estimates cover different systems and assumptions.  A training total such as the 1,287 MWh Patterson and colleagues reported for GPT-3 covers a different activity again.  Industry electricity and cooling-water totals cannot tell you the impact of your particular request.  Ask whether a figure includes cooling, the electricity supply, hardware production or only the machine during inference.
+
+### What each estimate gets wrong
+
+- **Training and use.** A training total misses every later reply. A per-prompt estimate misses how often people call the service. Long inputs and reasoning can also change the cost of a call.
+- **Energy.** Counting active chips leaves out idle capacity, cooling and power loss. Google reported 0.10 Wh for a narrow count and 0.24 Wh for a broader one. Check the boundary before comparing services.
+- **Water.** Counting water at the data center leaves out water used to produce electricity. Li et al. estimated that a bottle could cover 10.5 to 70.4 requests depending on location.
+- **Carbon.** The same electricity use can produce different emissions on different grids. A market-based figure of zero can reflect renewable purchases. The equipment still draws power, and manufacturing it also produces emissions.
+
+Label a provider’s estimate as such. When you cannot find reliable life-cycle data for the hardware, say what you left out.
 
 ## What to save for Area 1
 
