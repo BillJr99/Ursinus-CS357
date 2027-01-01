@@ -53,7 +53,7 @@ info:
       rlink: "Activities/liascript-ragworkshop.md"
       liapage: true
     - rtitle: "Pydantic AI From the Loop Up: the agent, tools, and Ollama setup this lab uses"
-      rlink: "../Tutorials/PydanticAI"
+      rlink: "Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time"
     - rtitle: "Visual Agents: Langflow setup and the RAG flow wiring the no-code path uses"
       rlink: "../Tutorials/VisualAgents"
     - rtitle: "Chroma Documentation"
@@ -68,7 +68,7 @@ tags:
 
 Ask a local model when your office hours are, and it will answer.  It will sound sure of itself, and it will be making the answer up, because nothing about your course was in its training data.  **Retrieval-augmented generation (RAG)** fixes this in the simplest way: before the model answers, your code finds the passages in your own documents that match the question and gives them to the model as evidence.  The model then answers from those passages and can say where each fact came from.
 
-In this lab you build a small, complete version of that.  You write three questions about a folder of documents you care about, index the folder, give a Pydantic AI agent one tool that searches it, and check its answers against your files.  When you finish, you have an agent that answers from your notes and says so when your notes do not have the answer.  The [RAG: Building and Measuring a Knowledge Base]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-rag.md) deck and the [RAG Worked Example]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-ragworkshop.md) build these steps end to end; the [Introduction to RAG]({{ site.baseurl }}/Tutorials/IntroductionToRAG) tutorial shows each step on its own, with a retrieval-off comparison.
+In this lab you build a small, complete version of that.  You write three questions about a folder of documents you care about, index the folder, give a Pydantic AI agent one tool that searches it, and check its answers against your files.  When you finish, you have an agent that answers from your notes and says so when your notes do not have the answer.  The [RAG: Building and Measuring a Knowledge Base]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-rag.md) deck and the [RAG Worked Example]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-ragworkshop.md) build these steps end to end; the [Introduction to RAG]({{ site.baseurl }}/Tutorials/LocalAgentFromScratch#part-ii-introduction-to-rag-chunk-embed-retrieve-ground-measure) tutorial shows each step on its own, with a retrieval-off comparison.
 
 ## Two Deliverables
 

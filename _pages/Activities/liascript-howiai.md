@@ -66,7 +66,7 @@ vault/
 ```
 
 - **`raw/`** is a one-way read-only inbox; never edited, so you can always reprocess from pristine originals.
-- **`wiki/`** is where agents author synthesized, cross-linked pages (inspired by Andrej Karpathy's [`llm-wiki.md`](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): `index.md` catalog, append-only `log.md`, and three operations: **Ingest**, **Query**, **Lint**).  Unlike RAG, which re-discovers context on every query, an LLM wiki pays synthesis once and keeps the result ([The Second Brain](https://www.billmongan.com/Ursinus-CS357/Tutorials/SecondBrain), [Obsidian Sync](https://www.billmongan.com/Ursinus-CS357/Tutorials/ObsidianSync)).
+- **`wiki/`** is where agents author synthesized, cross-linked pages (inspired by Andrej Karpathy's [`llm-wiki.md`](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): `index.md` catalog, append-only `log.md`, and three operations: **Ingest**, **Query**, **Lint**).  Unlike RAG, which re-discovers context on every query, an LLM wiki pays synthesis once and keeps the result ([The Second Brain](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#the-llm-wiki), [Obsidian Sync](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#part-iii-the-vault-as-long-term-memory)).
 - **`.obsidian/`** is editor state; touching it can silently break sync.
 
 An agent processing a new PDF in `raw/` notices a typo in the PDF, and also notices that `wiki/index.md` has no link to the page it just wrote.  Under this structure, the correct actions are:
@@ -136,7 +136,7 @@ docker run --rm -it \
 
 | Layer | Question | Example | Course reference |
 |---|---|---|---|
-| **Agent** | Who reads/writes inside what boundary? | **hermes** in a container with `AGENTS.md` | [The Second Brain](https://www.billmongan.com/Ursinus-CS357/Tutorials/SecondBrain), [Local Agent Stack](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentStack) |
+| **Agent** | Who reads/writes inside what boundary? | **hermes** in a container with `AGENTS.md` | [The Second Brain](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#the-agentsmd-contract), [Local Agent Stack](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentDebugging) |
 | **Supervision** | Which agent is working, done, or blocked? | **herdr** agent-aware terminal multiplexer | [Agentic CLI Tools](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs), Sections 9–11 |
 | **Reach** | How do I reach it safely from afar? | VPN (e.g., Tailscale tailnet) | [Agentic CLI Tools](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs), Section 9a |
 
@@ -258,7 +258,7 @@ owner: codex
 
 # Part III: Open Studio
 
-Use the rest of class on: (1) a lab that is not running (bring error + command + what you tried), (2) a project design decision you are stuck on, (3) your vault / personal setup, or (4) Section 4 below ([Local Agent Stack](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentStack) for Langflow).
+Use the rest of class on: (1) a lab that is not running (bring error + command + what you tried), (2) a project design decision you are stuck on, (3) your vault / personal setup, or (4) Section 4 below ([Local Agent Stack](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentDebugging) for Langflow).
 
 ---
 
@@ -297,8 +297,8 @@ Pick `cs357-work` or your Project Thread repo:
 ## Further Reading
 
 - [`files/agent-templates/`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md), the full set of course templates: charter, kickoff prompt, decision log, RFC (request for comments) skeleton, and the personal-assistant layer.
-- [Agent Containers and Isolation](https://www.billmongan.com/Ursinus-CS357/Tutorials/ContainerIsolation), running an agent in a container whose mounts and network you choose, which is the boundary the read-only vault mount here relies on
+- [Agent Containers and Isolation](https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker#1-images-and-containers), running an agent in a container whose mounts and network you choose, which is the boundary the read-only vault mount here relies on
 - Obsidian: [obsidian.md](https://obsidian.md).  The vault is a folder; nothing here depends on the app.
 - Andrej Karpathy, [`llm-wiki.md`](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (gist, April 2026): the "LLM wiki" pattern in the author's own words.  A curated, linked knowledge base maintained *with* a model rather than retrieved *by* one: raw sources in, entity pages out, an `index.md` you can navigate without embeddings, and ingest/query/lint as the three standing prompts.
-- This course: [The Second Brain](https://www.billmongan.com/Ursinus-CS357/Tutorials/SecondBrain) builds the vault and the agent contract; [Syncing Obsidian to GitHub](https://www.billmongan.com/Ursinus-CS357/Tutorials/ObsidianSync) is the step-by-step setup, including a section on standing up an LLM wiki inside your own vault.
+- This course: [The Second Brain](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#the-agentsmd-contract) builds the vault and the agent contract; [Syncing Obsidian to GitHub](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#part-iii-the-vault-as-long-term-memory) is the step-by-step setup, including a section on standing up an LLM wiki inside your own vault.
 - Tiago Forte.  *Building a Second Brain*.  The knowledge-management tradition this borrows from, written before agents could read your notes.

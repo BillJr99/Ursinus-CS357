@@ -441,11 +441,11 @@ pip install --index-url https://test.pypi.org/simple/ my-agent   # verify
 # only then: twine upload dist/*
 ```
 
-[ShipIt]({{ site.baseurl }}/Tutorials/ShipIt) walks the same registries in full and adds the CI workflow; the Final Project's Direction C requires a package on one of them with a CI badge.
+[ShipIt]({{ site.baseurl }}/Tutorials/TestingAgents#part-iii-shipit-specify-verify-ci-publish) walks the same registries in full and adds the CI workflow; the Final Project's Direction C requires a package on one of them with a CI badge.
 
 ## 11.  Wire an External Tool
 
-An agent that can only answer from its prompt is limited. [MCP, REST, and OAuth 2.0]({{ site.baseurl }}/Tutorials/MCPOAuth) teaches the protocol; the short version is that a tool server exposes named operations over stdio or HTTP, and the agent lists them and calls the one it needs. Never give an agent a token, client secret, or callback URL in a prompt.
+An agent that can only answer from its prompt is limited. [MCP, REST, and OAuth 2.0]({{ site.baseurl }}/Tutorials/LocalAgentFromScratch#part-iii-mcp-rest-and-oauth-20) teaches the protocol; the short version is that a tool server exposes named operations over stdio or HTTP, and the agent lists them and calls the one it needs. Never give an agent a token, client secret, or callback URL in a prompt.
 
 ### Path B: self-hosted MCP {#path-b-self-hosted-mcp}
 
@@ -477,7 +477,7 @@ A self-hosted MCP server is a process you run yourself. It holds the grant and o
 - [Cloudflare D1](https://developers.cloudflare.com/d1/) and [Workers static assets](https://developers.cloudflare.com/workers/static-assets/)
 - [Testing Workers with Vitest](https://developers.cloudflare.com/workers/testing/vitest-integration/)
 - [OpenCode permissions](https://opencode.ai/docs/permissions/) and [Oh My Pi](https://www.npmjs.com/package/@oh-my-pi/pi-coding-agent)
-- [ShipIt: Build, Test, CI, and Publish One Artifact]({{ site.baseurl }}/Tutorials/ShipIt)
+- [ShipIt: Build, Test, CI, and Publish One Artifact]({{ site.baseurl }}/Tutorials/TestingAgents#part-iii-shipit-specify-verify-ci-publish)
 - Kent Beck, *Test-Driven Development: By Example*
 
 ## Terminal Walkthrough

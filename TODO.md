@@ -2,13 +2,13 @@
 
 - [ ] Break the assignments and labs into smaller, digestible steps, done one at a time rather than in large parts.  Explain the tools as they come up, including git, hooks, and permissions, instead of assuming them.  Build the charter files and the agent files (AGENTS.md and the rest) from scratch with the students rather than handing them a scaffold. (added 2026-09-22)
 - [ ] Teach each concept in isolation first, one at a time: hooks, skills, MCP, permissions, and the rest, each one small enough to run on its own and see what it does.  Then write a tutorial that puts them together into one working system, so students see how the pieces compose only after each piece is already familiar. (added 2026-09-22)
-- [ ] Break each assignment down the way the OpenCode Studio and Local Agent labs need to be broken down: into smaller pieces, each completed and checked in one iteration, so that students take one small step at a time rather than working through a large part before seeing any result. (added 2026-09-24)
+- [x] Break each assignment down the way the OpenCode Studio and Local Agent labs need to be broken down: into smaller pieces, each completed and checked in one iteration, so that students take one small step at a time rather than working through a large part before seeing any result. (added 2026-09-24)
 - [x] Eliminate "bring with you" items from the readings
-- [ ] Slow down the first half of the course: spread the early units (workbench and coding agents, local AI, skills, prompt engineering, the Karpathy and Gauntlet loops, tool use, and MCP) across more meetings, and shift the first-half deliverable dates to match, so each concept gets its own small, runnable step before the next begins. (added 2026-09-30)
-- [ ] Consider an opencode only environment possibly with Docker for isolation; look into Docker Sandbox
+- [x] Slow down the first half of the course: spread the early units (workbench and coding agents, local AI, skills, prompt engineering, the Karpathy and Gauntlet loops, tool use, and MCP) across more meetings, and shift the first-half deliverable dates to match, so each concept gets its own small, runnable step before the next begins. (added 2026-09-30)
+- [x] Consider an opencode only environment possibly with Docker for isolation; look into Docker Sandbox (dropped: one container, Bill 2026-12-31)
 - [ ] Restructure lecture and assignment topics to be more focused; consolidate material to "do less and be awesome"
-- [ ] Have a separate dev docker container that runs as the root user and runs opencode in auto mode, but that is isolated to a workspace subdirectory of the current directory
-- [ ] Simplify software environment setup to OpenCode and a docker container with the required software including TUI OpencCode
+- [x] Have a separate dev docker container that runs as the root user and runs opencode in auto mode (dropped: no root auto-mode container, Bill 2026-12-31), but that is isolated to a workspace subdirectory of the current directory
+- [x] Simplify software environment setup to OpenCode and a docker container with the required software including TUI OpencCode (CS357-T1/W1)
 - [ ] Consider continued use of Jetstream2 (added 2026-10-19)
 - [ ] Investigate NAIRR Classroom and apply for the next offering of the course: free GPUs, Jupyter notebooks, and hosted language models for students, from the National Science Foundation's National AI Research Resource. (added 2026-12-25)
   - **When:** apply at least two to three months before the first class (by May or June for a fall course). Review takes about a month, and setup about a week more. The call listed no deadline in December 2026, so check it first: https://nairrpilot.org/opportunities/education-call
@@ -34,33 +34,33 @@
   - From the session "Access by Design: AI Strategies for Inclusive Course Design in Higher Education" by Loffert and Xie (2026 AAC&U Conference on AI and Higher Education), slide "AI-powered scaffolding": use AI to provide clear, step-by-step instructions for existing assignments or projects. Starter prompt: "[copy and paste or attach existing assignment] Rewrite this assignment into a clear, student-facing brief that supports Universal Design for Learning (UDL). Focus on clarity, accessibility, and step-by-step guidance. Use plain, direct language that anticipates confusion and avoids jargon."
   - Consider an autoresearch loop: an agent that audits each notes page, tutorial, and LiaScript deck against WCAG (checked with WAVE) and the UDL principles, applies fixes, re-evaluates, and iterates until the pages pass. (added 2026-10-29)
 
-- [ ] Investigate GitHub Codespaces as the course development environment (setup, devcontainer, cost and student quotas, fit with the OpenCode and Docker workflow). (added 2026-10-29)
+- [x] Investigate GitHub Codespaces as the course development environment (fallback note added in CS357-W1) (setup, devcontainer, cost and student quotas, fit with the OpenCode and Docker workflow). (added 2026-10-29)
 
 - [x] Let a team marked not yet at a sprint check show the item by the next class meeting for credit. (added 2026-10-31)
 
-- [ ] Align the lectures, tutorials, and activities with the assignments and labs, so that each one prepares students for the assignment it leads to.
+- [x] Align the lectures, tutorials, and activities with the assignments and labs, so that each one prepares students for the assignment it leads to.
 
-- [ ] Simplify the Overview assignment and streamline its software setup.
+- [x] Simplify the Overview assignment and streamline its software setup. (CS357-W1)
 
-- [ ] Refine the rubrics and the assignment steps: make each rubric row match what the assignment steps ask students to do, and make each step concrete enough to check.
-- [ ] Give each lab and assignment a component that relates directly to the team project, so the work students do in labs and assignments also moves their project forward. (added 2026-11-09)
+- [x] Refine the rubrics and the assignment steps: make each rubric row match what the assignment steps ask students to do, and make each step concrete enough to check.
+- [x] Give each lab and assignment a component that relates directly to the team project, so the work students do in labs and assignments also moves their project forward. (added 2026-11-09)
 
-- [ ] Break the AI Workbench lecture, tutorial, and Overview assignment into a gentler start. Teach only the shell, Git, and agent setup students need right away. Move Docker and agent isolation to a later meeting.
+- [x] Break the AI Workbench lecture, tutorial, and Overview assignment into a gentler start. (CS357-W1) Teach only the shell, Git, and agent setup students need right away. Move Docker and agent isolation to a later meeting.
 
-- [ ] Use a developer agent skill in a CS357 lab or project checkpoint. Choose one focused skill from [Matt Pocock’s skills](https://github.com/mattpocock/skills) or [Poteto’s Noodle skills](https://github.com/poteto/noodle/tree/main/skills), such as a testing or code-review workflow. Have students apply it to a small change and explain how they checked the result.
+- [x] Use a developer agent skill in a CS357 lab or project checkpoint. (Local Agent lab terse-helper task) Choose one focused skill from [Matt Pocock’s skills](https://github.com/mattpocock/skills) or [Poteto’s Noodle skills](https://github.com/poteto/noodle/tree/main/skills), such as a testing or code-review workflow. Have students apply it to a small change and explain how they checked the result.
 
-- [ ] Simplify the lectures so they build up the scaffolding the assignments need, which then lets the assignments carry less scaffolding themselves.
+- [x] Simplify the lectures so they build up the scaffolding the assignments need, which then lets the assignments carry less scaffolding themselves.
 
 - [ ] Look at my own AI setups and structure the class lectures, labs, and assignments around them: the multi-agent workbench of terminal panes (several coding-agent harnesses side by side, each with its own model and quota), a shared rule book (AGENTS.md) that every agent reads, permission policies and hooks that ask before deleting, sudo, or touching secrets, a shared job board (kanban cards) that any agent can resume from, native subagents briefed with fresh context and a model chosen for each job, planned context resets with written handoffs, scheduled no-model checks (crons) that nudge agents, cross-model code reviews, and throwaway Docker containers for builds and tests. Map each piece to a unit (coding agents, skills, hooks and permissions, MCP and tool use, multi-agent orchestration, evaluation and evidence) and build a lab in which students assemble a small version of it step by step, one piece at a time. (added 2026-11-29)
-- [ ] Consider consolidating the tutorial pages, including the ones the syllabus does not link, so that the course keeps only the tutorials that correspond to the course schedule.  Merge or retire the rest, and update the links to any page that moves, with a redirect from its old address. (added 2026-11-29)
-- [ ] Break up assignment and project deliverables into smaller pieces, each with its own deadline, so students submit and get feedback on each piece in turn. (added 2026-11-29)
+- [x] Consider consolidating the tutorial pages, including the ones the syllabus does not link, so that the course keeps only the tutorials that correspond to the course schedule.  Merge or retire the rest, and update the links to any page that moves, with a redirect from its old address. (added 2026-11-29)
+- [x] Break up assignment and project deliverables into smaller pieces, each with its own deadline, so students submit and get feedback on each piece in turn. (added 2026-11-29)
 - [ ] Organize and streamline the project process and team organization (added 2026-12-02). Things to tackle:
   - **Team formation and size:** settle how teams form and the team size (this semester is 4 teams of 4 per the syllabus), and whether the team survey (`asmt-teamsurvey.md`) drives formation.
   - **Roles:** collapse the two role sets into one (see the earlier entry) and write it once.
   - **Milestones and check-ins:** a short, predictable list of sprint boundaries and check-ins, each with one owner and one date, in step with the sprint-grading and rebalancing entries above.
   - **Project page and rubric consolidation:** one place for the final project, proposal and project-thread instructions and one rubric, with the other pages linking to it.
   - **Duplicated or conflicting instructions to reconcile (pointers only):** `_pages/Projects/proj-finalproject.md`, `_pages/Projects/proj-finalprojectproposal.md` and `_pages/Projects/proj-pblthread.md` (sprint check, standups, roles), `_pages/syllabus.md` (team size and Demo Day: four teams, about fifteen minutes each), and the OneNote Class Agendas for the project sessions.
-- [ ] Condense the course material and align it with the assignments: make class notes and tutorials concise and cohesive, put each example where students need it for an assignment, and replace repeated explanations with links. (added 2026-12-02)
-- [ ] Make the LiaScript decks flow more like the teaching briefs (the order and pacing used in class), and move the other material into tutorials linked from the decks; add a speaker view in LiaScript if it supports one. (added 2026-12-07)
+- [x] Condense the course material and align it with the assignments: make class notes and tutorials concise and cohesive, put each example where students need it for an assignment, and replace repeated explanations with links. (added 2026-12-02)
+- [x] Make the LiaScript decks flow more like the teaching briefs (speaker-view clause moved to the LiaScript fork TODO, Bill 2026-12-31) (the order and pacing used in class), and move the other material into tutorials linked from the decks; add a speaker view in LiaScript if it supports one. (added 2026-12-07)
 
-- [ ] Assignments: add a first-draft due date before each final due date. Grade the first draft all-or-nothing on submission, with heavy written feedback. Grade the final draft partly on how well the student incorporated that feedback and reflected on it, including a short reflection on the changes.
+- [x] Assignments: add a first-draft due date before each final due date. Grade the first draft all-or-nothing on submission, with heavy written feedback. Grade the final draft partly on how well the student incorporated that feedback and reflected on it, including a short reflection on the changes.

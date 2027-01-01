@@ -23,9 +23,9 @@ info:
       rlink: "Activities/liascript-projectstudio.md"
       liapage: true
     - rtitle: "Explainability"
-      rlink: "../Tutorials/Explainability"
+      rlink: "Tutorials/BiasProbes#check-the-explanation"
     - rtitle: "ShipIt: Build, Test, CI, and Publish One Artifact"
-      rlink: "../Tutorials/ShipIt"
+      rlink: "Tutorials/TestingAgents#part-iii-shipit-specify-verify-ci-publish"
     - rtitle: "Demo Day: External Guests and Technical Interview Practice"
       rlink: "../Tutorials/DemoDay"
     - rtitle: "Problem Solving VALUE Rubric (AAC&U); the six problem-solving criteria in the rubric below are quoted from it"

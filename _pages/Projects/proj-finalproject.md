@@ -87,9 +87,9 @@ info:
       rlink: "Activities/liascript-projectstudio.md"
       liapage: true
     - rtitle: "Explainability"
-      rlink: "../Tutorials/Explainability"
+      rlink: "Tutorials/BiasProbes#check-the-explanation"
     - rtitle: "ShipIt: Build, Test, CI, and Publish One Artifact"
-      rlink: "../Tutorials/ShipIt"
+      rlink: "Tutorials/TestingAgents#part-iii-shipit-specify-verify-ci-publish"
     - rtitle: "Demo Day: External Guests and Technical Interview Practice"
       rlink: "../Tutorials/DemoDay"
     - rtitle: "Problem Solving VALUE Rubric (AAC&U); the six problem-solving criteria in the rubric below are quoted from it"
@@ -282,7 +282,7 @@ Use the [Final Project Proposal]({{ site.baseurl }}/Projects/FinalProjectProposa
 
 ## Phase 3: Sprints
 
-> **Reference.**  Each sprint ends with a retrospective, and [Coordinating a Team Project]({{ site.baseurl }}/Tutorials/ProjectCoordination#a-retrospective) shows a short one.
+> **Reference.**  Each sprint ends with a retrospective, and [Coordinating a Team Project]({{ site.baseurl }}/Tutorials/AgentTeams#a-retrospective) shows a short one.
 
 Follow your direction's sprint requirements and the [course schedule]({{ site.baseurl }}/).  Keep agendas, notes, owners and dates under your [signed charter]({{ site.baseurl }}/Projects/Teams).  Preserve the drafting history and collect all signatures at every milestone.
 
@@ -349,7 +349,7 @@ Answer individually in your final submission:
 
 ## Publish Gate
 
-Publishing is effectively irreversible, so every team passes this gate before it publishes.  The [ShipIt guide]({{ site.baseurl }}/Tutorials/ShipIt) walks through each step.
+Publishing is effectively irreversible, so every team passes this gate before it publishes.  The [ShipIt guide]({{ site.baseurl }}/Tutorials/TestingAgents#part-iii-shipit-specify-verify-ci-publish) walks through each step.
 
 **Directions A and C.**
 

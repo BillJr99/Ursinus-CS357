@@ -153,11 +153,11 @@ rpc(3, "tools/call", {"name": "search_notes",
 server.terminate()
 ```
 
-The four JSON-RPC messages (`initialize` -> `notifications/initialized` -> `tools/list` -> `tools/call`) let any client discover tools at runtime.  The model chooses, the client executes, and the server enforces checks.  (Path B of [Read Gmail](https://www.billmongan.com/Ursinus-CS357/Tutorials/GmailReadOnly#path-b-self-hosted-mcp) serves the same MCP protocol over HTTP.)
+The four JSON-RPC messages (`initialize` -> `notifications/initialized` -> `tools/list` -> `tools/call`) let any client discover tools at runtime.  The model chooses, the client executes, and the server enforces checks.  (Path B of [Read Gmail](https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents#path-b-self-hosted-mcp) serves the same MCP protocol over HTTP.)
 
 ### Demo 3: An Agent That Can See One Folder
 
-Follow *Try It: An Agent That Can See One Folder* in [Agent Containers and Isolation](https://www.billmongan.com/Ursinus-CS357/Tutorials/ContainerIsolation) (or [cs357-agent-box.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-agent-box.sh)).
+Follow *Try It: An Agent That Can See One Folder* in [Agent Containers and Isolation](https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker#1-images-and-containers) (or [cs357-agent-box.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-agent-box.sh)).
 
 ---
 
@@ -590,7 +590,7 @@ description: >
 
 1. **Trace your own agent.**  Add `log_event` to your Local Agent lab loop, run three steps, and inspect `grep '"phase": "act"' .ai/trace.jsonl`.
    *You've succeeded when:* every `act` line carries a real `rule` from your charter and at least one trace line reveals something the transcript hid.
-2. **The mid-session swap.**  An agent has 10 minutes of quota left with 12/14 tests passing.  Order and defend: (A) commit the passing subset + docs; (B) append a `SESSION.md` entry naming the 2 failing tests and Next Safe Action; (C) stop starting new work; (D) update `CURRENT_TASK.md` Reality Check to 12/14 with command; (E) start a fresh agent with the kickoff prompt ([Agent Governance](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentGovernance)).
+2. **The mid-session swap.**  An agent has 10 minutes of quota left with 12/14 tests passing.  Order and defend: (A) commit the passing subset + docs; (B) append a `SESSION.md` entry naming the 2 failing tests and Next Safe Action; (C) stop starting new work; (D) update `CURRENT_TASK.md` Reality Check to 12/14 with command; (E) start a fresh agent with the kickoff prompt ([Agent Governance](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCaseStudies)).
    *You've succeeded when:* you name the single step whose omission most likely causes duplicated or destroyed work.
 
 ## Reflection Prompt
@@ -603,15 +603,15 @@ description: >
 
 ## Further Reading
 
-- [Handoff Protocols](https://www.billmongan.com/Ursinus-CS357/Tutorials/HandoffProtocols), claims, stale claims, and the handoff skill from Part IV, written for a repository you choose.
+- [Handoff Protocols](https://www.billmongan.com/Ursinus-CS357/Tutorials/OrchestrationPatterns#part-ii-handoff-through-a-durable-medium), the claim protocol and the handoff skill from Part II, written for a repository you choose.
 - Liu et al.  "Lost in the Middle: How Language Models Use Long Contexts."  *TACL* (2024).  The attention-quality force from Part I.
 - OpenTelemetry Documentation: https://opentelemetry.io/docs/ and the OpenTelemetry Semantic Conventions for LLMs (GenAI): https://opentelemetry.io/docs/specs/semconv/gen-ai/.  The vendor-neutral standard for the spans in Section 3.
 - Charity Majors, Liz Fong-Jones, and George Miranda.  *Observability Engineering.*  O'Reilly Media, 2022.
 - Charity Majors.  "Observability is a Many-Splendored Thing." https://charity.wtf/2020/03/03/observability-is-a-many-splendored-thing/
 - Jaeger Distributed Tracing: https://www.jaegertracing.io/
 - Anthropic engineering blog.  "How we built our multi-agent research system" (2025, online), on verification and state in long-running agents.
-- This course: [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability), the full three-pillars tutorial with the OpenTelemetry example and the token accounting code for OpenCode and Ollama; [Governing Coding Agents](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentGovernance), the case study the `.ai/` directory comes from; and the [agent templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md), including [`AGENT_HANDOFF_KICKOFF.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/AGENT_HANDOFF_KICKOFF.md) and [`SESSION.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/SESSION.md).
-- This course: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills), whose claim-protocol section is the handoff skill that exercise 4 borrows from; [The Second Brain](https://www.billmongan.com/Ursinus-CS357/Tutorials/SecondBrain) and [Syncing Obsidian to GitHub](https://www.billmongan.com/Ursinus-CS357/Tutorials/ObsidianSync), for the vault as a shared-folder channel.
+- This course: [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement#token-accounting-counting-what-every-call-spends), the full three-pillars tutorial with the OpenTelemetry example and the token accounting code for OpenCode and Ollama; [Governing Coding Agents](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCaseStudies), the case study the `.ai/` directory comes from; and the [agent templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md), including [`AGENT_HANDOFF_KICKOFF.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/AGENT_HANDOFF_KICKOFF.md) and [`SESSION.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/SESSION.md).
+- This course: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills), whose claim-protocol section is the handoff skill that exercise 4 borrows from; [The Second Brain](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#part-iii-the-vault-as-long-term-memory) and [Syncing Obsidian to GitHub](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#part-iii-the-vault-as-long-term-memory), for the vault as a shared-folder channel.
 - This course: [How I AI](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-howiai.md), where the handoff entry was first read, and [Memory and the Small Context Window Principle](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext), where the arithmetic in Model 1 comes from.
 
 ---
@@ -655,7 +655,7 @@ You switch your helper to `"stream": true`, and the token column fills with zero
 [( )] They are spread across every chunk, and the helper has to add them up
 [( )] They move to the HTTP response headers
 
-For full token logging (`token_usage.py`, `metered`, `opencode export`), see the [token accounting section of the Observability tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability#token-accounting-counting-what-every-call-spends).
+For full token logging (`token_usage.py`, `metered`, `opencode export`), see the [token accounting section of the Observability tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement#token-accounting-counting-what-every-call-spends).
 
 ---
 

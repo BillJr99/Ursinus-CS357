@@ -132,7 +132,7 @@ Plan for [three sprints]({{ site.baseurl }}/Projects/FinalProject#phase-3-sprint
 > **Paste into your submission.**
 > - Show who holds each role in each sprint.  Follow the [team rotation rules]({{ site.baseurl }}/Projects/Teams) so each member holds every role.
 > - How progress will be assessed at each sprint boundary.
-> - A shared **GANTT-style timeline** mapping tasks to the three sprints, with a named owner and an honest duration on every task.  [Coordinating a Team Project]({{ site.baseurl }}/Tutorials/ProjectCoordination#a-gantt-style-timeline) shows one.
+> - A shared **GANTT-style timeline** mapping tasks to the three sprints, with a named owner and an honest duration on every task.  [Coordinating a Team Project]({{ site.baseurl }}/Tutorials/AgentTeams#a-gantt-style-timeline) shows one.
 > - A **Responsible AI measurement plan** for the Responsible AI Report your final submission must include.  Fill in this form, and start measuring in Sprint 1:
 >   ```text
 >   Tokens: how we count them (OpenCode's session token display, or Ollama's prompt_eval_count and eval_count), and how we turn them into energy, carbon, and cost.  Owner:

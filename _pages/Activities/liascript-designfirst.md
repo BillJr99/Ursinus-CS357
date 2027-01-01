@@ -148,7 +148,7 @@ Add one failure mode this table does not cover, with all four columns.  Consider
 
 ## Model 3: Cross-Team Design Critique
 
-Twenty minutes, one card each way, while there is still time to change course.  Pair with the team I name and swap design drafts.  Write one [SQR card](https://www.billmongan.com/Ursinus-CS357/Tutorials/PeerReview) for the other team.
+Twenty minutes, one card each way, while there is still time to change course.  Pair with the team I name and swap design drafts.  Write one [SQR card](https://www.billmongan.com/Ursinus-CS357/Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins) for the other team.
 
 | Minutes | Step |
 |---|---|

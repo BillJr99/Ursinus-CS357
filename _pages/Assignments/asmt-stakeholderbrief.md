@@ -44,7 +44,7 @@ info:
     - rtitle: "The Project Thread (semester map, team playbook, and assessment philosophy)"
       rlink: "../Projects/PBLThread"
     - rtitle: "Structured Peer Review: the SQR protocol used at the brief exchange"
-      rlink: "../Tutorials/PeerReview"
+      rlink: "Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins"
     - rtitle: "Shulman, L. S. (2005).  Pedagogies of Uncertainty.  Liberal Education, 91(2), 18-25."
 
 tags:
@@ -106,7 +106,7 @@ Follow these phases as a team. Check the [course schedule]({{ site.baseurl }}/) 
 - At the September 8 kickoff, start the [team charter]({{ site.baseurl }}/Projects/Teams). Have your Scribe record your liaison and invitation. Your first team meeting is for teammates. Interview the partner separately after confirmation.
 - Use the roster I distribute in class. It stays off the website.
 - Message me on Teams to confirm a choice or request an introduction.
-- Read [Structured Peer Review]({{ site.baseurl }}/Tutorials/PeerReview) before exchanging drafts.
+- Read [Structured Peer Review]({{ site.baseurl }}/Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins) before exchanging drafts.
 
 Start contacting partners on September 8. Ask for an introduction on September 15 if you still need one.
 
@@ -234,7 +234,7 @@ Use permitted quotes and check each claim against the packet. Explain what each 
 
 ## Phase 5: Exchange Drafts and Revise
 
-Exchange drafts in class October 6 using [Structured Peer Review]({{ site.baseurl }}/Tutorials/PeerReview). Repeat this process at the proposal and gallery walk.
+Exchange drafts in class October 6 using [Structured Peer Review]({{ site.baseurl }}/Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins). Repeat this process at the proposal and gallery walk.
 
 > **Do this.**
 > 1. Bring your team's draft brief to the session.

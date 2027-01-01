@@ -29,7 +29,7 @@ info:
       rlink: "Activities/liascript-promptengineering.md"
       liapage: true
     - rtitle: "RESTful LLM Access, and the api/v1 endpoints"
-      rlink: "../Tutorials/RESTLLMAPI"
+      rlink: "Tutorials/LLMServing#part-iv-calling-a-model-over-http"
     - rtitle: "Ollama API Documentation"
       rlink: "https://github.com/ollama/ollama/blob/main/docs/api.md"
     - rtitle: "Ollama Structured Outputs (required structured-output segment)"

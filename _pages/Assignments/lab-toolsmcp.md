@@ -46,7 +46,7 @@ info:
     - rtitle: "Hugging Face MCP Course (built with Anthropic): protocol, building a server, connecting clients"
       rlink: "https://huggingface.co/learn/mcp-course/"
     - rtitle: "Optional background: MCP, REST, and OAuth 2.0, for what happens behind the sign-in page"
-      rlink: "../Tutorials/MCPOAuth"
+      rlink: "Tutorials/LocalAgentFromScratch#part-iii-mcp-rest-and-oauth-20"
 
 tags:
   - lab
@@ -110,7 +110,7 @@ Every server below is one you can use **without creating an OAuth app, registeri
 
 The no-sign-in servers are the quickest path and are a fine choice on either route.  One server is enough for this lab.  The browser sign-in servers are only worth picking if you already use that service: the point is to reach your own data, not to create an account for a lab.
 
-> **Why no app registration?**  The browser sign-in servers support *dynamic client registration*.  When opencode first gets a 401 from one of them, it registers itself with the server, opens your browser to the service's own sign-in page, and stores the token it gets back.  The OneNote server ships with its own public client ID and uses the *device code* flow: it prints a short code, you enter that code at Microsoft's sign-in page in your browser, and the server stores the token.  In neither case do you create anything in a developer portal, and in neither case does a secret pass through the chat.  The [MCP, REST, and OAuth 2.0 tutorial]({{ site.baseurl }}/Tutorials/MCPOAuth) explains what is happening behind that sign-in page, if you are curious.
+> **Why no app registration?**  The browser sign-in servers support *dynamic client registration*.  When opencode first gets a 401 from one of them, it registers itself with the server, opens your browser to the service's own sign-in page, and stores the token it gets back.  The OneNote server ships with its own public client ID and uses the *device code* flow: it prints a short code, you enter that code at Microsoft's sign-in page in your browser, and the server stores the token.  In neither case do you create anything in a developer portal, and in neither case does a secret pass through the chat.  The [MCP, REST, and OAuth 2.0 tutorial]({{ site.baseurl }}/Tutorials/LocalAgentFromScratch#part-iii-mcp-rest-and-oauth-20) explains what is happening behind that sign-in page, if you are curious.
 
 > **OneNote, specifically.**  Microsoft does not publish an official OneNote MCP server.  The example uses `@softeria/ms-365-mcp-server`, an open-source community server, which makes it a good case for the trust question in Part C.  Sign in with a **personal** Microsoft account, and set `MS365_MCP_TENANT_ID=consumers` so the sign-in survives its first refresh.  A college account may be blocked by an administrator-consent screen.  If you see one, switch to a personal account or pick another server; do not ask IT to approve it for a lab.
 

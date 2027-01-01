@@ -233,5 +233,5 @@ Direction B teams use the minutes template for every meeting; their deliverables
 ## Where the Detail Lives
 
 - [Project Thread]({{ site.baseurl }}/Projects/PBLThread): the semester map, the playbook, and the sprint boundaries.
-- [Structured Peer Review]({{ site.baseurl }}/Tutorials/PeerReview): SQR cards for reviewing other teams' artifacts, and the protocol for receiving one.
-- [Coordinating a Team Project]({{ site.baseurl }}/Tutorials/ProjectCoordination): GANTT-style timeline, pre-mortem, standup, decision log, retrospective.
+- [Structured Peer Review]({{ site.baseurl }}/Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins): SQR cards for reviewing other teams' artifacts, and the protocol for receiving one.
+- [Coordinating a Team Project]({{ site.baseurl }}/Tutorials/AgentTeams#a-retrospective): GANTT-style timeline, pre-mortem, standup, decision log, retrospective.

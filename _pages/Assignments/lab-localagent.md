@@ -63,7 +63,7 @@ info:
       rlink: "Activities/liascript-promptengineering.md"
       liapage: true
     - rtitle: "RESTful LLM Access, and the api/v1 endpoints"
-      rlink: "../Tutorials/RESTLLMAPI"
+      rlink: "Tutorials/LLMServing#part-iv-calling-a-model-over-http"
     - rtitle: "Ollama API Documentation"
       rlink: "https://github.com/ollama/ollama/blob/main/docs/api.md"
     - rtitle: "Ollama Structured Outputs (required structured-output segment)"
@@ -129,8 +129,8 @@ On the no-code path, read "log" as "exported chat transcript" and "code" as "con
 - [Running Your Own AI]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-localai.md): Ollama, OpenWebUI, and the REST API.
 - [Agent Loop Activity]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-agentloop.md): the perceive, plan, act, remember cycle.
 - [Prompt Engineering as Agent Design]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-promptengineering.md): ROLE, GOAL, TOOLS, FORMAT, GUARDRAILS.
-- [Python Essentials]({{ site.baseurl }}/Tutorials/PythonEssentials): dictionaries, JSON, `try`, and `requests`, if you want a refresher.
-- [RESTful LLM Access]({{ site.baseurl }}/Tutorials/RESTLLMAPI): the HTTP call behind every step of Part 1.
+- [Python Essentials]({{ site.baseurl }}/Tutorials/Shell): dictionaries, JSON, `try`, and `requests`, if you want a refresher.
+- [RESTful LLM Access]({{ site.baseurl }}/Tutorials/LLMServing#part-iv-calling-a-model-over-http): the HTTP call behind every step of Part 1.
 
 **Tools to install.**
 
@@ -146,7 +146,7 @@ ollama pull llama3.2
 
 > **For the tool-calling parts.**  `qwen2.5:3b` calls tools far more reliably than `llama3.2`.  Either model is accepted; if your tools do not fire reliably, set `"model": "qwen2.5:3b"` in `config.json` and name the model in your writeup.
 
-**Using a model other than your local Ollama?**  Follow [Adding a provider]({{ site.baseurl }}/Tutorials/OpenCodeSetup#adding-a-provider), and never type or paste a key into an opencode prompt.
+**Using a model other than your local Ollama?**  Follow [Adding a provider]({{ site.baseurl }}/Tutorials/AgentCLIs#part-i-one-anatomy-many-tools), and never type or paste a key into an opencode prompt.
 
 **Health check.**  Run this before you do anything else.  It asks the Ollama server which models it has on disk:
 
@@ -251,4 +251,4 @@ Keep a metacognitive learning log for this lab in your readme.  In the spirit of
 
 ## Looking Ahead
 
-This lab stops at a working agent loop with reliable structured output.  Connecting an agent to tools over **MCP** is the subject of the [Tools and MCP Lab]({{ site.baseurl }}/Assignments/ToolsMCP), handed out after the tool use and MCP sessions.  Putting a tool server in a hardened container and sizing its blast radius is the subject of the [Agent Containers and Isolation]({{ site.baseurl }}/Tutorials/ContainerIsolation) tutorial.  Nothing in this lab requires either.
+This lab stops at a working agent loop with reliable structured output.  Connecting an agent to tools over **MCP** is the subject of the [Tools and MCP Lab]({{ site.baseurl }}/Assignments/ToolsMCP), handed out after the tool use and MCP sessions.  Putting a tool server in a hardened container and sizing its blast radius is the subject of the [Agent Containers and Isolation]({{ site.baseurl }}/Tutorials/Docker#1-images-and-containers) tutorial.  Nothing in this lab requires either.

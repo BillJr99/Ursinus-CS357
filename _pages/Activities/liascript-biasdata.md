@@ -415,7 +415,7 @@ The two carbon figures disagree by more than an order of magnitude.  That is a f
 - Schwartz, R. et al. "Green AI." *Communications of the ACM* 63(12): 54-63 (2020).
 - Strubell, E., Ganesh, A., and McCallum, A. "Energy and Policy Considerations for Deep Learning in NLP." *ACL* (2019).
 - Jevons, W.S. *The Coal Question.*  Macmillan (1865), Chapter 7.
-- [AI for Accessibility](https://www.billmongan.com/Ursinus-CS357/Tutorials/AIAccessibility), a self-paced tutorial: if your project touches a community partner with access needs, your data and oversight sections have another audience.
+- [AI for Accessibility](https://www.billmongan.com/Ursinus-CS357/Tutorials/EthicalFrameworks#can-everyone-use-the-control), a self-paced tutorial: if your project touches a community partner with access needs, your data and oversight sections have another audience.
 
 ---
 
