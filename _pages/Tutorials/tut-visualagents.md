@@ -102,6 +102,89 @@ Interactive apps such as an AI coaching tool stay maintainable and safe when spl
 
 ---
 
+## Part IV: Worked App: AI Chess Coach
+
+### 1. Try the App First
+
+Download or open [`chess-ai-coach.html`](https://www.billmongan.com/Ursinus-CS357/files/apps/chess-ai-coach.html).  Because browsers restrict `fetch` from `file://` pages, serve the folder locally and open `http://localhost:8000/chess-ai-coach.html`:
+
+```bash
+python -m http.server 8000
+```
+
+Leave the provider on **Local only** and play a few moves.  The board enforces full chess rules and replies with no AI and no API key: the language model is an addition on top of the deterministic domain layer, not the engine.
+
+### 2. One Function, Three Providers
+
+Every call site invokes one dispatcher (`callTextModel(providerConfig, prompt, { maxTokens, temperature })`) so the rest of the app never cares which provider is active:
+
+```js
+async function callTextModel(providerConfig, prompt, { maxTokens = 500, temperature = 0.2 } = {}) {
+  const provider = providerConfig.provider;
+  if (provider === "anthropic") { /* POST to api.anthropic.com/v1/messages */ }
+  if (provider === "openai")    { /* POST to api.openai.com/v1/chat/completions */ }
+  if (provider === "openwebui") { /* POST to <baseUrl>/api/chat/completions */ }
+  throw new Error("Unsupported AI provider.");
+}
+```
+
+The request bodies are nearly identical; only authentication and the reply path differ:
+
+| | Anthropic | OpenAI | Open WebUI / Ollama |
+|---|---|---|---|
+| **URL** | `api.anthropic.com/v1/messages` | `api.openai.com/v1/chat/completions` | `<baseUrl>/api/chat/completions` |
+| **Auth header** | `x-api-key: <key>` + `anthropic-version` | `Authorization: Bearer <key>` | `Authorization: Bearer <key>` *(optional)* |
+| **Reply text** | `data.content[].text` | `data.choices[0].message.content` | `data.choices[0].message.content` |
+| **Paid key?** | Yes | Yes | No (local model) |
+{: .tb-full}
+
+### 3. Structured JSON Output With a Fallback
+
+UI gauges (evaluation bar, Elo meter) need numbers, not prose.  Stack three defenses: ask for JSON at `temperature: 0`, strip markdown code fences, and fall back safely if parsing or type checking fails:
+
+```js
+async function getAIEvaluation(providerConfig, fen) {
+  const prompt = `You are a chess engine. Given this FEN, estimate the evaluation from White's` +
+    ` perspective as a single number. Respond ONLY with a JSON object like {"eval": 0.5}. FEN: ${fen}`;
+  const text = await callTextModel(providerConfig, prompt, { maxTokens: 120, temperature: 0 });
+  const parsed = safeJsonParse(text.replace(/```json|```/g, "").trim(), {});
+  return typeof parsed.eval === "number" ? parsed.eval : 0;
+}
+
+function safeJsonParse(text, fallback) {
+  try { return JSON.parse(text); } catch { return fallback; }
+}
+```
+
+### 4. Backend Key Proxy
+
+In production, never ship cloud keys in browser JavaScript.  Read `PROVIDER_API_KEY` from the server environment and forward requests through a thin proxy (or point the app at local Ollama/Open WebUI so there is no cloud key to leak):
+
+> Runs on your machine in a terminal, not in the page sandbox.
+{: .tb-warning data-title="Runs on your machine, not here"}
+
+```python
+# minimal_proxy.py - set export PROVIDER_API_KEY="..." in your shell, never commit it
+import os, requests
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+API_KEY = os.environ["PROVIDER_API_KEY"]
+
+@app.post("/api/coach")
+def coach():
+    user_prompt = request.get_json()["prompt"]
+    r = requests.post(
+        "https://api.openai.com/v1/chat/completions",
+        headers={"Authorization": f"Bearer {API_KEY}"},
+        json={"model": "gpt-4.1-mini", "messages": [{"role": "user", "content": user_prompt}]},
+        timeout=120,
+    )
+    return jsonify({"text": r.json()["choices"][0]["message"]["content"]})
+```
+
+---
+
 ## Exercises
 
 1. **Compare visual vs. code RAG.**  Run your RAG Knowledge Base Lab golden questions against both your Python script and your Langflow REST endpoint.  *You've succeeded when* you report any score delta and identify the exact setting (chunk size, $k$, or prompt wording) that caused it.
