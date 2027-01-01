@@ -249,7 +249,7 @@ The primary value MCP adds over each team writing custom tool integrations is:
 [( )] It eliminates the need for authentication
 [( )] It runs tools inside the model for speed
 
-*(For a no-code connector comparison with Power Automate, see [Agentic OpenWebUI and No-Code Integration](https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMServing#part-v-openwebui-as-an-agent-frontend).)*
+*(For a no-code connector comparison with Power Automate, see [OpenWebUI as an Agent Frontend](https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMServing#part-v-openwebui-as-an-agent-frontend).)*
 
 ---
 

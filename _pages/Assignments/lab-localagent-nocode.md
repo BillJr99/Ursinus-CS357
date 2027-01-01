@@ -28,7 +28,7 @@ info:
     - rtitle: "Prompt Engineering as Agent Design: System Prompts, Personas, and Comparing Models"
       rlink: "Activities/liascript-promptengineering.md"
       liapage: true
-    - rtitle: "RESTful LLM Access, and the api/v1 endpoints"
+    - rtitle: "Serving and Calling Models, and the api/v1 endpoints"
       rlink: "../Tutorials/LLMServing#part-iv-calling-a-model-over-http"
     - rtitle: "Ollama API Documentation"
       rlink: "https://github.com/ollama/ollama/blob/main/docs/api.md"

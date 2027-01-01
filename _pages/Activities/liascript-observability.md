@@ -157,7 +157,7 @@ The four JSON-RPC messages (`initialize` -> `notifications/initialized` -> `tool
 
 ### Demo 3: An Agent That Can See One Folder
 
-Follow *Try It: An Agent That Can See One Folder* in [Agent Containers and Isolation](https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker#1-images-and-containers) (or [cs357-agent-box.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-agent-box.sh)).
+Follow *Try It: An Agent That Can See One Folder* in [Docker, Containers, and the Course Container](https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker#1-images-and-containers) (or [cs357-agent-box.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-agent-box.sh)).
 
 ---
 
@@ -611,7 +611,7 @@ description: >
 - Jaeger Distributed Tracing: https://www.jaegertracing.io/
 - Anthropic engineering blog.  "How we built our multi-agent research system" (2025, online), on verification and state in long-running agents.
 - This course: [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement#token-accounting-counting-what-every-call-spends), the full three-pillars tutorial with the OpenTelemetry example and the token accounting code for OpenCode and Ollama; [Governing Coding Agents](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCaseStudies), the case study the `.ai/` directory comes from; and the [agent templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md), including [`AGENT_HANDOFF_KICKOFF.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/AGENT_HANDOFF_KICKOFF.md) and [`SESSION.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/SESSION.md).
-- This course: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills), whose claim-protocol section is the handoff skill that exercise 4 borrows from; [The Second Brain](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#part-iii-the-vault-as-long-term-memory) and [Syncing Obsidian to GitHub](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#part-iii-the-vault-as-long-term-memory), for the vault as a shared-folder channel.
+- This course: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills), whose claim-protocol section is the handoff skill that exercise 4 borrows from; [Memory, Context, and the Vault](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#part-iii-the-vault-as-long-term-memory) and [The Vault as Long-Term Memory](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#part-iii-the-vault-as-long-term-memory), for the vault as a shared-folder channel.
 - This course: [How I AI](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-howiai.md), where the handoff entry was first read, and [Memory and the Small Context Window Principle](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext), where the arithmetic in Model 1 comes from.
 
 ---

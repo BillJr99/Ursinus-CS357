@@ -506,7 +506,7 @@ Today's loops feed the [Multi-Agent Patterns lab](https://www.billmongan.com/Urs
 
 ---
 
--> Coming Up Next: *Judge Pipeline Workshop: Build and Audit a Judge* turns today's Part IV into code: you hand-score three submissions, build a judge that reads the rubric as data, writes a `grades.csv`, checks its own quoted evidence, and reruns it as a promptfoo configuration.  Have Ollama with `llama3.2`, Node.js, and your Model 6 autopsy ready.
+-> Coming Up Next: *RAG Worked Example: Build the Pipeline Together* (Week 10) builds the RAG pipeline you critiqued here.  *Judge Pipeline Workshop* follows in Week 12: hand-score three submissions, build a judge that reads the rubric as data, writes a `grades.csv`, and reruns it as promptfoo.  Bring Ollama with `llama3.2`, Node.js, and your Model 6 autopsy.
 
 ---
 

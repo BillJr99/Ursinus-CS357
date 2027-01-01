@@ -311,32 +311,30 @@ A **hook** runs inside the harness, before the tool executes, on the actual argu
 
 ### The opencode plugin gate (the one you run)
 
-OpenCode 1.19.6 loads every `.ts` and `.js` file in `.opencode/plugins/`, and a plugin can refuse a call inside `tool.execute.before`.  The `Tool.Error` message is the reason the model reads.  Put this at `.opencode/plugins/block-rm.js`, after one `npm install @opencode/plugin@2.7.0 @opencode/schema@2.7.0` in the project:
+OpenCode 1.19.6 loads every `.ts` and `.js` file in `.opencode/plugins/`; the default export needs an `id` and a `server()` returning the hooks, and a throw inside one is the refusal.  Put this at `.opencode/plugins/block-rm.js`:
 
 ```js
-import { Plugin } from "@opencode/plugin"
-import { Tool } from "@opencode/schema/tool"
-
+// OpenCode 1.19.6: default export an object with id and server().
+// The hook signature is (input, output).
 export default {
-  ...Plugin.define({
-    id: "cs357-block-rm",
-    async setup(ctx) {
-      await ctx.tool.hook("execute.before", (event) => {
-        // event.input is the real argument the model produced, not its description.
-        if (event.tool !== "bash") return
-        const command = typeof event.input === "string" ? event.input : JSON.stringify(event.input)
+  id: "cs357-block-rm",
+  async server() {
+    return {
+      "tool.execute.before": async (input, output) => {
+        if (input.tool !== "bash") return
+        const command = (output.args && output.args.command) || ""
         if (/rm\s+-[a-zA-Z]*(rf|fr)/.test(command)) {
-          throw new Tool.Error({
-            message: "Blocked by .opencode/plugins/block-rm.js: recursive delete is not allowed. Ask the human to run it.",
-          })
+          throw new Error(
+            "Blocked by .opencode/plugins/block-rm.js: recursive delete is not allowed. Ask the human to run it."
+          )
         }
-      })
-    },
-  }),
+      },
+    }
+  },
 }
 ```
 
-**Run 1 below exercises this plugin against a real OpenCode 1.19.6 session.**
+The hook sees the command the model produced, not its description.  **Run 1 below exercises it against a real OpenCode 1.19.6 session.**  Newer releases use `Plugin.define({ id, setup(ctx) })`; the logic is unchanged.
 
 ### The same rule as a `permission` block
 

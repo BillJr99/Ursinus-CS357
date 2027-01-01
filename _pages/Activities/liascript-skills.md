@@ -187,69 +187,37 @@ A classmate says: "I wrote a safety-check skill, so now the agent will always as
 ---
 ## 2c.  A Fourth Route, and the Two Jobs a Hook Does for a Skill
 
-A hook does two jobs: **load-time** (`prompt` in OpenCode, `SessionStart` in Claude Code) puts the skill into context automatically, and **exit-time** (`Stop` in Claude Code) checks whether the work was done before letting the session end.  Only exit-time is enforcement.
+A hook does two jobs: **load-time** (`prompt` in OpenCode, `SessionStart` in Claude Code) puts the skill into context automatically, and **exit-time** (`Stop` in Claude Code) checks whether the work was done before letting the session end.
 
 ## Model 1b:  The Skill Says It, the Hook Checks It
 
-The `kickoff-interview` skill in *OpenCode Studio* promises to write interview answers to `.ai/CURRENT_TASK.md` before touching any file.  In OpenCode 1.19.6 the load-time half is a plugin at `.opencode/plugins/load-kickoff.js`; the `prompt` hook can add the skill file to each prompt:
+The `kickoff-interview` skill in *OpenCode Studio* promises to write interview answers to `.ai/CURRENT_TASK.md` before touching any file.  OpenCode 1.19.6 has neither a `Stop` hook nor a hook that loads the skill body, so name both halves.
+
+**Load-time.**  Keep the rules in the project instruction file the week-1 bench already writes (`AGENTS.md`, or the `instructions` list in `opencode.json`): a skill is chosen, instructions always apply.
+
+**Exit-time.**  With no exit hook, a missed interview cannot be a hard stop.  The nearest working thing is a pre-write gate in `.opencode/plugins/require-kickoff.js`, refusing file changes while the interview file is missing.
 
 ```js
-import { Plugin } from "@opencode/plugin"
-
-export default {
-  ...Plugin.define({
-    id: "cs357-load-kickoff",
-    async setup(ctx) {
-      await ctx.session.hook("prompt", (event) => {
-        event.prompt.files ??= []
-        event.prompt.files.push({ uri: "file://" + process.cwd() + "/.agents/skills/kickoff-interview/SKILL.md" })
-      })
-    },
-  }),
-}
-```
-
-**There is no `Stop` hook in OpenCode 1.19.6, so the exit half is said plainly rather than implied.**  The nearest working thing is the experimental `idle` hook, which can admit a synthetic message just before the session goes idle:
-
-```js
-import { Plugin } from "@opencode/plugin"
 import { existsSync } from "node:fs"
 
+// OpenCode 1.19.6: default export an object with id and server().
 export default {
-  ...Plugin.define({
-    id: "cs357-require-kickoff",
-    async setup(ctx) {
-      // Experimental in 1.19.6. With the file present this returns at once;
-      // without it the session goes back to work. No hook means a missed
-      // trigger skips the interview silently.
-      await ctx.session.hook("experimental.idle", async (event) => {
+  id: "cs357-require-kickoff",
+  async server() {
+    return {
+      "tool.execute.before": async (input, output) => {
+        if (!["edit", "write", "bash"].includes(input.tool)) return
         if (existsSync(".ai/CURRENT_TASK.md")) return
-        await ctx.session.synthetic({
-          sessionID: event.sessionID,
-          text: "The kickoff interview is not recorded in .ai/CURRENT_TASK.md.  Run it and write the answers down before stopping.",
-        })
-      })
-    },
-  }),
+        throw new Error(
+          "Blocked by .opencode/plugins/require-kickoff.js: write the kickoff interview to .ai/CURRENT_TASK.md first."
+        )
+      },
+    }
+  },
 }
 ```
 
-### The Claude Code form (second example)
-
-Claude Code has a real `Stop` hook, so the exit half is shorter there:
-
-```json
-{
-  "hooks": {
-    "SessionStart": [ { "hooks": [{ "type": "command",
-      "command": "cat $CLAUDE_PROJECT_DIR/.agents/skills/kickoff-interview/SKILL.md" }] } ],
-    "Stop": [
-      { "hooks": [{ "type": "command",
-        "command": "test -s $CLAUDE_PROJECT_DIR/.ai/CURRENT_TASK.md || { echo 'Write the kickoff interview to .ai/CURRENT_TASK.md first.' >&2; exit 2; }" } ] }
-    ]
-  }
-}
-```
+That blocks edits, not the omission: 1.19.6 cannot force the model to act at turn's end.  Claude Code has a real `Stop` hook, below.
 
 ### Critical Thinking Questions
 
