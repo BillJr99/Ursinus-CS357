@@ -91,6 +91,8 @@ Sign-up is first-come, first-served via the course sign-up sheet (link on the co
 
 ## Before You Start
 
+Budget time for reading, preparing questions and setting up slides. A good summary can still leave the room silent. Plan a question your classmates can disagree about.
+
 Read the source in full. Check unlisted sources with me for access and duplication. Decide what the class should debate and give them the background they need.
 
 ---
