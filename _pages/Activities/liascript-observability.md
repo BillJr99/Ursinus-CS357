@@ -165,7 +165,7 @@ Follow *Try It: An Agent That Can See One Folder* in [Agent Containers and Isola
 
 ## 1.  Three Forces Against Long Contexts
 
-1. **Compute ($O(n^2)$):** Attention scales quadratically with prompt length.  Going from step 1 (`300` system + `40` question = `340` tokens) to step 31 (`340 + 30 x 150 = 4,840` tokens) multiplies attention work by $(4840/340)^2 pprox 202	imes$.
+1. **Compute ($O(n^2)$):** Attention scales quadratically with prompt length.  Going from step 1 (`300` system + `40` question = `340` tokens) to step 31 (`340 + 30 x 150 = 4,840` tokens) multiplies attention work by $(4840/340)^2 \approx 202\times$.
 2. **Attention quality:** Models attend best to the beginning and end and worst to the middle ("lost in the middle", Liu et al., 2024), burying earlier steps.
 3. **Distraction:** Irrelevant history pulls the model's distribution off-task.
 
