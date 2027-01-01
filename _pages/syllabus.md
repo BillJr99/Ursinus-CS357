@@ -538,10 +538,6 @@ schedule:
   link: "Activities/liascript-howiai.md"
   liapage: true
   deliverables:
-  - dtitle: "Lab: RAG Knowledge Base Handed Out"
-    dlink: "Assignments/RAGKnowledgeBase"
-    points: "100"
-    rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
   - dtitle: "Project: Final Project Proposal Draft Handed Out"
     dlink: "Projects/FinalProjectProposal"
     points: "2.5"
@@ -623,6 +619,10 @@ schedule:
     dlink: "Assignments/ToolsMCP"
     points: "55"
     rubricpath: "_pages/Assignments/lab-toolsmcp.md"
+  - dtitle: "Lab: RAG Knowledge Base Draft Handed Out"
+    dlink: "Assignments/RAGKnowledgeBase"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
   - dtitle: "Project: Final Project Proposal Due"
     dlink: "Projects/FinalProjectProposal"
     points: "22.5"
@@ -639,11 +639,6 @@ schedule:
   title: "Agents That Talk: Multi-Agent Communication"
   link: "Activities/liascript-observability.md"
   liapage: true
-  deliverables:
-  - dtitle: "Lab: RAG Knowledge Base Due"
-    dlink: "Assignments/RAGKnowledgeBase"
-    points: "100"
-    rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
   readings:
   - rtitle: "Hamel Husain, \"Your AI Product Needs Evals\""
     rlink: "https://hamel.dev/blog/posts/evals/"
@@ -653,10 +648,14 @@ schedule:
   link: "Activities/liascript-observability.md"
   liapage: true
   deliverables:
-  - dtitle: "Lab: Multi-Agent Patterns Handed Out"
-    dlink: "Assignments/MultiAgentDebate"
-    points: "100"
-    rubricpath: "_pages/Assignments/lab-multiagentdebate.md"
+  - dtitle: "Lab: RAG Knowledge Base Draft Due"
+    dlink: "Assignments/RAGKnowledgeBase"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
+  - dtitle: "Lab: RAG Knowledge Base Final Handed Out"
+    dlink: "Assignments/RAGKnowledgeBase"
+    points: "90"
+    rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
   - dtitle: "Project: Sprint 1 Due"
     dlink: "Projects/FinalProject#sprint-checkpoints"
     points: "10"
@@ -685,6 +684,15 @@ schedule:
   title: "Training Data, Bias, and Explainability"
   link: "Activities/liascript-biasdata.md"
   liapage: true
+  deliverables:
+  - dtitle: "Lab: RAG Knowledge Base Final Due"
+    dlink: "Assignments/RAGKnowledgeBase"
+    points: "90"
+    rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
+  - dtitle: "Lab: Multi-Agent Patterns Draft Handed Out"
+    dlink: "Assignments/MultiAgentDebate"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
   readings:
   - rtitle: "Benjamin, Race After Technology, Chapters 1-2"
   - rtitle: "Coded Bias (film), before Thursday, November 19"
@@ -717,6 +725,14 @@ schedule:
   link: "Activities/liascript-projectsprint.md"
   liapage: true
   deliverables:
+  - dtitle: "Lab: Multi-Agent Patterns Draft Due"
+    dlink: "Assignments/MultiAgentDebate"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
+  - dtitle: "Lab: Multi-Agent Patterns Final Handed Out"
+    dlink: "Assignments/MultiAgentDebate"
+    points: "90"
+    rubricpath: "_pages/Assignments/lab-multiagentdebate.md"
   - dtitle: "Project: Sprint Check Due"
     dlink: "Projects/Teams#7-sprint-check"
     points: "3"
@@ -741,15 +757,14 @@ schedule:
   title: "Project Studio and Gallery Walk"
   link: "Activities/liascript-projectstudio.md"
   liapage: true
-  deliverables:
-  - dtitle: "Lab: Multi-Agent Patterns Due"
-    dlink: "Assignments/MultiAgentDebate"
-    points: "100"
-    rubricpath: "_pages/Assignments/lab-multiagentdebate.md"
 - week: "15"
   date: "0"
   title: "Project Studio and Gallery Walk (Class Switch Day: follows a Thursday schedule)"
   deliverables:
+  - dtitle: "Lab: Multi-Agent Patterns Final Due"
+    dlink: "Assignments/MultiAgentDebate"
+    points: "90"
+    rubricpath: "_pages/Assignments/lab-multiagentdebate.md"
   - dtitle: "Participation: Reading Responses Due"
     dlink: "Participation/ReadingResponses"
     points: "10"
