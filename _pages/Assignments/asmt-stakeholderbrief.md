@@ -67,7 +67,7 @@ I share the partner roster in class before kickoff. Each team interviews a real 
 
 Compare the partner’s answers with the literature review. Explain how that comparison shapes the problem you will address in your proposal.
 
-Ask what makes the work difficult before proposing a solution. Shulman (2005) calls this a pedagogy of uncertainty.
+Learn to define the problem before proposing a solution. Shulman (2005) calls this a pedagogy of uncertainty.
 
 ---
 
@@ -193,6 +193,8 @@ Ask explicitly: "May we name you and your office in our course writeup, or would
 > 3. Note separately which quotes you have permission to use.
 
 ### Step 3.4: Follow Up
+
+Use your follow-up to check your understanding and keep in touch with your partner.
 
 > **Do this.**
 > 1. Within 48 hours, send a thank-you message.
