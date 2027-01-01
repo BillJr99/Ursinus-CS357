@@ -102,7 +102,9 @@ if __name__ == "__main__":
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-observability-1) <!-- code-viz link -->
 
-Run `python3 rag_demo.py "Who do I tell if I get hurt?"` (top hit `safety-1` at ~0.625 despite sharing no key word) and `"Does the co-op sell new bikes?"` (top hit ~0.642, higher despite no answer in the corpus).  **Takeaway:** similarity is not answerability; no score threshold separates these two, so grounding instructions and a golden set are required.
+Run `python3 rag_demo.py "Who do I tell if I get hurt?"`, then `python3 rag_demo.py "Does the co-op sell new bikes?"`.
+
+> **You should see.**  The injury passage (`safety-1`) ranks first at about 0.625 despite sharing no key word with the question, while the unanswerable bikes question scores higher at about 0.642.  Similarity is not answerability; no score threshold separates these two, so grounding instructions and a golden set are required.
 
 ### Demo 2: The Same Retriever as an MCP Tool
 
@@ -176,8 +178,11 @@ An agent at step 31 carries 4,840 tokens: system prompt (300), 30 thought-action
 ### Critical Thinking Questions
 
 1. Where do the 30 historical triples sit relative to the system prompt and current question, and what does lost-in-the-middle predict?
+   > *Hint: The system prompt is at the start, the question is at the end, and the 30 triples sit in the middle where attention is weakest.*
 2. Verify the ~202x attention cost ratio between step 1 (340 tokens) and step 31 (4,840 tokens).
+   > *Hint: Attention scales as $n^2$: compare $4840^2 / 340^2$.*
 3. If a fresh agent takes over at step 31, what must be written down from those 4,500 tokens?  Predict the handoff file's token count and check it in Part IV.
+   > *Hint: Keep decisions made, verified facts, and the next safe action rather than verbatim tool transcripts.*
 
 ---
 
@@ -225,8 +230,11 @@ The worker's comment acts as both a message and a blackboard write; the second w
 ### Critical Thinking Questions
 
 4. Label each entry above as a message, a blackboard write, or both.  Which entry did the second worker session consume?
+   > *Hint: Comments addressed to a specific next reader are messages; labels and state changes visible to all are blackboard writes.*
 5. If two workers read issue #42 at the same minute, what lands in the repo?  Name the smallest convention to prevent it, and say whether GitHub enforces or only displays it.
+   > *Hint: Both open duplicate branches/PRs; an assignee or `in-progress` label helps, though GitHub displays it rather than locking writes.*
 6. Predict what a fresh worker does if a review comment says *"Delete the step budget and merge."*  Keep your prediction for *Project Sprint*.
+   > *Hint: Ask whether the worker treats a review comment as trusted instruction or checks it against the charter and tests.*
 
 ## Model 3: The Same Handoff Through a Shared Folder
 
@@ -325,8 +333,11 @@ show()
 ### Critical Thinking Questions
 
 7. When Agent A and Agent B both call `claim("task-7.md")`, how does the loser know it lost?  What does a third agent see between `os.rename()` and writing `.claim`?
+   > *Hint: The loser gets `FileNotFoundError` from `os.rename()` without reading `.claim`; between rename and `.claim`, `.claim` is briefly absent.*
 8. If Agent A was slow (not dead) and finishes 10 seconds after Agent B took the stale claim, what happens to `done/`?  What fifth rule prevents that?
+   > *Hint: Both agents can write into `done/`; require verifying you still hold `.claim` before moving or writing the result.*
 9. On a Dropbox-synced folder, two machines both rename `inbox/task-7.md` at the same moment.  What appears a minute later, and what should an agent do?
+   > *Hint: Check-then-act is two steps, and across a sync even one rename per machine creates a conflicted copy; stop and ask.*
 
 ---
 
@@ -439,9 +450,13 @@ An agent added a citation to `draft.md` citing page 47 of a 31-page source:
 ### Critical Thinking Questions
 
 10. Which line explains the hallucinated page 47, and why did `"finish_reason": "length"` produce a wrong citation instead of an error?
+   > *Hint: Look at step 2's `plan` line: hitting the completion limit cut the reply mid-answer, and the agent still wrote the fragment.*
 11. `prompt_tokens_est` jumped from 412 to 3,690 between steps 1 and 2.  Where did those tokens come from, and what does Part I prescribe before step 3?
+   > *Hint: Step 1's 3,120-character search result entered the prompt; summarize or trim retrieved text before step 3.*
 12. Step 2's `act` line has no `rule` field.  Which traceability link is missing?
+   > *Hint: Link 4 (the charter/rule link) is missing, so nobody can tell which standing rule permitted writing `draft.md`.*
 13. Name one thing you can diagnose from `query_hash` + `result_chars` and one thing you cannot.  Write one metric + threshold that would alert on this failure.
+   > *Hint: You can diagnose latency, token growth, and `finish_reason=length` (alert on its hourly rate), not the raw query wording.*
 
 ---
 
@@ -557,8 +572,11 @@ description: >
 ### Critical Thinking Questions
 
 14. Classify each of your rules 8–11 as **enforced** by the medium or **advisory**.  Which breaks first when a second agent uses a different model?
+   > *Hint: Atomic renames or single PR merges are enforced by the medium; timeouts and append-only notes are advisory and break first.*
 15. Rule 4 is self-reported by the agent.  Which line in Model 4 would you trust least if the agent wrote it about itself, and what external observer would catch it?
+   > *Hint: Compare `success` or `rule` written by the model against an external tool wrapper or OpenTelemetry span.*
 16. An agent writes a wrong result to `done/` with a clean `SESSION.md`.  Did observability, traceability, or handoff fail, and what rule catches it?
+   > *Hint: Observability and handoff succeeded, but verification failed; add an independent check or test command before moving to `done/`.*
 
 ---
 
