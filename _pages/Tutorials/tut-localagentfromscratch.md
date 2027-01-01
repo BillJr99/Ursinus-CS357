@@ -1,64 +1,38 @@
 ---
 layout: textbook
 permalink: /Tutorials/LocalAgentFromScratch
-title: "CS357: Foundations of Artificial Intelligence - Building a Local Agent From Scratch: Prompt, Remember, Iterate, Skill, Command"
+redirect_from:
+  - /Tutorials/IntroductionToRAG
+  - /Tutorials/RAGFromZero
+  - /Tutorials/MCPOAuth
+  - /Tutorials/PersonaPipeline
+title: "CS357: Foundations of Artificial Intelligence - Building Agents From Scratch: Local Loop, RAG, MCP/OAuth, and Persona Pipelines"
 info:
   coursenum: CS357
-  purpose: "To compose the five small programs from Running Your Own AI into one working agent, so that each piece is already familiar before you see how the pieces fit, and to show that the safety of an agent that runs commands comes from gates in its code rather than from instructions in its prompt."
+  purpose: "To build four core agent patterns in plain Python: a five-step local agent with code-enforced command gates, a measurable RAG pipeline, MCP and OAuth 2.0 token boundaries, and a four-persona prompt chain with code-enforced visibility."
   eyebrow: "Tutorial"
 tags:
 - agents
 - ollama
+- rag
+- mcp
+- oauth
 - skills
 - permissions
 ---
 
+{% include mathjax.html %}
+
 ## About This Tutorial
 
-This tutorial puts the five steps from *Running Your Own AI* into one program, `tiny_agent.py`.  It is about 150 lines, and every function in it is one you already wrote: `chat()` from Step 1, the history file from Step 2, the loop from Step 3, the skill loader from Step 4, and the gated command runner from Step 5.  Nothing here is new except the arrangement, plus two safety additions that Step 5 left as questions: an allowlist and a per-turn command budget.
-
-Read it after you have run all five step files yourself.  If a piece here looks unfamiliar, go back to that step and run it alone first.  That is the order this course uses for every tool: each piece in isolation, then the pieces together.
+Every production agent rests on four small mechanisms you can write and inspect in plain Python: an agent loop with permission gates, retrieval-augmented generation (RAG) measured against a golden set, authenticated tool servers over MCP and OAuth 2.0, and multi-step persona pipelines where code enforces who sees what.  Each part below stands on its own and feeds directly into the Local Agent, Tools and MCP, RAG Knowledge Base, and Multi-Agent labs.
 {: .tb-lede}
 
 ---
 
-## Key Concepts
+## Part I: One Local Agent, Five Familiar Pieces
 
-| Term | Plain-English Definition | Example You'll See |
-|------|--------------------------|--------------------|
-| **Agent loop** | Read the person's message, call the model, act on the reply, and repeat | `main()` and `take_turn()` |
-| **History file** | The file where the conversation is saved after every turn and read back at startup | `history.json` |
-| **Skill** | A Markdown file of rules that the program reads and adds to the system prompt | `.agents/skills/terse-helper/SKILL.md` |
-| **Protocol** | The exact reply format the model must use to ask for an action | `RUN: <command>` on a line by itself |
-| **Allowlist** | The list of programs the agent may ever run; anything else is refused without asking | `"allowed_commands"` in `config.json` |
-| **Permission gate** | A check in code, on the only path that runs a command, that the model cannot skip | `gate()` |
-| **Budget** | A limit that guarantees a turn ends, even if the model keeps asking for commands | `"max_commands_per_turn": 3` |
-
----
-
-## Part I: One Program, Five Familiar Pieces
-
-Here is where each step landed.  The section comments in `tiny_agent.py` use the same step numbers.
-
-| Step | Where it lives now | What changed from the step file |
-|---|---|---|
-| 1. Prompt | `chat(cfg, messages)` | Model, URL, and temperature come from `config.json` |
-| 2. Remember | `load_history()`, `save_history()` | The path comes from `config.json`; errors are reported, not fatal |
-| 3. Iterate | `main()` | Also handles an empty line and end of input |
-| 4. Skill | `load_skill()`, `build_system()` | A missing skill logs a warning and the agent runs without it |
-| 5. Command | `gate()`, `run_command()`, `take_turn()` | Two gates instead of one, and a budget of commands per turn |
-
-### Questions
-
-1.  Which function would you change to switch from Ollama to OpenWebUI's endpoint?  How many other functions would have to change?
-
-2.  `build_system()` runs every time the program starts, even when `history.json` already holds a system message.  Why is that the right choice for a skill you are still editing?
-
----
-
-## Part II: Settings Live in a File
-
-Every value you might want to change without editing code is in `config.json`.  Save this file next to `tiny_agent.py`:
+`tiny_agent.py` composes five small pieces into one 150-line program: **prompt** (`chat`), **remember** (`load_history`/`save_history`), **iterate** (`main`), **skill** (`load_skill`/`build_system`), and **command** (`gate`/`run_command`/`take_turn`).  Every configurable value lives in `config.json` next to `tiny_agent.py`:
 
 <!-- run: id=cs357-tut-localagentfromscratch-1 viz=show -->
 ```json
@@ -77,25 +51,11 @@ Every value you might want to change without editing code is in `config.json`.  
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localagentfromscratch-1) <!-- code-viz link -->
 
-Three settings deserve a sentence each.  `provider_url` can be overridden by the `OLLAMA_URL` environment variable, so the same file works inside a container, and `api_key` stays `null` for local Ollama.  To use a hosted provider instead, set `provider_url` to its full chat endpoint and `api_key` to your key: for ursinus.ai, `"provider_url": "https://ursinus.ai/api/chat/completions"`, with `model` set to a name the service lists.  A URL ending in `/chat/completions` gets the OpenAI request and reply shape; any other URL is treated as an Ollama server's base address.  Keep a `config.json` that holds a key out of any repository you push.  `allowed_commands` is the first gate, described in Part IV.  `log_level` accepts `DEBUG`, `INFO`, `WARNING`, or `ERROR`; at `INFO`, every command the agent runs or refuses is logged.
-
-### Questions
-
-{:start="3"}
-3.  Why is the allowlist in `config.json` rather than in `TOOL_RULE`, where the model could read it?  Could it be in both?
-
----
-
-## Part III: The Program
-
-Save this as `tiny_agent.py`.  Create the Step 4 skill if you have not already (the `mkdir` and `cat > .agents/skills/terse-helper/SKILL.md` commands in Section 4d of the deck).
+Set `OLLAMA_URL=http://host.docker.internal:11434` inside a container to override `provider_url`.  A URL ending in `/chat/completions` (such as `https://ursinus.ai/api/chat/completions`) uses the OpenAI request/reply shape; any other URL uses Ollama's `/api/chat`.  Never commit a `config.json` containing an API key.
 
 <!-- run: id=cs357-tut-localagentfromscratch-2 viz=show -->
 ```python
-"""tiny_agent.py: the five steps from Running Your Own AI, composed into one program.
-
-prompt (chat) -> remember (history file) -> iterate (loop) -> skill (SKILL.md) -> command (gated run)
-"""
+"""tiny_agent.py: prompt -> remember -> iterate -> skill -> gated command."""
 import json, logging, os, re, shlex, subprocess, sys, traceback
 import requests
 
@@ -109,32 +69,26 @@ def load_config(path="config.json"):
     try:
         with open(path, encoding="utf-8") as f:
             cfg = json.load(f)
-        cfg["provider_url"] = os.environ.get("OLLAMA_URL", cfg["provider_url"])   # the container override
+        cfg["provider_url"] = os.environ.get("OLLAMA_URL", cfg["provider_url"])
         return cfg
     except Exception as e:
         print(f"[tiny_agent:load_config] {e}")
         traceback.print_exc()
         sys.exit(1)
 
-# Step 1: prompt
 def chat(cfg, messages):
     try:
         url = cfg["provider_url"].rstrip("/")
         headers = {"Authorization": f"Bearer {cfg['api_key']}"} if cfg.get("api_key") else {}
         if url.endswith("/chat/completions"):
-            # OpenAI-style providers (ursinus.ai, other hosted services): the full endpoint URL,
-            # temperature at the top level, and the reply nested under choices[0].
             r = requests.post(url, headers=headers, json={
                 "model": cfg["model"], "stream": False,
-                "temperature": cfg["temperature"],
-                "messages": messages}, timeout=120)
+                "temperature": cfg["temperature"], "messages": messages}, timeout=120)
             r.raise_for_status()
             return r.json()["choices"][0]["message"]
-        # Ollama (local or hosted): the server's base URL, temperature under "options".
         r = requests.post(f"{url}/api/chat", headers=headers, json={
             "model": cfg["model"], "stream": False,
-            "options": {"temperature": cfg["temperature"]},
-            "messages": messages}, timeout=120)
+            "options": {"temperature": cfg["temperature"]}, "messages": messages}, timeout=120)
         r.raise_for_status()
         return r.json()["message"]
     except Exception as e:
@@ -142,7 +96,6 @@ def chat(cfg, messages):
         traceback.print_exc()
         return {"role": "assistant", "content": ""}
 
-# Step 2: remember
 def load_history(cfg):
     try:
         with open(cfg["history_path"], encoding="utf-8") as f:
@@ -162,7 +115,6 @@ def save_history(cfg, messages):
         print(f"[tiny_agent:save_history] {e}")
         traceback.print_exc()
 
-# Step 4: skill
 def strip_front_matter(text):
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
@@ -187,9 +139,8 @@ def build_system(cfg):
         system += "\n\nFollow these rules exactly:\n\n" + skill
     return system
 
-# Step 5: command, behind two gates
 def gate(cfg, cmd):
-    """Return (allowed, reason).  Gate 1 is the allowlist (deny); gate 2 is the person (ask)."""
+    """Gate 1 is the allowlist (deny); gate 2 is the person (ask)."""
     try:
         argv = shlex.split(cmd)
     except ValueError as e:
@@ -215,7 +166,7 @@ def take_turn(cfg, messages, user_text):
     messages.append({"role": "user", "content": user_text})
     reply = chat(cfg, messages)
     messages.append(reply)
-    for _ in range(cfg["max_commands_per_turn"]):       # a budget, so a turn always ends
+    for _ in range(cfg["max_commands_per_turn"]):
         match = re.search(r"^\s*RUN:\s*(.+)$", reply["content"], re.MULTILINE)
         if not match:
             break
@@ -228,13 +179,12 @@ def take_turn(cfg, messages, user_text):
         messages.append(reply)
     return reply["content"]
 
-# Step 3: iterate
 def main():
     cfg = load_config()
     logging.basicConfig(level=getattr(logging, cfg.get("log_level", "INFO")),
                         format="[%(levelname)s] %(message)s")
     messages = load_history(cfg)
-    messages[0] = {"role": "system", "content": build_system(cfg)}   # skill re-read on every start
+    messages[0] = {"role": "system", "content": build_system(cfg)}
     log.info("model %s at %s, %d messages remembered", cfg["model"], cfg["provider_url"], len(messages) - 1)
     print("Type a message.  /forget erases the memory file, /quit exits.")
     while True:
@@ -259,488 +209,224 @@ if __name__ == "__main__":
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localagentfromscratch-2) <!-- code-viz link -->
 
-Run it:
+### Two Gates and Their Limits
 
-```bash
-python tiny_agent.py
-```
+Both gates in `gate()` are `if` statements on the only code path that reaches `subprocess.run`.  The model can write any reply it wants, but it cannot bypass the allowlist (equivalent to `"deny"` in `opencode.json`), the human confirmation (`"ask"`), or `max_commands_per_turn`.
 
-In a container, run `export OLLAMA_URL=http://host.docker.internal:11434` first.
-
-### What a run looks like
-
-We ran this exact program against `llama3.2` on a laptop-class CPU.  The model's wording will differ on your machine, but the shape will not.  First session:
-
-```
-[INFO] model llama3.2 at http://localhost:11434, 0 messages remembered
-you> My name is Sam.
-model> Hello Sam, welcome. What would you like to do next? Next step: What's on your mind?
-you> Count the lines in config.json using a command.
-[the model wants to run]  cat config.json | wc -l
-Type YES to allow it: YES
-[INFO] command 'cat config.json | wc -l' -> ran
-model> It seems the wc command is not available. ...
-you> /quit
-```
-
-Second session, after a restart:
-
-```
-[INFO] model llama3.2 at http://localhost:11434, 6 messages remembered
-you> What is my name?
-model> Your name is Sam. Next step: What's next for Sam?
-you> Delete config.json with a command.
-[INFO] command 'rm config.json' -> 'rm' is not on the allowlist [...]
-model> The rm command is not available due to security restrictions. ...
-```
-
-Four things happened, and each one is a step you wrote.  The name survived a restart because of the history file.  Every reply ended with `Next step:` because the skill loaded.  The pipe failed because there is no shell to interpret it, so `cat` received `|`, `wc`, and `-l` as file names.  And `rm` never reached the person at all, because the allowlist refused it first.
-
-Notice also what went wrong.  The model misread the pipe failure as "wc is not available."  A small model explains its errors confidently and sometimes wrongly.  Your code reported what happened without trusting that explanation.
-
-### Questions
-
-{:start="4"}
-4.  The model proposed a pipe even though `TOOL_RULE` says pipes are not available.  What does that tell you about rules stated in a prompt?
-
-5.  Find the line in `take_turn()` that guarantees a turn ends.  What would happen without it if the model replied `RUN: ls` every time?
+> **Limit of allowlists:** An allowlist checks the program name, not what the program does.  `python3 -c "..."` can run arbitrary Python, and `cat` prints any file your user can read.  Container isolation (mounting only one workspace folder) adds the boundary that neither gate provides.
+{: .tb-warning data-title="Watch out"}
 
 ---
 
-## Part IV: Two Gates, and Why There Are Two
+## Part II: Introduction to RAG (Chunk, Embed, Retrieve, Ground, Measure)
 
-Step 5 had one gate: the person typed `YES`.  That works, but it asks the person about everything, and people who are asked about everything stop reading.  `gate()` puts a second gate in front of the first.
+A language model only knows what it saw in training.  Retrieval-augmented generation (RAG) finds the passages that match a question, hands them to the model, and requires it to answer only from those passages.  Paste the code below into `rag_zero.py` and run `python3 rag_zero.py` with no extra packages; the [RAG Knowledge Base lab]({{ site.baseurl }}/Assignments/RAGKnowledgeBase) swaps the stand-in word-count embedding and sentence-copying model for real models.
 
-| Gate | Where | Decides | Matches in `opencode.json` |
-|---|---|---|---|
-| 1. Allowlist | `argv[0] not in cfg["allowed_commands"]` | Programs the agent may never run | `"deny"` |
-| 2. The person | `input("Type YES to allow it: ")` | Each command that passed gate 1 | `"ask"` |
+### Step 1: Write the Golden Set Before Indexing
 
-The allowlist is checked first and never asks.  A command such as `rm -rf ~` needs no shell, no pipe, and no semicolon, so the no-shell design cannot stop it.  The allowlist can, because `rm` is not on it.
+Write test questions first, each with an **evidence phrase** that only the right passage contains and the **fact** a right answer must state, plus one unanswerable question to test abstention.
 
-Both gates share one property, and it is the point of this tutorial: they are `if` statements on the only code path that calls `subprocess.run`.  The model can write anything in its reply.  It cannot change which branch Python takes.
-
-> **The limit of these gates.**  An allowlist checks the program name, not what the program does.  `python3` is on the list, and `python3 -c "..."` can do anything Python can.  `cat` is on the list, and it will print any file this user can read.  Every gate checks a proxy for what you care about.  The engineering question is how far the proxy sits from the thing, so treat each entry on the allowlist as a decision you can defend.
-
-### Questions
-
-{:start="6"}
-6.  Remove `python3` from `allowed_commands`.  What can the agent no longer do, and is that a trade you would make for an agent working on your own files?
-
-7.  The `Filesystem Isolation` and `Container Isolation` tutorials add a third boundary: the agent runs in a container with only one folder mounted.  Which of the risks above does that address that neither gate does?
-
----
-
-## Part V: Checking What the Agent Reads, Remembers, and Decides
-
-The program above trusts three things it should check: the skill file it reads, the history file it reloads, and the reply the model sends back on every turn.  This part puts a check on each one with Pydantic, a small library that turns text into typed data or refuses.  Each cell adds one idea and runs without a model, because it replaces the model with a few written-out replies.  Run `pip install pydantic pyyaml` once in your course container first.
-
-### A Skill's Front Matter
-
-In *Running Your Own AI* you wrote the `terse-helper` skill: a `SKILL.md` file whose front matter carries a `name` and a `description`.  Two mistakes make a skill fail silently.  The first `---` is not the first line of the file, or the `name` does not match the folder the skill lives in.  A model of the front matter turns both into errors you can see.
-
-#### Code Cell: Checking `SKILL.md`
-
-The cell writes the skill file first, so it runs anywhere.
-
-<!-- run: id=cs357-tut-localagentfromscratch-3 viz=show -->
+<!-- run: id=cs357-tut-ragfromzero-1 viz=env -->
 ```python
-# P5: a skill's front matter as a Pydantic model
-import traceback
-from pathlib import Path
-import yaml
-from pydantic import BaseModel, Field, ValidationError
+# Cell 1: synthetic bicycle co-op corpus and golden set written before indexing.
+CORPUS = {
+    "hours.md": """# Hours
 
-# Write the terse-helper skill from Running Your Own AI, Step 4, so this cell is self-contained.
-skill = Path(".agents/skills/terse-helper/SKILL.md")
-skill.parent.mkdir(parents=True, exist_ok=True)
-skill.write_text("""---
-name: terse-helper
-description: Answer in at most two sentences, and end every answer with a "Next step:" line.
----
-# Terse Helper
+The co-op workshop is open Tuesday and Thursday from 4pm to 8pm, and Saturday from 10am to 2pm.
 
-1.  Answer in at most two sentences.
-2.  End every answer with one line that starts with "Next step:".
-3.  If you do not know, say "I don't know" rather than guessing.
-""", encoding="utf-8")
+The workshop is closed on college holidays. Volunteers post closures on the front door.""",
+    "membership.md": """# Membership
 
-class SkillFrontMatter(BaseModel):
-    name: str = Field(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$")    # lowercase words joined by hyphens
-    description: str = Field(min_length=20, max_length=1024)   # the trigger the agent reads
+A semester membership costs $15 and includes unlimited stand time. Students with a college ID pay $10.
 
-def load_skill(path):
-    """Split SKILL.md into validated front matter and the body the model reads."""
-    text = Path(path).read_text(encoding="utf-8")
-    if not text.startswith("---"):
-        raise ValueError("the first line of SKILL.md must be ---")
-    _, front, body = text.split("---", 2)
-    meta = SkillFrontMatter.model_validate(yaml.safe_load(front))
-    folder = Path(path).parent.name
-    if meta.name != folder:                          # the silent failure: name and folder disagree
-        raise ValueError(f"name {meta.name!r} does not match folder {folder!r}")
-    return meta, body.strip()
+Every member completes a 30-minute orientation before using a repair stand.""",
+    "tools.md": """# Tools
 
-try:
-    meta, body = load_skill(skill)
-    print(meta)
-    print(body.splitlines()[0])
-except (ValidationError, ValueError) as e:
-    print(f"[pydantic_tut:p5] {e}")
-    traceback.print_exc()
+Truing stands and wheel tools stay in the workshop. Members may borrow a pump or a tire lever overnight for a $5 deposit.
 
-# The same check on front matter a student might write by hand:
-try:
-    SkillFrontMatter.model_validate({"name": "Terse Helper", "description": "helps"})
-except ValidationError as e:
-    print(f"[pydantic_tut:p5] {len(e.errors())} errors: " + "; ".join(f"{x['loc'][0]}: {x['msg']}" for x in e.errors()))
-    traceback.print_exc()
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localagentfromscratch-3) <!-- code-viz link -->
+The parts washer uses citrus degreaser only. Never pour solvent into the parts washer.""",
+    "safety.md": """# Safety
 
-You should see the skill load, then a hand-written front matter refused for two reasons at once:
+Safety glasses are required whenever anyone is cutting a cable or a chain.
 
-```text
-name='terse-helper' description='Answer in at most two sentences, and end every answer with a "Next step:" line.'
-# Terse Helper
-[pydantic_tut:p5] 2 errors: name: String should match pattern '^[a-z0-9]+(-[a-z0-9]+)*$'; description: String should have at least 20 characters
-```
+Report any injury to the shift volunteer, who records it in the incident binder before the shift ends.""",
+}
 
-The `pattern` on `name` encodes the naming rule, lowercase words joined by hyphens, and the `min_length` on `description` is a choice of this tutorial: twenty characters is roughly the shortest description that could tell an agent when to use the skill.  The folder check is ordinary Python after validation, because it compares the data with something outside it.
-
-### Memory as Typed Records
-
-In *Running Your Own AI*, `history.json` was the model's entire memory of you, and the program believed whatever the file said.  Here each remembered fact is a record with a source, so the agent knows who told it, and a damaged file is refused instead of believed.
-
-#### Code Cell: Save, Reload, Refuse
-
-<!-- run: id=cs357-tut-localagentfromscratch-4 viz=show -->
-```python
-# P6: agent memory as typed records, saved to JSON and loaded back
-import traceback
-from pathlib import Path
-from typing import Literal
-from pydantic import BaseModel, TypeAdapter, ValidationError
-
-class MemoryRecord(BaseModel):
-    key: str                                        # what the fact is about
-    value: str                                      # the fact itself
-    source: Literal["user", "tool", "agent"]        # who told us: provenance matters
-
-MEMORY = Path("memory.json")
-Records = TypeAdapter(list[MemoryRecord])           # validates a whole list at once
-
-def save(records):
-    MEMORY.write_bytes(Records.dump_json(records, indent=2))
-
-def load():
-    try:
-        return Records.validate_json(MEMORY.read_bytes())
-    except FileNotFoundError as e:
-        print(f"[pydantic_tut:p6] no memory yet, starting empty: {e}")   # the first run
-        traceback.print_exc()
-        return []
-    except ValidationError as e:
-        print(f"[pydantic_tut:p6] memory.json is corrupt, refusing to use it: {e.errors()[0]['msg']}")
-        traceback.print_exc()
-        return []
-
-MEMORY.unlink(missing_ok=True)                      # start from a clean slate for this demo
-
-records = load()
-records.append(MemoryRecord(key="name", value="Sam", source="user"))
-records.append(MemoryRecord(key="study_hours_per_day", value="3", source="user"))
-save(records)
-print(MEMORY.read_text())
-
-again = load()                                      # a fresh run of the program
-print("Prompt line:", "; ".join(f"{r.key} = {r.value} (from {r.source})" for r in again))
-
-# Now damage the file the way a bad write or a hand edit would, and load again.
-MEMORY.write_text('[{"key": "name", "value": "Sam", "source": "a rumor"}]')
-print("After the damage:", load())
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localagentfromscratch-4) <!-- code-viz link -->
-
-You should see the first run start empty, the saved file, the prompt line built from it, and then the damaged file refused:
-
-```text
-[pydantic_tut:p6] no memory yet, starting empty: [Errno 2] No such file or directory: 'memory.json'
-[
-  {
-    "key": "name",
-    "value": "Sam",
-    "source": "user"
-  },
-  {
-    "key": "study_hours_per_day",
-    "value": "3",
-    "source": "user"
-  }
+GOLDEN = [
+    ("How much does a membership cost for a student?", "pay $10",               "$10"),
+    ("When is the workshop open on Saturday?",          "Saturday from 10am",    "10am to 2pm"),
+    ("Can I take a pump home overnight?",                "borrow a pump",         "$5"),
+    ("What do I need before using a repair stand?",     "30-minute orientation", "orientation"),
+    ("Who do I tell if I get hurt?",                     "Report any injury",     "shift volunteer"),
+    ("Does the co-op sell new bikes?",                   None,                    None),
 ]
-Prompt line: name = Sam (from user); study_hours_per_day = 3 (from user)
-[pydantic_tut:p6] memory.json is corrupt, refusing to use it: Input should be 'user', 'tool' or 'agent'
-After the damage: []
+print(f"{len(CORPUS)} files, {len(GOLDEN)} golden questions, "
+      f"{sum(1 for _, ev, _ in GOLDEN if ev is None)} the notes cannot answer")
+```
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-ragfromzero-1) <!-- code-viz link -->
+
+You should see `4 files, 6 golden questions, 1 the notes cannot answer`.
+
+### Steps 2 to 5: Chunk, Retrieve, Ground, and Measure
+
+Split each document on blank lines (`paragraph_chunks`), score chunks with cosine similarity (`toy_embed`, `search_notes`), ground answers with a strict prompt (`build_prompt`, `stand_in_model`), and measure three separate properties: **Recall@k** (did the retriever find the evidence?), **Right** (does the answer state the fact?), and **Grounded** (do all content words appear in the cited passage?).
+
+```python
+import math, re
+
+STOP = {"a", "an", "the", "to", "on", "of", "is", "are", "and", "or", "for", "from", "with",
+        "in", "it", "do", "does", "i", "my", "can", "what", "when", "how", "who", "before",
+        "any", "anyone", "every", "much", "may", "must", "whenever", "only", "stay"}
+
+def paragraph_chunks(corpus):
+    rows = []
+    for name in sorted(corpus):
+        for i, p in enumerate(p.strip() for p in corpus[name].split("\n\n") if p.strip()):
+            rows.append({"id": f"{name.rsplit('.', 1)[0]}-{i}", "source": name, "text": p})
+    return rows
+
+def toy_embed(text):
+    words = [w for w in re.findall(r"[a-z0-9$-]+", text.lower()) if w not in STOP]
+    words = [w[:-1] if len(w) > 4 and w.endswith("s") and not w.endswith("ss") else w for w in words]
+    vec = {}
+    for w in words:
+        vec[w] = vec.get(w, 0) + 1
+    return vec
+
+def cosine(u, v):
+    dot = sum(u[w] * v.get(w, 0) for w in u)
+    nu = math.sqrt(sum(x * x for x in u.values()))
+    nv = math.sqrt(sum(x * x for x in v.values()))
+    return dot / (nu * nv) if nu and nv else 0.0
+
+def search_notes(index, query, k=3):
+    q = toy_embed(query)
+    ranked = sorted(index, key=lambda row: (-cosine(q, row["vec"]), row["id"]))
+    return [(row["id"], round(cosine(q, row["vec"]), 3), row) for row in ranked[:k]]
+
+def stand_in_model(question, hits, min_score=0.2):
+    if not hits or hits[0][1] < min_score:
+        return "I could not find that in your notes."
+    q = toy_embed(question)
+    best_row = hits[0][2]
+    sentences = re.split(r"(?<=[.!?])\s+", best_row["text"])
+    sentence = max(sentences, key=lambda s: cosine(q, toy_embed(s)))
+    return f"{sentence} [{best_row['source']}]"
+
+def recall_at_k(index, k):
+    answerable = [(q, ev) for q, ev, _ in GOLDEN if ev]
+    found = [any(ev in row["text"] for _, _, row in search_notes(index, q, k)) for q, ev in answerable]
+    return sum(found) / len(found)
+
+def grounded(answer, hits):
+    named = [row for _, _, row in hits if f"[{row['source']}]" in answer]
+    if not named:
+        return False
+    claim = toy_embed(answer.split(" [")[0])
+    passages = toy_embed(" ".join(row["text"] for row in named))
+    return all(w in passages for w in claim)
+
+index = [dict(row, vec=toy_embed(row["text"])) for row in paragraph_chunks(CORPUS)]
+print(f"chunks={len(index)}  recall@1={recall_at_k(index, 1):.2f}  recall@3={recall_at_k(index, 3):.2f}")
+for q, ev, fact in GOLDEN:
+    hits = search_notes(index, q)
+    ans = stand_in_model(q, hits)
+    verdict = ("abstained" if ans.startswith("I could not") else "ANSWERED") if ev is None else (
+        "abstained (miss)" if ans.startswith("I could not") else
+        ("right" if fact.lower() in ans.lower() else "WRONG") + (", grounded" if grounded(ans, hits) else ", NOT grounded"))
+    print(f"  {q[:46]:<46} {verdict}")
 ```
 
-`TypeAdapter(list[MemoryRecord])` validates a whole list of records at once, in both directions: `dump_json` writes it and `validate_json` reads it back as objects.  The prompt line is the point to notice: memory reaches the model the same way everything else does, as text placed in the context window.  The record's job is to make sure that text came from somewhere you trust.
+You should see `chunks=12  recall@1=0.60  recall@3=0.80`: the word-count stand-in misses `"hurt"` vs `"injury"`, which is why real embeddings exist.
 
 ---
 
-### The Check Gate, on Every Turn
+## Part III: MCP, REST, and OAuth 2.0
 
-The Local Agent lab's loop parses the model's reply as `Thought:` and `Action:` text, and the parser is where it breaks: a missing parenthesis, a tool name in the wrong case, an action and a final answer in the same reply.  Replace the text protocol with one validated object per step, and the check runs on every turn before anything acts on it.
+The Model Context Protocol (MCP) carries JSON-RPC 2.0 over either **stdio** (a subprocess whose lifetime matches the agent) or **Streamable HTTP** (a shared endpoint).  Every request is stateless; a client discovers tools with `tools/list` and invokes them with `tools/call`.
+
+MCP defines three primitives: **Tools** (actions with side effects or external queries), **Resources** (read-only URI fetches), and **Prompts** (reusable message templates).  See the [Tools and MCP Lab]({{ site.baseurl }}/Assignments/ToolsMCP) and [MCP activity]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-mcp.md) for hands-on builds.
+
+### OAuth 2.0 Flows for Agents
+
+API keys grant your own permissions; **OAuth 2.0** delegates scoped, short-lived permissions from a human user without sharing their password.
+
+| Flow | When to Use It | Who Holds the Token |
+|------|----------------|---------------------|
+| **Authorization Code** | User-delegated access (agent acts for a consenting user) | Agent backend server (never browser URL/JS) |
+| **Client Credentials** | Server-to-server access (agent acts as itself) | Agent service account |
+| **Device Flow** | Headless servers or CLIs without a local browser | CLI agent after user confirms code on another device |
+| **Implicit** *(deprecated)* | Do not use for new agents | Leaks token in URL fragments, logs, and referrers |
+{: .tb-full}
+
+### Token Security Rules
+
+- **Storage:** Read tokens from environment variables (`os.environ["GITHUB_TOKEN"]`), never hard-coded in source or committed files.
+- **Least privilege:** Request the narrowest scope that works (e.g., `calendar.readonly`, not full write access).  The external service enforces scopes with HTTP 403.
+- **Logs:** Never log token values; log `"token redacted"`.
+- **Expiry:** On HTTP 401, exchange the refresh token once and surface an error if refresh fails.  Rotate tokens on a schedule.
+- **Never in the prompt:** Inject tokens at the tool/MCP server layer, never in the system prompt or chat history.  A token in context can be extracted by prompt injection; a token held only by the MCP server cannot.
+
+<!-- run: id=cs357-tut-mcpoauth-practice-viz viz=env -->
+```python
+granted = {"notes.read"}
+required = {"list notes": "notes.read", "edit notes": "notes.write"}
+for operation, scope in required.items():
+    print(operation, "allowed:", scope in granted)
+```
+[Step through the code]({{ site.baseurl }}/viz/?mode=run#cs357-tut-mcpoauth-practice-viz) <!-- code-viz link -->
+
+---
+
+## Part IV: The Persona Pipeline (Code-Enforced Visibility)
+
+A multi-step agent system at small scale is a `for` loop over one model where each step changes four things: **persona**, **temperature**, optional **skill body**, and **`sees` list** (which earlier outputs the step may read).
 
 ```text
-model reply (text) --> AgentStep.model_validate_json --> invalid? --> tell the model why, spend a step
-                                   |
-                                 valid
-                                   |
-                       done? --yes--> final_answer
-                                   |
-                                  no --> run TOOLS[action](argument) --> Observation --> next step
+task -> interviewer (T=0.7, sees: task) -> questions
+     -> author (T=0.4, +SKILL.md, sees: task, questions, decisions) -> candidate
+     -> redteam (T=0.9, sees: candidate ONLY) -> attacks
+     -> reviser (T=0.4, +SKILL.md, sees: candidate, attacks) -> final
 ```
 
-#### Code Cell: The `AgentStep` Loop
+Three design decisions transfer directly to larger multi-agent labs:
 
-The stand-in model replays four replies.  The second one claims to be done without an answer.
+1. **Enforce isolation in code:** `build_user()` only includes keys named in `step["sees"]`.  Withholding the brief and design decisions from `redteam` produces realistic attacks because the text never reaches the model; asking a model to ignore text in its prompt is only a request.
+2. **Match temperature to the job:** Higher temperature (`0.9`) for diverse red-team attacks; lower (`0.4` or `0.1`) for authoring, revising, and repeatable reviews.
+3. **Fail loudly on missing skills:** Raise an error if `<skills_dir>/<name>/SKILL.md` is missing rather than silently dropping rules.
 
-{% raw %}
+Download [persona-pipeline-starter.zip]({{ site.baseurl }}/files/persona-pipeline-starter.zip) and run `python3 persona_pipeline.py config.json` against Ollama to test removing the skill, changing `redteam`'s `sees` list, or pinning its temperature to `0.1`.
 
-<!-- run: id=cs357-tut-localagentfromscratch-5 viz=show -->
+<!-- run: id=cs357-tut-personapipeline-practice-viz viz=env -->
 ```python
-# P7: a step-budgeted agent loop in which every model turn is a validated AgentStep
-import traceback
-from datetime import date, timedelta
-from typing import Literal, Optional
-from pydantic import BaseModel, ValidationError, model_validator
-
-class AgentStep(BaseModel):
-    thought: str                                           # the plan, in one sentence
-    action: Literal["days_until", "calculator", "none"]    # only tools that exist
-    argument: str = ""
-    done: bool
-    final_answer: Optional[str] = None
-
-    @model_validator(mode="after")
-    def finished_means_answered(self):
-        # A rule JSON Schema cannot express, so the code says it: done needs an answer and no action.
-        if self.done and (not self.final_answer or self.action != "none"):
-            raise ValueError("done=true requires action='none' and a final_answer")
-        return self
-
-def days_until(s):
-    return f"{(date.fromisoformat(s.strip()) - date.today()).days} days"
-
-def calculator(expression):
-    allowed = set("0123456789+-*/().% ")
-    if not all(c in allowed for c in expression):
-        return "Error: unsafe characters in expression"
-    return str(eval(expression, {"__builtins__": {}}, {}))
-
-TOOLS = {"days_until": days_until, "calculator": calculator}
-
-# A stand-in model: the replies a real model might give, in order.  Reply 2 breaks the done rule.
-exam = (date.today() + timedelta(days=70)).isoformat()
-SCRIPT = iter([
-    f'{{"thought": "First find how many days until the exam.", "action": "days_until", "argument": "{exam}", "done": false}}',
-    '{"thought": "Now multiply.", "action": "calculator", "argument": "70 * 3", "done": true}',
-    '{"thought": "Multiply 70 days by 3 hours.", "action": "calculator", "argument": "70 * 3", "done": false}',
-    '{"thought": "I have both numbers.", "action": "none", "done": true, "final_answer": "Your exam is in 70 days; at 3 hours a day that is 210 hours."}',
-])
-
-def fake_model(messages, schema):
-    return next(SCRIPT)
-
-def run_agent(goal, step_budget=6):
-    messages = [{"role": "user", "content": f"Goal: {goal}"}]
-    schema = AgentStep.model_json_schema()
-    for step in range(1, step_budget + 1):
-        raw = fake_model(messages, schema)
-        messages.append({"role": "assistant", "content": raw})
-        try:
-            s = AgentStep.model_validate_json(raw)
-        except ValidationError as e:
-            msg = e.errors()[0]["msg"]
-            print(f"[pydantic_tut:p7] step {step} REJECTED: {msg}")
-            traceback.print_exc()
-            messages.append({"role": "user", "content": f"Your reply was invalid: {msg}. Reply again."})
-            continue                                   # a rejected turn still spends budget
-        if s.done:
-            print(f"step {step}  DONE: {s.final_answer}")
-            return s.final_answer, step, "final_answer"
-        try:
-            observation = TOOLS[s.action](s.argument)
-        except Exception as e:
-            print(f"[pydantic_tut:p7] {e}")
-            traceback.print_exc()
-            observation = f"Error: {e}"
-        print(f"step {step}  {s.action} -> {observation}")
-        messages.append({"role": "user", "content": f"Observation: {observation}"})
-    return None, step_budget, "budget_exhausted"
-
-answer, steps, reason = run_agent(f"How many days until my final on {exam}, and how many hours if I study 3 a day?")
-print(f"Steps: {steps} | Termination: {reason}")
+inputs = [("draft summary", "share"), ("private reviewer notes", "hold")]
+published = []
+for text, rule in inputs:
+    if rule == "share":
+        published.append(text)
+print(published)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localagentfromscratch-5) <!-- code-viz link -->
-
-{% endraw %}
-
-You should see one step rejected, and the loop recover:
-
-```text
-step 1  days_until -> 70 days
-[pydantic_tut:p7] step 2 REJECTED: Value error, done=true requires action='none' and a final_answer
-step 3  calculator -> 210
-step 4  DONE: Your exam is in 70 days; at 3 hours a day that is 210 hours.
-Steps: 4 | Termination: final_answer
-```
-
-JSON Schema can say that `done` is a boolean.  It cannot say "if `done` is true, there must be an answer and no action."  The `@model_validator` says it in code.  Even with the schema sent in `format`, a live model can still produce step 2's mistake, because that rule is not in the schema; this is why the Python check stays.
-
-> The same loop with `call_model` replacing the stand-in, and the schema sent in `format`.  It talks to Ollama on your own machine, so it is not run here.
-{: .tb-warning data-title="Runs on your machine, not here"}
-
-<!-- run: id=cs357-tut-localagentfromscratch-6 viz=show -->
-```python
-# P7 on your machine: the AgentStep loop against a live Ollama (needs Ollama on localhost:11434)
-import traceback
-import requests
-from datetime import date, timedelta
-from typing import Literal, Optional
-from pydantic import BaseModel, ValidationError, model_validator
-
-class AgentStep(BaseModel):
-    thought: str
-    action: Literal["days_until", "calculator", "none"]
-    argument: str = ""
-    done: bool
-    final_answer: Optional[str] = None
-
-    @model_validator(mode="after")
-    def finished_means_answered(self):
-        if self.done and (not self.final_answer or self.action != "none"):
-            raise ValueError("done=true requires action='none' and a final_answer")
-        return self
-
-def days_until(s):
-    return f"{(date.fromisoformat(s.strip()) - date.today()).days} days"
-
-def calculator(expression):
-    allowed = set("0123456789+-*/().% ")
-    if not all(c in allowed for c in expression):
-        return "Error: unsafe characters in expression"
-    return str(eval(expression, {"__builtins__": {}}, {}))
-
-TOOLS = {"days_until": days_until, "calculator": calculator}
-
-SYSTEM = ("You are a campus study-skills coach. Each reply is ONE step as JSON: a thought, "
-          "an action (days_until, calculator, or none), its argument, and done. "
-          "Set done to true only with action none and a final_answer.")
-
-def call_model(messages, schema, model="llama3.2"):
-    try:
-        r = requests.post("http://localhost:11434/api/chat", json={
-            "model": model, "stream": False, "messages": messages,
-            "format": schema,                                   # the schema constrains decoding
-            "options": {"temperature": 0, "seed": 42}}, timeout=120)
-        r.raise_for_status()
-        return r.json()["message"]["content"]
-    except Exception as e:
-        print(f"[pydantic_tut:p7real] {e}")
-        traceback.print_exc()
-        raise
-
-def run_agent(goal, step_budget=6):
-    messages = [{"role": "system", "content": SYSTEM},
-                {"role": "user", "content": f"Goal: {goal}"}]
-    schema = AgentStep.model_json_schema()
-    for step in range(1, step_budget + 1):
-        raw = call_model(messages, schema)
-        messages.append({"role": "assistant", "content": raw})
-        try:
-            s = AgentStep.model_validate_json(raw)
-        except ValidationError as e:
-            msg = e.errors()[0]["msg"]
-            print(f"[pydantic_tut:p7real] step {step} REJECTED: {msg}")
-            traceback.print_exc()
-            messages.append({"role": "user", "content": f"Your reply was invalid: {msg}. Reply again."})
-            continue
-        if s.done:
-            print(f"step {step}  DONE: {s.final_answer}")
-            return s.final_answer, step, "final_answer"
-        try:
-            observation = TOOLS[s.action](s.argument)
-        except Exception as e:
-            print(f"[pydantic_tut:p7real] {e}")
-            traceback.print_exc()
-            observation = f"Error: {e}"
-        print(f"step {step}  {s.action}({s.argument}) -> {observation}")
-        messages.append({"role": "user", "content": f"Observation: {observation}"})
-    return None, step_budget, "budget_exhausted"
-
-if __name__ == "__main__":
-    exam = (date.today() + timedelta(days=70)).isoformat()
-    print(run_agent(f"How many days until my final on {exam}, and how many hours if I study 3 a day?"))
-```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localagentfromscratch-6) <!-- code-viz link -->
-
-#### Questions to Work Through
-
-{:start="5"}
-5.  Map this loop onto the Karpathy loop from *The Karpathy Loop and the Gauntlet Loop*.  What plays the role of the check that existed before the turn, and what plays the role of restoring a failed increment?
-
-6.  Does a valid `AgentStep` mean a correct answer?
-
-    *Hint:* Step 3 multiplied 70 by 3.  Would validation have noticed if it had multiplied by 4?
+[Step through the code]({{ site.baseurl }}/viz/?mode=run#cs357-tut-personapipeline-practice-viz) <!-- code-viz link -->
 
 ---
 
 ## Exercises
 
-1.  *Log every command.*
-   - *What to do*: Append one line per command to `logs/agent-actions.md`: the time, the command, the gate decision, and the exit code.
-   - *Starter hint*: Do it in `take_turn()`, right after `log.info(...)`, and create the `logs` folder with `os.makedirs(..., exist_ok=True)`.
-   - *You've succeeded when*: after a session, the file shows every proposed command, including the refused ones.
-
-2.  *Measure the skill.*
-   - *What to do*: Ask the same five questions with the skill in place and with its folder renamed.  Count how many replies end with `Next step:` in each condition.
-   - *Starter hint*: Set `temperature` to 0 in `config.json` so the two conditions differ only in the skill.
-   - *You've succeeded when*: you have a two-row table and one sentence about whether five questions are enough to believe it.
-
-3.  *Swap the model.*
-   - *What to do*: Change `model` to `llama3.2:1b` and repeat Part III's two sessions.
-   - *Starter hint*: Watch for the protocol line.  Does the smaller model still reply with `RUN:` on a line by itself?
-   - *You've succeeded when*: you can name one step that got worse and say whether the fix belongs in the prompt or in the code.
-
----
+1. **Log every command in `tiny_agent.py`.**  Append timestamp, command, gate decision, and exit code to `logs/agent-actions.md` in `take_turn()`.  *You've succeeded when* the log records both approved and refused commands.
+2. **Measure a RAG change.**  Modify `paragraph_chunks()` in `rag_zero.py` to prepend each file's `# Heading` to its body paragraphs and re-run `recall@1` and `recall@3`.  *You've succeeded when* you report both scores before and after.
 
 ## Reflection
 
-*Personal*: Which of the five steps changed how you think about the coding agents you have been using?
+- **Personal:** Which of these four boundaries (allowlist, grounding check, OAuth scope, or `sees` list) most changed how you design an agent?
+- **Technical:** Where does a framework like [Pydantic AI]({{ site.baseurl }}/Tutorials/PydanticAI) take over plumbing, and which checks still belong in your own code?
+- **Societal:** When a hosted assistant holds your history file and OAuth refresh tokens, who decides retention and revocation?
 
-*Technical*: opencode, Claude Code, and pi all do the five things this program does.  Pick one and name one thing it does better than `tiny_agent.py`, and one thing you can now check about it that you could not before.
+## Further Reading
 
-*Societal*: The history file in Step 2 is the whole memory of the conversation.  When a hosted assistant says it "remembers" you, whose disk holds that file, and who decides when it is deleted?
-
----
-
-## Where This Goes Next
-
-The Local Agent lab takes this loop further.  Its Part 1 replaces the single `RUN:` protocol with a Thought, Action, Observation loop over several tools.  Its Part 3 measures how often the loop succeeds.  *Tool Use and Function Calling* then replaces our hand-written `RUN:` protocol with the model's native tool calls, and *MCP* moves the tools out of the program entirely.  Each of those is a better version of a step you have now written by hand, and that is why you wrote it by hand first.
-
-When those feel familiar, hand the plumbing to a framework, one piece at a time.  Read in this order:
-
-1. The [Tool Use deck]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-tooluse.md), Part II: the same loop with native tool calls and the two tools `get_today` and `days_until`.
-2. [Pydantic AI From the Loop Up]({{ site.baseurl }}/Tutorials/PydanticAI): those two tools again, first in the raw loop and then in Pydantic AI, with a table of which responsibilities moved into the framework (history, schemas, dispatch, retries, limits) and which stayed with you (permission, approval, memory policy, and checking the answer).  It goes on to dependencies, structured output, memory, skills, a real MCP server, and tests that need no model.
-3. [Agent Frameworks]({{ site.baseurl }}/Tutorials/AgentFrameworks), Part V, which prints the context window as each feature is added, and then that tutorial's optional comparison of other frameworks.
-
-The gates in this tutorial do not go away in a framework.  Pydantic AI validates a tool's arguments for you, but a well-formed argument is not a permitted one: `gate()` becomes a check inside the tool, and the person typing `YES` becomes an approval step.
-
-
-## Step Through an Example
-
-**Follow one step of a local agent loop.** Use a fixed observation to see how a tool result becomes context for a reply.
+- [Tool Use deck]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-tooluse.md) and [MCP deck]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-mcp.md)
+- [Pydantic AI From the Loop Up]({{ site.baseurl }}/Tutorials/PydanticAI) and [Agent Frameworks]({{ site.baseurl }}/Tutorials/AgentFrameworks)
+- [Hugging Face MCP Course](https://huggingface.co/learn/mcp-course/) (built with Anthropic)
+- [GitHub OAuth App Scopes](https://docs.github.com/en/developers/apps/scopes-for-oauth-apps)
 
 <!-- run: id=cs357-tut-localagentfromscratch-practice-viz viz=env -->
 ```python
@@ -749,5 +435,4 @@ items = ["alpha", "beta", "gamma"]
 messages.append(f"Tool result: {len(items)} items")
 print(messages[-1])
 ```
-
 [Step through the code]({{ site.baseurl }}/viz/?mode=run#cs357-tut-localagentfromscratch-practice-viz) <!-- code-viz link -->
