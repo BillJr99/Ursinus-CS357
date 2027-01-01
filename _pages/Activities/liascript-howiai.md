@@ -258,7 +258,7 @@ owner: codex
 
 # Part III: Open Studio
 
-Use the rest of class on: (1) a lab that is not running (bring error + command + what you tried), (2) a project design decision you are stuck on, (3) your vault / personal setup, or (4) Section 4 below ([Local Agent Stack](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentDebugging) for Langflow).
+Use the rest of class on: (1) a lab that is not running (bring error + command + what you tried), (2) a project design decision you are stuck on, (3) your vault / personal setup, or (4) Section 4 below ([Local Agent Stack](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentDebugging)).
 
 ---
 

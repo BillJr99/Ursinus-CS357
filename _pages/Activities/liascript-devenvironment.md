@@ -300,7 +300,7 @@ PYEOF
 python3 hello_agent.py
 ```
 
-Expected: one short model-generated greeting.  A sentence of text means success; a `ConnectionError` means revisit Step 1.  The `requests` library may need installing first; the Overview assignment's Step 4 has the three supported ways.
+Expected: one short model-generated greeting.  A sentence of text means success; a `ConnectionError` means revisit Step 1.  The `requests` library may need installing first; the Overview assignment's Step 4 names two supported ways and one trap.
 
 Commit both files before any agent runs, so `git checkout` has something to restore and the tree is clean when the agent starts:
 
@@ -495,7 +495,7 @@ The entries are in step order.  Find the step you are on and work down its entri
 
 **Step 3.2: OpenCode starts but reports no provider or no models.**  Nine times out of ten the config is named `config.json` instead of `opencode.json`.  Check the file name first, then the location, then that the JSON parses with `python3 -m json.tool opencode.json`.
 
-**Step 3.3: `ModuleNotFoundError: No module named 'requests'`.**  Install it in the Python you actually run: `python3 -m pip install requests` after activating a virtual environment, or `uv add requests` and run with `uv run`.  See the Overview assignment's Step 4 for all three supported routes.
+**Step 3.3: `ModuleNotFoundError: No module named 'requests'`.**  Install it in the Python you actually run: `python3 -m pip install requests` after activating a virtual environment, or `uv add requests` and run with `uv run`.  See the Overview assignment's Step 4 for both supported routes.
 
 **Step 3.4: the agent proposes an edit that is obviously wrong, or loops on the same failed idea.**  Expected behavior for a 3B local model.  Stop it with Ctrl-C, `git checkout .` to discard, and give a smaller, more concrete instruction.
 

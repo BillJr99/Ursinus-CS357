@@ -134,7 +134,7 @@ On the no-code path, read "log" as "exported chat transcript" and "code" as "con
 
 **Tools to install.**
 
-*Both paths.*  Ollama is a local server that runs open models on your machine; `llama3.2` (~2 GB) fits on most laptops.  If you finished the Overview assignment, you already have both.  If your computer cannot run a local model well, Step 1.1 shows the three lines to change for a hosted provider.
+*Both paths.*  Ollama is a local server that runs open models on your machine; `llama3.2` (~2 GB) fits on most laptops.  If you finished the Overview assignment, you already have both.  If your computer cannot run a local model well, the code-route page (`lab-localagent-code.md`) shows the three lines to change for a hosted provider.
 
 ```bash
 # Install Ollama (macOS/Linux).  On Windows, download the installer from https://ollama.com/download

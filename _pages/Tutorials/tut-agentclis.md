@@ -36,7 +36,7 @@ The agent loop you study in this course ships today as a family of **terminal pr
 | **Skill** | A directory holding a `SKILL.md`, loaded on demand when its description matches | Section 7 |
 | **Plugin** | Code that runs at defined moments and can refuse a tool call outright | Section 7 |
 | **Gateway / base URL** | A local proxy between your CLI and any model, so you can swap models without changing the tool | Section 10 |
-| **Tailnet** | A private network your own devices join, each with a stable address only your devices can reach | Section 9a |
+| **Tailnet** | A private network your own devices join, each with a stable address only your devices can reach | Section 14 |
 {: .tb-full}
 
 ## The Three Paradigms: Chat, Code, and Cowork
