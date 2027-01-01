@@ -379,6 +379,14 @@ schedule:
   link: "Activities/liascript-promptengineering.md"
   liapage: true
   deliverables:
+  - dtitle: "Lab: OpenCode Studio 1 Due"
+    dlink: "Assignments/OpenCodeStudio"
+    points: "35"
+    rubricpath: "_pages/Assignments/lab-opencodestudio.md"
+  - dtitle: "Lab: OpenCode Studio 2 Handed Out"
+    dlink: "Assignments/OpenCodeStudioRun"
+    points: "65"
+    rubricpath: "_pages/Assignments/lab-opencodestudiorun.md"
   - dtitle: "Project: Signed Team Charter (Forming) Due"
     dlink: "Projects/PBLThread"
     points: "3"
@@ -402,21 +410,20 @@ schedule:
   title: "The Karpathy Loop and the Gauntlet Loop: Iterating With an Agent"
   link: "Activities/liascript-iterationloops.md"
   liapage: true
-  deliverables:
-  - dtitle: "Lab: OpenCode Studio 1 Due"
-    dlink: "Assignments/OpenCodeStudio"
-    points: "35"
-    rubricpath: "_pages/Assignments/lab-opencodestudio.md"
-  - dtitle: "Lab: OpenCode Studio 2 Handed Out"
-    dlink: "Assignments/OpenCodeStudioRun"
-    points: "65"
-    rubricpath: "_pages/Assignments/lab-opencodestudiorun.md"
 - week: "4"
   date: "0"
   title: "Hallucinations and Evaluating Agent Outputs"
   link: "Activities/liascript-evaluatingoutputs.md"
   liapage: true
   deliverables:
+  - dtitle: "Lab: OpenCode Studio 2 Due"
+    dlink: "Assignments/OpenCodeStudioRun"
+    points: "65"
+    rubricpath: "_pages/Assignments/lab-opencodestudiorun.md"
+  - dtitle: "Lab: Local Agent Part 1 Handed Out"
+    dlink: "Assignments/LocalAgentPart1"
+    points: "35"
+    rubricpath: "_pages/Assignments/lab-localagent-part1.md"
   - dtitle: "Project: Literature Review Draft Due"
     dlink: "Assignments/LitReview"
     points: "10"
@@ -433,14 +440,6 @@ schedule:
   link: "Activities/liascript-tooluse.md"
   liapage: true
   deliverables:
-  - dtitle: "Lab: OpenCode Studio 2 Due"
-    dlink: "Assignments/OpenCodeStudioRun"
-    points: "65"
-    rubricpath: "_pages/Assignments/lab-opencodestudiorun.md"
-  - dtitle: "Lab: Local Agent Handed Out"
-    dlink: "Assignments/LocalAgent"
-    points: "100"
-    rubricpath: "_pages/Assignments/lab-localagent.md"
   - dtitle: "Participation: One-on-One Interview"
     dlink: "Assignments/Interview"
     points: 0
@@ -455,6 +454,14 @@ schedule:
   link: "Activities/liascript-mcp.md"
   liapage: true
   deliverables:
+  - dtitle: "Lab: Local Agent Part 1 Due"
+    dlink: "Assignments/LocalAgentPart1"
+    points: "35"
+    rubricpath: "_pages/Assignments/lab-localagent-part1.md"
+  - dtitle: "Lab: Local Agent Draft Handed Out"
+    dlink: "Assignments/LocalAgent"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
   - dtitle: "Project: Stakeholder Brief, Individual Unassisted Problem Statement Due"
     dlink: "Assignments/StakeholderBrief"
     points: "3"
@@ -487,14 +494,14 @@ schedule:
   link: "Activities/liascript-rag.md"
   liapage: true
   deliverables:
-  - dtitle: "Lab: Local Agent Due"
+  - dtitle: "Lab: Local Agent Draft Due"
     dlink: "Assignments/LocalAgent"
-    points: "100"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
+  - dtitle: "Lab: Local Agent Part 2 Handed Out"
+    dlink: "Assignments/LocalAgent"
+    points: "55"
     rubricpath: "_pages/Assignments/lab-localagent.md"
-  - dtitle: "Lab: Tools and MCP Handed Out"
-    dlink: "Assignments/ToolsMCP"
-    points: "100"
-    rubricpath: "_pages/Assignments/lab-toolsmcp.md"
   - dtitle: "Project: Stakeholder Brief Draft Due"
     dlink: "Assignments/StakeholderBrief"
     points: "10"
@@ -509,6 +516,14 @@ schedule:
   link: "Activities/liascript-rag.md"
   liapage: true
   deliverables:
+  - dtitle: "Lab: Local Agent Part 2 Due"
+    dlink: "Assignments/LocalAgent"
+    points: "55"
+    rubricpath: "_pages/Assignments/lab-localagent.md"
+  - dtitle: "Lab: Tools and MCP Part 1 Handed Out"
+    dlink: "Assignments/ToolsMCPPart1"
+    points: "35"
+    rubricpath: "_pages/Assignments/lab-toolsmcp-part1.md"
   - dtitle: "Project: Intra-Team Check-In (Storming into Norming) Due"
     dlink: "Projects/PBLThread"
     points: "3"
@@ -523,14 +538,6 @@ schedule:
   link: "Activities/liascript-howiai.md"
   liapage: true
   deliverables:
-  - dtitle: "Lab: Tools and MCP Due"
-    dlink: "Assignments/ToolsMCP"
-    points: "100"
-    rubricpath: "_pages/Assignments/lab-toolsmcp.md"
-  - dtitle: "Lab: RAG Knowledge Base Handed Out"
-    dlink: "Assignments/RAGKnowledgeBase"
-    points: "100"
-    rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
   - dtitle: "Project: Final Project Proposal Draft Handed Out"
     dlink: "Projects/FinalProjectProposal"
     points: "2.5"
@@ -543,6 +550,15 @@ schedule:
   title: "Design First: Plan Your Agent System Before You Build It"
   link: "Activities/liascript-designfirst.md"
   liapage: true
+  deliverables:
+  - dtitle: "Lab: Tools and MCP Part 1 Due"
+    dlink: "Assignments/ToolsMCPPart1"
+    points: "35"
+    rubricpath: "_pages/Assignments/lab-toolsmcp-part1.md"
+  - dtitle: "Lab: Tools and MCP Draft Handed Out"
+    dlink: "Assignments/ToolsMCP"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
   readings:
   - rtitle: "Orchestration Patterns: Pipeline, Router, and Supervisor"
     rlink: "Tutorials/OrchestrationPatterns"
@@ -562,6 +578,14 @@ schedule:
   link: "Activities/liascript-critiqueconsensusjudge.md"
   liapage: true
   deliverables:
+  - dtitle: "Lab: Tools and MCP Draft Due"
+    dlink: "Assignments/ToolsMCP"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
+  - dtitle: "Lab: Tools and MCP Part 2 Handed Out"
+    dlink: "Assignments/ToolsMCP"
+    points: "55"
+    rubricpath: "_pages/Assignments/lab-toolsmcp.md"
   - dtitle: "Project: Sprint Check Handed Out"
     dlink: "Projects/Teams#7-sprint-check"
     points: "3"
@@ -591,6 +615,14 @@ schedule:
   link: "Activities/liascript-ragworkshop.md"
   liapage: true
   deliverables:
+  - dtitle: "Lab: Tools and MCP Part 2 Due"
+    dlink: "Assignments/ToolsMCP"
+    points: "55"
+    rubricpath: "_pages/Assignments/lab-toolsmcp.md"
+  - dtitle: "Lab: RAG Knowledge Base Draft Handed Out"
+    dlink: "Assignments/RAGKnowledgeBase"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
   - dtitle: "Project: Final Project Proposal Due"
     dlink: "Projects/FinalProjectProposal"
     points: "22.5"
@@ -607,11 +639,6 @@ schedule:
   title: "Agents That Talk: Multi-Agent Communication"
   link: "Activities/liascript-observability.md"
   liapage: true
-  deliverables:
-  - dtitle: "Lab: RAG Knowledge Base Due"
-    dlink: "Assignments/RAGKnowledgeBase"
-    points: "100"
-    rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
   readings:
   - rtitle: "Hamel Husain, \"Your AI Product Needs Evals\""
     rlink: "https://hamel.dev/blog/posts/evals/"
@@ -621,10 +648,14 @@ schedule:
   link: "Activities/liascript-observability.md"
   liapage: true
   deliverables:
-  - dtitle: "Lab: Multi-Agent Patterns Handed Out"
-    dlink: "Assignments/MultiAgentDebate"
-    points: "100"
-    rubricpath: "_pages/Assignments/lab-multiagentdebate.md"
+  - dtitle: "Lab: RAG Knowledge Base Draft Due"
+    dlink: "Assignments/RAGKnowledgeBase"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
+  - dtitle: "Lab: RAG Knowledge Base Final Handed Out"
+    dlink: "Assignments/RAGKnowledgeBase"
+    points: "90"
+    rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
   - dtitle: "Project: Sprint 1 Due"
     dlink: "Projects/FinalProject#sprint-checkpoints"
     points: "10"
@@ -653,6 +684,15 @@ schedule:
   title: "Training Data, Bias, and Explainability"
   link: "Activities/liascript-biasdata.md"
   liapage: true
+  deliverables:
+  - dtitle: "Lab: RAG Knowledge Base Final Due"
+    dlink: "Assignments/RAGKnowledgeBase"
+    points: "90"
+    rubricpath: "_pages/Assignments/lab-ragknowledgebase.md"
+  - dtitle: "Lab: Multi-Agent Patterns Draft Handed Out"
+    dlink: "Assignments/MultiAgentDebate"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
   readings:
   - rtitle: "Benjamin, Race After Technology, Chapters 1-2"
   - rtitle: "Coded Bias (film), before Thursday, November 19"
@@ -685,6 +725,14 @@ schedule:
   link: "Activities/liascript-projectsprint.md"
   liapage: true
   deliverables:
+  - dtitle: "Lab: Multi-Agent Patterns Draft Due"
+    dlink: "Assignments/MultiAgentDebate"
+    points: "10"
+    rubricpath: "_pages/Assignments/asmt-draft.md"
+  - dtitle: "Lab: Multi-Agent Patterns Final Handed Out"
+    dlink: "Assignments/MultiAgentDebate"
+    points: "90"
+    rubricpath: "_pages/Assignments/lab-multiagentdebate.md"
   - dtitle: "Project: Sprint Check Due"
     dlink: "Projects/Teams#7-sprint-check"
     points: "3"
@@ -709,15 +757,14 @@ schedule:
   title: "Project Studio and Gallery Walk"
   link: "Activities/liascript-projectstudio.md"
   liapage: true
-  deliverables:
-  - dtitle: "Lab: Multi-Agent Patterns Due"
-    dlink: "Assignments/MultiAgentDebate"
-    points: "100"
-    rubricpath: "_pages/Assignments/lab-multiagentdebate.md"
 - week: "15"
   date: "0"
   title: "Project Studio and Gallery Walk (Class Switch Day: follows a Thursday schedule)"
   deliverables:
+  - dtitle: "Lab: Multi-Agent Patterns Final Due"
+    dlink: "Assignments/MultiAgentDebate"
+    points: "90"
+    rubricpath: "_pages/Assignments/lab-multiagentdebate.md"
   - dtitle: "Participation: Reading Responses Due"
     dlink: "Participation/ReadingResponses"
     points: "10"

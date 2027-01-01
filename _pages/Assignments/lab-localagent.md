@@ -9,7 +9,7 @@ info:
   tilt:
     task: "Stand up a local model with Ollama and drive a perceive-plan-act loop from your own machine, with a persona, two tools, and structured action parsing."
     criteria: "I assess a correct, step-budgeted agent loop, a fully specified system prompt and persona, and an honest evaluation with one mitigated failure.  The rubric below spells out each row."
-  points: 100
+  points: 55
   goals:
     - To stand up and verify a private local model stack (Ollama, plus OpenWebUI on the no-code path) that you control
     - To implement the perceive, plan, act loop against a locally hosted language model
@@ -20,36 +20,36 @@ info:
     - To keep the model name, temperature, seed, and step budget in a configuration file, with located exception handlers around every network and parsing call
     - To practice pair programming with logged driver and navigator swaps, if you work with a partner
   rubric:
-    - weight: 35
-      description: Agent Loop Implementation
-      preemerging: The agent (Python loop or configured OpenWebUI agent) fails to run because of major issues, or the program or agent configuration does not run at all
-      beginning: The agent runs but fails on the test goals because of one or more minor issues
-      progressing: The agent runs correctly on the test goals but would fail in a general case because of a minor issue, such as fragile action parsing, a missing step budget, or (on the no-code path) undocumented tool invocations
-      proficient: A correct agent loop runs the test goals, enforces a step budget, parses actions without crashing on malformed output, and can reasonably be expected to handle the general case; a screenshot or terminal log shows successful completion of at least three distinct goals with the step count and final answer printed; on the no-code path this row is earned on equal terms by a correctly configured agent that completes at least three distinct goals with each tool invocation documented from the exported chat transcripts
-    - weight: 20
+    - weight: 27.272727272727273
       description: "Instruction Design: System Prompt and Persona"
       preemerging: The system prompt is absent or does not constrain behavior
       beginning: The system prompt establishes a role but omits tools, format, or guardrails
       progressing: The system prompt addresses role, goal, tools, format, and guardrails with minor gaps, or the writeup does not cite transcript evidence for each tool
       proficient: The system prompt fully specifies role, goal, tools, format, and guardrails; the writeup quotes each of the five elements, cites the transcript line where the model used each tool correctly, and explains what each guardrail prevents
-    - weight: 20
+    - weight: 27.272727272727273
       description: Evaluation and Failure Analysis
       preemerging: No evaluation is provided
       beginning: A few informal trials are described without a protocol
       progressing: A small task set with a defined metric is evaluated, with limited failure analysis
       proficient: A task set of at least five goals is evaluated at fixed temperature and seed; accuracy is reported as a fraction; at least one failure mode is shown with a full transcript excerpt (from terminal logs or exported chat transcripts); a mitigation is implemented (in code or in configuration) for it, and the accuracy delta is reported with a sentence explaining the mechanism
-    - weight: 15
+    - weight: 21.818181818181817
       description: Code Quality and Documentation
       preemerging: Code or configuration documentation and structure are absent, or the work departs significantly from accepted practice
       beginning: Code or configuration documentation is limited in ways that reduce the readability and reproducibility of the work
       progressing: Documentation is present but only restates the explicit code or configuration definitions
       proficient: Every non-trivial function has a docstring; all network and parsing operations are wrapped in exception handlers that print a located message (e.g., [lab1:run_agent]) followed by a traceback; model name, temperature, seed, and step budget are read from a JSON config file rather than hardcoded; on the no-code path this row is earned by configuration quality, exported model JSON, documented tool schemas and settings, and setup notes sufficient for another student to reproduce the agent exactly
-    - weight: 10
+    - weight: 14.545454545454545
       description: Writeup, Reflection, and Submission
       preemerging: An incomplete submission is provided
       beginning: The program is submitted, but not according to the directions in one or more ways
       progressing: The program is submitted according to the directions with a minor omission, with at least superficial responses to the reflection prompts
       proficient: The program is submitted according to the directions, including a readme writeup describing the solution, a pair programming log with at least two timestamped role swaps and names recorded (if you worked in a pair), and reflection answers that each cite a specific observation from the lab transcript rather than restating the prompt
+    - weight: 9.090909090909092
+      description: "Using the Draft Feedback"
+      preemerging: The final submission does not mention the draft feedback
+      beginning: The feedback is named, but the final work does not show the changes it prompted
+      progressing: The final work shows some of the feedback applied, with a note naming the changes
+      proficient: The final submission names the draft feedback that changed the work and shows the change in the code, configuration, evaluation, or writeup
   readings:
     - rtitle: "Running Your Own AI: Ollama, OpenWebUI, and Private Local Models (the class session that stands up your stack)"
       rlink: "Activities/liascript-localai.md"
@@ -83,6 +83,24 @@ tags:
 In this lab, you build a working agent yourself, individually or with a partner: a loop, a prompt, two tools, and a small evaluation.  You leave with a private agent on your own machine, a system prompt you can defend line by line, and an honest measurement of where it fails.  In a pair, use **driver and navigator roles**: the driver types, the navigator reviews and consults documentation.  Swap at least every 30 minutes and log each swap with names and times.
 
 **Pair policy.**  You may do this lab in pairs.  You each submit the same files, name each other in them, and earn the same grade.  You may also work alone; if you do, skip the pair log and say so in your readme.
+
+---
+
+## Three Deliverables
+
+This lab has three hand-ins, and the lab is worth 100 points in all. The [course schedule]({{ site.baseurl }}/) lists the date of each one. Each hand-in has its own rubric: the [Part 1 rubric]({{ site.baseurl }}/Assignments/LocalAgentPart1) (35 points), the [first draft rubric]({{ site.baseurl }}/Assignments/Draft) (10 points, all or nothing), and the rubric rows above for the Part 2 final (55 points).
+
+| Deliverable | What you hand in | Points | Rubric |
+|---|---|---|---|
+| [Part 1]({{ site.baseurl }}/Assignments/LocalAgentPart1) | The working loop: Part 0 and Part 1 of your route (the five small steps, then the perceive-plan-act loop with a config file) | 35 | Agent Loop Implementation, on the Part 1 page |
+| First draft | A complete attempt at the rest: the persona and two tools, the five-task evaluation with one mitigation, and the writeup | 10 | All or nothing, on the first draft page |
+| Part 2 final | The revised persona, evaluation, and writeup, with a short note on how the draft feedback changed the work | 55 | The rubric rows above |
+
+The first draft is graded all or nothing: a complete attempt earns the 10 points, an incomplete or late draft earns zero. I return written feedback on it, and the final is graded partly on how you used that feedback. The rules are on the [first draft page]({{ site.baseurl }}/Assignments/Draft). Part 1 is the loop checkpoint; the draft and the final cover the rest of the lab.
+
+**Project tie-in.**  Choose a persona and one tool that your team's outside partner or project track could use, and say in the writeup how the agent would help them. The agent is a first step toward the project, not a separate exercise.
+
+**Developer skill.**  In Part 2 of your route, apply one focused skill from [Matt Pocock's skills](https://github.com/mattpocock/skills) or [Poteto's Noodle skills](https://github.com/poteto/noodle/tree/main/skills) to a small change in your agent. Record the skill, the change, and how you checked the result.
 
 ---
 
@@ -146,16 +164,17 @@ llama3.2:latest    a80c4f17acd5    2.0 GB  2 minutes ago
 > - The model is missing: run `ollama pull llama3.2` again.
 > - To confirm the HTTP API itself: `curl http://localhost:11434/api/tags` should return JSON beginning `{"models":[{"name":"llama3.2:latest"`.
 
-> **Time budget.**  Across its window (see the course schedule for dates), plan for:
+> **Time budget.**  Across the three hand-ins (see the course schedule for dates), plan for:
 >
 > | Component | Estimated total time |
 > |-----------|----------------------|
 > | Part 0, the five small steps (code path) | 45-60 minutes |
-> | Parts 1-3 on either path | 3-4 hours |
-> | Writeup, learning log, and packaging | 1 hour |
+> | Part 1, the loop | 1-1.5 hours |
+> | Part 2, the persona and two tools | 1-1.5 hours |
+> | Part 3, the evaluation and the writeup | 1.5-2 hours |
 > | **Total** | **about 4-5 hours** |
 >
-> Do Part 0 first, in one sitting.  Finish Part 1 in the first week; the Part 3 evaluation runs take wall-clock time, so start them early.
+> Do Part 0 first, in one sitting.  Finish Part 1 by its own due date.  The evaluation runs take wall-clock time, so start them early: the draft already needs them.
 
 ---
 
@@ -164,6 +183,10 @@ llama3.2:latest    a80c4f17acd5    2.0 GB  2 minutes ago
 Check each item against the rubric's `proficient` column.  On the no-code path, read "log" as "exported chat transcript" and "code" as "configuration".
 
 - [ ] The path I took (code or no-code) is named at the top of the writeup.
+- [ ] Part 1 (the loop) runs and is submitted on time.
+- [ ] The first draft (persona, evaluation, and writeup) is complete and submitted on time.
+- [ ] The persona and one tool tie to my team's outside partner or project track, and the writeup says how the agent would help them.
+- [ ] I applied one focused developer skill to a small change and recorded the skill, the change, and how I checked the result.
 - [ ] The agent completes **at least three distinct goals**, with the step count and final answer visible in a log, or each tool invocation visible in an exported transcript.
 - [ ] A step budget is enforced, and I have seen it fire (code path).
 - [ ] Action parsing survives a malformed response rather than crashing (code path).
@@ -185,21 +208,23 @@ Check each item against the rubric's `proficient` column.  On the no-code path, 
 
 ## Deliverables
 
-Submit one ZIP containing your work and a readme writeup (about two pages) describing your design, your evaluation, and your findings.  Fix random seeds and list software versions so a reader can reproduce your runs.
+Submit one ZIP at each hand-in.  Part 1 is the loop.  The first draft is a complete attempt at the rest of the lab.  The final is the revised lab with a readme writeup (about two pages) describing your design, your evaluation, and your findings.  Fix random seeds and list software versions so a reader can reproduce your runs.
 
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
 | `part0/step1_prompt.py` through `part0/step5_command.py` and the `terse-helper` skill (code path) | The five pieces, each run and checked on its own before Part 1 | Not scored separately |
-| `agent.py`, `task_set.py`, `evaluate.py` (code path) | The loop, the tools, the system prompt, and the evaluation script | Agent Loop; Code Quality |
-| `config.json` (code path) | Model, temperature, seed, and step budget outside the source | Code Quality |
-| Exported model JSON for both custom Models (no-code path) | The persona model and the JSON-format model, with every parameter you set | Agent Loop; Code Quality |
+| `agent.py` with `run_agent` and `config.json` (code path, Part 1) | The loop with a step budget and a located error handler | Agent Loop Implementation (35, Part 1 page) |
+| Exported model JSON for your minimal custom Model (no-code path, Part 1) | The configured agent | Agent Loop Implementation (35, Part 1 page) |
+| The first draft (every file above, plus the persona, evaluation, and writeup) | A complete attempt at the whole lab, submitted on time | First Draft (10, all or nothing, first draft page) |
+| `task_set.py`, `evaluate.py`, `results.csv` (code path) | The five-task evaluation and its accuracy | Evaluation |
 | `tool-config-notes.md` and setup notes (no-code path) | Tool names, descriptions, schemas, valves, search engine; install route, versions, non-default settings | Code Quality |
-| Terminal log or exported transcripts of three completed goals | Step count and final answer, or each tool invocation | Agent Loop |
-| Task set and results (`results.csv` or a markdown table; `transcripts/` on the no-code path) | Five goals at fixed settings, accuracy as a fraction | Evaluation |
+| Terminal log or exported transcripts of three completed goals | Step count and final answer (code), or the three exported chats (no-code; tool invocations appear from Part 2) | Agent Loop Implementation (35, Part 1 page) |
 | Failure transcript and the before/after mitigation table | One failure mode with its excerpt; one mitigation and its delta | Evaluation |
 | `structured-output-runs.json` and the five-row annotation table (no-code path) | Whether prompt-only JSON held, and why not when it did not | Evaluation |
-| Pair programming log (if you worked in a pair) | At least two timestamped role swaps with names | Writeup |
-| Readme writeup with the Learning Log | Design, evaluation, findings, and reflection answers that cite transcript lines | Writeup; Instruction Design |
+| The developer skill record (skill, change, how you checked it) | One focused skill applied to a small change | Code Quality |
+| The draft-feedback note (final) | What the draft feedback changed in the code, configuration, evaluation, or writeup | Using the Draft Feedback |
+| Pair programming log (if you worked in a pair) | At least two timestamped role swaps with names | Writeup, Reflection, and Submission |
+| Readme writeup with the Learning Log | Design, evaluation, findings, and reflection answers that cite transcript lines | Writeup, Reflection, and Submission |
 
 ---
 

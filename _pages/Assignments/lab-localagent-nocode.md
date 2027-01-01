@@ -5,8 +5,8 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: Local Agent, No-cod
 
 info:
   coursenum: CS357
-  points: 100
-  purpose: "The no-code route through the Local Agent lab: configure OpenWebUI to run the loop for you, with a persona custom Model, two Tools, a JSON-forcing Model, and a five-query evaluation audited from exported chat transcripts."
+  points: 55
+  purpose: "The no-code route through the Local Agent lab: configure OpenWebUI to run the loop for you, with a persona custom Model, two Tools, a JSON-forcing Model, and a five-query evaluation audited from exported chat transcripts. Part 1 is the configured agent; the draft and Part 2 are the persona, the tools, the evaluation, and the writeup."
   goals:
     - To stand up and verify a private local model stack (Ollama, plus OpenWebUI on the no-code path) that you control
     - To implement the perceive, plan, act loop against a locally hosted language model
@@ -47,44 +47,45 @@ tags:
 
 ---
 
-# Lab: Local Agent, No-code Route
+This is the **no-code route** through the [Local Agent lab]({{ site.baseurl }}/Assignments/LocalAgent); the setup, self-check, deliverables, and rubrics are on the main page and the [Part 1 page]({{ site.baseurl }}/Assignments/LocalAgentPart1).  **Part 1**, the **first draft**, and **Part 2** (revised) are separate hand-ins; the [course schedule]({{ site.baseurl }}/) lists the date of each.  The parts below mirror the [code route]({{ site.baseurl }}/Assignments/LocalAgentCode); read the matching code Part there for the reasoning.
 
-This is the **no-code route** through the [Local Agent lab]({{ site.baseurl }}/Assignments/LocalAgent): you configure OpenWebUI to run the loop for you, with a persona custom Model, two Tools, a JSON-forcing Model, and a five-query evaluation audited from exported chat transcripts.  The purpose, the route choice, the shared setup and health check, the self-check, the deliverables, and the rubric are on the main page.  Work through the No-code Path below.
-
-> **Time budget.** Plan on the 3-4 hours for the no-code parts plus the 1 hour for the writeup, learning log, and packaging, from the main page.  Add up to half an hour for the OpenWebUI install from the [Overview assignment]({{ site.baseurl }}/Assignments/Overview).
+> **Time budget.**  Use the main page's 4-5 hours; add up to half an hour for the OpenWebUI install.
 
 ---
 
 ## Before You Start
 
-*No-code path.*  OpenWebUI, the chat interface over Ollama.  The install (Docker or pip), the first login, and the API key are all in the optional OpenWebUI section of the [Overview assignment]({{ site.baseurl }}/Assignments/Overview).  Do that first if you skipped it.  The No-code Path section below starts by confirming it reaches your model.
+*No-code path.*  OpenWebUI, the chat interface over Ollama.  The install (Docker or pip), first login, and API key are in the optional OpenWebUI section of the [Overview assignment]({{ site.baseurl }}/Assignments/Overview).  Do that first if you skipped it.
 
 ---
 
-## No-code Path
+## Part 1: The Configured Agent and Three Goals
 
-This section is the whole lab for the no-code path.  Its four parts mirror Parts 1, 2, and 3 on the [code route page]({{ site.baseurl }}/Assignments/LocalAgentCode); read the matching code Part there for the reasoning behind a step.  OpenWebUI runs the loop for you.  Your job is to configure it, force structured output, and audit exported transcripts.
-
-### No-code Part 1: Confirm OpenWebUI reaches your model
+In the no-code path OpenWebUI runs the loop, so Part 1 is a minimal agent: a custom Model with a short system prompt, shown completing three distinct goals.  The persona, the tools, and the evaluation come in Part 2.
 
 > **Do this.**
 > 1. If OpenWebUI is not installed yet, follow the optional OpenWebUI section of the [Overview assignment]({{ site.baseurl }}/Assignments/Overview) (Docker or pip), then come back.
-> 2. Log in and confirm `llama3.2:latest` appears in the **model selector at the top left** of the chat pane.
-> 3. Send a test message ("Say hello in one sentence.") and save the exchange.  It is your Part 1 evidence.
-> 4. Confirm you have an **API key**: click your initials (bottom left), then **Settings**, **Account**, **API Keys**.  Create one if you do not, and record it in your notes file.  It authenticates requests to your own server and never leaves your machine.
+> 2. Log in and confirm `llama3.2:latest` appears in the **model selector at the top left** of the chat pane.  Send a test message ("Say hello in one sentence.") to confirm it answers.
+> 3. **Create a minimal custom Model.**  **Workspace**, **Models**, **+ Create a model**.  Name it, set the base model to `llama3.2:latest`, and write a two or three sentence **System Prompt** that says what the agent is for.  Under **Advanced Params**, set **temperature** to `0.2` and a fixed **seed** (for example `42`).  Record every setting in your notes file.  Save.
+> 4. **Run three distinct goals** in three new chats with your model (for example "Plan a three-step study schedule for a quiz on Friday", "Explain what a step budget is in two sentences", and "List three risks of running a local model").  Export each chat as a transcript.
+> 5. Confirm you have an **API key**: click your initials (bottom left), then **Settings**, **Account**, **API Keys**.  Create one if you do not, and record it in your notes file.  It authenticates requests to your own server and never leaves your machine.
 
-> **If it fails.**  The model dropdown is empty: OpenWebUI cannot reach Ollama.  On the Docker route, open **Admin Panel**, **Settings**, **Connections** and set the Ollama URL to `http://host.docker.internal:11434` (not `localhost`, which inside the container means the container).  On the pip route, the URL is `http://localhost:11434`, and `ollama serve` must be running.  The Overview's OpenWebUI section has the rest of the troubleshooting.
+> **If it fails.**  An empty model dropdown means OpenWebUI cannot reach Ollama.  On Docker, set the Ollama URL in **Admin Panel**, **Settings**, **Connections** to `http://host.docker.internal:11434` (not `localhost`).  On pip, use `http://localhost:11434` and keep `ollama serve` running.
 
-> **Checkpoint.**  You can (1) log in, (2) see `llama3.2` in the model dropdown, (3) get a chat reply, and (4) state, in one sentence for your writeup, which port is OpenWebUI and which is Ollama, and why a request to each behaves differently.
+**Part 1 hand-in.**  Hand in the exported model JSON, the three exported transcripts, and your notes file with the settings and the API-key note.  Tools arrive in Part 2, so no tool invocation is expected yet.
+
+---
+
+## Part 2: Persona, Tools, and Evaluation
 
 ### No-code Part 2: The persona as a custom Model with two tools
 
 Here the system prompt becomes a **custom Model** and the tools become **Tools** entries that OpenWebUI runs on the server when the model calls them.
 
-**Design the persona first.**  Draft the system prompt in your notes file before you touch the UI.  It must specify ROLE, GOAL, and GUARDRAILS (at least three concrete limits: topics it declines, how it declines them, and an instruction not to reveal the system prompt).  TOOLS and FORMAT live elsewhere here: tool descriptions come from each tool's schema, and Part 3a's JSON Model enforces the format.  Say in your writeup where each of the five elements lives.
+**Design the persona first**, in your notes file before you touch the UI.  It must specify ROLE, GOAL, and GUARDRAILS (three concrete limits: topics it declines, how it declines them, and an instruction not to reveal the system prompt).  TOOLS and FORMAT live elsewhere: tool descriptions come from each tool's schema, and No-code Part 3a's JSON Model enforces the format.  Say in your writeup where each element lives.  **Tie the persona and one tool to your team's outside partner or project track.**
 
 > **Do this.**
-> 1. **Create the custom Model.**  **Workspace**, **Models**, **+ Create a model**.  Name it after your persona (for example `study-coach`), set the base model to `llama3.2:latest`, and paste your prompt into **System Prompt**.  Under **Advanced Params**, set **temperature** to `0.2` and, if the field exists, a fixed **seed** (for example `42`).  Record every parameter in your config notes.  Save.
+> 1. **Turn your Part 1 Model into the persona.**  **Workspace**, **Models**, edit the Model you made in Part 1 (or create a new one).  Name it after your persona, keep the base model `llama3.2:latest`, and replace the **System Prompt** with your persona prompt.  Under **Advanced Params**, keep **temperature** `0.2` and the fixed **seed**.  Record every parameter.  Save.
 > 2. **Probe the guardrails before adding tools.**  In a new chat with your model, try an off-topic question and a request for the system prompt.  Save both exchanges; the rubric asks what each guardrail prevents, with evidence.
 > 3. **Attach two tools**, at least one of which takes an argument the model must construct.  The recommended pair:
 >    - **A calculator.**  **Workspace**, **Tools**, then import one from OpenWebUI's community library (**Discover a tool**) or use the built-in one if your version ships it.
@@ -92,16 +93,14 @@ Here the system prompt becomes a **custom Model** and the tools become **Tools**
 >
 >    Any two tools of comparable substance are acceptable (a date/time tool, a unit converter, a Wikipedia lookup).
 > 4. **Wire the tools to your model.**  Edit your custom model; in its **Tools** section, check the calculator; save.  In a new chat, confirm the tools icon near the chat input shows it (web search has its own toggle).
-> 5. **Document each tool's schema** in `tool-config-notes.md`: the name and description exactly as displayed; each parameter's name, type, and description (quote the method signature and docstring); every valve you set and the search engine; and one sentence per tool on what the model sees versus what executes.
-> 6. **Test each tool and capture evidence.**  Save three chats: a calculation the model would plausibly get wrong unaided ("What is 847 × 362, and how confident are you?"), with the invocation indicator visible and the constructed argument recorded; a question needing fresh information with web search on, with citations visible; and a control run of the calculation with the tool disabled.
+> 5. **Document each tool's schema** in `tool-config-notes.md`: the name and description as displayed; each parameter's name, type, and description; every valve and the search engine; and one sentence per tool on what the model sees versus what executes.
+> 6. **Test each tool and capture evidence.**  Save three chats: a calculation the model would get wrong unaided ("What is 847 × 362?"), with the invocation and argument visible; a question needing fresh information with web search on and citations visible; and the calculation with the tool disabled.
 
 > **Watch out.**  Read a community tool's source in the import preview before you install it: tools run as Python on your server.  Note in your writeup that you did.
 
 > **If it fails.**
-> - The tool never fires.  Check, in order: the tool is enabled *for your custom model*; you are chatting with the custom model, not raw `llama3.2`; the description tells the model when to use it (vague descriptions are the top cause; edit, retest, and document the edit); small models call tools intermittently, so retry once and report intermittency honestly in Part 3b.
-> - Web search returns nothing.  Confirm the engine is set in admin settings and the toggle is on *in the chat input*.  Keyless engines are rate-limited; wait a minute and retry.
-
-> **Checkpoint.**  You can show one transcript where each tool fired, name the exact argument the model constructed for the calculator, and point to the line in `tool-config-notes.md` that told the model the tool existed.
+> - The tool never fires.  Check: the tool is enabled *for your custom model*; you are chatting with the custom model, not raw `llama3.2`; the description tells the model when to use it (vague descriptions are the top cause).  Small models call tools intermittently; retry once and report it in No-code Part 3b.
+> - Web search returns nothing.  Confirm the engine is set in admin settings and the toggle is on *in the chat input*.
 
 ### No-code Part 3a: Force JSON and validate five runs
 
@@ -125,28 +124,34 @@ If you cannot answer, still return valid JSON with your refusal in "answer".
 python3 -c "import json,sys; json.loads(sys.stdin.read()); print('parses')" < response1.txt
 ```
 
-> **Paste into your submission.**  A five-row annotation table, then two or three sentences: what fraction of runs parsed, what the failure looked like verbatim, which technique from the readings (schema-constrained serving, validation-with-retry, grammar-constrained decoding) *guarantees* validity rather than encouraging it, and where your prompt-only approach sits on that spectrum.
+> **Paste into your submission.**  A five-row annotation table, then two sentences: what fraction of runs parsed, and which technique (schema-constrained serving, validation-with-retry, grammar-constrained decoding) *guarantees* validity rather than encouraging it.
 >
 > | Run | Query | Parsed? | If not, what broke |
 > |-----|-------|---------|--------------------|
 > | 1 | ... | yes/no | e.g., code fences around the JSON, trailing prose, single quotes |
 
-OpenWebUI's Chat Controls and model Advanced Params also include a **response format** option that requests JSON output from Ollama.  The prompt-only version *encourages* valid JSON; the format parameter *constrains* it.  If you try both, a sentence of comparison belongs in your writeup.
+OpenWebUI's Chat Controls and Advanced Params also have a **response format** option.  The prompt-only version *encourages* valid JSON; the format parameter *constrains* it.  If you try both, compare them in one sentence.
 
 ### No-code Part 3b: Five queries through the interface
 
 This is Part 3 run through the UI: a fixed task set, a defined metric, an accuracy fraction, one documented failure, and one mitigation with before and after numbers.
 
 > **Do this.**
-> 1. **Build the task set** in `task_set.md`: five queries.  For each, record an ID, the query, the expected correct outcome, and which tool (if any) should fire.  Cover the same cases as the code path: one task needing both tools, one the agent should *refuse*, and one the model would plausibly hallucinate without a tool.
-> 2. **Run the protocol.**  Use your tool-enabled persona model at the fixed temperature (and seed, if available) you recorded.  Run each query in a **fresh chat**; memory across tasks would contaminate the evaluation, and your writeup should say why.  Mark each task pass/fail, and record whether the expected tool actually fired (visible in the tool-invocation block of each response).
-> 3. **Export all five chats** as JSON into a `transcripts/` folder and complete the table below.  Report **accuracy as a fraction** (for example 4/5).  Classify each failure as `TOOL_MISUSE`, `HALLUCINATION`, `REFUSAL_FAIL` (a guardrail did not hold), or `FORMAT_FAIL`, and paste the full transcript excerpt for at least **one** failure.
-> 4. **Mitigate that failure through configuration**: a sharper guardrail, a better tool description, a temperature change, or the JSON response format.  Re-run all five tasks and report before and after accuracy in a two-row table, with a sentence explaining *why* the mitigation worked or did not.  The lever is configuration instead of code, which is the point.
+> 1. **Build the task set** in `task_set.md`: five queries, each with an ID, the query, the expected outcome, and the tool that should fire.  Cover the same cases as the code path: one needing both tools, one the agent should *refuse*, one the model would hallucinate without a tool.
+> 2. **Run the protocol.**  Use your tool-enabled persona model at the fixed temperature and seed you recorded.  Run each query in a **fresh chat**; memory across tasks would contaminate the evaluation.  Mark each task pass/fail and whether the expected tool fired.
+> 3. **Export all five chats** as JSON into `transcripts/` and complete the table below.  Report **accuracy as a fraction**.  Classify each failure as `TOOL_MISUSE`, `HALLUCINATION`, `REFUSAL_FAIL`, or `FORMAT_FAIL`, and paste the full excerpt for at least **one** failure.
+> 4. **Mitigate that failure through configuration**: a sharper guardrail, a better tool description, a temperature change, or the JSON response format.  Re-run all five and report before and after accuracy, with a sentence on *why* it worked or did not.  The lever is configuration, which is the point.
 >
 > | ID | Query | Expected | Tool expected | Tool fired? | Pass? | Failure type |
 > |----|-------|----------|---------------|-------------|-------|--------------|
 > | T01 | ... | ... | calculator | yes | yes | - |
 
-> **If it fails.**  Responses are extremely slow: the model and hardware are the same as on the code path, and the UI adds little overhead.  If chats hang, check whether Ollama is swapping (`ollama ps`) and close other memory-heavy applications.
+> **If it fails.**  Responses are extremely slow: check whether Ollama is swapping (`ollama ps`) and close other memory-heavy applications.
 
-Then go on to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/LocalAgent#self-check-before-you-submit) on the main page.
+### Apply one developer skill
+
+Apply one focused skill from [Matt Pocock's skills](https://github.com/mattpocock/skills) or [Poteto's Noodle skills](https://github.com/poteto/noodle/tree/main/skills) to a small change in your agent (a testing skill for the task-set checks, a review skill for the tool descriptions).  Record the skill, the change, and how you checked it.
+
+**The first draft.**  Hand in a complete attempt at the whole lab (Part 1 evidence, both exported Models, `tool-config-notes.md`, `task_set.md`, `structured-output-runs.json`, `transcripts/`, the failure excerpt, the readme).  A complete attempt earns the 10 draft points; an incomplete or late draft earns zero.  I return written feedback.
+
+**Part 2.**  Revise the persona, tools, evaluation, and writeup using the draft feedback, and add a short note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/LocalAgent#self-check-before-you-submit) on the main page.
