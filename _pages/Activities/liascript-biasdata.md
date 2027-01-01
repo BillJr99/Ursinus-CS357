@@ -375,6 +375,8 @@ The two carbon figures disagree by more than an order of magnitude.  That is a f
 
 *Reflection Question:* What is the carbon and water cost of a deployment you would run?
 
+-> Coming Up Next: *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* takes section 6 of your one-pager and makes it real.  Have your data-flow diagram, your Question 12 disclosure, and your Question 19 cost clause ready.
+
 ## Further Reading
 
 - [Tokens, Energy, and Cost: counting what your agent spends and turning it into an estimate with every assumption named, Area 1 of your Responsible AI Report](https://www.billmongan.com/Ursinus-CS357/Tutorials/TokensEnergyCost)
@@ -459,7 +461,3 @@ print(f"Monthly local GPU cost: ${monthly_gpu_cost:.2f}")
 4.  *Red-team the letter against the intent.*  For the other team's cost section, devise one use that violates the policy's *intent* while complying with its *letter*.  The drafting team must then close the gap.
 
 5.  *Incident drill.*  Write the first three steps your team executes when a user reports your agent gave a harmful answer, with owners and timestamps.  *You've succeeded when:* a new team member could execute them correctly without asking anyone.
-
----
-
--> Coming Up Next: *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* takes section 6 of your one-pager and makes it real.  Have your data-flow diagram, your Question 12 disclosure, and your Question 19 cost clause ready.
