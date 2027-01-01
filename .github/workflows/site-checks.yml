@@ -12,7 +12,10 @@ on:
   push:
 
 concurrency:
-  group: site-checks-${{ github.ref }}
+  # Key on the commit, not the ref. A branch push and its pull request both fire for the
+  # same head commit; keyed on the ref they run the whole check twice. cancel-in-progress
+  # keeps the run that started last and drops the duplicate.
+  group: site-checks-${{ github.event.pull_request.head.sha || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -29,6 +32,12 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.11"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-pyyaml
 
       # The runner's Python has no PyYAML, and the schedule check below needs it.
       # The audit script itself deliberately uses only the standard library.
@@ -76,6 +85,16 @@ jobs:
         with:
           ruby-version: "3.3"
 
+      # The Gemfile has no committed lockfile, so the cache key is the Gemfile itself.
+      # On a hit, bundle install finds the gems already in vendor/bundle and only checks.
+      - name: Cache bundled gems
+        uses: actions/cache@v4
+        with:
+          path: vendor/bundle
+          key: ${{ runner.os }}-ruby-3.3-gems-${{ hashFiles('Gemfile') }}
+          restore-keys: |
+            ${{ runner.os }}-ruby-3.3-gems-
+
       - name: Set up GitHub Metadata token
         run: echo "JEKYLL_GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }}" >> $GITHUB_ENV
 
@@ -83,7 +102,9 @@ jobs:
         run: gem install bundler -v 2.6.9 --no-document
 
       - name: Install dependencies
-        run: bundle install
+        run: |
+          bundle config set --local path vendor/bundle
+          bundle install
 
       # jekyll build exits 0 even when it warns, so the warnings have to be
       # read out of the output. A missing layout is only ever a warning, and it
