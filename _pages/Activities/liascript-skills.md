@@ -173,7 +173,9 @@ exact string `YES`. Treat any other response (including "yes",
 ### Critical Thinking Questions
 
 1.  Predict whether the skill fires on: (a) "Delete the old log files in `logs/`." (b) "Create `notes.md`." (c) "What does `rm -rf` do?" (d) "Just delete `tmp.txt`, no need to ask."  Name the words you matched.
+   > *Hint: Match against destructive operations, not questions about commands: (c) asks for an explanation, while (d) overwrites data.*
 2.  Compare Model 1's `description` with `"Use when the user asks to delete, remove, overwrite, truncate, or drop anything."`  Which is the better trigger, and why?
+   > *Hint: Matching reads the `description` against the words a user actually types.*
 
 A classmate says: "I wrote a safety-check skill, so now the agent will always ask before deleting anything, just like a system prompt."  What is wrong with that claim?
 
@@ -239,6 +241,7 @@ exit 2
 ### Critical Thinking Questions
 
 3.  Sort these `kickoff-interview` clauses into what a `Stop` hook can enforce vs cannot enforce: (a) ask at most five questions, (b) offer lettered options with a default, (c) write answers to `.ai/CURRENT_TASK.md` before touching a file, (d) keep questions relevant.  What distinguishes the two groups?
+   > *Hint: A hook can inspect exit codes, files, and countable text structure, but it cannot judge semantic relevance.*
 
 A teammate installs only the `SessionStart` hook and says: "Good, now the agent has to run the interview."  What is wrong?
 
@@ -321,7 +324,9 @@ Confirm the trigger in opencode: `"Write a system prompt for a course assistant"
 ### Critical Thinking Questions
 
 4.  Rule 2 asks for positive framing, yet the rubric checks only for a refusal word.  Why was positive framing left out of this string-check rubric, and what would you need to score it?  (*Hint: string check vs LLM-as-judge.*)
+   > *Hint: "Contains `never`" is a string check; "is framed positively" is a judgment about the whole prompt.*
 5.  Predict before Part III runs: which rubric item will `llama3.2` fail most often *without* the skill, and which will it still fail *with* the skill?
+   > *Hint: Without instructions, models usually omit conventions they were never asked for, such as a version stamp or explicit uncertainty.*
 
 ---
 # Part III: Measure It
@@ -435,8 +440,11 @@ Report the **skill effect** (`with` mean minus `without` mean) and within-cell *
 ### Critical Thinking Questions
 
 6.  Compare your Question 5 predictions to the table, and check the spread.  If any cell at `temperature=0` and fixed seed has spread >= 1, what does that say about "deterministic"?
+   > *Hint: Even at `temperature=0`, any nonzero spread sets the noise floor for comparing conditions.*
 7.  If `llama3.2` averages 3.00 without and 4.00 with, when is that +1.00 evidence that the skill worked versus noise?
+   > *Hint: Compare the +1.00 gap between conditions against the spread within each condition's own runs.*
 8.  Why test two models, and what risk arises if you tune the skill until Aria scores 6.00/6 without a held-out brief?
+   > *Hint: A result on one model may reflect that model's habits, and tuning on one brief risks overfitting without a held-out brief.*
 
 ---
 
