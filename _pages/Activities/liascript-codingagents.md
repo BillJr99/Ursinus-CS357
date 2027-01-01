@@ -334,7 +334,7 @@ export default {
 }
 ```
 
-The hook sees the command the model produced, not its description.  **Run B below is what the loop reports when the hook throws.**  Newer releases use `Plugin.define({ id, setup(ctx) })`; the logic is unchanged.
+The hook sees the command the model produced, not its description.  **Run B below is an illustration of what the loop reports when the hook throws; no live refusal was captured.**
 
 ### The same rule as a `permission` block
 

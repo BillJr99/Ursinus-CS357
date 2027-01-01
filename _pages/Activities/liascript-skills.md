@@ -33,7 +33,7 @@ Work in your POGIL team with rotated roles (**Manager**, **Recorder**, **Present
 | **Description-as-trigger** | The agent matches your request against each skill's `description` to decide whether to load it | "Use when the user asks to delete, remove, overwrite, truncate, or drop anything" |
 | **System prompt** | Standing instructions sent on every turn, never invoked by name | `BASELINE` in Part III |
 | **Project instructions** | Root file (`AGENTS.md`) read once at startup: architecture, test commands, boundaries | `AGENTS.md` in `cs357-work` |
-| **Hook** | A command run automatically by the harness at a fixed lifecycle point; enforced by code | The `prompt` and `idle` hooks in Model 1b |
+| **Hook** | A command run automatically by the harness at a fixed lifecycle point; enforced by code | The `tool.execute.before` gate in Model 1b (load-time is `AGENTS.md`) |
 | **Golden set** | Fixed inputs scored automatically so prompt/skill edits get numbers instead of opinions | Part III harness (reused next session) |
 | **Rubric** | Short pass/fail checklist so two graders get the same score | Six items in Model 2, scored by `score()` |
 
@@ -187,7 +187,7 @@ A classmate says: "I wrote a safety-check skill, so now the agent will always as
 ---
 ## 2c.  A Fourth Route, and the Two Jobs a Hook Does for a Skill
 
-A hook does two jobs: **load-time** (`prompt` in OpenCode, `SessionStart` in Claude Code) puts the skill into context automatically, and **exit-time** (`Stop` in Claude Code) checks whether the work was done before letting the session end.
+A hook does two jobs: **load-time** (`SessionStart` in Claude Code) puts the skill into context automatically, and **exit-time** (`Stop` in Claude Code) checks whether the work was done before letting the session end.  OpenCode 1.19.6 has neither, so its load-time is the project instructions (`AGENTS.md`, or the `instructions` list in `opencode.json`) and its gate is `tool.execute.before`.
 
 ## Model 1b:  The Skill Says It, the Hook Checks It
 
@@ -195,10 +195,13 @@ The `kickoff-interview` skill in *OpenCode Studio* promises to write interview a
 
 **Load-time.**  Keep the rules in the project instruction file the week-1 bench already writes (`AGENTS.md`, or the `instructions` list in `opencode.json`): a skill is chosen, instructions always apply.
 
-**Exit-time.**  With no exit hook, a missed interview cannot be a hard stop.  The nearest working thing is a pre-write gate in `.opencode/plugins/require-kickoff.js`, refusing file changes while the interview file is missing.
+**The gate.**  With no exit hook, a missed interview cannot be a hard stop.  The nearest working thing is a pre-write gate in `.opencode/plugins/require-kickoff.js`, refusing file changes while the interview file is missing.  Writing `.ai/CURRENT_TASK.md` itself is allowed, so the agent can create the file.
 
 ```js
 import { existsSync } from "node:fs"
+import { normalize } from "node:path"
+
+const TASK = ".ai/CURRENT_TASK.md"
 
 // OpenCode 1.19.6: default export an object with id and server().
 export default {
@@ -207,7 +210,13 @@ export default {
     return {
       "tool.execute.before": async (input, output) => {
         if (!["edit", "write", "bash"].includes(input.tool)) return
-        if (existsSync(".ai/CURRENT_TASK.md")) return
+        const path = normalize(
+          (output.args && output.args.filePath) ||
+          (input.args && input.args.filePath) || ""
+        )
+        const inside = !path.split("/").includes("..")
+        if (input.tool !== "bash" && inside && (path === TASK || path.endsWith("/" + TASK))) return
+        if (existsSync(TASK)) return
         throw new Error(
           "Blocked by .opencode/plugins/require-kickoff.js: write the kickoff interview to .ai/CURRENT_TASK.md first."
         )
@@ -217,7 +226,7 @@ export default {
 }
 ```
 
-That blocks edits, not the omission: 1.19.6 cannot force the model to act at turn's end.  Claude Code has a real `Stop` hook, below.
+That blocks edits, not the omission: 1.19.6 cannot force the model to act at turn's end.  Claude Code has a real `Stop` hook; see the [Claude Code hooks reference](https://code.claude.com/docs/en/hooks).
 
 ### Critical Thinking Questions
 
@@ -556,14 +565,14 @@ To avoid overwhelming context, the main `SKILL.md` stays short and acts as a swi
 
 Optional; closes the gap Exercise 3 leaves open ("touch no file" is invisible in reply text).
 
-1.  Install `load-kickoff.js` from Model 1b in `.opencode/plugins/` and confirm the agent repeats the rules without naming the skill.
-2.  With only the load-time plugin active, ask for an ordinary edit (`"add a --verbose flag"`) and check whether `.ai/CURRENT_TASK.md` was written before any edit.
-3.  Install `require-kickoff.js` as well, delete `.ai/CURRENT_TASK.md`, and rerun the same request.
-4.  Score both transcripts with item 5 decided by the hook's exit code, and state in two sentences what changed and one limit the gate still cannot catch.
+1.  Install `require-kickoff.js` from Model 1b in `.opencode/plugins/` and read the gate: it blocks `edit`, `write`, and `bash` while `.ai/CURRENT_TASK.md` is missing, and lets a write or edit through when its path is that file.
+2.  Delete `.ai/CURRENT_TASK.md`, ask for an ordinary edit (`"add a --verbose flag"`), and check that the gate refuses before any edit.
+3.  Let the agent write `.ai/CURRENT_TASK.md` (the gate allows that path), then rerun the same request and check that the edit goes through.
+4.  Score both transcripts with item 5 decided by whether the gate refused, and state in two sentences what changed and one limit the gate still cannot catch.
 
 **You've succeeded when:** both transcripts are scored with item 5 decided in code, plus a sentence naming the gate's limit.
 
-**The limit:** the gate proves `.ai/CURRENT_TASK.md` is non-empty, not that it holds a real interview.  **Every gate checks a proxy for the thing you care about**, and tightening the proxy is the same move as refining a rubric.
+**The limit:** the gate proves `.ai/CURRENT_TASK.md` exists, not that it holds a real interview.  **Every gate checks a proxy for the thing you care about**, and tightening the proxy is the same move as refining a rubric.
 
 - Hook cookbook: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Extension B.
 - Authoring for enforcement: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills#enforcing-what-a-skill-asks-for).

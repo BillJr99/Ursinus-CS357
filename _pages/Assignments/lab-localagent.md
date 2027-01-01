@@ -129,7 +129,7 @@ On the no-code path, read "log" as "exported chat transcript" and "code" as "con
 - [Running Your Own AI]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-localai.md): Ollama, OpenWebUI, and the REST API.
 - [Agent Loop Activity]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-agentloop.md): the perceive, plan, act, remember cycle.
 - [Prompt Engineering as Agent Design]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-promptengineering.md): ROLE, GOAL, TOOLS, FORMAT, GUARDRAILS.
-- [the Shell tutorial]({{ site.baseurl }}/Tutorials/Shell): dictionaries, JSON, `try`, and `requests`, if you want a refresher.
+- [Shell tutorial]({{ site.baseurl }}/Tutorials/Shell): dictionaries, JSON, `try`, and `requests`, if you want a refresher.
 - [Serving and Calling Models]({{ site.baseurl }}/Tutorials/LLMServing#part-iv-calling-a-model-over-http): the HTTP call behind every step of Part 1.
 
 **Tools to install.**
