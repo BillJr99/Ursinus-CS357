@@ -40,8 +40,6 @@
 
 - [ ] Align the lectures, tutorials, and activities with the assignments and labs, so that each one prepares students for the assignment it leads to.
 
-- [ ] Make the project more defined and project-based, and more practical for groups to execute: clearer coordination (who does what, by when) and a focus on group accountability.
-
 - [ ] Simplify the Overview assignment and streamline its software setup.
 
 - [ ] Refine the rubrics and the assignment steps: make each rubric row match what the assignment steps ask students to do, and make each step concrete enough to check.
@@ -52,7 +50,6 @@
 - [ ] Use a developer agent skill in a CS357 lab or project checkpoint. Choose one focused skill from [Matt Pocock’s skills](https://github.com/mattpocock/skills) or [Poteto’s Noodle skills](https://github.com/poteto/noodle/tree/main/skills), such as a testing or code-review workflow. Have students apply it to a small change and explain how they checked the result.
 
 - [ ] Simplify the lectures so they build up the scaffolding the assignments need, which then lets the assignments carry less scaffolding themselves.
-- [ ] Spread out the assignment types: add more written assignments and perhaps fewer lab and project submissions, or make the written assignment a lab and eliminate written assignments outright.
 
 - [ ] Look at my own AI setups and structure the class lectures, labs, and assignments around them: the multi-agent workbench of terminal panes (several coding-agent harnesses side by side, each with its own model and quota), a shared rule book (AGENTS.md) that every agent reads, permission policies and hooks that ask before deleting, sudo, or touching secrets, a shared job board (kanban cards) that any agent can resume from, native subagents briefed with fresh context and a model chosen for each job, planned context resets with written handoffs, scheduled no-model checks (crons) that nudge agents, cross-model code reviews, and throwaway Docker containers for builds and tests. Map each piece to a unit (coding agents, skills, hooks and permissions, MCP and tool use, multi-agent orchestration, evaluation and evidence) and build a lab in which students assemble a small version of it step by step, one piece at a time. (added 2026-11-29)
 - [ ] Consider consolidating the tutorial pages, including the ones the syllabus does not link, so that the course keeps only the tutorials that correspond to the course schedule.  Merge or retire the rest, and update the links to any page that moves, with a redirect from its old address. (added 2026-11-29)
