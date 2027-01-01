@@ -336,6 +336,8 @@ schedule:
   title: "Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log"
   link: "Activities/liascript-codingagents.md"
   liapage: true
+  readings:
+  - rtitle: "Reading Response: Describe one time you accepted AI-generated code or text without really reading it, and what would have caught what you missed."
 - week: "2"
   date: "0"
   title: "Running Your Own AI: Ollama, OpenWebUI, and Private Local Models"
@@ -364,6 +366,7 @@ schedule:
     rubricpath: "_pages/Assignments/asmt-litreview-phase1.md"
   readings:
   - rtitle: "Mitchell, Chapter 3, part 1 of 4"
+  - rtitle: "Reading Response: What changed once the model ran on your own machine?"
   - rtitle: "AI in the Software Development Lifecycle"
     rlink: "Tutorials/TestingAgents#part-i-ai-in-the-software-development-lifecycle"
 - week: "2"
@@ -434,6 +437,7 @@ schedule:
     rubricpath: "_pages/Assignments/asmt-litreview.md"
   readings:
   - rtitle: "Mitchell, Chapter 3, part 4 of 4"
+  - rtitle: "Reading Response: Bring three prompts where a model gave you a confidently wrong answer."
 - week: "4"
   date: "1"
   title: "Tool Use and Function Calling"
@@ -486,6 +490,7 @@ schedule:
   liapage: true
   readings:
   - rtitle: "Mitchell, Chapter 4"
+  - rtitle: "Reading Response: Connect RAG to a corpus of your own."
   - rtitle: "LangChain RAG from Scratch (video)"
     rlink: "https://www.youtube.com/watch?v=rz40ukZ3krQ&t=10s"
 - week: "6"
@@ -568,6 +573,7 @@ schedule:
   link: "Activities/liascript-orchestrationworkshop.md"
   liapage: true
   readings:
+  - rtitle: "Reading Response: When does a multi-agent design help, and when does it just cost tokens?"
   - rtitle: "Agent Frameworks"
     rlink: "Tutorials/AgentFrameworks"
   - rtitle: "Measuring Multi-Agent Patterns: Calibration, Reward Hacking, the Judge Loop, and the Shootout"
@@ -665,6 +671,7 @@ schedule:
     points: "10"
     rubricpath: "_pages/Projects/proj-sprint.md"
   readings:
+  - rtitle: "Reading Response: What is the longest-running piece of work you have done with an AI tool, and where did it start losing the thread?"
   - rtitle: "Orchestration Patterns, Handoff, and Production Operations: Handoff Protocols"
     rlink: "Tutorials/OrchestrationPatterns#part-ii-handoff-through-a-durable-medium"
 - week: "12"
@@ -698,6 +705,10 @@ schedule:
   - rtitle: "Coded Bias (film), before Thursday, November 19"
     rlink: "https://www.codedbias.com/"
   - rtitle: "O'Neil, Weapons of Math Destruction, the chapter on predictive models in education, before Thursday, November 19"
+  - rtitle: "A Health Care Algorithm Offered Less Care to Black Patients"
+    rlink: "https://www.wired.com/story/how-algorithm-favored-whites-over-blacks-health-care/"
+  - rtitle: "Dissecting Racial Bias in an Algorithm Used to Manage the Health of Populations"
+    rlink: "https://www.science.org/doi/10.1126/science.aax2342"
 - week: "13"
   date: "0"
   title: "IP, Privacy, Governance, and the Cost of Inference"
@@ -713,12 +724,17 @@ schedule:
     points: "10"
     rubricpath: "_pages/Projects/proj-sprint.md"
   readings:
+  - rtitle: "Reading Response: What is the carbon and water cost of a deployment you would run?"
   - rtitle: "Carr, The Glass Cage, Chapters 2-3"
   - rtitle: "Crawford, Atlas of AI, Chapter 1, Earth"
   - rtitle: "Crawford, Atlas of AI, Chapter 6, Affect"
   - rtitle: "Alpine et al., \"AI-driven productivity gains enable more CO₂ emissions than they avoid in a global energy–economy model\""
     rlink: "https://www.nature.com/articles/s44168-026-00411-0"
   - rtitle: "Christian, The Alignment Problem, any one chapter"
+  - rtitle: "Microsoft AI Principles"
+    rlink: "https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6"
+  - rtitle: "The Paper That Forced Timnit Gebru Out of Google"
+    rlink: "https://www.technologyreview.com/2020/12/04/1013294/google-ai-ethics-research-paper-forced-out-timnit-gebru/"
 - week: "14"
   date: "0"
   title: "Project Sprint: Run Your Rubric Against Your Project, and Threat Model It"
@@ -746,6 +762,7 @@ schedule:
     points: "45"
     rubricpath: "_pages/Projects/proj-finalproject.md"
   readings:
+  - rtitle: "Reading Response: Name one design choice you would make differently in a system you deploy."
   - rtitle: "From Requirements to Deployment with a Coding Agent"
     rlink: "Tutorials/FullStackWithAgents"
   - rtitle: "Gandalf (Lakera)"
