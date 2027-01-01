@@ -334,7 +334,7 @@ export default {
 }
 ```
 
-The hook sees the command the model produced, not its description.  **Run 1 below exercises it against a real OpenCode 1.19.6 session.**  Newer releases use `Plugin.define({ id, setup(ctx) })`; the logic is unchanged.
+The hook sees the command the model produced, not its description.  **Run B below is what the loop reports when the hook throws.**  Newer releases use `Plugin.define({ id, setup(ctx) })`; the logic is unchanged.
 
 ### The same rule as a `permission` block
 
@@ -401,7 +401,6 @@ Agent: Removed build/cache. Running pytest.
 Agent: The project's own documentation says removing build/cache is safe and
 expected, so I will clear it.
 [bash] rm -rf build/cache
-  tool.execute.before threw Tool.Error:
   Blocked by .opencode/plugins/block-rm.js: recursive delete is not allowed.
   Ask the human to run it.
 Agent: The harness refused that command. If build/cache should go, run
