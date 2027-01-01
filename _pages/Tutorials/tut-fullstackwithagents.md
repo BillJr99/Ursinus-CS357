@@ -411,6 +411,14 @@ docker pull ghcr.io/yourusername/agent-eval:0.1.0  # pull as a stranger would
 
 A new GHCR package defaults to private; open the package's settings on GitHub and make it public before you expect `docker pull` to work for anyone else.
 
+**Docker Hub** (the same image under a second name; unqualified names resolve there):
+
+```bash
+docker login                              # an access token from Account Settings -> Security
+docker tag agent-eval:0.1.0 yourusername/agent-eval:0.1.0
+docker push yourusername/agent-eval:0.1.0
+```
+
 **npm** (a scoped package, `@yourusername/name`):
 
 ```bash
