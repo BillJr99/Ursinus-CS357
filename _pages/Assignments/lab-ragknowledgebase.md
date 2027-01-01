@@ -53,7 +53,7 @@ info:
       rlink: "Activities/liascript-ragworkshop.md"
       liapage: true
     - rtitle: "Pydantic AI From the Loop Up: the agent, tools, and Ollama setup this lab uses"
-      rlink: "Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time"
+      rlink: "../Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time"
     - rtitle: "Visual Agents: Langflow setup and the RAG flow wiring the no-code path uses"
       rlink: "../Tutorials/VisualAgents"
     - rtitle: "Chroma Documentation"

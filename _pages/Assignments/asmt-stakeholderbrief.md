@@ -44,7 +44,7 @@ info:
     - rtitle: "The Project Thread (semester map, team playbook, and assessment philosophy)"
       rlink: "../Projects/PBLThread"
     - rtitle: "Structured Peer Review: the SQR protocol used at the brief exchange"
-      rlink: "Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins"
+      rlink: "../Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins"
     - rtitle: "Shulman, L. S. (2005).  Pedagogies of Uncertainty.  Liberal Education, 91(2), 18-25."
 
 tags:

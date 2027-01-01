@@ -58,7 +58,7 @@ info:
     - rtitle: "Measuring Multi-Agent Patterns (optional: calibration, reward hacking, the judge loop, the shootout, and the threshold sweep)"
       rlink: "../Tutorials/MultiAgentMeasurement"
     - rtitle: "The Local Agent Stack"
-      rlink: "Tutorials/AgentDebugging"
+      rlink: "../Tutorials/AgentDebugging"
 
 tags:
   - multi-agent

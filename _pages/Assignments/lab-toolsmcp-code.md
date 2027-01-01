@@ -18,7 +18,7 @@ info:
     - rtitle: "Hugging Face MCP Course (built with Anthropic): protocol, building a server, connecting clients"
       rlink: "https://huggingface.co/learn/mcp-course/"
     - rtitle: "Optional background: MCP, REST, and OAuth 2.0, for what happens behind the sign-in page"
-      rlink: "Tutorials/LocalAgentFromScratch#part-iii-mcp-rest-and-oauth-20"
+      rlink: "../Tutorials/LocalAgentFromScratch#part-iii-mcp-rest-and-oauth-20"
 
 tags:
   - lab

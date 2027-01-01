@@ -60,7 +60,7 @@ info:
       rlink: "Activities/liascript-agentloop.md"
       liapage: true
     - rtitle: "Agent Governance: Three Cases and a Safety Review"
-      rlink: "Tutorials/AgentCaseStudies"
+      rlink: "../Tutorials/AgentCaseStudies"
     - rtitle: "OpenCode documentation"
       rlink: "https://opencode.ai/docs/"
 
