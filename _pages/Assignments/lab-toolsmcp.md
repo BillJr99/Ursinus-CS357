@@ -15,19 +15,25 @@ info:
     - To say precisely what MCP standardizes that a hand-rolled tools list does not
     - To keep credentials out of the model's reach and out of the chat, and to name the trust question raised by running someone else's tool definitions
   rubric:
-    - weight: 40
+    - weight: 35
       description: "MCP Round Trip"
       preemerging: "No MCP server is connected, or the connection is configured but never used."
       beginning: "A server is connected and some output is shown, but the transcript does not show discovery and invocation as separate steps."
       progressing: "A transcript shows the client listing the server's tools and then one successful call with its result."
       proficient: "As progressing, plus one input or question that should not need the tool, with evidence that the tool was not called for it.  On the code route the evidence is the client's own output; on the no-code route it is the exported opencode session, where each tool call appears as its own entry."
-    - weight: 20
+    - weight: 10
+      description: "First Draft (all or nothing)"
+      preemerging: "No draft is submitted."
+      beginning: "A partial draft is submitted."
+      progressing: "A complete draft is submitted after the due date."
+      proficient: "A complete attempt at the credential and narrowing evidence and the five writeup questions is submitted on time; a complete attempt earns the 10 points, an incomplete or late draft earns zero."
+    - weight: 15
       description: "Credentials and Scope"
       preemerging: "A password, key, or token appears in the chat, the configuration file, the code, or the submission."
       beginning: "No secret is exposed, but the writeup does not say where sign-in happened or where the credential is stored."
       progressing: "The writeup says where sign-in happened (browser, device code, or not at all) and where the resulting credential is stored, and shows that it is absent from the configuration and the chat."
       proficient: "As progressing, plus one deliberate narrowing of the server's reach (read-only mode, a tool preset or allowlist, or a project-level rather than global configuration) with the tool list before and after.  A server that needs no sign-in earns this row by explaining why no credential exists and what a public endpoint implies, plus the same narrowing."
-    - weight: 25
+    - weight: 20
       description: "Understanding"
       preemerging: "No writeup questions answered."
       beginning: "The questions are answered in general terms that could describe any API."
@@ -39,6 +45,12 @@ info:
       beginning: "A writeup exists, but a reader could not repeat the connection from it."
       progressing: "The route, the server, the client or configuration, and the commands are recorded well enough to repeat."
       proficient: "Fully reproducible, with the route named at the top and an AI-use disclosure."
+    - weight: 5
+      description: "Using the Draft Feedback"
+      preemerging: "The final submission does not mention the draft feedback."
+      beginning: "The feedback is named, but the final work does not show the changes it prompted."
+      progressing: "The final work shows some of the feedback applied, with a note naming the changes."
+      proficient: "The final submission names the draft feedback that changed the work and shows the change in the writeup, the configuration, or the evidence."
   readings:
     - rtitle: "MCP: Connecting Agents to Tools and Your Obsidian Vault"
       rlink: "Activities/liascript-mcp.md"
@@ -59,7 +71,21 @@ In the *Tool Use and Function Calling* session you watched a model ask for a too
 
 By the end, you'll have a working connection to a real service, a transcript that shows the protocol doing its job, and an answer to two questions that every agent you build from here on will raise: where does my credential live, and what am I trusting when I run someone else's tools?
 
-> **Time budget.** About two hours: thirty minutes to pick a server and connect, thirty to get the transcript you want, and an hour for the writeup.
+## Three Deliverables
+
+The lab is handed out **Thursday October 15** and has three hand-ins. The rubric rows above cover all 100 points; the First Draft row is the 10-point all-or-nothing hand-in.
+
+| Deliverable | What you hand in | Points | Due |
+|---|---|---|---|
+| Part 1 | A working connection: the tool list, then one successful call, and a question where the tool should not fire | 35 | Thu October 22 |
+| First draft | A complete attempt at the rest: the credential and narrowing evidence and the five writeup questions | 10 | Thu October 29 |
+| Part 2 final | The revised writeup, with a short note on how the draft feedback changed the work | 55 | Thu November 5 |
+
+The first draft is graded all or nothing: a complete attempt earns the 10 points, an incomplete or late draft earns zero. I return written feedback on it, and the final is graded partly on how you used that feedback. The rules are on the [first draft page]({{ site.baseurl }}/Assignments/Draft). Part 1 is the connection checkpoint; the draft and the final cover the rest of the lab.
+
+**Project tie-in.** Choose a server, and one tool it offers, that your team's outside partner or project track could use, and say in the writeup how connecting to it would help them. The connection is a first step toward the project, not a separate exercise.
+
+> **Time budget.** Across the three hand-ins, about two hours: thirty minutes to pick a server and connect, thirty to get the transcript you want, and an hour for the writeup.
 
 ---
 
@@ -147,16 +173,21 @@ You should see `mcp ok`.  Run the `source` line again in each new terminal, befo
 
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
-| Code: `mcp_client.py` and its full output.  No-code: the reviewed `opencode.json` and the exported session | Discovery, then a successful invocation, and a question where the tool did not fire | MCP Round Trip (40) |
-| How you signed in, where the credential is stored (a file listing, not its contents), and the tool list before and after your narrowing | The credential is outside the chat and the config, and the server's reach is deliberate | Credentials and Scope (20) |
-| Answers to the five Part C questions | What MCP standardizes, what you are trusting, and why the tool fired | Understanding (25) |
+| Code: `mcp_client.py` and its full output.  No-code: the reviewed `opencode.json` and the exported session | Discovery, then a successful invocation, and a question where the tool did not fire | MCP Round Trip (35, Part 1) |
+| The first draft: a complete attempt at the credential and narrowing evidence and the five writeup questions | A complete attempt at the rest of the lab, submitted by October 29 | First Draft (10, all or nothing) |
+| How you signed in, where the credential is stored (a file listing, not its contents), and the tool list before and after your narrowing | The credential is outside the chat and the config, and the server's reach is deliberate | Credentials and Scope (15) |
+| Answers to the five Part C questions | What MCP standardizes, what you are trusting, and why the tool fired | Understanding (20) |
 | A writeup with the route and the server named at the top, the commands you ran, and an AI-use disclosure | A reader could repeat your connection | Writeup and Reproducibility (15) |
+| The draft-feedback note (final) | What the draft feedback changed in the writeup, the configuration, or the evidence | Using the Draft Feedback (5) |
 
 ---
 
 ## Self-Check Before You Submit
 
 - [ ] The route and the server are named at the top of the writeup.
+- [ ] Part 1 (the connection) is complete by October 22.
+- [ ] The first draft (the credential and narrowing evidence and the five writeup questions) is complete and submitted by October 29.
+- [ ] The final writeup is revised using the draft feedback, with a note naming the feedback that changed the work.
 - [ ] The transcript shows the tool list first, and then one successful call with its result.
 - [ ] One question where the tool did not fire, or should not, with the reason.
 - [ ] No password, key, or token appears anywhere in the submission, the configuration, or the chat.
