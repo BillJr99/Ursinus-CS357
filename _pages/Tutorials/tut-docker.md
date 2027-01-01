@@ -269,91 +269,9 @@ What they do not do: they are not a security boundary against a determined attac
 
 For an AI agent the threat model is specific: the agent can read anything its container can read, write anywhere it can write, and reach any network the container can reach. A prompt injection that arrives in a document can therefore become file access, exfiltration, or spending. The flags above shrink each of those three.
 
-## 10. Build and Enter the Course Container
+The course's own container, which carries OpenCode, Oh My Pi and herdr together, has its own page: [The Course Container]({{ site.baseurl }}/Tutorials/CourseContainer) walks A1 through A6, from installing Docker Desktop to the first `docker compose run`.
 
-The course container carries opencode, Oh My Pi and herdr together. These six steps come from the original course container setup.
-
-**A1. Install Docker Desktop.** Download it from [docker.com](https://www.docker.com/products/docker-desktop/) for macOS, Windows or Linux, run the installer, and start the application. Then confirm:
-
-```bash
-docker run hello-world
-```
-
-**A2. Create and clone `cs357-work`.** Create the repository on GitHub (the Overview assignment links the template), then:
-
-```bash
-cd ~
-git clone https://github.com/YOURUSERNAME/cs357-work.git
-cd cs357-work
-git remote -v
-```
-
-**A3. Add the course container files.**
-
-```bash
-cd ~/cs357-work
-mkdir -p .devcontainer
-cd .devcontainer
-curl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/Dockerfile
-curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/docker-compose.yml
-curl -fsSL -o devcontainer.json https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/devcontainer.json
-cd ..
-git add .devcontainer
-git commit -m "Add course dev container configuration"
-```
-
-**A4. Build and enter.**
-
-```bash
-cd ~/cs357-work/.devcontainer
-docker compose build
-docker compose run --rm cs357
-```
-
-Your prompt changes to something like `student@a1b2c3d4e5f6:/workspace$`: you are inside.
-
-**A5. Verify the tools.**
-
-```bash
-promptfoo --version
-opencode --version
-python3 -c "import spacy; nlp = spacy.load('en_core_web_sm'); print('spacy OK:', nlp('Agents plan and act.')[0].pos_)"
-```
-
-Each prints a version or `spacy OK: VERB`.
-
-**A6. Git identity and a push credential.**
-
-```bash
-cd /workspace
-git config user.name "Your Name"
-git config user.email "you@example.com"
-git config credential.helper 'cache --timeout=7200'
-```
-
-Set the token on your host before you run the container, and let compose pass it by name through the `environment:` block:
-
-```bash
-export GH_TOKEN=github_pat_yourtokenhere
-```
-
-The `~/.ssh` folder is mounted read-only inside the container, so your host key works there too.
-
-> - `docker compose build` fails on a download: reopen Docker Desktop and retry; a corporate proxy may need the Docker Desktop network settings.
-> - The container prompt never appears: run `docker compose ps`; a failed service prints its logs with `docker compose logs`.
-> - Pushes ask for a password: `GH_TOKEN` was not exported on the host before `docker compose run`, or the credential helper timed out. Re-export it in a fresh host terminal.
-
-**Updating the container.** When a newer course image is announced:
-
-```bash
-cd ~/cs357-work/.devcontainer
-curl -fsSL -o Dockerfile https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/files/devcontainer/Dockerfile
-git add Dockerfile && git commit -m "Update course container"
-docker compose build
-docker compose run --rm cs357
-```
-
-## 11. Runbook Habits
+## 10. Runbook Habits
 
 Three procedures belong in every team runbook:
 
@@ -363,7 +281,7 @@ Three procedures belong in every team runbook:
 
 Template wording and worked examples live in the course materials under the security sessions.
 
-## 12. Further Reading
+## 11. Further Reading
 
 - [Docker documentation](https://docs.docker.com/): the official getting-started and Compose guides.
 - [OWASP Docker Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html): the flags behind Section 8.
