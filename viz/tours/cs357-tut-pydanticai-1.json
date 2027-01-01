@@ -1,5 +1,5 @@
 {
- "code": "python3 -m venv .venv\nsource .venv/bin/activate\npython3 -m pip install \"pydantic-ai-slim[openai,mcp]==2.54.0\" \"fastmcp==4.0.11\" \"pytest==8.*\"\nollama pull qwen2.5:3b     # this tutorial's default: a reliable tool caller (3B, about 1.9 GB)\nollama pull llama3.2       # the course's general chat model, for the comparisons (3B, about 2 GB)",
+ "code": "python3 -m venv .venv\nsource .venv/bin/activate\npython3 -m pip install \"pydantic-ai-slim[openai,mcp]==2.54.0\" \"fastmcp==4.0.11\" \"pytest==8.*\"\nollama pull qwen2.5:3b\nollama pull llama3.2",
  "description": "These commands create an isolated Python virtual environment, install pinned Pydantic AI and FastMCP packages, and pull the two local Ollama models.",
  "example": "cs357-tut-pydanticai-1",
  "lang": "shell",

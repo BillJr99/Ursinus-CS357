@@ -1,7 +1,7 @@
 {
  "course": "cs357",
  "site": "https://billjr99.github.io/Ursinus-CS357",
- "built": "2027-01-01 09:23",
+ "built": "2027-01-01 09:34",
  "examples": [
   {
    "id": "cs357-liascript-agentloop-1",
@@ -641,232 +641,11 @@
    ]
   },
   {
-   "id": "cs357-tut-agentframeworks-1",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 96,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-2",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 130,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-3",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 170,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-4",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 298,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-agentframeworks-5",
    "viz": "show",
    "lang": "python",
    "page": "_pages/Tutorials/tut-agentframeworks.md",
    "line": 311,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-6",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 344,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-7",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 389,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-8",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 470,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-9",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 557,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-10",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 568,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-11",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 620,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-12",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 645,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-13",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 694,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-14",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 749,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-15",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 782,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-16",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 802,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-17",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 833,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-agentframeworks-18",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-agentframeworks.md",
-   "line": 949,
    "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks",
    "error": null,
    "steps": 0,
@@ -2071,38 +1850,6 @@
    ]
   },
   {
-   "id": "cs357-tut-handoffprotocols-1",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-handoffprotocols.md",
-   "line": 132,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/HandoffProtocols",
-   "error": null,
-   "steps": 197,
-   "tours": [
-    "",
-    "walkthrough"
-   ],
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-handoffprotocols-2",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-handoffprotocols.md",
-   "line": 259,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/HandoffProtocols",
-   "error": null,
-   "steps": 800,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-karpathycoding-1",
    "viz": "show",
    "lang": "python",
@@ -2129,47 +1876,16 @@
    ]
   },
   {
-   "id": "cs357-tut-llmjudges-3",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-llmjudges.md",
-   "line": 31,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMJudges",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-tut-llmjudges-1",
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-llmjudges.md",
-   "line": 73,
+   "line": 62,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/LLMJudges",
    "error": null,
    "steps": 87,
-   "tours": [
-    "",
-    "walkthrough"
-   ],
    "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-llmjudges-4",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-llmjudges.md",
-   "line": 266,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMJudges",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
+    "run"
    ]
   },
   {
@@ -2182,34 +1898,20 @@
    "error": null,
    "steps": 4,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
-   "id": "cs357-tut-llmjudges-5",
-   "viz": "show",
-   "lang": "yaml",
+   "id": "cs357-tut-redteaming-practice-viz",
+   "viz": "env",
+   "lang": "python",
    "page": "_pages/Tutorials/tut-llmjudges.md",
-   "line": 294,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMJudges",
+   "line": 303,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/LLMJudges",
    "error": null,
-   "steps": 0,
+   "steps": 4,
    "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-llmjudges-6",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-llmjudges.md",
-   "line": 468,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMJudges",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
+    "run"
    ]
   },
   {
@@ -2484,112 +2186,20 @@
    "error": null,
    "steps": 5,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
-   "id": "cs357-tut-multiagentmeasurement-3",
-   "viz": "show",
+   "id": "cs357-tut-observability-practice-viz",
+   "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-multiagentmeasurement.md",
-   "line": 141,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement",
+   "line": 359,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/MultiAgentMeasurement",
    "error": null,
-   "steps": 0,
+   "steps": 9,
    "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-multiagentmeasurement-4",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-multiagentmeasurement.md",
-   "line": 258,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-multiagentmeasurement-5",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-multiagentmeasurement.md",
-   "line": 353,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-multiagentmeasurement-6",
-   "viz": "show",
-   "lang": "json",
-   "page": "_pages/Tutorials/tut-multiagentmeasurement.md",
-   "line": 485,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-multiagentmeasurement-7",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-multiagentmeasurement.md",
-   "line": 518,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-multiagentmeasurement-8",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-multiagentmeasurement.md",
-   "line": 672,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-multiagentmeasurement-9",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-multiagentmeasurement.md",
-   "line": 728,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-multiagentmeasurement-10",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-multiagentmeasurement.md",
-   "line": 918,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
+    "run"
    ]
   },
   {
@@ -2627,97 +2237,6 @@
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/MultimodalAgents",
    "error": null,
    "steps": 10,
-   "modes": [
-    "run"
-   ]
-  },
-  {
-   "id": "cs357-tut-observability-1",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-observability.md",
-   "line": 127,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-observability-2",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-observability.md",
-   "line": 219,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-observability-3",
-   "viz": "show",
-   "lang": "shell",
-   "page": "_pages/Tutorials/tut-observability.md",
-   "line": 229,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-observability-4",
-   "viz": "show",
-   "lang": "json",
-   "page": "_pages/Tutorials/tut-observability.md",
-   "line": 270,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-observability-5",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-observability.md",
-   "line": 399,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-observability-6",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-observability.md",
-   "line": 421,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/Observability",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-observability-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-observability.md",
-   "line": 581,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/Observability",
-   "error": null,
-   "steps": 9,
    "modes": [
     "run"
    ]
@@ -3141,6 +2660,45 @@
    ]
   },
   {
+   "id": "cs357-tut-handoffprotocols-1",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-orchestrationpatterns.md",
+   "line": 198,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/OrchestrationPatterns",
+   "error": null,
+   "steps": 28,
+   "modes": [
+    "run"
+   ]
+  },
+  {
+   "id": "cs357-tut-handoffprotocols-2",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-orchestrationpatterns.md",
+   "line": 251,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/OrchestrationPatterns",
+   "error": null,
+   "steps": 800,
+   "modes": [
+    "run"
+   ]
+  },
+  {
+   "id": "cs357-tut-productionassistant-practice-viz",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-orchestrationpatterns.md",
+   "line": 319,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/OrchestrationPatterns",
+   "error": null,
+   "steps": 9,
+   "modes": [
+    "run"
+   ]
+  },
+  {
    "id": "cs357-tut-peerreview-practice-viz",
    "viz": "env",
    "lang": "python",
@@ -3206,19 +2764,6 @@
    ]
   },
   {
-   "id": "cs357-tut-productionassistant-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-productionassistant.md",
-   "line": 392,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/ProductionAssistant",
-   "error": null,
-   "steps": 9,
-   "modes": [
-    "run"
-   ]
-  },
-  {
    "id": "cs357-tut-projectcoordination-practice-viz",
    "viz": "env",
    "lang": "python",
@@ -3250,175 +2795,6 @@
    "lang": "shell",
    "page": "_pages/Tutorials/tut-pydanticai.md",
    "line": 52,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-pydanticai-2",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-pydanticai.md",
-   "line": 72,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-pydanticai-3",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-pydanticai.md",
-   "line": 123,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-pydanticai-4",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-pydanticai.md",
-   "line": 196,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-pydanticai-5",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-pydanticai.md",
-   "line": 258,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-pydanticai-6",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-pydanticai.md",
-   "line": 329,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-pydanticai-7",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-pydanticai.md",
-   "line": 393,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-pydanticai-8",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-pydanticai.md",
-   "line": 455,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-pydanticai-9",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-pydanticai.md",
-   "line": 541,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-pydanticai-10",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-pydanticai.md",
-   "line": 610,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-pydanticai-11",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-pydanticai.md",
-   "line": 694,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-pydanticai-12",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-pydanticai.md",
-   "line": 723,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-pydanticai-13",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-pydanticai.md",
-   "line": 783,
-   "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI",
-   "error": null,
-   "steps": 0,
-   "modes": [
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-pydanticai-14",
-   "viz": "show",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-pydanticai.md",
-   "line": 875,
    "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/PydanticAI",
    "error": null,
    "steps": 0,
@@ -3580,19 +2956,6 @@
    "modes": [
     "run",
     "explain"
-   ]
-  },
-  {
-   "id": "cs357-tut-redteaming-practice-viz",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Tutorials/tut-redteaming.md",
-   "line": 403,
-   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/RedTeaming",
-   "error": null,
-   "steps": 4,
-   "modes": [
-    "run"
    ]
   },
   {
