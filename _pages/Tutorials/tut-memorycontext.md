@@ -36,7 +36,7 @@ Part I explains the three forces that work against long contexts and derives the
 | **Episodic Summary** | A compact narrative of earlier turns, written by the model, that replaces the verbatim old turns. | The `self.summary` string |
 | **Long-Term Memory** | Facts stored outside the window in a file or vector store and retrieved only when relevant. | The vault and a RAG vector store |
 | **Lost-in-the-Middle** | Models attend best to the beginning and end of a context and worst to the middle (Liu et al. 2024). | A system prompt buried at position 300 may be partly ignored |
-| **Attention Cost ($$O(n^2)$)** | Compute grows as $$n^2$$ in context length; doubling the context quadruples the cost. | A 4,840-token step costs about 200x a 340-token step |
+| **Attention Cost** ($$O(n^2)$$) | Compute grows as $$n^2$$ in context length; doubling the context quadruples the cost. | A 4,840-token step costs about 200x a 340-token step |
 | **Vault** | One Markdown folder, hosted on GitHub, edited in Obsidian, readable and writable by every agent. | Part III |
 | **AGENTS.md contract** | A file at the vault root that tells an agent which folders it may read and which it may write, how it handles sources, and the rules it must follow. | Part III |
 | **LLM wiki** | Karpathy's pattern: the agent compiles raw sources once into a maintained, cross-linked encyclopedia instead of re-searching them every query. | Part III |
@@ -214,7 +214,7 @@ The step-by-step setup takes about an evening. Do it once, in order:
 
 ```bash
 cd ~/Documents/Obsidian/MyVault
-git init
+git init -b main
 git remote add origin https://github.com/YOURUSERNAME/obsidian-vault.git
 git add -A && git commit -m "Initial vault" && git push -u origin main
 ```
@@ -259,7 +259,7 @@ A folder called `agent-context/` holds the short files that every session should
 ```python
 # inject_vault_context.py
 # Concatenates all agent-context/*.md files into a system prompt preamble.
-# Usage: python inject_vault_context.py | opencode --system-prompt -
+# Usage: python inject_vault_context.py > vault-context.md, then list that file under "instructions" in opencode.json
 import pathlib
 
 VAULT_PATH = pathlib.Path.home() / "Documents" / "Obsidian" / "MyVault"
@@ -278,7 +278,7 @@ if __name__ == "__main__":
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-tut-obsidiansync-1) <!-- code-viz link -->
 
-Point an agent at the vault by telling it where the contract is. OpenCode reads `AGENTS.md` in the working directory; pi reads a `pi.md`. A vault context section in either one makes the vault authoritative for the session.
+Point an agent at the vault by telling it where the contract is. OpenCode and Pi both read `AGENTS.md` in the working directory. A vault context section in that file makes the vault authoritative for the session.
 
 ### The AGENTS.md Contract
 

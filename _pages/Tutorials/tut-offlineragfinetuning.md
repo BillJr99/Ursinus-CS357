@@ -132,7 +132,7 @@ except Exception as e:
 if problems:
     print("PREFLIGHT FAILED:\n  " + "\n  ".join(problems))
     sys.exit(1)
-print("preflight ok: packages pinned, Ollama local, both models present")
+print("preflight ok: packages pinned, Ollama local, all three models present")
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-offlineragfinetuning-4) <!-- code-viz link -->
 

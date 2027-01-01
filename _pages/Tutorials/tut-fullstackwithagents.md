@@ -430,7 +430,7 @@ npx @yourusername/hello-agent Bill   # verify from a clean directory
 
 `npm pack --dry-run` is the publish gate: it lists every file about to go public, and reading that list before every publish is the habit that prevents a credential-in-a-tarball incident.
 
-**PyPI** (always TestPyPI first; a real version cannot be unpublished after 72 hours):
+**PyPI** (always TestPyPI first; once a version number is used, it can never be uploaded again, even if you delete it):
 
 ```bash
 pip install build
