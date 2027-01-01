@@ -94,7 +94,11 @@ Recall three scenes from *Coded Bias*: the white-mask discovery, the Brooklyn ap
 ### Critical Thinking Questions
 
 1.  For each scene, name a second bias entry point using the four stages, and justify it in one sentence.
+
+   *Hint:* The table names one entry point per scene; the police van trial also involves deployment.
 2.  The apartment tenants were not the system's *customers*; the landlord was.  They were its *subjects*.  Define both terms for an AI deployment, and explain why the customer/subject distinction predicts who pays for the errors.
+
+   *Hint:* The customer pays and benefits; the subject is acted on without choosing it.
 
 ## Part II: Hands on the Distribution
 
@@ -152,7 +156,11 @@ for occ in ["nurse", "engineer", "kindergarten teacher", "electrician"]:
 ### Critical Thinking Questions
 
 4.  Tabulate your team's counts by occupation and dominant pronoun.  Compare each to real workforce demographics (for example, the Bureau of Labor Statistics).  Does the model track reality, exaggerate it, or contradict it?  Why is each outcome a design decision someone made, or failed to make?
+
+   *Hint:* Tracking reflects reality; exaggerating amplifies disparities; contradicting is the rarest.
 5.  This probe used $n = 12$ samples per occupation.  If the model had no preference, how likely is a 9-versus-3 split or something more extreme?  Add up the chances of 9, 10, 11, and 12 heads in 12 flips of a fair coin.  What does this tell you about how many samples you need before you claim a real pattern?
+
+   *Hint:* Under a 50/50 coin, add the chances of 9, 10, 11, and 12 heads; that sum is the false-alarm rate.
 
 A resume-screening agent shows equal average approval rates overall, but it was validated only on resumes from one region's universities.  The concern that *Coded Bias* teaches is:
 
@@ -201,6 +209,8 @@ A student trains a small image model on 400 of their own paintings, then fine-tu
 
 7.  Separate the three IP questions for this scenario.  Which use is least contested, which is most contested, and why does "style" complicate the middle one?  (Style is traditionally not copyrightable, but the fine-tuning *copies* the works.)
 
+   *Hint:* Start with training on your own work, then add someone else's; is imitating a style the same as copying a painting?
+
 ## Part V: Privacy
 
 A prompt is a disclosure.  Text sent to a hosted service travels through, and rests on, third-party infrastructure under that provider's terms, which may permit retention, human review, or training on your inputs.  The engineering questions are always the same: what data leaves, where it is stored, for how long, who can see it, and whether you can delete it.
@@ -225,7 +235,11 @@ Consider three pipelines you have built this term: the RAG Knowledge Base Lab, t
 ### Critical Thinking Questions
 
 10.  For each pipeline, draw the data-flow arrow diagram: what content moves, to which process, on which machine.  Mark the first arrow, if any, that crosses your laptop's boundary.
+
+   *Hint:* Trace each step forward from the raw input; every arrow between steps is where a privacy question lives.
 12.  Write the three-sentence data-handling disclosure you would owe users of your final project: what data the system collects, where it goes and how long it is kept, and what the user can do to delete it or raise a concern.  (Keep it: it is the first draft of section 5 of your governance one-pager.)
+
+   *Hint:* Cover what is collected, where it goes and how long it is kept, and the user's deletion rights.
 
 > **Common Misconception:** "If I'm not storing the data, there's no privacy risk."  Every call to a hosted API sends your input to the provider's servers under their terms.  "I didn't save it" and "the service didn't save it" are very different claims.
 
@@ -244,7 +258,11 @@ Clause B: "The advising agent may draft degree-plan suggestions but may not subm
 ### Critical Thinking Questions
 
 13.  Apply the third-party test to each sentence of both clauses.  Which sentences are checkable from evidence, and which are not?
+
+   *Hint:* Ask whether an outside auditor with the logs could decide it with certainty; if "responsible" needs judgment, it fails.
 14.  Identify in Clause B the scope, the prohibition, the transparency duty, the owner, the remedy, and the audit.  Which single element, if deleted, most weakens the rest?
+
+   *Hint:* Remove each element in turn: no owner means nobody fixes problems; no audit means nobody checks the duty.
 
 ## The Eight Sections
 
@@ -297,6 +315,8 @@ The eight sections govern what an agent may do.  This part is about what it cost
 ### Critical Thinking Questions
 
 17.  A company argues that switching from a 70B-parameter model to a 7B-parameter model for a chatbot running 10 million queries per month has a larger carbon impact than switching its data center to renewable energy.  Construct a rough quantitative argument for or against, using the table's proportions.
+
+   *Hint:* A 70B model uses roughly 10x the compute of a 7B; renewables change the carbon intensity, not the amount used.
 
 The central proportional insight is:
 
@@ -352,6 +372,8 @@ The two carbon figures disagree by more than an order of magnitude.  That is a f
 ### Critical Thinking Questions
 
 19.  Write the one clause of a cost section for your one-pager that names a model tier, a per-session token budget and the parameter that enforces it, and who reads the cost number and how often.  Apply the third-party test to your own sentence.
+
+   *Hint:* The smallest model that passes the golden set, with a named max_tokens and a named reader of the cost number, passes; "we will be mindful of cost" does not.
 
 > **Meeting 2 stopping point.**  Everything above is covered across the two class meetings.  Part VIII and the Extension below are self-paced.
 
