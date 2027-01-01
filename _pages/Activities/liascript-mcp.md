@@ -600,6 +600,8 @@ for args in ({"text": "Tried the vault server in class.", "confirm": True},
 print(AppendDailyNoteArgs.model_json_schema())
 ```
 
+You should see one call accepted and two refused, then the generated schema:
+
 ```text
 OK       text='Tried the vault server in class.' confirm=True
 REFUSED  confirm: Input should be a valid boolean
