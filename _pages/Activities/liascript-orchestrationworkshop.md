@@ -67,8 +67,11 @@ Work in your POGIL team (**Manager**, **Recorder**, **Presenter**, **Reflector**
 ### Critical Thinking Questions
 
 1. Assign a pattern (pipeline, router, or planner) to each row above and justify each in one sentence using the design rule.
+   > *Hint: Ask whether the steps are known ahead of time (pipeline), a single classification (router), or must adapt at runtime (planner).*
 2. In the triage task, the router sometimes invents a fourth category.  Give one prompt-only fix and one Python-only fix; which is more reliable?
+   > *Hint: A prompt fix names the closed set explicitly; a Python fix rejects or routes any unknown label in code before dispatch.*
 3. In the digest pipeline, how does inspecting the Extract → Draft seam make debugging faster than one large prompt?
+   > *Hint: Checking the extracted facts separates an Extract mistake from a Draft mistake without guessing inside one big prompt.*
 
 ---
 
@@ -173,8 +176,11 @@ for ticket in [
 ### Critical Thinking Questions
 
 4. Connect the one-sentence system prompt per stage to the "lost in the middle" problem in long contexts.
+   > *Hint: Shorter prompts keep the task instruction at the edges of context instead of burying it in the middle of a long prompt.*
 5. `route()` quietly falls back to `"software"` on an unknown label.  When is a silent default harmful, and what does a loud fail-closed guard look like?
+   > *Hint: A silent default hides misclassifications by sending accounts tickets to software; a loud failure logs or routes to a human.*
 6. If `polish` changes `"Thursday at 7"` to `"Friday at 7"`, where would you add a check, and should that check be a model or plain code?
+   > *Hint: Compare a deterministic check after polish against the extracted facts versus asking another model to verify.*
 
 > **Common Misconception:** More agents do not automatically mean more reliability.  Errors at seams compound silently unless you return and inspect every intermediate.
 
@@ -230,8 +236,11 @@ Step 4 is flawed: ULMFiT is an LSTM, not a transformer.  A `Thought:` is generat
 ### Critical Thinking Questions
 
 7. A ReAct agent adds ~800 tokens/step in a 32,000-token window.  At what step does it risk overflow, and what should it summarize first?
+   > *Hint: Divide 32,000 by 800 to find the step limit, and summarize older observations while keeping the task and recent steps.*
 8. In the trace above, what changes if Step 4 returns HTTP 408?  Write a `Thought:` that recovers without repeating the failed call blindly.
+   > *Hint: Acknowledge the HTTP 408 timeout, avoid blindly repeating the same call, and pick a retry limit or fallback source.*
 9. How would you rewrite *"Write a complete test suite for this module"* to give a machine-checkable stop condition?
+   > *Hint: Name a machine-checkable target such as one test per public function, an edge case each, or a coverage threshold.*
 
 A ReAct agent is on step 18 with 28,000 of 32,000 tokens used, about to call a tool returning ~6,000 tokens.  What should it do first?
 
@@ -354,8 +363,11 @@ I run this exact pattern with real coding agents on an always-on server using [h
 ### Critical Thinking Questions
 
 10. Why is a fixed pipeline easier to certify for hospital discharge summaries than a supervisor loop?
+   > *Hint: A regulator asks for every path in advance and reproducible runs; a fixed pipeline has one auditable graph.*
 11. In the herdr setup, why must the orchestrator never answer a sub-agent's approval prompt, even when the answer looks obvious?
+   > *Hint: An approval prompt means a human must decide; letting the orchestrator answer removes the human escalation gate.*
 12. What single question about a new task decides between a fixed shape and a dynamic supervisor?
+   > *Hint: Ask whether you can list the sequence of sub-agents before the run starts; if yes, prefer a fixed shape.*
 
 Which single property most distinguishes a supervisor (dynamic) orchestrator from a router (fixed)?
 
