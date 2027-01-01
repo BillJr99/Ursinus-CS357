@@ -30,7 +30,7 @@ tags:
 
 # Lab: RAG Knowledge Base, Code Route
 
-This is the **code route** through the [RAG Knowledge Base lab]({{ site.baseurl }}/Assignments/RAGKnowledgeBase): you write `index.py` to store your corpus in Chroma and `rag_agent.py` to give a Pydantic AI agent a search tool over it.  The purpose, the route choice, [Step 1: Gather a Small Corpus]({{ site.baseurl }}/Assignments/RAGKnowledgeBase#step-1-gather-a-small-corpus), [Step 4]({{ site.baseurl }}/Assignments/RAGKnowledgeBase#step-4-ask-your-three-golden-questions), the writeup, the deliverables, and the rubric are on the main page.  Do Step 1 there first, then work through Steps 2 and 3 below.  Troubleshooting for both routes is on the main page.
+This is the **code route** through the [RAG Knowledge Base lab]({{ site.baseurl }}/Assignments/RAGKnowledgeBase): you write `index.py` to store your corpus in Chroma and `rag_agent.py` to give a Pydantic AI agent a search tool over it.  The purpose, the route choice, [Step 1: Gather a Small Corpus]({{ site.baseurl }}/Assignments/RAGKnowledgeBase#step-1-gather-a-small-corpus), [Step 4]({{ site.baseurl }}/Assignments/RAGKnowledgeBase#step-4-ask-your-three-golden-questions), the writeup, the deliverables, and the rubric are on the main page.  Do Step 1 there first, then work through Steps 2 and 3 below.  **The first draft** (a complete attempt at the whole lab) and **the final** are the two hand-ins; the [course schedule]({{ site.baseurl }}/) lists the date of each, and the main page's Two Deliverables section has the details. Troubleshooting for both routes is on the main page.
 
 > **Time budget.** Plan on the two hours from the main page, plus up to half an hour for the virtual environment and the two packages.  That install is the step that can eat time: if `pip` refuses with `externally-managed-environment`, the virtual environment below is the fix.
 
@@ -62,6 +62,8 @@ ollama pull qwen2.5:3b
 
 **Goal:** every document split into chunks and stored where the agent can search them by meaning.
 
+**Contract.** `build_index()` reads every `.md` and `.txt` file in `corpus/` and stores one chunk per non-empty paragraph, each with a stable id, its text and its source file. It prints the chunk and file counts. Rerunning it must not store a chunk twice.
+
 A model cannot read your whole folder for every question, so you cut each document into **chunks** (here, one paragraph each) and store them in **Chroma**.  When you add a chunk, Chroma turns it into an **embedding**: a list of numbers that places text with similar meaning close together.  As a result, a search for "when can I meet the professor" can find a paragraph about "office hours," even though the words differ.
 
 Each chunk needs three things: an ID, its text, and the file it came from, because the agent has to name that file later.  Suppose `hours.md` holds this:
@@ -82,9 +84,7 @@ hours-1     I hold office hours on Mondays in Room 204.     hours.md
 
 The ID is the file's stem and the paragraph's number, so it stays the same every time you run the script.  That matters because `upsert` replaces a chunk that has the same ID, so rerunning the script does not store everything twice.
 
-> **When blank lines are not enough.** Splitting on `\n\n` assumes that two consecutive newline characters mark useful paragraph boundaries. Source formatting varies: text extracted from PDFs may have only single newlines, no blank lines, or breaks in the middle of sentences. Very long paragraphs also produce oversized chunks. Raw CRLF line endings (`\r\n`) need normalization before that literal split, although the `read_text` call below already normalizes common line endings.
->
-> One alternative is to take windows of up to **1000 characters**, advancing through the text by that amount rather than looking for blank lines. This bounds chunk length even when no blank lines occur, but a window can cut a word or sentence. A small overlap, such as the last 100 characters of one window repeated at the start of the next, can preserve context across a boundary. Characters are **not tokens**, so check the embedding model's token limit as well; 1000 characters is a starting choice, not a guarantee that every model accepts it. Keep each chunk's source filename and a distinct chunk ID so retrieval can still name its evidence.
+> **When blank lines are not enough.** Splitting on `\n\n` assumes blank lines mark paragraph boundaries. Text extracted from PDFs may have only single newlines, and very long paragraphs make oversized chunks. If your corpus needs another rule (fixed-size windows, for example), use it and say in your readme what you changed and why. Keep each chunk's source file and a distinct id.
 
 Save this as `index.py`, and fill in the `TODO`s:
 
@@ -103,19 +103,14 @@ def build_index():
     collection = client.get_or_create_collection("notes")
     ids, chunks, sources = [], [], []
     for doc in sorted(CORPUS.glob("*.md")) + sorted(CORPUS.glob("*.txt")):
-        # TODO: make paragraphs, a list of this file's paragraphs.  doc.read_text(encoding="utf-8")
-        #       reads the file, .split("\n\n") cuts it at blank lines, and .strip() trims a
-        #       paragraph.  Leave out any paragraph that is empty after trimming.
+        # TODO: make paragraphs, a list of this file's non-empty paragraphs.
         for i, paragraph in enumerate(paragraphs):
-            # TODO: append one entry to each list, as in the table above:
-            #       ids gets f"{doc.stem}-{i}", chunks gets the paragraph, and
-            #       sources gets a dictionary, {"source": doc.name}.
+            # TODO: append the chunk's id, text and source to the three lists.
     if not chunks:
         print("Indexed 0 chunks: no .md or .txt files in corpus/.")
         return
     try:
-        # TODO: store everything with collection.upsert(ids=..., documents=..., metadatas=...).
-        #       documents is your chunks list, and metadatas is your sources list.
+        # TODO: store the chunks, replacing any chunk with the same id.
     except Exception as e:
         print("[index:build_index]", e)
         traceback.print_exc()
@@ -156,6 +151,8 @@ A heading on its own line becomes a chunk with no information in it, and it can 
 
 **Goal:** an agent that looks up passages before it answers, and names where each fact came from.
 
+**Contract.** `search_notes(query)` returns the three most relevant passages as one string, each prefixed with its source file in brackets. The instructions must make the model call it first, answer only from the passages, name the source file, and say `I could not find that in your notes.` when the passages do not contain the answer.
+
 The search is a **tool**, as in the *Tool Use* session: a Python function the model can ask your code to run.  So the flow on each question is:
 
 ```text
@@ -188,10 +185,8 @@ model = OpenAIChatModel(
 
 agent = Agent(
     model,
-    # TODO: write the instructions as one string.  Tell the model to answer questions about the
-    #       user's notes, to always call search_notes first, to answer only from the passages it
-    #       returns, and to name the source file for each fact.  End with this exact rule:
-    #       If the passages do not contain the answer, say: I could not find that in your notes.
+    # TODO: write the instructions.  They must make the model search first, answer only from the
+    #       passages, and name the source file for each fact.
     instructions="",
     model_settings={"temperature": 0.0, "seed": 42},
 )
@@ -205,13 +200,12 @@ def search_notes(query: str) -> str:
         query: What to search for, in plain words.
     """
     try:
-        # TODO: set hits to the same query your check_retrieval.py runs, using this query.
+        # TODO: query the collection with the user's question.
     except Exception as e:
         print("[rag_agent:search_notes]", e)
         traceback.print_exc()
         raise
-    # TODO: return one string holding each passage as "[source file] text", with a blank line
-    #       between passages.  The bracketed file name is what lets the model name its source.
+    # TODO: return the passages as one string, each prefixed with its source file.
 
 
 if __name__ == "__main__":
