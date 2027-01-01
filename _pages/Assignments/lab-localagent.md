@@ -9,7 +9,7 @@ info:
   tilt:
     task: "Stand up a local model with Ollama and drive a perceive-plan-act loop from your own machine, with a persona, two tools, and structured action parsing."
     criteria: "I assess a correct, step-budgeted agent loop, a fully specified system prompt and persona, and an honest evaluation with one mitigated failure.  The rubric below spells out each row."
-  points: 100
+  points: 55
   goals:
     - To stand up and verify a private local model stack (Ollama, plus OpenWebUI on the no-code path) that you control
     - To implement the perceive, plan, act loop against a locally hosted language model
@@ -20,43 +20,31 @@ info:
     - To keep the model name, temperature, seed, and step budget in a configuration file, with located exception handlers around every network and parsing call
     - To practice pair programming with logged driver and navigator swaps, if you work with a partner
   rubric:
-    - weight: 35
-      description: Agent Loop Implementation
-      preemerging: The agent (Python loop or configured OpenWebUI agent) fails to run because of major issues, or the program or agent configuration does not run at all
-      beginning: The agent runs but fails on the test goals because of one or more minor issues
-      progressing: The agent runs correctly on the test goals but would fail in a general case because of a minor issue, such as fragile action parsing, a missing step budget, or (on the no-code path) undocumented tool invocations
-      proficient: A correct agent loop runs the test goals, enforces a step budget, parses actions without crashing on malformed output, and can reasonably be expected to handle the general case; a screenshot or terminal log shows successful completion of at least three distinct goals with the step count and final answer printed; on the no-code path this row is earned on equal terms by a correctly configured agent that completes at least three distinct goals with each tool invocation documented from the exported chat transcripts
-    - weight: 10
-      description: "First Draft (all or nothing)"
-      preemerging: No draft is submitted
-      beginning: A partial draft is submitted
-      progressing: A complete draft is submitted after the due date
-      proficient: A complete draft of the persona, the evaluation, and the writeup is submitted on time; a complete attempt earns the 10 points, an incomplete or late draft earns zero
-    - weight: 15
+    - weight: 27.272727272727273
       description: "Instruction Design: System Prompt and Persona"
       preemerging: The system prompt is absent or does not constrain behavior
       beginning: The system prompt establishes a role but omits tools, format, or guardrails
       progressing: The system prompt addresses role, goal, tools, format, and guardrails with minor gaps, or the writeup does not cite transcript evidence for each tool
       proficient: The system prompt fully specifies role, goal, tools, format, and guardrails; the writeup quotes each of the five elements, cites the transcript line where the model used each tool correctly, and explains what each guardrail prevents
-    - weight: 15
+    - weight: 27.272727272727273
       description: Evaluation and Failure Analysis
       preemerging: No evaluation is provided
       beginning: A few informal trials are described without a protocol
       progressing: A small task set with a defined metric is evaluated, with limited failure analysis
       proficient: A task set of at least five goals is evaluated at fixed temperature and seed; accuracy is reported as a fraction; at least one failure mode is shown with a full transcript excerpt (from terminal logs or exported chat transcripts); a mitigation is implemented (in code or in configuration) for it, and the accuracy delta is reported with a sentence explaining the mechanism
-    - weight: 12
+    - weight: 21.818181818181817
       description: Code Quality and Documentation
       preemerging: Code or configuration documentation and structure are absent, or the work departs significantly from accepted practice
       beginning: Code or configuration documentation is limited in ways that reduce the readability and reproducibility of the work
       progressing: Documentation is present but only restates the explicit code or configuration definitions
       proficient: Every non-trivial function has a docstring; all network and parsing operations are wrapped in exception handlers that print a located message (e.g., [lab1:run_agent]) followed by a traceback; model name, temperature, seed, and step budget are read from a JSON config file rather than hardcoded; on the no-code path this row is earned by configuration quality, exported model JSON, documented tool schemas and settings, and setup notes sufficient for another student to reproduce the agent exactly
-    - weight: 8
+    - weight: 14.545454545454545
       description: Writeup, Reflection, and Submission
       preemerging: An incomplete submission is provided
       beginning: The program is submitted, but not according to the directions in one or more ways
       progressing: The program is submitted according to the directions with a minor omission, with at least superficial responses to the reflection prompts
       proficient: The program is submitted according to the directions, including a readme writeup describing the solution, a pair programming log with at least two timestamped role swaps and names recorded (if you worked in a pair), and reflection answers that each cite a specific observation from the lab transcript rather than restating the prompt
-    - weight: 5
+    - weight: 9.090909090909092
       description: "Using the Draft Feedback"
       preemerging: The final submission does not mention the draft feedback
       beginning: The feedback is named, but the final work does not show the changes it prompted
@@ -100,13 +88,13 @@ In this lab, you build a working agent yourself, individually or with a partner:
 
 ## Three Deliverables
 
-This lab has three hand-ins. The [course schedule]({{ site.baseurl }}/) lists the date of each one. The rubric rows above cover all 100 points; the First Draft row is the 10-point all-or-nothing hand-in.
+This lab has three hand-ins, and the lab is worth 100 points in all. The [course schedule]({{ site.baseurl }}/) lists the date of each one. Each hand-in has its own rubric: the [Part 1 rubric]({{ site.baseurl }}/Assignments/LocalAgentPart1) (35 points), the [first draft rubric]({{ site.baseurl }}/Assignments/Draft) (10 points, all or nothing), and the rubric rows above for the Part 2 final (55 points).
 
-| Deliverable | What you hand in | Points |
-|---|---|---|
-| Part 1 | The working loop: Part 0 and Part 1 of your route (the five small steps, then the perceive-plan-act loop with a config file) | 35 |
-| First draft | A complete attempt at the rest: the persona and two tools, the five-task evaluation with one mitigation, and the writeup | 10 |
-| Part 2 final | The revised persona, evaluation, and writeup, with a short note on how the draft feedback changed the work | 55 |
+| Deliverable | What you hand in | Points | Rubric |
+|---|---|---|---|
+| [Part 1]({{ site.baseurl }}/Assignments/LocalAgentPart1) | The working loop: Part 0 and Part 1 of your route (the five small steps, then the perceive-plan-act loop with a config file) | 35 | Agent Loop Implementation, on the Part 1 page |
+| First draft | A complete attempt at the rest: the persona and two tools, the five-task evaluation with one mitigation, and the writeup | 10 | All or nothing, on the first draft page |
+| Part 2 final | The revised persona, evaluation, and writeup, with a short note on how the draft feedback changed the work | 55 | The rubric rows above |
 
 The first draft is graded all or nothing: a complete attempt earns the 10 points, an incomplete or late draft earns zero. I return written feedback on it, and the final is graded partly on how you used that feedback. The rules are on the [first draft page]({{ site.baseurl }}/Assignments/Draft). Part 1 is the loop checkpoint; the draft and the final cover the rest of the lab.
 
@@ -225,12 +213,12 @@ Submit one ZIP at each hand-in.  Part 1 is the loop.  The first draft is a compl
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
 | `part0/step1_prompt.py` through `part0/step5_command.py` and the `terse-helper` skill (code path) | The five pieces, each run and checked on its own before Part 1 | Not scored separately |
-| `agent.py` with `run_agent` and `config.json` (code path, Part 1) | The loop with a step budget and a located error handler | Agent Loop Implementation |
-| Exported model JSON for the persona Model (no-code path, Part 1) | The configured agent that reaches the model | Agent Loop Implementation |
-| The first draft (every file above, plus the persona, evaluation, and writeup) | A complete attempt at the whole lab, submitted on time | First Draft (all or nothing) |
+| `agent.py` with `run_agent` and `config.json` (code path, Part 1) | The loop with a step budget and a located error handler | Agent Loop Implementation (35, Part 1 page) |
+| Exported model JSON for the persona Model (no-code path, Part 1) | The configured agent that reaches the model | Agent Loop Implementation (35, Part 1 page) |
+| The first draft (every file above, plus the persona, evaluation, and writeup) | A complete attempt at the whole lab, submitted on time | First Draft (10, all or nothing, first draft page) |
 | `task_set.py`, `evaluate.py`, `results.csv` (code path) | The five-task evaluation and its accuracy | Evaluation |
 | `tool-config-notes.md` and setup notes (no-code path) | Tool names, descriptions, schemas, valves, search engine; install route, versions, non-default settings | Code Quality |
-| Terminal log or exported transcripts of three completed goals | Step count and final answer, or each tool invocation | Agent Loop Implementation |
+| Terminal log or exported transcripts of three completed goals | Step count and final answer, or each tool invocation | Agent Loop Implementation (35, Part 1 page) |
 | Failure transcript and the before/after mitigation table | One failure mode with its excerpt; one mitigation and its delta | Evaluation |
 | `structured-output-runs.json` and the five-row annotation table (no-code path) | Whether prompt-only JSON held, and why not when it did not | Evaluation |
 | The developer skill record (skill, change, how you checked it) | One focused skill applied to a small change | Code Quality |

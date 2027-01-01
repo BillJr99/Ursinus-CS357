@@ -30,18 +30,22 @@ The [course schedule in the syllabus]({{ site.baseurl }}) remains the authoritat
 | Tuesday, September 8 | [Skill Design Project Milestone: Skill Design Study]({{ site.baseurl }}/Assignments/SkillDesignStudy) | 90 |
 | Tuesday, September 15 | [Project: Signed Team Charter (Forming)]({{ site.baseurl }}/Projects/PBLThread) | 3 |
 | Tuesday, September 15 | [Project: Literature Review, Individual Annotated Bibliographies]({{ site.baseurl }}/Assignments/LitReview) | 3 |
-| Thursday, September 17 | [Lab: OpenCode Studio 1]({{ site.baseurl }}/Assignments/OpenCodeStudio) | 35 |
+| Tuesday, September 15 | [Lab: OpenCode Studio 1]({{ site.baseurl }}/Assignments/OpenCodeStudio) | 35 |
 | Tuesday, September 22 | [Project: Literature Review Draft]({{ site.baseurl }}/Assignments/LitReview) | 10 |
-| Thursday, September 24 | [Lab: OpenCode Studio 2]({{ site.baseurl }}/Assignments/OpenCodeStudioRun) | 65 |
+| Tuesday, September 22 | [Lab: OpenCode Studio 2]({{ site.baseurl }}/Assignments/OpenCodeStudioRun) | 65 |
 | Tuesday, September 29 | [Project: Stakeholder Brief, Individual Unassisted Problem Statement]({{ site.baseurl }}/Assignments/StakeholderBrief) | 3 |
 | Tuesday, September 29 | [Project: Literature Review]({{ site.baseurl }}/Assignments/LitReview) | 90 |
-| Tuesday, October 6 | [Lab: Local Agent]({{ site.baseurl }}/Assignments/LocalAgent) | 100 |
+| Tuesday, September 29 | [Lab: Local Agent Part 1]({{ site.baseurl }}/Assignments/LocalAgentPart1) | 35 |
+| Tuesday, October 6 | [Lab: Local Agent Draft]({{ site.baseurl }}/Assignments/LocalAgent) | 10 |
 | Tuesday, October 6 | [Project: Stakeholder Brief Draft]({{ site.baseurl }}/Assignments/StakeholderBrief) | 10 |
+| Thursday, October 15 | [Lab: Local Agent Part 2]({{ site.baseurl }}/Assignments/LocalAgent) | 55 |
 | Thursday, October 15 | [Project: Intra-Team Check-In (Storming into Norming)]({{ site.baseurl }}/Projects/PBLThread) | 3 |
 | Thursday, October 15 | [Project: Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) | 90 |
-| Tuesday, October 20 | [Lab: Tools and MCP]({{ site.baseurl }}/Assignments/ToolsMCP) | 100 |
+| Thursday, October 22 | [Lab: Tools and MCP Part 1]({{ site.baseurl }}/Assignments/ToolsMCPPart1) | 35 |
+| Thursday, October 29 | [Lab: Tools and MCP Draft]({{ site.baseurl }}/Assignments/ToolsMCP) | 10 |
 | Thursday, October 29 | [Project: Final Project Proposal Draft]({{ site.baseurl }}/Projects/FinalProjectProposal) | 2.5 |
 | Tuesday, November 3 | [Project: Intra-Team Check-In (Norming into Performing)]({{ site.baseurl }}/Projects/PBLThread) | 3 |
+| Thursday, November 5 | [Lab: Tools and MCP Part 2]({{ site.baseurl }}/Assignments/ToolsMCP) | 55 |
 | Thursday, November 5 | [Project: Final Project Proposal]({{ site.baseurl }}/Projects/FinalProjectProposal) | 22.5 |
 | Tuesday, November 10 | [Lab: RAG Knowledge Base]({{ site.baseurl }}/Assignments/RAGKnowledgeBase) | 100 |
 | Thursday, November 12 | [Project: Sprint 1]({{ site.baseurl }}/Projects/FinalProject#sprint-checkpoints) | 10 |
@@ -55,7 +59,7 @@ The [course schedule in the syllabus]({{ site.baseurl }}) remains the authoritat
 
 ### How to Use This Calendar
 
-- **Start a lab the week it goes out.**  The two OpenCode Studio halves together are worth 100 points (35 and 65), and the other four labs (Local Agent, Tools and MCP, RAG Knowledge Base, Multi-Agent Patterns) are 100 each.  Every lab builds the capability a later project milestone asks you to show.  Treat the lab due date as the real deadline, not the day before.
+- **Start a lab the week it goes out.**  The two OpenCode Studio halves together are worth 100 points (35 and 65), and the other four labs (Local Agent, Tools and MCP, RAG Knowledge Base, Multi-Agent Patterns) are 100 each; Local Agent and Tools and MCP split theirs into Part 1 (35), a draft (10), and Part 2 (55).  Every lab builds the capability a later project milestone asks you to show.  Treat the lab due date as the real deadline, not the day before.
 - **Plan for the larger project deadlines.** The stakeholder brief and the team literature synthesis are worth 100 points each. The proposal totals 25 points, three sprints earn 10 each and the final submission with Demo Day earns 45. The charter, individual problem statement, team check-ins, sprint check and individual annotated bibliographies are worth 3 points each.
 - **Two milestones are individual.**  The Skill Design Study and the literature review's annotated bibliographies are yours alone, even though the team synthesis that follows is a team deliverable.
 - **The participation rows cluster at the start and the end.**  The Warmup, Overview, and Team Formation Survey open the term, and the Reading Group and Reading Responses close it, so the last weeks are lighter on new technical work and heavier on the project.
