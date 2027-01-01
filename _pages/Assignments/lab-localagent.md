@@ -32,7 +32,7 @@ info:
       beginning: A partial draft is submitted
       progressing: A complete draft is submitted after the due date
       proficient: A complete draft of the persona, the evaluation, and the writeup is submitted on time; a complete attempt earns the 10 points, an incomplete or late draft earns zero
-    - weight: 20
+    - weight: 15
       description: "Instruction Design: System Prompt and Persona"
       preemerging: The system prompt is absent or does not constrain behavior
       beginning: The system prompt establishes a role but omits tools, format, or guardrails
@@ -44,12 +44,18 @@ info:
       beginning: A few informal trials are described without a protocol
       progressing: A small task set with a defined metric is evaluated, with limited failure analysis
       proficient: A task set of at least five goals is evaluated at fixed temperature and seed; accuracy is reported as a fraction; at least one failure mode is shown with a full transcript excerpt (from terminal logs or exported chat transcripts); a mitigation is implemented (in code or in configuration) for it, and the accuracy delta is reported with a sentence explaining the mechanism
-    - weight: 15
+    - weight: 12
       description: Code Quality and Documentation
       preemerging: Code or configuration documentation and structure are absent, or the work departs significantly from accepted practice
       beginning: Code or configuration documentation is limited in ways that reduce the readability and reproducibility of the work
       progressing: Documentation is present but only restates the explicit code or configuration definitions
       proficient: Every non-trivial function has a docstring; all network and parsing operations are wrapped in exception handlers that print a located message (e.g., [lab1:run_agent]) followed by a traceback; model name, temperature, seed, and step budget are read from a JSON config file rather than hardcoded; on the no-code path this row is earned by configuration quality, exported model JSON, documented tool schemas and settings, and setup notes sufficient for another student to reproduce the agent exactly
+    - weight: 8
+      description: Writeup, Reflection, and Submission
+      preemerging: An incomplete submission is provided
+      beginning: The program is submitted, but not according to the directions in one or more ways
+      progressing: The program is submitted according to the directions with a minor omission, with at least superficial responses to the reflection prompts
+      proficient: The program is submitted according to the directions, including a readme writeup describing the solution, a pair programming log with at least two timestamped role swaps and names recorded (if you worked in a pair), and reflection answers that each cite a specific observation from the lab transcript rather than restating the prompt
     - weight: 5
       description: "Using the Draft Feedback"
       preemerging: The final submission does not mention the draft feedback
@@ -229,8 +235,8 @@ Submit one ZIP at each hand-in.  Part 1 (September 29) is the loop.  The first d
 | `structured-output-runs.json` and the five-row annotation table (no-code path) | Whether prompt-only JSON held, and why not when it did not | Evaluation |
 | The developer skill record (skill, change, how you checked it) | One focused skill applied to a small change | Code Quality |
 | The draft-feedback note (final) | What the draft feedback changed in the code, configuration, evaluation, or writeup | Using the Draft Feedback |
-| Pair programming log (if you worked in a pair) | At least two timestamped role swaps with names | Using the Draft Feedback |
-| Readme writeup with the Learning Log | Design, evaluation, findings, and reflection answers that cite transcript lines | Instruction Design |
+| Pair programming log (if you worked in a pair) | At least two timestamped role swaps with names | Writeup, Reflection, and Submission |
+| Readme writeup with the Learning Log | Design, evaluation, findings, and reflection answers that cite transcript lines | Writeup, Reflection, and Submission |
 
 ---
 
