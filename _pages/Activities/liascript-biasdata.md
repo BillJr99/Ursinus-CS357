@@ -406,6 +406,13 @@ The two carbon figures disagree by more than an order of magnitude.  That is a f
 - *Coded Bias* (2020), dir. Shalini Kantayya, and Buolamwini and Gebru, "Gender Shades."  *FAT\** (2018) (now FAccT).
 - Gebru et al. "Datasheets for Datasets."  *CACM* (2021); Mitchell et al. "Model Cards for Model Reporting."  *FAT\** (2019) (now FAccT).
 - Bender, Gebru, McMillan-Major, and Mitchell.  "On the Dangers of Stochastic Parrots."  *FAccT* (2021).
+- [The Paper That Forced Timnit Gebru Out of Google](https://www.technologyreview.com/2020/12/04/1013294/google-ai-ethics-research-paper-forced-out-timnit-gebru/)
+- [Microsoft AI Principles](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6)
+- [A Health Care Algorithm Offered Less Care to Black Patients](https://www.wired.com/story/how-algorithm-favored-whites-over-blacks-health-care/)
+- [Dissecting racial bias in an algorithm used to manage the health of populations](https://www.science.org/doi/10.1126/science.aax2342)
+- [Toward a Sociology of Artificial Intelligence](https://journals.sagepub.com/doi/full/10.1177/2378023121999581)
+- [Google - People + AI Guidebook](https://pair.withgoogle.com/guidebook/) - patterns for AI interfaces that show model limits and confidence to users.
+- [Color blind? Artificial intelligence could improve the treatment of breast cancer, but there are worries it might worsen disparities](https://edition.pagesuite.com/popovers/dynamic_article_popover.aspx?artguid=96716b03-dbbf-43e2-988d-5905d1a1167c&appid=1165)
 - US Copyright Office.  *Copyright and Artificial Intelligence* reports (2023-2025, online).
 - Carlini et al. "Extracting Training Data from Large Language Models."  *USENIX Security* (2021).
 - US Department of Education FERPA guidance (online), and your institution's responsible-AI and data-classification policies.
