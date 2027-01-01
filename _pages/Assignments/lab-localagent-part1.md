@@ -35,15 +35,15 @@ Submit one ZIP with the files for your path.
 |------------------|---------------|
 | `part0/step1_prompt.py` through `part0/step5_command.py` and the `terse-helper` skill (code path) | The five pieces, each run and checked on its own |
 | `agent.py` with `run_agent` and `config.json` (code path) | The loop with a step budget and a located error handler |
-| Exported model JSON for the persona Model (no-code path) | The configured agent that reaches the model |
-| Terminal log or exported transcripts of three completed goals | Step count and final answer, or each tool invocation |
+| Exported model JSON for your minimal custom Model (no-code path) | The configured agent |
+| Terminal log or exported transcripts of three completed goals | Step count and final answer (code), or the three exported chats (no-code; tool invocations appear from Part 2) |
 
 ## Self-Check Before You Submit
 
 On the no-code path, read "log" as "exported chat transcript" and "code" as "configuration".
 
 - [ ] The path I took (code or no-code) is named at the top of my submission.
-- [ ] The agent completes **at least three distinct goals**, with the step count and final answer visible in a log, or each tool invocation visible in an exported transcript.
+- [ ] The agent completes **at least three distinct goals**, with the step count and final answer visible in a log, or the three chats visible in exported transcripts.
 - [ ] A step budget is enforced, and I have seen it fire (code path).
 - [ ] Action parsing survives a malformed response rather than crashing (code path).
 - [ ] Model name, temperature, seed, and step budget live in a **config file**, not in the source; on the no-code path, the model is exported as JSON and every non-default setting is documented.

@@ -214,11 +214,11 @@ Submit one ZIP at each hand-in.  Part 1 is the loop.  The first draft is a compl
 |------------------|---------------|------------|
 | `part0/step1_prompt.py` through `part0/step5_command.py` and the `terse-helper` skill (code path) | The five pieces, each run and checked on its own before Part 1 | Not scored separately |
 | `agent.py` with `run_agent` and `config.json` (code path, Part 1) | The loop with a step budget and a located error handler | Agent Loop Implementation (35, Part 1 page) |
-| Exported model JSON for the persona Model (no-code path, Part 1) | The configured agent that reaches the model | Agent Loop Implementation (35, Part 1 page) |
+| Exported model JSON for your minimal custom Model (no-code path, Part 1) | The configured agent | Agent Loop Implementation (35, Part 1 page) |
 | The first draft (every file above, plus the persona, evaluation, and writeup) | A complete attempt at the whole lab, submitted on time | First Draft (10, all or nothing, first draft page) |
 | `task_set.py`, `evaluate.py`, `results.csv` (code path) | The five-task evaluation and its accuracy | Evaluation |
 | `tool-config-notes.md` and setup notes (no-code path) | Tool names, descriptions, schemas, valves, search engine; install route, versions, non-default settings | Code Quality |
-| Terminal log or exported transcripts of three completed goals | Step count and final answer, or each tool invocation | Agent Loop Implementation (35, Part 1 page) |
+| Terminal log or exported transcripts of three completed goals | Step count and final answer (code), or the three exported chats (no-code; tool invocations appear from Part 2) | Agent Loop Implementation (35, Part 1 page) |
 | Failure transcript and the before/after mitigation table | One failure mode with its excerpt; one mitigation and its delta | Evaluation |
 | `structured-output-runs.json` and the five-row annotation table (no-code path) | Whether prompt-only JSON held, and why not when it did not | Evaluation |
 | The developer skill record (skill, change, how you checked it) | One focused skill applied to a small change | Code Quality |
