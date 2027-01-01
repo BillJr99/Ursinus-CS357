@@ -16,6 +16,49 @@ info:
     - To evaluate the agent on five fixed tasks at fixed temperature and seed, report accuracy as a fraction, and mitigate one observed failure mode
     - To keep the model name, temperature, seed, and step budget in a configuration file, with located exception handlers around every network and parsing call
     - To practice pair programming with logged driver and navigator swaps, if you work with a partner
+  rubric:
+    - weight: 35
+      description: Agent Loop Implementation
+      preemerging: The agent (Python loop or configured OpenWebUI agent) fails to run because of major issues, or the program or agent configuration does not run at all
+      beginning: The agent runs but fails on the test goals because of one or more minor issues
+      progressing: The agent runs correctly on the test goals but would fail in a general case because of a minor issue, such as fragile action parsing, a missing step budget, or (on the no-code path) undocumented tool invocations
+      proficient: A correct agent loop runs the test goals, enforces a step budget, parses actions without crashing on malformed output, and can reasonably be expected to handle the general case; a screenshot or terminal log shows successful completion of at least three distinct goals with the step count and final answer printed; on the no-code path this row is earned on equal terms by a correctly configured agent that completes at least three distinct goals with each tool invocation documented from the exported chat transcripts
+    - weight: 10
+      description: "First Draft (all or nothing)"
+      preemerging: No draft is submitted
+      beginning: A partial draft is submitted
+      progressing: A complete draft is submitted after the due date
+      proficient: A complete draft of the persona, the evaluation, and the writeup is submitted on time; a complete attempt earns the 10 points, an incomplete or late draft earns zero
+    - weight: 15
+      description: "Instruction Design: System Prompt and Persona"
+      preemerging: The system prompt is absent or does not constrain behavior
+      beginning: The system prompt establishes a role but omits tools, format, or guardrails
+      progressing: The system prompt addresses role, goal, tools, format, and guardrails with minor gaps, or the writeup does not cite transcript evidence for each tool
+      proficient: The system prompt fully specifies role, goal, tools, format, and guardrails; the writeup quotes each of the five elements, cites the transcript line where the model used each tool correctly, and explains what each guardrail prevents
+    - weight: 15
+      description: Evaluation and Failure Analysis
+      preemerging: No evaluation is provided
+      beginning: A few informal trials are described without a protocol
+      progressing: A small task set with a defined metric is evaluated, with limited failure analysis
+      proficient: A task set of at least five goals is evaluated at fixed temperature and seed; accuracy is reported as a fraction; at least one failure mode is shown with a full transcript excerpt (from terminal logs or exported chat transcripts); a mitigation is implemented (in code or in configuration) for it, and the accuracy delta is reported with a sentence explaining the mechanism
+    - weight: 12
+      description: Code Quality and Documentation
+      preemerging: Code or configuration documentation and structure are absent, or the work departs significantly from accepted practice
+      beginning: Code or configuration documentation is limited in ways that reduce the readability and reproducibility of the work
+      progressing: Documentation is present but only restates the explicit code or configuration definitions
+      proficient: Every non-trivial function has a docstring; all network and parsing operations are wrapped in exception handlers that print a located message (e.g., [lab1:run_agent]) followed by a traceback; model name, temperature, seed, and step budget are read from a JSON config file rather than hardcoded; on the no-code path this row is earned by configuration quality, exported model JSON, documented tool schemas and settings, and setup notes sufficient for another student to reproduce the agent exactly
+    - weight: 8
+      description: Writeup, Reflection, and Submission
+      preemerging: An incomplete submission is provided
+      beginning: The program is submitted, but not according to the directions in one or more ways
+      progressing: The program is submitted according to the directions with a minor omission, with at least superficial responses to the reflection prompts
+      proficient: The program is submitted according to the directions, including a readme writeup describing the solution, a pair programming log with at least two timestamped role swaps and names recorded (if you worked in a pair), and reflection answers that each cite a specific observation from the lab transcript rather than restating the prompt
+    - weight: 5
+      description: "Using the Draft Feedback"
+      preemerging: The final submission does not mention the draft feedback
+      beginning: The feedback is named, but the final work does not show the changes it prompted
+      progressing: The final work shows some of the feedback applied, with a note naming the changes
+      proficient: The final submission names the draft feedback that changed the work and shows the change in the code, configuration, evaluation, or writeup
   readings:
     - rtitle: "Running Your Own AI: Ollama, OpenWebUI, and Private Local Models (the class session that stands up your stack)"
       rlink: "Activities/liascript-localai.md"
@@ -47,9 +90,7 @@ tags:
 
 ---
 
-# Lab: Local Agent, No-code Route
-
-This is the **no-code route** through the [Local Agent lab]({{ site.baseurl }}/Assignments/LocalAgent); the setup, self-check, deliverables, and rubric are on the main page.  **Part 1** is due September 29, the **first draft** October 6, and **Part 2** (revised) October 15.  The parts below mirror the [code route]({{ site.baseurl }}/Assignments/LocalAgentCode); read the matching code Part there for the reasoning.
+This is the **no-code route** through the [Local Agent lab]({{ site.baseurl }}/Assignments/LocalAgent); the setup, self-check, and deliverables are on the main page.  **Part 1** is due September 29, the **first draft** October 6, and **Part 2** (revised) October 15.  The parts below mirror the [code route]({{ site.baseurl }}/Assignments/LocalAgentCode); read the matching code Part there for the reasoning.
 
 > **Time budget.**  Use the main page's 4-5 hours; add up to half an hour for the OpenWebUI install.
 
