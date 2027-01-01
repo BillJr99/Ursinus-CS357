@@ -113,7 +113,7 @@ The project is how the learning happens; it is not the point in itself.  Project
 
 ## How to Read This Page
 
-You do not need all of this page today.  It describes a semester-long structure, and the parts become relevant at different times.
+Use the semester map to find your next milestone.  Follow the linked instructions when you reach it.
 
 | Read now | Read when |
 |---|---|
@@ -149,11 +149,11 @@ Every artifact below has its own assignment or activity page.  The table is the 
 | 9 | **Intra-team check-in 1** | Signed team progress report, plus the first confidential individual pulse to the instructor. | [check-ins]({{ site.baseurl }}/Projects/Teams#5-check-ins) |
 | 10 | **Final project directions handed out** | Choose one of three directions: [Custom Agent Team]({{ site.baseurl }}/Projects/FinalProjectA), [Responsible AI Audit]({{ site.baseurl }}/Projects/FinalProjectB), or [Open-Source Agent]({{ site.baseurl }}/Projects/FinalProjectC). | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 | 11 | **Charter revisit** | Midpoint: the team re-reads its charter, discusses what held and what did not, and files a revision. | [Team Charter and Norms activity]({{ site.baseurl }}/Tutorials/GroupCharter) |
-| 12 | **Intra-team check-in 2** | Second signed progress report and confidential pulse, now with the peer-evaluation section (below). | [check-ins]({{ site.baseurl }}/Projects/Teams#5-check-ins) |
+| 12 | **Intra-team check-in 2** | Submit the signed progress report and confidential pulse, including peer evaluation. | [Check-ins]({{ site.baseurl }}/Projects/Teams#5-check-ins) |
 | 13 | **Proposal** | Draft October 29, revision November 5. Use the literature review and stakeholder brief. | [Proposal]({{ site.baseurl }}/Projects/FinalProjectProposal) |
 | 14 | **Sprints 1-3** | Rotate roles, demonstrate progress, evaluate the result and ask the partner for feedback. | [Sprint checkpoints]({{ site.baseurl }}/Projects/FinalProject#sprint-checkpoints) |
 | 15 | **Peer review round 2** | Cross-team SQR critique of the proposals, in class at the *Project Sprint* session. | [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/PeerReview) |
-| 16 | **Sprint check** | One combined ten-minute check at the start of class: a member I pick at random shows one thing running (Direction B: one cited finding), and the Coordinator says what is next and what is blocking. The check is marked shown or not yet. Every member's linked standup line is their evidence line, and the December 1 check includes the Sprint 3 pulse. The Coordinator also names any agent skill (`SKILL.md`) the team has adopted since the last check, where it lives, and what triggered it. | [Sprint Check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) |
+| 16 | **Sprint check** | Prepare your evidence line and demo for the combined ten-minute check.  The December 1 check includes the Sprint 3 pulse. | [Sprint Check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) |
 | 17 | **Gallery walk + peer review round 3** | Walk each other's work with SQR cards at the final studio. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 | 18 | **Final submission and Demo Day** | The final project is due on the last day of class, and teams present on final exam day: a technical demo, a non-technical stakeholder-facing segment, a disseminable artifact, and the Responsible AI Report on the team's own work. Demo Day is also the team's deliberate adjourning: the final reflection, contribution statements, and your professional portfolio artifact close the thread. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 
@@ -167,7 +167,7 @@ The survey is **not in the LMS**. It lives on [Working as a Team]({{ site.baseur
 
 ## The Team Playbook
 
-The playbook is your team's operating system, and its full detail lives on [Working as a Team]({{ site.baseurl }}/Projects/Teams). The structure is **deliberately heavier early** (the forming and storming stages, up through the midpoint charter revisit) **and lighter later** (norming and performing). Scaffolding comes down as the team shows it no longer needs it.
+Follow [Working as a Team]({{ site.baseurl }}/Projects/Teams) from formation through the final sprint.  The meeting routine eases after the midpoint charter review as you move from forming and storming to norming and performing.
 
 ### One Weekly Team Note
 
@@ -202,11 +202,11 @@ The decision log is what the approach rubric dimension reads, and it ends the la
 
 ### POGIL Role Rotation Cadence
 
-Roles rotate. The activity roles (**Manager**, **Recorder**, **Presenter**, **Reflector**) rotate within POGIL class sessions, and the project roles (**Coordinator**, **Builder**, **Evaluator**, **Scribe**) rotate across the sprint weeks ([definitions]({{ site.baseurl }}/Projects/Teams)). Rotation is weekly until the midpoint revisit, so everyone holds every role before the final project begins, and per sprint from the proposal through Demo Day, documented in the contribution statements. Rotation is not optional and not tradeable: everyone practices every job, including the ones they would not volunteer for.
+Follow the [role rotation schedule]({{ site.baseurl }}/Projects/Teams) and document your roles in your contribution statement.
 
 ### Private Peer Pulse at Every Sprint Boundary
 
-At each of the three sprint boundaries, every member answers the [five CATME prompts]({{ site.baseurl }}/Projects/Teams#5-check-ins) privately for the instructor in a direct Canvas message: rate yourself and each teammate from 1 to 5 on contributing to the team's work, interacting with teammates, keeping the team on track, expecting quality, and having relevant knowledge and skills, with one sentence of evidence for any rating of 1 or 2. Only I read the private pulse. I never quote it back. It guides our conversation about individual contributions. The ratings never enter your grade. The pulse itself carries no points.
+At each sprint boundary, send me your [five CATME ratings]({{ site.baseurl }}/Projects/Teams#5-check-ins) privately in Canvas. Only I read the private pulse. I never quote it back. It guides our conversation about individual contributions. The ratings never enter your grade. The pulse itself carries no points.
 
 ## Working as a Team
 
@@ -216,13 +216,13 @@ Tuckman (1965) and Edmondson (1999) supply the theory behind the charter and psy
 
 ## Why So Much Process?
 
-Because the process *is* the pedagogy: standups, decision logs, rotating roles, signed reports, and check-ins are graded because they are the curriculum, not despite being overhead. What you cannot learn alone is how to find a problem with a stakeholder, hold a team together through storming, disagree productively, and repair a working relationship. The artifact you demo at Demo Day will be obsolete in a year; the way your team produced it will not.
+We grade standups, decision logs, rotating roles, signed reports and check-ins because they show how you work together.  Use them to identify a problem with a partner, resolve disagreements and repair working relationships.
 
 ---
 
 ## Assessment Philosophy
 
-Three commitments govern how everything on the thread is graded:
+Show your approach in steps 4 through 8, 10 and 13.  Document your process from the charter in step 3 through the sprint check in step 16.  Submit the products in steps 5, 8, 13 and 18.  Reflect at each milestone.
 
 1.  **Milestones are evaluated on approach, professionalism/process, and product, in that order of emphasis early on.** Early milestones weight the *how* heavily; the final project weights the *what* more. A team that interviews thoughtfully, logs its decisions, and reports honestly will outscore a team with a slicker artifact and no visible process.
 2.  **Your final-project grade combines team output, individual contribution, and individual understanding.** See [How the Grade Works]({{ site.baseurl }}/Projects/FinalProject#how-the-grade-works); riding along is not a strategy, and neither is doing everything yourself.

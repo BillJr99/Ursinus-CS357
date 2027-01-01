@@ -106,27 +106,21 @@ tags:
 
 ---
 
-You will carry one substantial, partner-grounded project from a written proposal, through three sprints with your outside partner giving feedback at every boundary, to a multi-audience Demo Day.  You do this with your standing Project Thread team, under its signed charter, with the project roles (**Coordinator**, **Builder**, **Evaluator**, **Scribe**) rotating at every sprint boundary.  You leave with a public artifact you can link from a resume, a record of how your team decided and worked, and practice presenting real work to people who did not take this course.
+With your [Project Thread]({{ site.baseurl }}/Projects/PBLThread) team, build an agent system, audit a deployed system or publish an open-source agent.  Use your [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) to define the problem and your [Literature Review]({{ site.baseurl }}/Assignments/LitReview) to justify your approach.
 
-This is the final stage of the semester-long [Project Thread]({{ site.baseurl }}/Projects/PBLThread).  Your proposal builds on your team's [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief).  The [Literature Review]({{ site.baseurl }}/Assignments/LitReview) supplies evidence for the plan.  Your team operates under its signed charter and the [Team Playbook]({{ site.baseurl }}/Projects/PBLThread), and Demo Day addresses both technical and non-technical audiences.  See the Thread hub for the semester map and assessment philosophy.
-
-There is no final exam in this course.  The final project is due on the last day of class, and teams present it at Demo Day on final exam day.
+**Hand in** your proposal, three sprint checkpoints and the [final package](#phase-5-final-submission-and-demo-day-45-points).  Test the result against your partner's success criterion and rehearse a failure or limitation.  I grade the work, each person's contribution and how well each of you can explain the decisions.  There is no final exam.  You present on final exam day.
 
 ---
 
 ## Choose Your Direction
 
-The Final Project is **one required project with three directions**.  Every team completes the same arc (proposal, sprints with check-ins, a gallery walk, and Demo Day), and every team is graded on the same rubric.  What differs is the direction your team chooses for its intervention.  Choose it slowly, and choose the one that best serves the stakeholder problem you have carried since the [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief).
+Choose one direction.  Follow its linked requirements for each sprint and the final submission.  All three use the same rubric.
 
-| Direction | What you build | What you need | Pick this if |
-|---|---|---|---|
-| [**A: Custom Agent Team**]({{ site.baseurl }}/Projects/FinalProjectA) | A system of at least three cooperating, specialized agents that accomplishes a real goal-oriented task end to end on your local stack, benchmarked against a monolithic baseline and governed by a document you can defend | Your local AI stack, a public repository with continuous integration (CI), and a task a multi-agent system actually fits | Your team wants to build, and has people who enjoy making things run |
-| [**B: Responsible AI Audit**]({{ site.baseurl }}/Projects/FinalProjectB) | A structured, evidenced responsible-AI audit of a specific deployed system: a risk analysis with mechanistic failure modes, a governance document a real organization could adopt, and a presentation a real board could act on | Public documentation, news coverage, academic studies, and regulatory filings; no code and no access to the system's internals | Your team wants to investigate.  This is a **fully non-programming** direction and it is not the lesser one; a good audit is harder than a mediocre build |
-| [**C: Build and Publish an Open-Source Agent**]({{ site.baseurl }}/Projects/FinalProjectC) | A verified gap in the agent tooling ecosystem filled by an open-source agent that is built, tested, documented, and published to a public registry, with a real community engaged and its governance and limitations disclosed.  As a variant, reviewed pull requests to an existing open-source agent project (see [Direction C]({{ site.baseurl }}/Projects/FinalProjectC)) | A public repository with CI, a registry account (npm, PyPI, Docker Hub, or the MCP marketplace), and a community to post in | Your team wants what you make to outlive the semester, and will take documentation, packaging, and licensing as seriously as the code |
-
-The rubric is the same on every direction.  These are directions within the one project, not separate assignments.
-
-Each direction has its own page with its requirements, sprints, build requirements, and final deliverables: [Direction A]({{ site.baseurl }}/Projects/FinalProjectA), [Direction B]({{ site.baseurl }}/Projects/FinalProjectB), and [Direction C]({{ site.baseurl }}/Projects/FinalProjectC).
+| Direction | What you build and how to check it |
+|---|---|
+| [A. Custom Agent Team]({{ site.baseurl }}/Projects/FinalProjectA) | Run at least three specialized agents together on your local stack.  Compare the same task with a monolithic baseline.  Publish your repository with continuous integration (CI) and document governance. |
+| [B. Responsible AI Audit]({{ site.baseurl }}/Projects/FinalProjectB) | Explain how a deployed system can fail using public documentation, news, studies and regulatory filings.  Give a board a risk analysis and governance plan it can adopt.  You need no code or internal access. |
+| [C. Build and Publish an Open-Source Agent]({{ site.baseurl }}/Projects/FinalProjectC) | Verify a gap, then build, test, document and license an agent.  Use a public repository with CI and a registry account.  Publish the agent, disclose governance and limitations and engage its community.  You may instead contribute reviewed pull requests to an existing project. |
 
 ---
 
@@ -152,23 +146,17 @@ The milestones run in the sequence below, and the [course schedule]({{ site.base
 
 ## Before You Start
 
-This is not a new assignment.  It is the point every Project Thread milestone has been building toward, and most of what it asks for already exists somewhere in your team's work: the stakeholder you interviewed, the agent systems you designed, the labs you built, and, during the sprints, the literature you review.  Read the timeline above as an assembly plan, not a fresh start.
+Start from the work you already have.  Bring the stakeholder's problem to each sprint and ask whether your result helps.  If it solves a different problem, revisit the brief with your partner before you build more.
 
-> **Time budget.** This is the largest single commitment of the term, spread across the back half of the semester.  The proposal is due well before the last day of class, so the sprints are where the work lives.  A team that starts building in the last two weeks will submit something that does not run.
+**Plan for rehearsal.**  Your project must run at the start of *Final Integration and Demo Rehearsal* on the last day of class.  Use that studio to rehearse.  Finish the build beforehand.
 
-> **Watch out.** The thing that most often goes wrong is almost never technical.  Teams build the system they find interesting and present it to an audience that includes the stakeholder they interviewed early in the term.  Demo Day is a **multi-audience** presentation.  Keep the stakeholder's problem visible in every sprint, or you will discover at the end of the term that you built something impressive that answers a different question.
-
-> **Watch out.** Whatever you build, it must run at the start of the *Final Integration and Demo Rehearsal* studio.  That studio is a rehearsal, not a work session, and it falls on the last day of class, when the final project is due.
-
-> **If your team uses an agent skill, name it.**  A skill is a `SKILL.md` file an agent loads when its description matches the task, scoped to the folder it sits in.  If a direction's work is cleaner with one (a testing workflow for [Direction A]({{ site.baseurl }}/Projects/FinalProjectA), a citation check for [Direction B]({{ site.baseurl }}/Projects/FinalProjectB), a release checklist for [Direction C]({{ site.baseurl }}/Projects/FinalProjectC)), write its name, where it lives, and what triggered it into the proposal, and bring it up again at each sprint check.  You practiced this in [Skills: Design One, Then Measure It]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-skills.md). Apply the same check here.
+**If your team uses an agent skill, name it.**  A skill is a folder-scoped `SKILL.md` file that an agent loads when the description matches its task.  Record its name, location and trigger in the proposal and at each sprint check.  For example, a skill might check citations in an audit.  See [Skills: Design One, Then Measure It]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-skills.md).
 
 ---
 
 ## How the Grade Works
 
-The project is how the learning happens; it is not the point in itself.  I grade your *process* as much as your *product*: how you decided, how you worked together, how you engaged your outside partner, and how honestly you disclosed what worked and what did not.  A team that meets on schedule, logs its decisions, checks in candidly, and reports a limitation honestly will outscore a team with a slicker artifact and no visible process.
-
-Your final-project grade combines **team output**, **individual contribution**, and **individual understanding**:
+I grade your process as much as your product.  Keep evidence of your meetings, decisions, check-ins and partner feedback, including what failed.  Your grade has three parts. I assess team output, individual contribution and individual understanding.
 
 - **Team output** combines the proposal (2.5 for the draft and 22.5 for the revision), three sprint checkpoints (10 each) and the final submission with Demo Day (45). The rubric below applies to those final 45 points.  The rubric has two halves: four **course families** (Approach, Process and Professionalism, Product, and the [Responsible AI Report](#the-responsible-ai-report-required-in-every-direction)) worth 60 points between them, and six **problem-solving criteria** worth 40, described next.
 - **Individual contribution**: every student must be **primary author of at least one section or component** of every team deliverable, named in the document, and editable by teammates.  Your primary-author sections, check-in record, and role-rotation history are your contribution evidence.  Riding along is not a strategy, and neither is doing everything yourself.
@@ -178,9 +166,15 @@ Your final-project grade combines **team output**, **individual contribution**, 
 
 Six of the rubric's criteria (Define Problem, Identify Strategies, Propose Solutions/Hypotheses, Evaluate Potential Solutions, Implement Solution, Evaluate Outcomes) are quoted verbatim from the **Problem Solving VALUE Rubric**, published by the Association of American Colleges and Universities (AAC&U) and reproduced here under its permission for classroom use.  AAC&U's four performance levels map onto this course's four: *Benchmark 1* is read as pre-emerging, *Milestone 2* as beginning, *Milestone 3* as progressing, and *Capstone 4* as proficient.  AAC&U states that its rubrics "can and should be translated into the language of individual campuses, disciplines, and even courses," and that they were designed for program-level assessment rather than for grading.  The translation into a graded course rubric, and the weights, are mine.
 
-These criteria earn their place because of what they measure.  In AAC&U's words, the rubric "is designed to measure the quality of a process, rather than the quality of an end-product," which is the half of this project the four course families are least able to see.  That is also why AAC&U warns that "the final product of an assignment that required problem resolution is insufficient without insight into the student's problem-solving process."  Your decision log, your check-ins, your pre-mortem, and your reflections are that insight, and they are where these six criteria will mostly be scored.  A polished artifact with no visible record of how you got there cannot earn proficient on them.
+Show your reasoning in your decision log, check-ins, pre-mortem and reflections.  A polished artifact alone cannot earn proficient on these six criteria.
 
-Read the six criteria as the arc you have walked.  The Stakeholder Brief is *Define Problem*.  The direction and architecture you weighed is *Identify Strategies*.  The proposal is *Propose Solutions*.  The pre-mortem and rejected alternatives are *Evaluate Potential Solutions*.  The sprints are *Implement Solution*.  Your limitations and next steps are *Evaluate Outcomes*.
+| Phase | Rubric evidence |
+|---|---|
+| 1 | **Define Problem** in the partner's terms.  **Identify Strategies** by comparing directions and architectures. |
+| 2 | **Propose Solutions/Hypotheses** in the proposal.  **Evaluate Potential Solutions** in the pre-mortem.  For **Approach**, name each rejected alternative and the course principle or evidence behind your choice. |
+| 3 | **Implement Solution** in sprints.  Keep the **Responsible AI Report** evidence current. |
+| 1 through 4 | Show **Process and Professionalism** through your charter, meeting records, feedback and gallery walk. |
+| 5 | Demonstrate the **Product** and **Evaluate Outcomes** against the original need.  Explain limitations and next steps. |
 
 ### Two standing rules
 
@@ -192,27 +186,22 @@ Read the six criteria as the arc you have walked.  The Stakeholder Brief is *Def
 
 ## Outside Partner Engagement
 
-Every team needs an **outside partner**: someone outside the course who can describe a problem they face and judge whether your work helps.  Choose a person outside the course who uses the process you want to improve.  Ask for an introduction through the instructor, or invite someone you know through a community or professional contact.  Explain the time commitment before they agree: a short initial brief, feedback on one result at the end of each sprint, and a final review.  They may respond in writing.  They do not need to attend class or grade your work.
+Your **outside partner** uses the process you hope to improve and can judge whether your work helps.  I share the roster in class only.  Ask me for an introduction or invite a community or professional contact.  Explain the commitment before they agree.  They can respond in writing and need not attend class.
 
-A partner is not a teammate.  Teammates build the artifact and share its grade; the partner stays outside the team and never receives one.  Do not put a partner in the team's roles, ownership table, or charter signature line.
+Your partner stays outside the team, never grades the work and never receives a grade.  Keep the partner off the team roster, role assignments, ownership table and charter signature line.
 
-I identify the partners and share the roster in class (it is not published on the website).  The [charter]({{ site.baseurl }}/Projects/Teams#3-charter-one-page) names the liaison, confirms the partner by September 22, and records the contact method and feedback dates privately.  The [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) asks the partner to describe the problem, who experiences it, one constraint, and one sign of improvement, and later checks the team's understanding with them.
+1. Confirm the partner by September 22.  In your [charter]({{ site.baseurl }}/Projects/Teams#3-charter-one-page), name a liaison and privately record contact details and review dates.
+2. Check your brief with the partner.  State who faces the problem, one constraint and one sign of improvement.  Explain in the proposal how your direction meets that need.
+3. Follow the timeline above for each sprint and the December 1 review.  Record what you shared, the reply or follow-up, your decision and who will act.  The review needs no letter.
+4. Give the partner a usable one-page brief, demo video or deployed tool.  Present it on Demo Day and include it in your submission.
 
-The standing partner requirements:
-
-1.  **Proposal:** the partner's stated needs inform the proposal, building directly on your Stakeholder Brief.  Name the problem in the partner's terms and state how the direction you chose serves it.
-2.  **Partner feedback at each sprint boundary:** send one result the partner can inspect and ask what they would change.  Record the response, your decision, and who will act on it.  Keep the private peer pulse separate.
-3.  **Partner-facing artifact (Demo Day):** deliver an artifact an external stakeholder can actually use (a one-page brief, a demo video, or a deployed tool), and present it at Demo Day to a **multi-audience** of technical peers and community stakeholders.  The December 1 final review is part of this relationship, not a request for a letter.
-
-If a partner leaves or misses an agreed review, tell the instructor within two working days.  Preserve the original brief and your contact log.  The instructor will arrange a replacement outside partner and agree on a revised review date with you.  Continue with the last confirmed requirements, give the replacement a short handoff, and ask them to review the next result.  A missed reply does not cost you points when you document the request and follow this process.
+**If your partner leaves or misses a review**, tell me within two working days.  Keep the original brief and contact log.  I will arrange a replacement and a revised review date.  Continue with the last confirmed requirements, brief the replacement and ask them to review the next result.  A missed reply does not cost you points when you document the request and follow this process.
 
 ---
 
 ## The Responsible AI Report (Required in Every Direction)
 
-Every team takes concrete responsible AI actions on its own work and reports them.  This is not an essay about responsible AI in general.  It is a measured account of four things: what your work cost to run, what your agents did, whether their outputs were right, and whether they treated inputs about different people differently.  You learned each measurement in a class session this semester.  Here you apply them to your own project.
-
-The report is a required section of your final submission: a section of the report in Directions A and C, and a section of the artifact package in Direction B.  Keep it to 2-3 pages plus tables, and put the raw evidence in the artifacts folder.  It is graded on the **Responsible AI Report** row of the rubric (10 points).
+Include 2-3 pages plus tables in your report (A and C) or artifact package (B).  Put the raw evidence in the artifacts folder.  For each of the four areas, name a change you made or deliberately declined because of your measurements.  The Responsible AI Report row is worth 10 points.
 
 > **Watch out.** Start measuring in Sprint 1.  Token counts, traces, and probe results cannot be rebuilt from memory at the end of the term.  A report assembled at the end from a single run cannot score above beginning.
 
@@ -227,7 +216,7 @@ run,task,agent,model,input_tokens,output_tokens,total_s
 r1,t01,planner,llama3.2,812,146,9.4
 ```
 
-**Estimate.**  Each conversion is one multiplication by an assumption, so every assumption gets a name and a source.  Save this as `estimate.py`, replace the constants with your own, and replace each `# TODO`:
+**Estimate.**  Save this starter as `estimate.py` beside `tokens.csv`.  Replace the constants with sourced assumptions for your system and complete each `# TODO`.  If Python reports an undefined name, fill in the corresponding calculation before printing.
 
 ```python
 import csv
@@ -249,12 +238,7 @@ print(f"{len(rows)} calls, {kwh:.6f} kWh, {grams:.4f} g CO2e, ${dollars:.4f} hos
 
 > **You should see.** On the one worked row: `1 calls, 0.000078 kWh, 0.0274 g CO2e, $0.0209 hosted`
 
-Then put the numbers to use:
-
-- **Show where the cost goes.**  Report tokens per run, per task, and per agent, so a reader can see which agent or step dominates.
-- **Compare one alternative.**  Put the numbers beside one cheaper option (a smaller model, fewer agents, a shorter context, or the monolith baseline), and say whether the difference in quality justifies the difference in cost.
-
-**Evidence to submit:** `tokens.csv`, the estimate with its assumptions and sources, and the comparison.  An order-of-magnitude estimate is acceptable.  A hidden assumption is not.
+**Submit** `tokens.csv`, your estimate with sources and assumptions, and a comparison with one cheaper alternative, such as a smaller model.  Report tokens per run and agent, and totals and averages per task.  Identify the costliest step and explain whether the quality difference justifies the cost.  An order-of-magnitude estimate is acceptable if you show your assumptions.
 
 ### Area 2: Observability and Traceability
 
@@ -280,28 +264,19 @@ How the four areas apply to your chosen direction is on that direction's page: [
 
 ### On Demo Day
 
-- In the **technical segment**, show the token and cost table next to your evaluation results, and show one trace.
-- In the **stakeholder-facing segment**, give one plain-language sentence for each area: what the system costs to run, how you can see what it did, how you know it is right, and what you checked about fairness.
-- Be ready for a question on any of the four areas.  "We did not measure that" is an honest answer.  It is also a limitation to disclose.
-
-For each of the four areas, also name at least one change your team made, or deliberately declined to make, because of what it measured.
+Show one trace and your cost and token table beside the evaluation results.  Give stakeholders one sentence per area on cost, traceability, correctness and fairness.  Disclose missing measurements as limitations and prepare for questions on all four areas.
 
 ---
 
 ## Phase 1: Converge on a Direction and Check In
 
-Between the hand-out and the proposal, your team weighs the three directions against the stakeholder problem and surfaces disagreements before they become a proposal problem.
-
-> **Do this.**
-> 1. Read all three directions on their pages, and reread your [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief).
-> 2. Record in your decision log which directions you weighed and why you chose one (this is the *Identify Strategies* criterion).
-> 3. Submit intra-team check-in 2 privately to me at the *Project Groups* session.
+Read all three direction pages and revisit the brief together.  Record the alternatives and your reasons in the decision log.  Discuss disagreements before writing.  Submit intra-team check-in 2 privately to me at the *Project Groups* session.
 
 ---
 
 ## Phase 2: Proposal (25 points)
 
-The proposal has its own page and its own rubric: see [Final Project Proposal]({{ site.baseurl }}/Projects/FinalProjectProposal).  That page lists everything a proposal needs, including your direction's elements.  *Implement Solution* and *Evaluate Outcomes* are graded here on this page, because a plan cannot demonstrate them.
+Use the [Final Project Proposal]({{ site.baseurl }}/Projects/FinalProjectProposal) instructions and rubric.  I grade *Implement Solution* and *Evaluate Outcomes* here because a plan alone cannot demonstrate them.
 
 ---
 
@@ -309,7 +284,7 @@ The proposal has its own page and its own rubric: see [Final Project Proposal]({
 
 > **Reference.**  Each sprint ends with a retrospective, and [Coordinating a Team Project]({{ site.baseurl }}/Tutorials/ProjectCoordination#a-retrospective) shows a short one.
 
-Build in three sprints between the proposal and the last day of class.  The [course schedule]({{ site.baseurl }}/) has the sprint boundaries and the class sessions that support them: the sprint check, the *Project Sprint* session, and the two *Project Studio* sessions.  Your direction's page ([A]({{ site.baseurl }}/Projects/FinalProjectA), [B]({{ site.baseurl }}/Projects/FinalProjectB), or [C]({{ site.baseurl }}/Projects/FinalProjectC)) lists what each sprint builds and how you know it is done.
+Follow your direction's sprint requirements and the [course schedule]({{ site.baseurl }}/).  Keep agendas, notes, owners and dates under your [signed charter]({{ site.baseurl }}/Projects/Teams).  Preserve the drafting history and collect all signatures at every milestone.
 
 ### Sprint checkpoints
 
@@ -324,7 +299,7 @@ Use the findings from your September literature review to interpret the results.
 > 4. Add the sprint's token counts, traces, audit results, and probe results to the Responsible AI evidence folder.
 > 5. Hold the sprint retrospective, and file the Scribe notes in your team note.  Each member adds three to five sentences: what I built, what I learned, and what I would do differently, keyed to one of the Open Questions.
 
-At **every** sprint boundary, send the partner one result they can inspect and ask what they would change; record their response, your decision, and who will act on it. Keep the private peer pulse separate.
+Follow the partner feedback process in the timeline at every boundary.
 
 ---
 
@@ -342,24 +317,12 @@ The gallery walk and peer review happen after the final sprint.  They are mandat
 
 ## Phase 5: Final Submission and Demo Day (45 points)
 
-The final submission is due on the last day of class, and teams present on final exam day.
+Submit the checklist below on the last day of class.  Nothing is accepted after it.  Teams present in team-name order on final exam day.  You have **15 minutes including Q&A**.  Follow your direction's presentation length and reserve the balance for questions.  Rehearse on the actual machine and network.  Alumni, industry guests and faculty may join.  Your grade never depends on who attends.
 
-**Demo Day logistics:** all teams present in the final exam period, splitting the time evenly, so each team's window is short and fixed: **15 minutes per team, including Q&A**, with the rest of the period held for setup and changeovers.  Each direction's presentation length on its page is set to fit inside that window, and whatever your presentation does not use is Q&A.  Rehearse to time.  Teams present in order of team name, so the presentation schedule is fixed before the day.  Demo Day is **external-facing**: alumni, industry guests, and faculty from other departments may join the audience and Q&A, as available; your grade never depends on who attends.
-
-Every team, regardless of direction, delivers at Demo Day:
-
-- A **live technical segment** for CS peers: a real demonstration (Direction A: the running system; Direction B: a walkthrough of the framework application and evidence for one failure mode's mechanism; Direction C: the installed, published artifact) including a **rehearsed failure or limitation disclosure**.
-- A **non-technical, stakeholder-facing segment** in plain language: who this is for, the problem in their terms, what the work does for them, what it must not be used for, and a brief multidisciplinary reflection on how disciplines beyond CS shaped the work (Goal 14).
-- The **partner-facing artifact**, presented to the multi-audience and included in the submission.
-- The **Responsible AI Report** numbers: the token and cost table and one trace in the technical segment, and one plain-language sentence per area in the stakeholder-facing segment (see [The Responsible AI Report](#the-responsible-ai-report-required-in-every-direction)).
-- A **public portfolio artifact**: the public repository (Directions A and C) or public write-up/portfolio page (Direction B) described in the Product rubric; pass the [publish gate](#publish-gate) before it goes public.
-- **Every teammate speaks substantively**, and every teammate must be prepared to present any part (see the absence policy above).
-- Q&A with the instructor, peers, and partners: this is where individual understanding is assessed.  I ask each member at least one question about a part of the work they did not build.  Prepare with the [Demo Day Guide]({{ site.baseurl }}/Tutorials/DemoDay); the final Project Studio includes a cross-team mock-interview rehearsal, credited as class participation.
-
-> **Do this.**
-> 1. Assemble the final submission: your direction's deliverables (on your direction's page), the Responsible AI Report, individual contribution statements documenting the role rotation, individual reflections (see Reflection Prompts), and the **final AI-use disclosure**.
-> 2. Submit everything on the last day of class.  Nothing is accepted after it.
-> 3. Rehearse the whole demo on the clock, on the machine you will use, on the network you will have, with every teammate able to cover any part.
+1. Show peers the running system (A), the framework and evidence explaining one failure mechanism (B), or the installed public artifact (C).  Demonstrate a rehearsed failure or disclose a limitation.  Include the [report evidence](#on-demo-day).
+2. Show your partner-facing artifact.  Explain in plain language who needs it, what it does, what it must never do and how other disciplines shaped your choices (Goal 14).
+3. Show a public repository (A or C) or write-up or portfolio page (B) after the [publish gate](#publish-gate).  In thirty seconds a reader should understand what it is, why it matters, how to run or read it and who contributed what.
+4. Every teammate must speak substantively and be ready to present any part.  I ask each member about at least one part they did not build.  Prepare with the [Demo Day Guide]({{ site.baseurl }}/Tutorials/DemoDay).  The cross-team mock interview counts toward participation.
 
 **Deliverables for this phase:**
 

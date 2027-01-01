@@ -62,7 +62,7 @@ Choose a question in your team’s proposed domain on September 8. Have each mem
 
 > **Written feedback.** I will return comments by September 24. Use them to revise by September 29. In your revision note identify two changes and the evidence or feedback behind them.
 
-A literature review is an argument: *here is what is known, here is who knows it, here is the hole in it, and here is why that hole matters to our stakeholder.*  This assignment is a survey paper: it surveys what is published on your stakeholder's problem and what that evidence means for your plan, rather than testing one hypothesis.
+Survey the published evidence. Explain what researchers know, what they missed and why that gap matters to your partner.
 
 | Phase | Who submits | What you submit | How it is graded |
 |-------|-------------|-----------------|------------------|
@@ -71,26 +71,26 @@ A literature review is an argument: *here is what is known, here is who knows it
 
 The bibliography is a separate three-point completion check. The team draft and revision together earn up to 100 points.
 
-> **On using AI here.**  You may use AI tools to find candidate sources or to explain a difficult passage.  They are also the most reliable way to end up citing a paper that does not exist, so **every source you cite must be one you opened**, with a link or DOI (digital object identifier) that resolves.  Write every annotation yourself from the source, check every quote and claim against the source, and say in your disclosure what you used and how you checked.  A bibliography with a made-up source is an integrity violation, not a formatting error.
+> You may use AI to find sources or explain difficult passages. Open every source and supply a working link or DOI (digital object identifier). Write your own annotations. Verify every quote and claim against the source. Disclose your tools and checks. A fabricated citation violates academic integrity.
 
 ---
 
 ## Phase 1: Individual Annotated Bibliography
 
-An **annotated bibliography** is a list of sources where each entry carries a paragraph of your own: what the source says, whether to trust it, and why it matters here.  Connect each annotation to the team’s working question.  You are the primary author of your own annotations.
+Write your own paragraph for each source. Summarize it, assess credibility and connect it to your team’s question.
 
 ### Step 1.1: Divide the territory with your team
 
-If everyone searches the same keywords, your team ends up with three copies of the same paper.  So in a standup, agree on who searches which angle, so that the team's combined sources span at least two disciplines and at least one comes from the stakeholder's discipline.  Log the division.
+At standup, divide the search across at least two disciplines, including your partner’s. Include a source from that discipline.
 
-> **You should have.**  A logged division, with each member's name next to the angle they will search.
+> Log each member’s name and search angle.
 
 ### Step 1.2: Search and keep a log
 
-Start at the library databases (through the Ursinus library site) and Google Scholar, because they surface work the open web does not.  Then:
+Start with the Ursinus library databases and Google Scholar.
 
 1. Search the stakeholder's vocabulary and yours.  The education literature says "formative feedback" where computer science says "evaluation loop."
-2. When you find one good source, chain it.  **Citation chaining** means following its references backward to older work, and using Google Scholar's "Cited by" to go forward to newer work.  It is the fastest way to map a literature.
+2. Follow references to older studies and Google Scholar’s “Cited by” to newer work. This is **citation chaining**.
 3. To reach the stakeholder's discipline, ask a librarian or follow the reading list from your interview.
 4. Log your search terms as you go, because each annotation reports how you found its source.
 
@@ -104,7 +104,7 @@ At least one must be a **scholarly source**: a peer-reviewed article, conference
 
 ### Step 1.4: Read each source critically
 
-You do not have to read a paper in order.  Read the abstract, then the introduction's last paragraph (the claimed contribution), then the figures and tables, then the conclusion's limitations.  Then decide whether the middle is worth your hour.  As you read, answer three questions:
+Read the abstract, the contribution at the end of the introduction, figures, tables and limitations in the conclusion. Decide whether to read further.
 
 1. What is the actual evidence (sample, method, effect size)?
 2. Who is not represented in it?
@@ -114,7 +114,7 @@ For technical documentation, ask instead: what version is this, is it current, a
 
 ### Step 1.5: Write one annotation per source
 
-Write 150-250 words per source, from the source itself rather than the abstract, with three labeled parts.  Here is a worked example.  The paper is constructed for this page, so do not cite it.
+Write 150-250 words from each full source. Label all three parts. This example is fictional. Do not cite it.
 
 ```text
 Citation: Rivera, A. and Chen, L. (2024). "Automated feedback in an
@@ -141,11 +141,11 @@ faster feedback increases revision, and it complicates our success criterion,
 because we planned to measure final essay scores, and those may not move.
 ```
 
-The credibility assessment goes past "peer-reviewed, so credible" to say **what this source can and cannot support**.  The relevance part names an element of the problem statement and says what changes.
+State what the evidence supports, its limits and what changes for your problem.
 
 ### Step 1.6: Fill in the skeleton and submit
 
-Use this skeleton for each source, fill every line, and submit individually via the LMS.  Run the *Individual annotated bibliography* items in the Self-Check first.
+Complete every line per source. Check the individual checklist before submitting through the LMS.
 
 ```text
 Citation (complete, consistently formatted):
@@ -159,11 +159,11 @@ Relevance to our problem statement:
 
 ## Phase 2: Team Synthesis
 
-A **synthesis** connects sources to each other and to your problem, instead of summarizing them one at a time.  The review is five pages, with a **named primary author** who holds drafting responsibility.  The whole team reviews and signs.
+A synthesis connects findings across sources to your problem.
 
 ### Step 2.1: Outline by idea, not by source
 
-Meet after every Phase 1 bibliography is in and name the primary author.  Outline the review by idea, with each heading tied to your problem statement.  Here is the difference:
+Once everyone submits, name a primary author to draft the review. Tie each heading to your problem.
 
 ```text
 Weak:    Rivera and Chen studied automated feedback.  Okafor studied writing centers.
@@ -171,9 +171,9 @@ Strong:  Two of our sources agree that fast feedback increases revision, but nei
          finds better final essays, and that is the outcome our partner cares about.
 ```
 
-The strong sentence makes a claim that the sources support together.
+The second example makes one claim across sources.
 
-> **Watch out.**  The team's combined review must span **at least two disciplinary perspectives** (for example, computer science and public health), including the stakeholder's discipline.  A review whose every source is a computer science paper fails this requirement, regardless of quality.
+> Include at least two disciplines, including your partner’s. If you have only CS papers, return to step 1.2.
 
 ### Required format for the synthesis
 
@@ -210,11 +210,11 @@ Bibliography:
 
 ### Step 2.2: Name the gap, and your weakest evidence
 
-**The gap** is the specific missing thing your project will address: a question no source answers, a population no study covers, or a tool no one has built for this context.  "More work is needed" is not a gap.  Compare it with your initial expectation, which may be the same, narrower, or different.  Then say honestly where your sources are weakest.
+Identify an unanswered question, missing population or tool your context lacks. Compare that gap with your expectation and identify the weakest evidence.
 
 ### Step 2.3: State what this changes about the plan
 
-This is where the reading reaches the project.  Under its own heading, write one entry per proposed decision.  If the sources leave the plan standing, say so and say why.  That is a finding, not a formality.
+Give each decision an entry under this heading. Explain why any unchanged plan still holds.
 
 ```text
 Proposed decision:
@@ -232,6 +232,8 @@ Every member reviews and signs.  The PDF holds the five-page literature review w
 ---
 
 ## Deliverables
+
+Steps 1.1 to 1.6 show breadth, source checks and individual annotations. Steps 2.1 to 2.3 show synthesis and the gap. Steps 1.6 and 2.4 document submission.
 
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
