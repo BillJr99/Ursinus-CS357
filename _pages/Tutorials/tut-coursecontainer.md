@@ -473,7 +473,7 @@ Use the terminal simulator for the version checks and the virtual environment st
 
 In your notebook: which stage of the pipeline was easiest to extend, and what property made it easy? Which design decision would you reverse with one more sprint?
 
-## 13. Appendix: Updating Your Container
+## Appendix: Updating Your Container
 
 When a newer course image is announced, refresh the container files in `~/cs357-work` and rebuild:
 
