@@ -220,7 +220,15 @@ git add -A && git commit -m "Initial vault" && git push -u origin main
 ```
 
 4. **Install the Obsidian Git plugin.** Settings -> Community plugins -> Turn on community plugins -> Browse -> search "Obsidian Git" -> Install -> Enable. Community plugins are not audited by the Obsidian team, so read its repository before you trust it with the vault and the token.
-5. **Configure it.** Set an auto-pull interval and an auto-push interval (five minutes is a good start) and a commit message template such as `vault: {{date}} {{time}} - {{numFiles}} file(s) changed`. The plugin commits changed notes and pushes on the interval while you keep writing.
+5. **Configure it.** Set an auto-pull interval and an auto-push interval (five minutes is a good start) and a commit message template such as:
+
+{% raw %}
+```
+vault: {{date}} {{time}} - {{numFiles}} file(s) changed
+```
+{% endraw %}
+
+The plugin commits changed notes and pushes on the interval while you keep writing.
 6. **Add a `.gitignore`** so workspace state and caches do not create noisy commits:
 
 <!-- run: id=cs357-tut-obsidiansync-2 viz=show -->
