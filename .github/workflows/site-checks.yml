@@ -8,10 +8,13 @@ name: Site Checks
 
 on:
   workflow_dispatch:
-  pull_request:
   push:
 
 concurrency:
+  # Keyed on the ref, so a newer push to the same branch cancels the older run. Only `push`
+  # triggers: a branch push and its pull request are the same commit, and the push run is
+  # the one that shows on the pull request. Triggering on both left a CANCELLED check on
+  # every pull request, which merge tools and people read as red.
   group: site-checks-${{ github.ref }}
   cancel-in-progress: true
 
@@ -29,6 +32,12 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.11"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-pyyaml
 
       # The runner's Python has no PyYAML, and the schedule check below needs it.
       # The audit script itself deliberately uses only the standard library.
@@ -76,8 +85,23 @@ jobs:
         with:
           ruby-version: "3.3"
 
-      - name: Set up GitHub Metadata token
-        run: echo "JEKYLL_GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }}" >> $GITHUB_ENV
+      # The Gemfile has no committed lockfile, so the cache key is the Gemfile itself.
+      # Keep the gems OUTSIDE the checkout: vendor/bundle would sit in the site source and
+      # Jekyll reads anything not excluded, so it would render the gem tree too.
+      - name: Cache bundled gems
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/gems
+          key: ${{ runner.os }}-ruby-3.3-gems-${{ hashFiles('Gemfile') }}
+          restore-keys: |
+            ${{ runner.os }}-ruby-3.3-gems-
+
+      - name: Set up environment
+        run: |
+          echo "JEKYLL_GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }}" >> $GITHUB_ENV
+          # Every later step needs the gem path, not just the install step: bundle exec
+          # looks for the jekyll executable in the same place bundle install put it.
+          echo "BUNDLE_PATH=/home/runner/gems" >> $GITHUB_ENV
 
       - name: Install Bundler
         run: gem install bundler -v 2.6.9 --no-document
@@ -88,10 +112,12 @@ jobs:
       # jekyll build exits 0 even when it warns, so the warnings have to be
       # read out of the output. A missing layout is only ever a warning, and it
       # silently strips the site template off the page.
-      # As in build-pages.yml: these working notes of an outside lesson hold text that Jekyll reads as a
-      # broken template, which stops the whole build. No course page links to them.
-      - name: Leave out the working notes of an outside lesson
-        run: rm -rf files/ai-engineering-from-scratch/manuals
+      # The check does not render the outside lesson. files/ai-engineering-from-scratch is
+      # vendored third-party material: no course page links into it or includes from it, the
+      # audit job resolves links in its own job before this, and a11y_check.py skips files/
+      # entirely. The published site is unchanged: build-pages.yml removes only its manuals/.
+      - name: Leave out the outside lesson
+        run: rm -rf files/ai-engineering-from-scratch
 
       - name: Build with Jekyll
         run: |
