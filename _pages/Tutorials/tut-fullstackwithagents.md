@@ -40,7 +40,7 @@ This tutorial builds one small app the other way around. You decide what it shou
 | **Red, then green** | Write one test, watch it fail, write the least code that passes, repeat | The `tdd` skill |
 | **Continuous integration (CI)** | A service that runs your tests on every push and pull request | `.github/workflows/ci.yml` |
 | **Environment protection** | A GitHub setting that pauses a workflow until a named reviewer approves it | The `production` environment |
-| **Teardown** | Deleting everything a deployment created, in order | The `cloudflare-teardown` skill |
+| **Teardown** | Deleting everything a deployment created, in order | `npx wrangler delete`, then `npx wrangler d1 delete` |
 {: .tb-full}
 
 ---
@@ -49,7 +49,27 @@ This tutorial builds one small app the other way around. You decide what it shou
 
 ## 1.  One Folder, One Container
 
-The project lives in one folder, under git from the first minute. The agent runs inside a container that sees that folder and nothing else on your machine. Save this as `devbox/devbox.sh`:
+The project lives in one folder, under git from the first minute. The agent runs inside a container that sees that folder and nothing else on your machine. Save this as `devbox/Dockerfile`:
+
+<!-- run: id=cs357-tut-fullstackwithagents-1 viz=show -->
+```dockerfile
+# The dev container: Node 22 (for Wrangler), git, OpenCode, and Oh My Pi. It sees one folder.
+FROM node:22-bookworm
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git ca-certificates curl \
+ && rm -rf /var/lib/apt/lists/*
+# Pinned versions, so the box you build next month behaves like the one in the tutorial.
+RUN npm install -g --no-audit --no-fund opencode-ai@1.19.5 bun@1.4.4
+RUN BUN_INSTALL=/opt/omp bun install -g "@oh-my-pi/pi-coding-agent@18.20.0" \
+ && ln -sfn /opt/omp/install/global/node_modules/@oh-my-pi/pi-coding-agent/dist/cli.js /usr/local/bin/omp \
+ && chmod -R a+rX /opt/omp
+RUN mkdir -p /work && chmod 777 /work
+WORKDIR /work
+CMD ["bash"]
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-1) <!-- code-viz link -->
+
+Then save the launcher as `devbox/devbox.sh`, and make it executable with `chmod +x devbox/devbox.sh`:
 
 <!-- run: id=cs357-tut-fullstackwithagents-2 viz=show -->
 ```bash
@@ -364,15 +384,64 @@ jobs:
 
 Start it from the Actions tab. It runs the tests and then waits at "Waiting for review" until a required reviewer approves. That click is the human gate, and it is recorded with a name on it.
 
-## 10.  Teardown and Publishing
+## 10.  Teardown, Publishing, and External Tools
 
-A deployment you forget about is still on the internet. The `cloudflare-teardown` skill shows what exists, offers a backup, deletes the Worker and then the database after separate approvals, and resets the database id.
+A deployment you forget about is still on the internet. Show what exists, offer a backup, and delete in order, each after its own approval:
 
-Publishing a package is the same discipline one step earlier. [ShipIt]({{ site.baseurl }}/Tutorials/ShipIt) walks GHCR, Docker Hub, npm, and PyPI: a registry stores versioned artifacts, a tag names one version, and you authenticate with a token, never a password. Run `npm pack --dry-run` before you publish, publish to TestPyPI before PyPI, and verify from a clean directory as a stranger would. The Final Project's Direction C requires a package on a public registry with a CI badge.
+```bash
+npx wrangler deployments list              # what exists
+npx wrangler d1 export questions-board --remote --output=questions-backup.sql
+npx wrangler delete --name questions-board  # the Worker
+npx wrangler d1 delete questions-board      # then the database
+```
+
+Set the `database_id` in `wrangler.jsonc` back to all zeros afterward, so the next deploy starts clean.
+
+Publishing a package is the same discipline one step earlier. A registry stores versioned, named artifacts; a tag names one version; you authenticate with a token, never a password. The three registries the Final Project's Direction C accepts are GHCR, npm and PyPI.
+
+**GHCR** (a container image):
+
+```bash
+echo $CR_PAT | docker login ghcr.io -u yourusername --password-stdin
+docker build -t ghcr.io/yourusername/agent-eval:0.1.0 .
+docker push ghcr.io/yourusername/agent-eval:0.1.0
+docker rmi ghcr.io/yourusername/agent-eval:0.1.0   # remove the local copy
+docker pull ghcr.io/yourusername/agent-eval:0.1.0  # pull as a stranger would
+```
+
+A new GHCR package defaults to private; open the package's settings on GitHub and make it public before you expect `docker pull` to work for anyone else.
+
+**npm** (a scoped package, `@yourusername/name`):
+
+```bash
+npm login
+npm pack --dry-run        # read every file that would ship
+npm publish --access public
+npx @yourusername/hello-agent Bill   # verify from a clean directory
+```
+
+`npm pack --dry-run` is the publish gate: it lists every file about to go public, and reading that list before every publish is the habit that prevents a credential-in-a-tarball incident.
+
+**PyPI** (always TestPyPI first; a real version cannot be unpublished after 72 hours):
+
+```bash
+pip install build
+python -m build                       # writes a wheel and an sdist to dist/
+pip install twine
+twine upload --repository testpypi dist/*
+pip install --index-url https://test.pypi.org/simple/ my-agent   # verify
+# only then: twine upload dist/*
+```
+
+[ShipIt]({{ site.baseurl }}/Tutorials/ShipIt) walks the same registries in full and adds the CI workflow; the Final Project's Direction C requires a package on one of them with a CI badge.
 
 ## 11.  Wire an External Tool
 
-An agent that can only answer from its prompt is limited. [MCP, REST, and OAuth 2.0]({{ site.baseurl }}/Tutorials/MCPOAuth) teaches the protocol; the short version is that a tool server exposes named operations over stdio or HTTP, and the agent lists them and calls the one it needs. Give the server the smallest grant that works: a read-only Gmail scope, never a broad one, and a token scoped to one job. The three routes in the retired Gmail tutorial, a CLI, a self-hosted server, and a hosted server, differ only in which piece of software sits between the agent and the mailbox. Never give an agent a token, client secret, or callback URL in a prompt.
+An agent that can only answer from its prompt is limited. [MCP, REST, and OAuth 2.0]({{ site.baseurl }}/Tutorials/MCPOAuth) teaches the protocol; the short version is that a tool server exposes named operations over stdio or HTTP, and the agent lists them and calls the one it needs. Never give an agent a token, client secret, or callback URL in a prompt.
+
+### Path B: self-hosted MCP {#path-b-self-hosted-mcp}
+
+A self-hosted MCP server is a process you run yourself. It holds the grant and offers one named tool, and the agent connects to it over streamable HTTP or starts it and talks over stdio; it can have a fixture mode that works with no cloud account at all. The reason to host it yourself is least privilege: the server can limit both the operation and the data the agent receives, which a vendor-run server may not. Give it a read-only scope, such as `gmail.readonly`, never a broader one, and give it a token scoped to one job. A read-only mail scope permits reads across the mailbox, not just the messages your search returns, so treat the server as holding that access.
 
 ---
 

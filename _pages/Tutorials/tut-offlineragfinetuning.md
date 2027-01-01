@@ -1,10 +1,10 @@
 ---
 layout: textbook
 permalink: /Tutorials/OfflineRAGFineTuning
-title: "CS357: Foundations of Artificial Intelligence - Offline RAG, End to End: Build, Reopen, and Query on Your Own Machine"
+title: "CS357: Foundations of Artificial Intelligence - Offline RAG: Build, Reopen, and Query on Your Own Machine"
 info:
   coursenum: CS357
-  purpose: "To build a retrieval-augmented system that runs with the network unplugged: index a small handbook into a persistent vector store, answer with citations or an honest abstention, and put the same retrieval behind a Pydantic AI agent."
+  purpose: "To build a retrieval-augmented system that runs with the network unplugged: index a small handbook into a persistent vector store, answer with citations or an honest abstention, and put the same retrieval behind a Pydantic AI agent. No model is fine-tuned."
   eyebrow: "Tutorial"
   numbering: false
 tags:
@@ -23,7 +23,7 @@ One sentence carries the whole tutorial: **RAG changes what the model reads; it 
 
 | You will need | CPU track (everything here) |
 |---|---|
-| Disk | about 6.5 GB: 1.6 GB Python packages, 4.2 GB of Ollama models, 0.7 GB for the SmolLM2-360M base |
+| Disk | about 5 GB: 0.8 GB Python packages, 4.2 GB of Ollama models |
 | Memory | 8 GB RAM minimum; indexing seconds, one answer 5 to 45 s |
 | Time | measured on a 4-core CPU with no GPU |
 {: .tb-full}
@@ -57,33 +57,23 @@ Make a project folder and run these with the network available:
 mkdir offline-rag && cd offline-rag
 python -m venv .venv && source .venv/bin/activate
 pip install "chromadb==1.5.9" "ollama==0.6.3" "requests" \
-            "pydantic-ai-slim[openai,mcp]==2.54.0" \
-            "transformers==5.19.0" "peft==0.21.2" "accelerate==1.15.0"
-pip install "torch==2.14.1" --index-url https://download.pytorch.org/whl/cpu   # CPU build; skip on a GPU machine
+            "pydantic-ai-slim[openai,mcp]==2.54.0"
 
 ollama pull nomic-embed-text      # embeddings, 274 MB, Apache-2.0
 ollama pull llama3.2              # generator, 2.0 GB, Llama 3.2 Community License
 ollama pull qwen2.5:3b            # tool-calling generator for Section C, 1.9 GB, Qwen Research License (check its terms before any commercial use)
-
-export HF_HOME="$PWD/hf_home"     # keep the Hugging Face cache inside the project
-python - <<'EOF'
-from huggingface_hub import snapshot_download
-snapshot_download("HuggingFaceTB/SmolLM2-360M-Instruct",           # Apache-2.0
-                  revision="a10cc1512eabd3dde888204e902eca88bddb4951")
-EOF
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-offlineragfinetuning-2) <!-- code-viz link -->
 
-The `revision` is a commit hash, so a later update to the model on the Hub cannot change what you use. Read each model's license on its model page before you use it outside class.
+Read each model's license on its model page before you use it outside class.
 
 ### Stage 2, offline, every time after
 
 ```bash
-export HF_HOME="$PWD/hf_home" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export OLLAMA_NO_CLOUD=1           # set before `ollama serve`; disables Ollama's cloud features
 ```
 
-`HF_HUB_OFFLINE=1` makes every Hugging Face call read the local cache or fail; the scripts also pass `local_files_only=True`, so they cannot download even if you forget the variable. Chroma is opened with `anonymized_telemetry=False`. Nothing downloads silently in this stage; a missing asset fails with a message that names it.
+Chroma is opened with `anonymized_telemetry=False`. Nothing downloads in this stage; a missing asset fails with a message that names it.
 
 ### Configuration and a preflight check
 
@@ -95,6 +85,7 @@ All settings live in `config.json`, so changing a model or a path never means ed
   "ollama_url": "http://localhost:11434",
   "embed_model": "nomic-embed-text",
   "chat_model": "llama3.2",
+  "tool_model": "qwen2.5:3b",
   "chroma_path": "./chroma_db",
   "collection": "makerspace",
   "corpus_dir": "./corpus",
@@ -106,7 +97,7 @@ All settings live in `config.json`, so changing a model or a path never means ed
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-offlineragfinetuning-3) <!-- code-viz link -->
 
-`preflight.py` checks the pinned packages, that Ollama is answering on `localhost`, and that both models are present. It never downloads anything; it tells you what to fetch during the online stage.
+`preflight.py` checks the pinned packages, that Ollama is answering on `localhost`, and that all three models are present. It never downloads anything; it tells you what to fetch during the online stage.
 
 <!-- run: id=cs357-tut-offlineragfinetuning-4 viz=show -->
 ```python
@@ -132,7 +123,7 @@ for pkg, want in PINNED.items():
 try:
     tags = requests.get(f"{CFG['ollama_url']}/api/tags", timeout=5).json()
     have = {m["name"].split(":")[0] for m in tags["models"]} | {m["name"] for m in tags["models"]}
-    for model in (CFG["embed_model"], CFG["chat_model"]):
+    for model in (CFG["embed_model"], CFG["chat_model"], CFG["tool_model"]):
         if model not in have:
             problems.append(f"Ollama has no {model}; run `ollama pull {model}` during the online stage")
 except Exception as e:
@@ -482,18 +473,17 @@ The two models also split on the PVC question. `llama3.2` gets Path 1 wrong (a w
 
 *Technical*: a distance cutoff is a coarse filter, not an abstention policy. Name one question where the right chunk was retrieved and the model still got it wrong, and say which half of the system, retrieval or generation, you would change.
 
-*Personal*: before this tutorial, which would you have reached for first to make a model "know" your course handbook, fine-tuning or RAG? Did the measurement change that?
+*Personal*: before this tutorial, which would you have reached for first to make a model "know" your course handbook, a persistent retrieval index or a model fine-tune? Name the decision you would make for your own project and why.
 
 *Societal*: a model that cites sources in the right format looks trustworthy even when the source does not exist. Who is harmed when a format is mistaken for evidence, and whose job is it to check?
 
 ## Where This Goes Next
 
-The [RAG Knowledge Base lab]({{ site.baseurl }}/Assignments/RAGKnowledgeBase) asks you to index your own corpus and query it through a Pydantic AI agent with a retrieval tool. This tutorial goes further, into a persistent offline index. The fine-tuning extension of the [RAG deck]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-rag.md) has the ladder of prompting, RAG, and fine-tuning.
+The [RAG Knowledge Base lab]({{ site.baseurl }}/Assignments/RAGKnowledgeBase) asks you to index your own corpus and query it through a Pydantic AI agent with a retrieval tool. This tutorial goes further, into a persistent offline index. The [RAG deck]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-rag.md) has the in-class build-along and the measurement exercises.
 
 ## Further Reading
 
 - Chroma: [clients and persistence](https://docs.trychroma.com/docs/run-chroma/clients), [embedding functions](https://docs.trychroma.com/docs/embeddings/embedding-functions), [Ollama embeddings](https://docs.trychroma.com/integrations/embedding-models/ollama), [updating data](https://docs.trychroma.com/docs/collections/update-data)
-- Hugging Face: [Hub environment variables, including offline mode](https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables)
 - Ollama: [OpenAI compatibility](https://docs.ollama.com/api/openai-compatibility)
 
 ## Terminal Walkthrough

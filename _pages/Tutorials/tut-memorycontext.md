@@ -38,7 +38,7 @@ Part I explains the three forces that work against long contexts and derives the
 | **Lost-in-the-Middle** | Models attend best to the beginning and end of a context and worst to the middle (Liu et al. 2024). | A system prompt buried at position 300 may be partly ignored |
 | **Attention Cost ($$O(n^2)$)** | Compute grows as $$n^2$$ in context length; doubling the context quadruples the cost. | A 4,840-token step costs about 200x a 340-token step |
 | **Vault** | One Markdown folder, hosted on GitHub, edited in Obsidian, readable and writable by every agent. | Part III |
-| **AGENTS.md contract** | A file at the vault root that tells an agent which folders it may read, which it may write, and what metadata it must update. | Part III |
+| **AGENTS.md contract** | A file at the vault root that tells an agent which folders it may read and which it may write, how it handles sources, and the rules it must follow. | Part III |
 | **LLM wiki** | Karpathy's pattern: the agent compiles raw sources once into a maintained, cross-linked encyclopedia instead of re-searching them every query. | Part III |
 {: .tb-full}
 
@@ -203,6 +203,43 @@ The design has four pieces:
 - **GitHub** hosts it as a private repository, giving versioning, a portable API, and atomic commits.
 - **Obsidian Git** (a community plugin) runs `git add`, `commit`, and `push` on a timer, so the vault syncs across devices while you write.
 - **Your agents** read the vault for context and, following a contract, write back to it.
+
+### Setting Up the Vault on GitHub
+
+The step-by-step setup takes about an evening. Do it once, in order:
+
+1. **Create a private GitHub repository.** On github.com, New repository, set it to **Private**, and do not initialize it with a README (you will push from the vault).
+2. **Generate a fine-grained personal access token.** GitHub Settings -> Developer Settings -> Fine-grained tokens -> New token; set an expiry; grant **Contents: Read and Write** on only this repository. Store it in a password manager. Never type it into a prompt or a file in the vault.
+3. **Initialize git in the vault and push it.**
+
+```bash
+cd ~/Documents/Obsidian/MyVault
+git init
+git remote add origin https://github.com/YOURUSERNAME/obsidian-vault.git
+git add -A && git commit -m "Initial vault" && git push -u origin main
+```
+
+4. **Install the Obsidian Git plugin.** Settings -> Community plugins -> Turn on community plugins -> Browse -> search "Obsidian Git" -> Install -> Enable. Community plugins are not audited by the Obsidian team, so read its repository before you trust it with the vault and the token.
+5. **Configure it.** Set an auto-pull interval and an auto-push interval (five minutes is a good start) and a commit message template such as `vault: {{date}} {{time}} - {{numFiles}} file(s) changed`. The plugin commits changed notes and pushes on the interval while you keep writing.
+6. **Add a `.gitignore`** so workspace state and caches do not create noisy commits:
+
+<!-- run: id=cs357-tut-obsidiansync-2 viz=show -->
+```gitignore
+# Obsidian workspace state; changes on every open/close, no information value
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+# Graph layout cache; large, regenerated automatically
+.obsidian/graph.json
+# Plugin-generated caches
+.obsidian/plugins/obsidian-git/data.json.bak
+.obsidian/.trash/
+# OS noise
+.DS_Store
+Thumbs.db
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-obsidiansync-2) <!-- code-viz link -->
+
+Keep `.obsidian/plugins/` and `.obsidian/app.json` in version control so your plugin settings travel with the vault. Obsidian Sync (the paid Obsidian service) and Obsidian Git are different things: Sync stores the vault on Obsidian's servers, which local agents cannot reach; Obsidian Git pushes to the host you choose.
 
 ### The Vault Index and the Agent Context
 
