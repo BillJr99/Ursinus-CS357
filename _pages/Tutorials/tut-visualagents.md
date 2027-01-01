@@ -1,100 +1,54 @@
 ---
 layout: textbook
 permalink: /Tutorials/VisualAgents
-title: 'CS357: Foundations of Artificial Intelligence - Visual Agents'
+redirect_from:
+  - /Tutorials/MultimodalAgents
+  - /Tutorials/AIMaker
+  - /Tutorials/ChessAICoach
+title: 'CS357: Foundations of Artificial Intelligence - Visual and Multimodal Agents'
 info:
   coursenum: CS357
-  purpose: "To give an agent eyes: screenshots, diagrams, and interface state as inputs it can actually reason about."
+  purpose: "To build visual agent flows in Langflow, understand multimodal inputs and grounding limits, and apply verification-first and backend-proxy architecture to interactive AI applications."
   eyebrow: "Tutorial"
 tags:
 - vision
 - agents
 - multimodal
+- langflow
 ---
+
 ## About This Tutorial
 
-Every pattern coded by hand up through *Orchestration and Multi-Agent Patterns* (pipelines, RAG, routers, specialists, agents with tools), exists as a **drag-and-drop component** in visual builders such as **Langflow**.  Today we rebuild a known system visually, not to abandon code, but to learn when each medium wins, and to gain a shared vocabulary for collaborating with non-programmers, which your project presentations will require.  The path today: **why visual builders exist → rebuilding our RAG bot in Langflow → reading a flow as an architecture diagram → the limits of low-code**.
+Every agent pattern you code by hand (persona chat, RAG, routing, structured extraction) also exists as a **dataflow graph** in visual builders such as **Langflow**, and real-world agents increasingly take images, PDFs, and UI screenshots as inputs.  This tutorial pairs three practical topics: rebuilding your RAG pipeline visually for the [RAG Knowledge Base No-code Route]({{ site.baseurl }}/Assignments/RAGKnowledgeBaseNocode), handling multimodal inputs and grounding errors, and structuring interactive AI apps around verification and safe key handling.
 {: .tb-lede}
 
-## Key Concepts
+---
 
-| Term | Plain-English Definition | Where You'll Meet It |
+## Part I: Visual Flows in Langflow
+
+A Langflow canvas is a dataflow graph: nodes are components (prompt templates, model calls, retrievers) and edges carry typed data between them.  The concepts are identical to your Python labs; only the medium changes.
+
+| Python Code Artifact | Langflow Component / Pattern | What Stays the Same |
 |---|---|---|
-| **Langflow** | A visual, drag-and-drop tool for building AI pipelines where components appear as boxes on a canvas and data flows along drawn connections between them. | You will drag an "Ollama" box onto the canvas and connect it to a "Chat Output" box instead of writing `requests.post(...)` in Python. |
-| **Dataflow graph** | A diagram where nodes represent processing steps and edges (arrows) represent data traveling from one step to the next; every flow you build today is a dataflow graph. | Your RAG pipeline becomes a graph: File Loader -> Text Splitter -> Embedder -> Chroma -> Prompt -> Ollama -> Output. |
-| **RAG (Retrieval-Augmented Generation)** | A technique where the AI looks up relevant documents from a database before answering, so its answers are grounded in real source material rather than just training data. | Your RAG Knowledge Base Lab bot that searches your uploaded corpus before answering questions. |
-| **REST API (Representational State Transfer Application Programming Interface)** | A standard way for programs to communicate over the internet by sending and receiving structured data; Langflow can turn any flow into a REST API endpoint that your Python code can call. | After building your RAG flow visually, you export it and call it from three lines of Python using the `requests` library. |
-| **Low-code** | A style of software development where most logic is assembled visually with minimal hand-written code, making it accessible to people without programming backgrounds. | Wiring a complete RAG pipeline in Langflow by dragging boxes (no Python required) so a club officer could set it up themselves. |
-| **Chunk size** | The number of characters or words each piece of a document is split into before being stored in the vector database; larger chunks preserve more context but cost more to embed and retrieve. | In the RAG Knowledge Base Lab you chose a chunk size (e.g., 500 characters); today you enter the same number in Langflow's Text Splitter component. |
+| System-prompt string | **Prompt** node | Exact grounding and citation instructions |
+| `chat()` wrapper for Ollama | **Ollama** node (`http://localhost:11434` or `http://host.docker.internal:11434` in Docker) | Model name (`llama3.2`), temperature, base URL |
+| Text chunker (`paragraph_chunks`) | **Text Splitter** node | Chunk size and overlap |
+| `embed(text)` function | **Ollama Embeddings** node (`nomic-embed-text`) | Embedding model and vector dimensions |
+| ChromaDB vector store | **Chroma** node (separate ingest and query paths) | Collection name and persist directory |
+| Critique-refine loop | Graph cycle (often cleaner in code) | Same check-and-revise logic |
 {: .tb-full}
 
----
+### Three Progressive Builds
 
-## Part I: When a Flow Beats Code
+Start Langflow via Docker (recommended in the [RAG No-code Route]({{ site.baseurl }}/Assignments/RAGKnowledgeBaseNocode), pinned to `langflowai/langflow:1.13.1` on `http://127.0.0.1:7860`) or in a virtual environment with `pip install "langflow==1.13.1" && langflow run`.
 
-In this part, you will discover that every AI pipeline you've coded this semester can be expressed visually as a drag-and-drop flow, and you will learn *when* that matters and *when* it doesn't.
+1. **Simple Persona Chat:** Connect `Chat Input -> Prompt -> Ollama -> Chat Output`.  Run three exchanges in the playground to confirm the persona holds.
+2. **Visual RAG Pipeline:** Wire two paths sharing one Chroma collection:
+   - *Ingest path:* `File -> Text Splitter -> Ollama Embeddings -> Chroma (ingest)`
+   - *Query path:* `Chat Input -> Chroma (query) -> Prompt (grounding + citations) -> Ollama -> Chat Output`
+3. **Export and Call From Code:** Export the flow as JSON (searchable for chunk size and prompt text) and call its local REST API from your Python evaluation harness:
 
-### Translation Table
-
-Think of architectural blueprints versus a physical building.  Both represent the same structure, but blueprints are easier to share with a client who has never swung a hammer, while the physical building is what actually runs.  Langflow is the blueprint tool: it makes the architecture of your AI system visible and explainable to non-programmers, while the code you have been writing is the building.
-
-Today you will discover that the blueprint and the building encode exactly the same ideas, and that choosing between them depends on your audience, not on what is technically possible.  Visual builders have democratized who can *assemble* AI systems; your job today is to understand what that means for who can *audit* them.
-
-A flow is a dataflow graph.  Nodes are components (prompt templates, model calls, retrievers, parsers); edges carry typed data between them.  Langflow renders the graph on a canvas, executes it on demand, and exposes every intermediate value for inspection, which makes it, among other things, a *teaching and debugging instrument*: the architecture diagram and the running system are the same object.
-
-You already know every component.  A Prompt node is your system-prompt string; an Ollama node is your `chat()` function; a Chroma node is your vector store; a chain of nodes is your pipeline.  The conceptual work of weeks 1 through 10 transfers intact; only the syntax changes from Python to wiring.
-
-**Setup (one per team).**  Install with `pip install langflow`, launch with `langflow run`, and browse to `http://localhost:7860`.  Point model components at your local Ollama (base URL `http://localhost:11434`), keeping today fully private and free, consistent with our local-first stance.
-
-| Python code artifact | Langflow component or pattern | What stays the same | What changes |
-|---|---|---|---|
-| System-prompt string in `llm()` | **Prompt** node with a text field for your instructions | The instructions themselves are identical | You type them into a GUI box instead of a Python string variable |
-| `chat()` wrapper function calling Ollama | **Ollama** node with base URL and model name fields | The model name, temperature, and base URL are the same settings | You set them in dropdown menus rather than in a `json=` dict |
-| Text chunker (e.g., `chunk_text(text, 500)`) | **Text Splitter** node with chunk size and overlap fields | The chunk size and overlap you chose in the RAG Knowledge Base Lab apply directly | The splitting algorithm is a node you wire rather than a function you call |
-| `embed(text)` function | **Ollama Embeddings** node | Same embedding model (e.g., `nomic-embed-text`) | Wired visually rather than called explicitly |
-| ChromaDB vector store | **Chroma** node with collection name and persist directory | The collection name and directory path are the same | Ingest and query are two separate wired paths on the canvas |
-| Critique-refine loop | A cycle in the graph from checker node back to writer node | The same critique prompt logic | Loops in Langflow require special handling; some loops must stay in code |
-{: .tb-full}
-
-#### Questions to Work Through
-
-1.  Complete the translation table.  For each artifact from our codebase (system prompt, `chat()` wrapper, chunker, embedder, vector query, critique loop), name the Langflow component or wiring pattern that plays its role.
-
-    *Hint:* Use the table above as a starting point.  Open Langflow's component sidebar and look for components whose names match the artifacts.  Some artifacts (like the critique loop) will not map to a single component.
-
-2.  Which of our patterns has *no* single-component equivalent and must be expressed as graph structure?  What does that tell you about what is essential (the underlying pattern) versus incidental (the medium in which it is expressed)?
-
-    *Hint:* A RAG query path requires multiple nodes connected in sequence.  A critique-refine loop requires a cycle.  Is the difficulty with Langflow about the concept being hard, or about the visual medium not supporting cycles natively?
-
-3.  Predict one class of bug that becomes *easier* to find on a canvas than in code, and one that becomes *harder*.  Justify both predictions before you test them in the builds below.
-
-    *Hint:* Think about what you can *see* on a canvas that is implicit in code (data flow direction, which nodes are connected).  Then think about what you can *inspect* in code that is hidden behind a node's icon (exact prompt text, exception tracebacks).
-
----
-
-## Part II: Build Sessions
-
-You now know what visual flows are and how they map to code.  Next you build three of them, starting simple and adding one layer at a time.
-
-### Build 1 - Chat with a Persona
-
-Construct the minimal flow: **Chat Input -> Prompt (with your Local Agent Lab persona pasted in) -> Ollama -> Chat Output**.  Run it in the playground and confirm the persona holds across at least three exchanges.
-
-This is the visual equivalent of the four-line `llm()` call you have been writing since *The Agent Loop: Perceive, Plan, Act* activity.  Build it first because it has the fewest nodes; any wiring mistake is immediately visible.
-
-### Build 2 - RAG over Your RAG Knowledge Base Lab Corpus
-
-Recreate your RAG Knowledge Base Lab pipeline visually.  The ingest path is: **File Loader -> Text Splitter -> Ollama Embeddings -> Chroma (ingest mode)**.  The query path is: **Chat Input -> Chroma (query mode) -> Prompt (with your grounding-and-citation instructions) -> Ollama -> Chat Output**.  Use the same chunk size you shipped in the RAG Knowledge Base Lab so you can make a fair comparison.
-
-Note that "ingest" and "query" are the same Chroma node set to different modes, a design detail that is invisible in Python (you call different methods) but explicit on the canvas (you use different Chroma nodes or toggle a mode field).
-
-### Build 3 - Export and Reenter Code
-
-Visual flows don't have to stay visual; you can export them and call them from regular Python code, which means your existing test harnesses from earlier labs still work.  The snippet below shows exactly how: Langflow runs your flow as a local web service (a **REST API**, meaning a program you talk to over HTTP, just like your Ollama calls), and you send it a question and receive the answer.
-
-Every flow exports as JSON (a text-based data format), and Langflow can serve any flow as a REST API endpoint.  Export your RAG flow, open the JSON in a text editor and find your prompt text and chunk size by searching for keywords you used.  Then call the flow endpoint from three lines of Python `requests`:
-
-> This cell makes network calls that the page sandbox blocks.  Copy it into your course container and run it there.
+> Runs on your machine against a running Langflow server, not in the page sandbox.
 {: .tb-warning data-title="Runs on your machine, not here"}
 
 ```python
@@ -104,209 +58,67 @@ response = requests.post("http://localhost:7860/api/v1/run/<your-flow-id>",
 print(response.json()["outputs"][0]["outputs"][0]["results"]["message"]["text"])
 ```
 
-The visual artifact and your code-world tooling (harnesses, batch evaluation) compose.  The endpoint you built with drag-and-drop is callable by your programmatic test harness.
-
-#### Questions to Work Through
-
-{:start="4"}
-4.  Run your RAG Knowledge Base Lab evaluation question set through the Langflow endpoint with your harness from the *Hallucinations and Evaluating Agent Outputs* activity.  Do the two implementations score identically?  If not, hunt the delta: which knob (chunking, $k$ retrieved documents, prompt wording) silently differs between the Python implementation and the Langflow flow?
-
-    *Hint:* Export the Langflow flow JSON and search for your chunk size value.  Is it exactly the same number as in your Python RAG Knowledge Base Lab code?  Check the retriever's $k$ parameter (number of documents retrieved) in the Chroma node settings.
-
-5.  Time both versions on ten queries.  Attribute any latency overhead to a specific cause, and decide whether the difference matters for an interactive chatbot versus a batch processing pipeline.
-
-    *Hint:* Use Python's `time.time()` before and after each query.  If Langflow is slower, consider: is it doing the same computation, or is there HTTP overhead from the local API call?  Does that matter if a user is waiting 2 seconds versus 0.5 seconds?
-
-6.  Hand your canvas to a teammate who did not build it, with no narration allowed.  Ask them to explain the system.  Try the same with your Python RAG Knowledge Base Lab file.  Record the asymmetry honestly: which medium was clearer to a newcomer, and which medium revealed more detail to an expert?
-
-    *Hint:* Record specific moments of confusion or clarity.  Which medium let the newcomer correctly predict what would happen if you changed the chunk size?  Which let the expert find the exact temperature setting used?
-{: start="4"}
-
-The most defensible claim about visual builders versus code for agent systems is:
-
-- Visual builders are for beginners only; code is for professionals who need full capability
-- Visual flows cannot implement RAG or tool use because they hide too much from the developer
-- Both express the same underlying patterns; visual excels at communication and rapid wiring, code at version control, testing, and arbitrary logic
-- Flows run faster because they skip the overhead of Python interpretation
-
-<details markdown="1"><summary>Answer</summary>
-
-Both express the same underlying patterns; visual excels at communication and rapid wiring, code at version control, testing, and arbitrary logic
-
-</details>
-
-> It is tempting to conclude that visual builders are "easier" and therefore produce systems that are less capable or less rigorous than hand-written code.  This is wrong in two directions.  First, Langflow can express any pattern that Python can (with the exception of certain dynamic structures like runtime loops).  Second, "easier to build" does not mean "easier to audit"; a visually assembled system can be harder to review for security, bias, or correctness than well-structured Python code, because the implementation details are hidden inside opaque node icons.  Ease of construction and rigor of understanding are independent dimensions.
-{: .tb-pitfall data-title="Common Misconception"}
+**When each medium wins:** Visual builders excel at rapid wiring and explaining architecture to non-programmers.  Python excels at version control (clean diffs), automated tests, security audits, and loops.  Easier to assemble does not mean easier to audit: inspect the exported JSON before trusting a flow.
 
 ---
 
-## Part III: Hands-On Langflow Build (30 minutes)
+## Part II: Multimodal Agents and Grounding
 
-> **Before starting**: Make sure Langflow is running at `http://localhost:7860`.  If not installed, run `pip install langflow && langflow run` in your terminal.
+Multimodal models map non-text inputs (images, PDFs, audio) into the same token space as text.  A **Vision-Language Model (VLM)** slices an image into patches, projects each patch into an embedding vector, and feeds those visual tokens alongside your text prompt.  Audio pipelines (such as [Whisper](https://github.com/openai/whisper)) transcribe speech to text before handing it to an agent.
 
-Open `http://localhost:7860` and keep notes on what each component represents and how it maps to the Python code from previous labs.
+### Document and UI Tradeoffs
 
----
+- **Text extraction / OCR first:** Cheap, fast, and auditable for clean text PDFs, but loses layout, multi-column tables, checkboxes, and figures.
+- **Native VLM vision:** Preserves layout, diagrams, and handwritten annotations, but costs more tokens and still misreads small digits or dense tables.
+- **Modality bottleneck:** An agent cannot fix a perception error downstream.  If the vision encoder misreads a form field or a disabled button, every subsequent reasoning step builds on a false premise.
 
-### Step 1: Simple Chat (5 minutes)
+### Grounding Mitigations
 
-1.  Click **New Flow** -> **Blank Canvas**
-2.  From the left sidebar, drag onto the canvas:
-    - **Chat Input** (under Helpers)
-    - **Ollama** (under Models): set Model Name to `llama3.2`, Base URL to `http://localhost:11434`
-    - **Chat Output** (under Helpers)
-3.  Connect: **Chat Input -> Ollama -> Chat Output** (click the output port of Chat Input, drag to input port of Ollama; repeat for Ollama -> Chat Output)
-4.  Click **Run** (play button at top right)
-5.  Type a question in the Chat Input field.  You should see a response in Chat Output.
-
-**Critical Thinking**: What Python code (from the Local Agent Lab or RAG Knowledge Base Lab) does this three-node flow replace?  Write out the equivalent Python in your notes.
-
-> *Hint: The Ollama node calls the same `/api/chat` endpoint you wrote `requests.post(...)` to in the Local Agent Lab.  The Chat Input is your `input()` call.  The Chat Output is your `print()` call.*
+1. **Structured extraction:** Require JSON fields with explicit `"uncertain"` or `null` values instead of prose summaries, and validate types in code.
+2. **Dual-channel verification:** For UI or document tasks, cross-check visual guesses against deterministic state (DOM attributes, accessibility trees, or raw PDF text) whenever available.
+3. **Human review on high-stakes forms:** Never auto-submit extracted medical, financial, or grading data without surfacing the source crop beside each extracted field.
 
 ---
 
-### Step 2: Add a System Prompt (5 minutes)
+## Part III: Verification-First Maker and App Architecture
 
-1.  Drag a **Prompt** component onto the canvas (under Prompts)
-2.  In the Prompt's template field, write a system prompt of your choice (use the ROLE/GOAL/TOOLS/FORMAT/GUARDRAILS framework from the Prompt Engineering activity)
-3.  Connect: **Chat Input -> Prompt -> Ollama -> Chat Output** (remove the direct Chat Input -> Ollama connection)
-4.  Re-run with a question and observe the difference
+Building an interactive AI app (whether you code it or assemble it with an agent) follows two durable rules:
 
-The Prompt node in Langflow corresponds to which part of your Python agent code?
+### 1. Generation Is Cheap; Verification Is the Product
 
-- The `requests.post()` call to Ollama
-- The system message in the `messages` list (the dict with `"role": "system"`)
-- The `parse_response()` function
-- The `print()` at the end
+- **For software engineers:** Write the failing test or contract before asking an agent to generate code, and run checks in Continuous Integration (CI) on every push.
+- **For makers who do not code:** Write an explicit **acceptance checklist** (concrete inputs, expected outputs, edge cases, and failure modes) before generating the artifact.  Specifying and verifying *is* engineering.
 
-<details markdown="1"><summary>Answer</summary>
+### 2. Separate Three Layers and Protect Your Keys
 
-The system message in the `messages` list (the dict with `"role": "system"`)
+Interactive apps such as an AI coaching tool stay maintainable and safe when split into three layers:
 
-</details>
+1. **Domain / rules layer:** Deterministic game or business rules (valid moves, state transitions, schemas) that never depend on an LLM.
+2. **Provider-agnostic AI layer:** One function that normalizes requests and responses across Anthropic, OpenAI, and local Ollama/Open WebUI, returning structured JSON and degrading gracefully when the model is offline or returns invalid JSON.
+3. **UI layer:** Renders state and calls your backend, never holding provider credentials.
 
-> Students often assume adding a Prompt node changes what the model "knows."  It does not; it changes what *instructions* the model receives at the start of each conversation.  The model's weights (its actual knowledge) are fixed; only the prompt changes.
-{: .tb-pitfall data-title="Common Misconception"}
+> **Never put an API key in client-side JavaScript or commit it to git.**  Browser code is public to every visitor.  In production, keep `PROVIDER_API_KEY` in a server environment variable behind a small backend proxy that authenticates the user, enforces rate limits, and forwards requests to the model provider.
+{: .tb-warning data-title="Security rule"}
 
 ---
 
-### Step 3: Add RAG (15 minutes)
+## Exercises
 
-This replicates your RAG Knowledge Base Lab RAG pipeline visually.
+1. **Compare visual vs. code RAG.**  Run your RAG Knowledge Base Lab golden questions against both your Python script and your Langflow REST endpoint.  *You've succeeded when* you report any score delta and identify the exact setting (chunk size, $k$, or prompt wording) that caused it.
+2. **Audit one multimodal failure.**  Feed a dense table or screenshot with a subtle UI bug to a vision model and record one perception error it makes.  *You've succeeded when* you write one deterministic check (schema constraint, DOM lookup, or human crop check) that catches that error.
 
-1.  Drag onto the canvas:
-    - **File** component (under Data): click "Upload File" and upload any short text document (or create a 3-paragraph `.txt` file about any topic)
-    - **RecursiveCharacterTextSplitter** (under Processing): set `chunk_size=500`, `chunk_overlap=50`
-    - **Chroma** (under Vector Stores)
-    - **OllamaEmbeddings** (under Embeddings): set Model to `nomic-embed-text`
-    - **Retriever** (connected to Chroma)
+## Reflection
 
-2.  Connect the indexing path: **File -> TextSplitter -> Chroma**
-3.  Connect embeddings: **OllamaEmbeddings -> Chroma** (for storing) and **OllamaEmbeddings -> Retriever** (for querying)
-4.  Update your Prompt template to include a `{context}` variable:
+- **Personal:** Name one component you wired on a canvas whose internals you did not read, and state how you would verify its behavior before relying on it.
+- **Technical:** What security or correctness bug is harder to spot in a visual flow or browser-side AI app than in a tested backend service?
+- **Societal:** Low-code tools widen who can assemble AI systems without reading code.  Where does that democratization help, and where does it create unacceptable risk?
 
-```text
-You are a helpful assistant. Answer questions using ONLY the provided context.
-If the answer is not in the context, say "I don't have that information."
+## Further Reading
 
-Context: {context}
-```
-
-{:start="5"}
-5.  Connect: **Chat Input -> Retriever** (the query path) and **Retriever output -> Prompt {context} input**
-6.  Test with 3 questions: one answerable from the document, one not in the document, and one where the answer is split across two chunks
-{: start="5"}
-
-**Critical Thinking**:
-
-1.  In the RAG Knowledge Base Lab, you chose a chunk size and justified it.  In Langflow, you see the same parameter in a GUI field.  Did you use the same chunk size?  What would you need to know to change it?
-
-2.  Your RAG Knowledge Base Lab RAG pipeline had explicit code to handle "no relevant chunks found" and return an abstention message.  Where in the Langflow flow would you implement this?
-
-    > *Hint: You could add a **Conditional Router** node that checks whether the retriever returned any results before passing context to the Prompt.  Or you could handle it in the Prompt template itself with a fallback instruction.*
-
----
-
-### Step 4: Export and Inspect the JSON (5 minutes)
-
-1.  Click the three-dot menu (⋯) at top right -> **Export Flow** -> save as `rag_flow.json`
-2.  Open the file and find:
-    - The Ollama model configuration (model name, base URL, temperature)
-    - The `chunk_size` value you set
-    - How edges (connections) are represented in the JSON
-
-**Critical Thinking**: The JSON export is the "source code" for your visual pipeline.  Compare it to your RAG Knowledge Base Lab Python code.  Which is easier to read?  Which is easier to version-control and change in a tool like `git`?
-
----
-
-### In-Activity Closing Reflection
-
-Answer these in your notes before moving on:
-
-1.  List three things Langflow made easier than writing Python code directly.
-2.  List two things Langflow hides or obscures that a developer should understand.
-3.  A teammate who does not code says "I can build any AI system now without programming."  What would you tell them?
-
----
-
-## Part IV: Synthesis and Practice
-
-Now that you've built, tested, and exported flows, this part asks you to push those flows to their limits, and to practice explaining them to someone without a programming background.
-
----
-
-**In-class work stops here.**  The exercises below are homework and going-deeper material; attempt them before the related lab.
-
-### Exercises
-
-Everything below is optional.  Nothing here is collected and nothing here is graded; this is a tutorial, and the exercises exist so that you can wire the flows on the canvas and find where the canvas resists you rather than only read about them.  Each one ends with a check you apply yourself, so you can tell whether it worked.
-
-1.  *Pattern rebuild.*
-
-    *What to do:* Choose one Unit 3 pattern (router, critique-refine, or a two-stage pipeline) and realize it on the Langflow canvas.  Capture a screenshot of the working flow with at least one playground transcript showing the expected behavior.
-
-    *Starter hint:* A two-stage pipeline is the simplest: one Prompt+Ollama node for the first stage, whose output feeds a second Prompt+Ollama node.  The "router" pattern requires a conditional; look for a "Conditional Router" component in Langflow's sidebar.
-
-    *You've succeeded when:* You can show the screenshot to a teammate who did not build it, and they correctly explain what the flow does without your help.
-
-2.  *Limit hunt.*
-
-    *What to do:* Attempt to express your Multi-Agent Patterns Lab debate (n agents, two rounds, majority vote) visually on the canvas.  Document precisely where the canvas resists (loops, dynamic fan-out, variable number of agents), and state the general principle about what dataflow graphs express awkwardly.
-
-    *Starter hint:* Dynamic fan-out means "create $n$ parallel paths where $n$ is determined at runtime."  Can you wire $n$ Ollama nodes when you do not know $n$ at flow-design time?  What does this tell you about the difference between *static* and *dynamic* computation graphs?
-
-    *You've succeeded when:* You can write one precise sentence stating the structural limitation (e.g., "Langflow flows are static graphs; they cannot spawn a variable number of parallel nodes at runtime") and give a concrete example from the debate pipeline that hits this limit.
-
-3.  *Stakeholder demo.*
-
-    *What to do:* Prepare a 90-second explanation of your Build 2 RAG flow for a non-programmer (an RA, a club officer, a professor in another department).  Deliver it to another team's Reflector and collect one comprehension question you failed to anticipate.
-
-    *Starter hint:* Your explanation should answer: "What does it do?  Where does the knowledge come from?  What does it NOT know?"  Avoid the words "embedding," "vector," and "Chroma."  Use analogies: "It's like a search engine that reads your documents before answering."
-
-    *You've succeeded when:* Your listener asks a question you had not prepared for, you can record that question, and you can improve your explanation to preemptively answer it next time.
-
----
-
-### Reflection Prompt
-
-*Personal:* Today you wired at least one component (a Text Splitter, a Chroma node, an Embeddings node) without fully reading its source code.  Identify that component and describe what you know about what it does, what you are uncertain about, and how you would find out.
-
-*Technical:* Low-code tools reduce the barrier to assembling AI systems.  Describe a specific security or correctness risk that is harder to catch in a visually assembled system than in equivalent Python code, and propose a concrete mitigation (a documentation requirement, a code review step, an automated test).
-
-*Societal:* Low-code tools widen who can build AI systems, including people who cannot audit the components they wire together.  Is that democratization, risk, or both?  Anchor your answer in one specific thing you wired today that you did not fully understand, and describe what harm could result if someone deployed that component in a high-stakes setting without understanding it.
-
----
-
-### Where This Goes Next
-
-In the *Judge Pipeline Workshop: Build and Audit a Judge*, we measure agent output quality at scale, which requires recruiting a model to act as the judge of other models' outputs.
-
-### Further Reading
-
-- Langflow documentation: https://docs.langflow.org
-- Ollama integration guide within the Langflow docs (component reference).
-- Victor, Bret.  "Learnable Programming" (2012, online essay), on representations that make systems visible and understandable.
-
+- [Langflow documentation](https://docs.langflow.org) (and Ollama component reference)
+- [Whisper model card and documentation](https://github.com/openai/whisper)
+- Victor, Bret.  "Learnable Programming" (2012, online essay)
+- [Testing, SDLC, and Shipping Agents]({{ site.baseurl }}/Tutorials/TestingAgents)
 
 ### Step Through an Example
 
@@ -320,5 +132,4 @@ nodes["output"] = nodes["model"]
 for name, value in nodes.items():
     print(name, value)
 ```
-
 [Step through the code]({{ site.baseurl }}/viz/?mode=run#cs357-tut-visualagents-practice-viz) <!-- code-viz link -->
