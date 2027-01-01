@@ -100,13 +100,13 @@ In this lab, you build a working agent yourself, individually or with a partner:
 
 ## Three Deliverables
 
-The lab is handed out **Tuesday September 22** and has three hand-ins. The rubric rows above cover all 100 points; the First Draft row is the 10-point all-or-nothing hand-in.
+This lab has three hand-ins. The [course schedule]({{ site.baseurl }}/) lists the date of each one. The rubric rows above cover all 100 points; the First Draft row is the 10-point all-or-nothing hand-in.
 
-| Deliverable | What you hand in | Points | Due |
-|---|---|---|---|
-| Part 1 | The working loop: Part 0 and Part 1 of your route (the five small steps, then the perceive-plan-act loop with a config file) | 35 | Tue September 29 |
-| First draft | A complete attempt at the rest: the persona and two tools, the five-task evaluation with one mitigation, and the writeup | 10 | Tue October 6 |
-| Part 2 final | The revised persona, evaluation, and writeup, with a short note on how the draft feedback changed the work | 55 | Thu October 15 |
+| Deliverable | What you hand in | Points |
+|---|---|---|
+| Part 1 | The working loop: Part 0 and Part 1 of your route (the five small steps, then the perceive-plan-act loop with a config file) | 35 |
+| First draft | A complete attempt at the rest: the persona and two tools, the five-task evaluation with one mitigation, and the writeup | 10 |
+| Part 2 final | The revised persona, evaluation, and writeup, with a short note on how the draft feedback changed the work | 55 |
 
 The first draft is graded all or nothing: a complete attempt earns the 10 points, an incomplete or late draft earns zero. I return written feedback on it, and the final is graded partly on how you used that feedback. The rules are on the [first draft page]({{ site.baseurl }}/Assignments/Draft). Part 1 is the loop checkpoint; the draft and the final cover the rest of the lab.
 
@@ -186,7 +186,7 @@ llama3.2:latest    a80c4f17acd5    2.0 GB  2 minutes ago
 > | Part 3, the evaluation and the writeup | 1.5-2 hours |
 > | **Total** | **about 4-5 hours** |
 >
-> Do Part 0 first, in one sitting.  Finish Part 1 by September 29.  The evaluation runs take wall-clock time, so start them early; the draft is due October 6.
+> Do Part 0 first, in one sitting.  Finish Part 1 by its own due date.  The evaluation runs take wall-clock time, so start them early: the draft already needs them.
 
 ---
 
@@ -195,8 +195,8 @@ llama3.2:latest    a80c4f17acd5    2.0 GB  2 minutes ago
 Check each item against the rubric's `proficient` column.  On the no-code path, read "log" as "exported chat transcript" and "code" as "configuration".
 
 - [ ] The path I took (code or no-code) is named at the top of the writeup.
-- [ ] Part 1 (the loop) runs and is complete by September 29.
-- [ ] The first draft (persona, evaluation, and writeup) is complete and submitted by October 6.
+- [ ] Part 1 (the loop) runs and is submitted on time.
+- [ ] The first draft (persona, evaluation, and writeup) is complete and submitted on time.
 - [ ] The persona and one tool tie to my team's outside partner or project track, and the writeup says how the agent would help them.
 - [ ] I applied one focused developer skill to a small change and recorded the skill, the change, and how I checked the result.
 - [ ] The agent completes **at least three distinct goals**, with the step count and final answer visible in a log, or each tool invocation visible in an exported transcript.
@@ -220,14 +220,14 @@ Check each item against the rubric's `proficient` column.  On the no-code path, 
 
 ## Deliverables
 
-Submit one ZIP at each hand-in.  Part 1 (September 29) is the loop.  The first draft (October 6) is a complete attempt at the rest of the lab.  The final (October 15) is the revised lab with a readme writeup (about two pages) describing your design, your evaluation, and your findings.  Fix random seeds and list software versions so a reader can reproduce your runs.
+Submit one ZIP at each hand-in.  Part 1 is the loop.  The first draft is a complete attempt at the rest of the lab.  The final is the revised lab with a readme writeup (about two pages) describing your design, your evaluation, and your findings.  Fix random seeds and list software versions so a reader can reproduce your runs.
 
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
 | `part0/step1_prompt.py` through `part0/step5_command.py` and the `terse-helper` skill (code path) | The five pieces, each run and checked on its own before Part 1 | Not scored separately |
 | `agent.py` with `run_agent` and `config.json` (code path, Part 1) | The loop with a step budget and a located error handler | Agent Loop Implementation |
 | Exported model JSON for the persona Model (no-code path, Part 1) | The configured agent that reaches the model | Agent Loop Implementation |
-| The first draft (every file above, plus the persona, evaluation, and writeup) | A complete attempt at the whole lab, submitted by October 6 | First Draft (all or nothing) |
+| The first draft (every file above, plus the persona, evaluation, and writeup) | A complete attempt at the whole lab, submitted on time | First Draft (all or nothing) |
 | `task_set.py`, `evaluate.py`, `results.csv` (code path) | The five-task evaluation and its accuracy | Evaluation |
 | `tool-config-notes.md` and setup notes (no-code path) | Tool names, descriptions, schemas, valves, search engine; install route, versions, non-default settings | Code Quality |
 | Terminal log or exported transcripts of three completed goals | Step count and final answer, or each tool invocation | Agent Loop Implementation |
