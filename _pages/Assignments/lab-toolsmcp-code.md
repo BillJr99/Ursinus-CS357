@@ -5,8 +5,8 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: Tools and MCP, Code
 
 info:
   coursenum: CS357
-  points: 100
-  purpose: "The code route through the Tools and MCP lab: write a short Python MCP client, connect it to an existing server, and show tool discovery followed by one successful invocation. Part 1 is the connection (due October 22); the first draft and Part 2 are the narrowing and the writeup (due October 29 and November 5)."
+  points: 55
+  purpose: "The code route through the Tools and MCP lab: write a short Python MCP client, connect it to an existing server, and show tool discovery followed by one successful invocation. Part 1 is the connection; the first draft and Part 2 are the narrowing and the writeup (due October 29 and November 5)."
   goals:
     - To connect a client to an existing MCP server and show tool discovery followed by a successful invocation
     - To keep credentials out of the model's reach and out of the chat
@@ -26,7 +26,7 @@ tags:
 
 # Lab: Tools and MCP, Code Route
 
-This is the **code route** through the [Tools and MCP lab]({{ site.baseurl }}/Assignments/ToolsMCP): you write a short Python client that connects to an existing MCP server, lists its tools, and calls one. The purpose, the route choice, [Step 1: Pick a Server]({{ site.baseurl }}/Assignments/ToolsMCP#step-1-pick-a-server), the writeup, the deliverables, and the rubric are on the main page. Do Step 1 there first, then work through Part 1 below. **Part 1** (Steps A.1 to A.3) is due October 22, the **first draft** October 29, and **Part 2** (the narrowing and the writeup) November 5. Troubleshooting for both routes is on the main page.
+This is the **code route** through the [Tools and MCP lab]({{ site.baseurl }}/Assignments/ToolsMCP): you write a short Python client that connects to an existing MCP server, lists its tools, and calls one. The purpose, the route choice, [Step 1: Pick a Server]({{ site.baseurl }}/Assignments/ToolsMCP#step-1-pick-a-server), the writeup, the deliverables, and the rubric are on the main page. Do Step 1 there first, then work through Part 1 below. **Part 1** (Steps A.1 to A.3), the **first draft**, and **Part 2** (the narrowing and the writeup) are separate hand-ins; the [course schedule]({{ site.baseurl }}/) lists the date of each. Troubleshooting for both routes is on the main page.
 
 > **Time budget.** Plan on the two hours from the main page, plus up to half an hour for the virtual environment and the `mcp` SDK install.  That install is the step that can eat time: if `pip` refuses with `externally-managed-environment`, the virtual environment above is the fix.
 
@@ -53,7 +53,7 @@ This is the **code route** through the [Tools and MCP lab]({{ site.baseurl }}/As
 
 ---
 
-## Part 1: The Connection (due October 22)
+## Part 1: The Connection
 
 Suppose you want your program to search Microsoft's documentation.  Without MCP, you would read the service's API documentation, write a function for each operation, and describe each one to your model by hand.  With MCP, your program asks the server what it can do and gets back the names, descriptions, and argument formats on its own.  Let's see that happen in about 30 lines.
 
@@ -196,7 +196,7 @@ Your client calls the tool because you told it to.  An agent decides for itself.
 
 ---
 
-## Part 2: The Narrowing and the Writeup (draft October 29, final November 5)
+## Part 2: The Narrowing and the Writeup
 
 ### Step A.4: Narrow the Server's Reach
 
@@ -206,6 +206,6 @@ Pick one limit your server offers: read-only mode, a tool preset or allowlist, o
 
 > **You should see.**  Two tool lists, with at least one tool or capability gone from the second.  If your server offers no limit, say so and explain what a public endpoint implies; the Credentials row on the main page covers this case.
 
-**The first draft is due October 29.**  Hand in a complete attempt at the whole lab: `mcp_client.py` and its full output, the tool list before and after your narrowing, and answers to the five Part C questions on the main page.  A complete attempt earns 10 points; an incomplete or late draft earns zero.  I return written feedback.
+**The first draft.**  Hand in a complete attempt at the whole lab: `mcp_client.py` and its full output, the tool list before and after your narrowing, and answers to the five Part C questions on the main page.  A complete attempt earns 10 points; an incomplete or late draft earns zero.  I return written feedback.
 
-**Part 2 is due November 5.**  Revise the writeup using the draft feedback, and add a note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/ToolsMCP#self-check-before-you-submit) on the main page.
+**Part 2.**  Revise the writeup using the draft feedback, and add a note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/ToolsMCP#self-check-before-you-submit) on the main page.

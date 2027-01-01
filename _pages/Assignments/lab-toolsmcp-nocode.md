@@ -5,8 +5,8 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: Tools and MCP, No-c
 
 info:
   coursenum: CS357
-  points: 100
-  purpose: "The no-code route through the Tools and MCP lab: have opencode configure an existing MCP server, sign in outside the chat, and show discovery, one invocation, and a question where the tool should not fire. Part 1 is the connection (due October 22); the first draft and Part 2 are the credential evidence and the writeup (due October 29 and November 5)."
+  points: 55
+  purpose: "The no-code route through the Tools and MCP lab: have opencode configure an existing MCP server, sign in outside the chat, and show discovery, one invocation, and a question where the tool should not fire. Part 1 is the connection; the first draft and Part 2 are the credential evidence and the writeup (due October 29 and November 5)."
   goals:
     - To have opencode add an MCP server to a project configuration and review what it wrote
     - To sign in outside the chat and find where the credential is stored
@@ -26,7 +26,7 @@ tags:
 
 # Lab: Tools and MCP, No-code Route
 
-This is the **no-code route** through the [Tools and MCP lab]({{ site.baseurl }}/Assignments/ToolsMCP): opencode writes the MCP configuration, you review it, sign in outside the chat, and use the server's tools from a conversation. The purpose, the route choice, [Step 1: Pick a Server]({{ site.baseurl }}/Assignments/ToolsMCP#step-1-pick-a-server), the writeup, the deliverables, and the rubric are on the main page. Do Step 1 there first, then work through Part 1 below. **Part 1** (Steps B.1 to B.4) is due October 22, the **first draft** October 29, and **Part 2** (the credential evidence and the writeup) November 5. Troubleshooting for both routes is on the main page.
+This is the **no-code route** through the [Tools and MCP lab]({{ site.baseurl }}/Assignments/ToolsMCP): opencode writes the MCP configuration, you review it, sign in outside the chat, and use the server's tools from a conversation. The purpose, the route choice, [Step 1: Pick a Server]({{ site.baseurl }}/Assignments/ToolsMCP#step-1-pick-a-server), the writeup, the deliverables, and the rubric are on the main page. Do Step 1 there first, then work through Part 1 below. **Part 1** (Steps B.1 to B.4), the **first draft**, and **Part 2** (the credential evidence and the writeup) are separate hand-ins; the [course schedule]({{ site.baseurl }}/) lists the date of each. Troubleshooting for both routes is on the main page.
 
 > **Time budget.** Plan on the two hours from the main page, plus up to half an hour if you use a browser sign-in server and the device-code flow takes a few tries.
 
@@ -38,7 +38,7 @@ This is the **no-code route** through the [Tools and MCP lab]({{ site.baseurl }}
 
 ---
 
-## Part 1: The Connection (due October 22)
+## Part 1: The Connection
 
 Suppose you ask an agent to set up a connection to your notes, and it replies, "Sure, just paste your password here."  You would be handing a secret to a chat log that you do not control.  On this route, we'll have opencode write the configuration, but you stay in charge of three things: what it writes, where you sign in, and where the credential ends up.
 
@@ -142,7 +142,7 @@ Export the session with `/export`, which opens the conversation as Markdown in y
 
 > **You should see.**  In the exported Markdown, the tool call for question 2 as its own entry, and no tool call for question 3.
 
-## Part 2: The Credential and the Writeup (draft October 29, final November 5)
+## Part 2: The Credential and the Writeup
 
 ### Step B.5: Find the Credential, Then Clean Up
 
@@ -154,6 +154,6 @@ When you are done, sign out: `opencode mcp logout <name>` for browser sign-in se
 
 > **You should see.**  An `ls -l` line showing that the credential file exists, which goes in your submission, and, after you sign out and revoke, the app no longer listed in the service's account settings.  For a no-sign-in server, there is no file to find; say so in Part C.
 
-**The first draft is due October 29.**  Hand in a complete attempt at the whole lab: the reviewed `opencode.json`, the exported session showing discovery, one invocation, and a question where the tool did not fire, the credential evidence from Step B.5, and answers to the five Part C questions on the main page.  A complete attempt earns 10 points; an incomplete or late draft earns zero.  I return written feedback.
+**The first draft.**  Hand in a complete attempt at the whole lab: the reviewed `opencode.json`, the exported session showing discovery, one invocation, and a question where the tool did not fire, the credential evidence from Step B.5, and answers to the five Part C questions on the main page.  A complete attempt earns 10 points; an incomplete or late draft earns zero.  I return written feedback.
 
-**Part 2 is due November 5.**  Revise the writeup using the draft feedback, and add a note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/ToolsMCP#self-check-before-you-submit) on the main page.
+**Part 2.**  Revise the writeup using the draft feedback, and add a note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/ToolsMCP#self-check-before-you-submit) on the main page.

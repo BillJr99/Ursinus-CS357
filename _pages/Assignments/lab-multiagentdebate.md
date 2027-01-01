@@ -157,7 +157,7 @@ Every run happens on one workbench.  Assemble it in this order.  Each piece leav
 
 ---
 
-## Part A: Critique and Refine (26 points)
+## Part A: Critique and Refine (26 points) {#part-a-critique-and-refine-30-points}
 
 **Practice input.**  Write a docstring for `merge_sorted_lists`, which merges two sorted integer lists.  Save the critic's criteria as `rubric.json`:
 
@@ -224,10 +224,21 @@ Six calls at a temperature above zero give six different paragraphs, so a vote h
 
 ## Troubleshooting
 
-One line each: the symptom and where to look.  The route pages list more.  If you are still stuck, reread the matching deck above, then come to office hours with the error, the command, and what you tried.
+One line each: the symptom, where to look, and the fix.  The route pages list more.  If you are still stuck, reread the matching deck above, then come to office hours with the error, the command, and what you tried.
 
-| Symptom | Where to look |
-|---|---|
+| Symptom | Where to look | Fix |
+|---|---|---|
+| Connection refused, or an error tagged `[lab3:...]` or `[lab4:...]` with a connection message | Whether Ollama is running on your computer, and which `provider_url` the container uses | Start Ollama with `ollama serve`; from inside the container use `http://host.docker.internal:11434` |
+| The critic says "revise" every round | The `json_parse` line and the raw reply, then the descriptors in `rubric.json` | Fix the reply format if the JSON does not parse; loosen one descriptor as a test |
+| `ANSWER = None` with a `[lab4:extract_answer] WARNING` | The raw reply: how the model wrote the `ANSWER:` label | Strip the `**` markers from the reply before you look for the label, or rerun |
+| All debate agents agree in round 1 every time | `temperature_schedule`, and whether the question has one obvious answer | Raise the temperatures (try `[0.9, 0.5]`), or pick a question people often get wrong |
+| `ValueError` from `AgglomerativeClustering` about too few samples | `num_samples` | Set it to 2 or more |
+| Every draft lands in one cluster, or each in its own | `distance_threshold` against how far apart your drafts really are | Move `distance_threshold` toward 0.15 (looser) or 0.5 (tighter) and rerun |
+| `ModuleNotFoundError` for a package the lab uses | Which Python you are running: the container's, or a virtual environment without the packages | Run inside the course container, or activate the environment where you installed the packages |
+| `permission denied` writing in `/workspace` | Whether the container user matches your host user ([Course Container]({{ site.baseurl }}/Tutorials/CourseContainer)) | Start the container as your host user, as that tutorial shows |
+| (No-code) Three Debater or Sampler chats give the same answer word for word | The seed field on the preset | Clear the seed field and start fresh chats |
+
+---|---|
 | Connection refused, or an error tagged `[lab3:...]` or `[lab4:...]` with a connection message | Whether Ollama is running on your computer, and which `provider_url` the container uses |
 | The critic says "revise" every round | The `json_parse` line and the raw reply, then the descriptors in `rubric.json` |
 | `ANSWER = None` with a `[lab4:extract_answer] WARNING` | The raw reply: how the model wrote the `ANSWER:` label |

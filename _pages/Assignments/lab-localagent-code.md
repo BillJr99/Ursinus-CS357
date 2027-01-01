@@ -5,8 +5,8 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: Local Agent, Code R
 
 info:
   coursenum: CS357
-  points: 100
-  purpose: "The code route through the Local Agent lab: stand up Ollama, then write the perceive-plan-act loop in Python with a config file, an action parser, two tools, and a five-task evaluation. Part 1 is the loop (due September 29); the draft and Part 2 are the persona, the evaluation, and the writeup (due October 6 and October 15)."
+  points: 55
+  purpose: "The code route through the Local Agent lab: stand up Ollama, then write the perceive-plan-act loop in Python with a config file, an action parser, two tools, and a five-task evaluation. Part 1 is the loop; the draft and Part 2 are the persona, the evaluation, and the writeup (due October 6 and October 15)."
   goals:
     - To stand up and verify a private local model stack (Ollama, plus OpenWebUI on the no-code path) that you control
     - To implement the perceive, plan, act loop against a locally hosted language model
@@ -47,7 +47,7 @@ tags:
 
 ---
 
-This is the **code route** through the [Local Agent lab]({{ site.baseurl }}/Assignments/LocalAgent); the setup, self-check, deliverables, and rubrics are on the main page and the [Part 1 page]({{ site.baseurl }}/Assignments/LocalAgentPart1).  **Part 1** (Part 0 and Part 1) is due September 29, the **first draft** October 6, and **Part 2** (Parts 2 and 3, revised) October 15.
+This is the **code route** through the [Local Agent lab]({{ site.baseurl }}/Assignments/LocalAgent); the setup, self-check, deliverables, and rubrics are on the main page and the [Part 1 page]({{ site.baseurl }}/Assignments/LocalAgentPart1).  **Part 1** (Part 0 and Part 1), the **first draft**, and **Part 2** (Parts 2 and 3, revised) are separate hand-ins; the [course schedule]({{ site.baseurl }}/) lists the date of each.
 
 ---
 
@@ -67,7 +67,7 @@ python3 -c "import requests; print('requests ok')"
 
 ---
 
-## Part 1: The Loop (due September 29)
+## Part 1: The Loop
 
 ### Part 0: Five Small Steps
 
@@ -300,11 +300,11 @@ and show me the full output.
 
 If it scrolls until the budget stops it, the parser is not recognizing the final answer: a Step 1.3 problem.
 
-**Part 1 is due September 29.**  Hand in `part0/`, `agent.py`, and `config.json`.
+**Part 1 hand-in.**  Hand in `part0/`, `agent.py`, and `config.json`.
 
 ---
 
-## Part 2: Persona, Tools, and Evaluation (draft October 6, final October 15)
+## Part 2: Persona, Tools, and Evaluation
 
 ### Part 2: A Persona and Two Tools
 
@@ -561,6 +561,6 @@ after accuracy.
 
 Keep it to one change: an agent asked to fix a failure will improve the prompt, harden the parser, and raise the budget at once.
 
-**The first draft is due October 6.**  Hand in a complete attempt at the whole lab (`part0/`, `agent.py`, `config.json`, `task_set.py`, `evaluate.py`, `results.csv`, the failure transcript, the readme).  A complete attempt earns 10 points; an incomplete or late draft earns zero.  I return written feedback.
+**The first draft.**  Hand in a complete attempt at the whole lab (`part0/`, `agent.py`, `config.json`, `task_set.py`, `evaluate.py`, `results.csv`, the failure transcript, the readme).  A complete attempt earns 10 points; an incomplete or late draft earns zero.  I return written feedback.
 
-**Part 2 is due October 15.**  Revise the persona, evaluation, and writeup using the draft feedback, and add a note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/LocalAgent#self-check-before-you-submit) on the main page.
+**Part 2.**  Revise the persona, evaluation, and writeup using the draft feedback, and add a note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/LocalAgent#self-check-before-you-submit) on the main page.

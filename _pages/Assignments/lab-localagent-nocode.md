@@ -5,8 +5,8 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: Local Agent, No-cod
 
 info:
   coursenum: CS357
-  points: 100
-  purpose: "The no-code route through the Local Agent lab: configure OpenWebUI to run the loop for you, with a persona custom Model, two Tools, a JSON-forcing Model, and a five-query evaluation audited from exported chat transcripts. Part 1 is the configured agent (due September 29); the draft and Part 2 are the persona, the tools, the evaluation, and the writeup (due October 6 and October 15)."
+  points: 55
+  purpose: "The no-code route through the Local Agent lab: configure OpenWebUI to run the loop for you, with a persona custom Model, two Tools, a JSON-forcing Model, and a five-query evaluation audited from exported chat transcripts. Part 1 is the configured agent; the draft and Part 2 are the persona, the tools, the evaluation, and the writeup (due October 6 and October 15)."
   goals:
     - To stand up and verify a private local model stack (Ollama, plus OpenWebUI on the no-code path) that you control
     - To implement the perceive, plan, act loop against a locally hosted language model
@@ -47,7 +47,7 @@ tags:
 
 ---
 
-This is the **no-code route** through the [Local Agent lab]({{ site.baseurl }}/Assignments/LocalAgent); the setup, self-check, deliverables, and rubrics are on the main page and the [Part 1 page]({{ site.baseurl }}/Assignments/LocalAgentPart1).  **Part 1** is due September 29, the **first draft** October 6, and **Part 2** (revised) October 15.  The parts below mirror the [code route]({{ site.baseurl }}/Assignments/LocalAgentCode); read the matching code Part there for the reasoning.
+This is the **no-code route** through the [Local Agent lab]({{ site.baseurl }}/Assignments/LocalAgent); the setup, self-check, deliverables, and rubrics are on the main page and the [Part 1 page]({{ site.baseurl }}/Assignments/LocalAgentPart1).  **Part 1**, the **first draft**, and **Part 2** (revised) are separate hand-ins; the [course schedule]({{ site.baseurl }}/) lists the date of each.  The parts below mirror the [code route]({{ site.baseurl }}/Assignments/LocalAgentCode); read the matching code Part there for the reasoning.
 
 > **Time budget.**  Use the main page's 4-5 hours; add up to half an hour for the OpenWebUI install.
 
@@ -59,7 +59,7 @@ This is the **no-code route** through the [Local Agent lab]({{ site.baseurl }}/A
 
 ---
 
-## Part 1: The Configured Agent and Three Goals (due September 29)
+## Part 1: The Configured Agent and Three Goals
 
 In the no-code path OpenWebUI runs the loop, so Part 1 is a minimal agent: a custom Model with a short system prompt, shown completing three distinct goals.  The persona, the tools, and the evaluation come in Part 2.
 
@@ -72,11 +72,11 @@ In the no-code path OpenWebUI runs the loop, so Part 1 is a minimal agent: a cus
 
 > **If it fails.**  An empty model dropdown means OpenWebUI cannot reach Ollama.  On Docker, set the Ollama URL in **Admin Panel**, **Settings**, **Connections** to `http://host.docker.internal:11434` (not `localhost`).  On pip, use `http://localhost:11434` and keep `ollama serve` running.
 
-**Part 1 is due September 29.**  Hand in the exported model JSON, the three exported transcripts, and your notes file with the settings and the API-key note.  Tools arrive in Part 2, so no tool invocation is expected yet.
+**Part 1 hand-in.**  Hand in the exported model JSON, the three exported transcripts, and your notes file with the settings and the API-key note.  Tools arrive in Part 2, so no tool invocation is expected yet.
 
 ---
 
-## Part 2: Persona, Tools, and Evaluation (draft October 6, final October 15)
+## Part 2: Persona, Tools, and Evaluation
 
 ### No-code Part 2: The persona as a custom Model with two tools
 
@@ -152,6 +152,6 @@ This is Part 3 run through the UI: a fixed task set, a defined metric, an accura
 
 Apply one focused skill from [Matt Pocock's skills](https://github.com/mattpocock/skills) or [Poteto's Noodle skills](https://github.com/poteto/noodle/tree/main/skills) to a small change in your agent (a testing skill for the task-set checks, a review skill for the tool descriptions).  Record the skill, the change, and how you checked it.
 
-**The first draft is due October 6.**  Hand in a complete attempt at the whole lab (Part 1 evidence, both exported Models, `tool-config-notes.md`, `task_set.md`, `structured-output-runs.json`, `transcripts/`, the failure excerpt, the readme).  A complete attempt earns the 10 draft points; an incomplete or late draft earns zero.  I return written feedback.
+**The first draft.**  Hand in a complete attempt at the whole lab (Part 1 evidence, both exported Models, `tool-config-notes.md`, `task_set.md`, `structured-output-runs.json`, `transcripts/`, the failure excerpt, the readme).  A complete attempt earns the 10 draft points; an incomplete or late draft earns zero.  I return written feedback.
 
-**Part 2 is due October 15.**  Revise the persona, tools, evaluation, and writeup using the draft feedback, and add a short note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/LocalAgent#self-check-before-you-submit) on the main page.
+**Part 2.**  Revise the persona, tools, evaluation, and writeup using the draft feedback, and add a short note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/LocalAgent#self-check-before-you-submit) on the main page.

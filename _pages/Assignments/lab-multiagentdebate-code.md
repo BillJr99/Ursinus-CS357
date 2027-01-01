@@ -5,7 +5,7 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: Multi-Agent Pattern
 
 info:
   coursenum: CS357
-  points: 100
+  points: 90
   purpose: "The code route through the Multi-Agent Patterns lab: finish and run the critique-and-refine loop, the debate, and the consensus pipeline in Python against Ollama, reading one config.json, then change one setting in each pattern and record what changed."
   goals:
     - To run a critique-and-refine loop, a multi-agent debate, and a sample, cluster, and synthesize consensus pipeline, and read what each one does round by round
@@ -477,10 +477,10 @@ You should see one line per test, then `Ran N tests` and `OK`.  A test that only
 
 ## Common Errors
 
-- `TypeError` on `draft[:200]`: what your loop assigns to `draft`.
-- `KeyError: 'debate'` or `'consensus'`: the block in `config.json`, and the comma before it.
-- `ImportError: cannot import name` from `lab4` or `critique_refine`: the file name and the function name the run script imports.
-- A wrong vote that looks right: how `extract_answer` cleans the answer, against how `majority_vote` counts it.
+- `TypeError` on `draft[:200]`: what your loop assigns to `draft`. It must be the reply string, not a dict or `None`.
+- `KeyError: 'debate'` or `'consensus'`: the block in `config.json`, and the comma before it. Add the missing block or comma.
+- `ImportError: cannot import name` from `lab4` or `critique_refine`: the file name and the function name the run script imports. Make them match exactly, and run from the folder that holds the files.
+- A wrong vote that looks right: how `extract_answer` cleans the answer, against how `majority_vote` counts it. Normalise case and spaces before you count.
 
 Stuck?  Reread the matching deck on the main page, then come to office hours.
 

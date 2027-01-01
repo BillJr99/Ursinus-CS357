@@ -5,7 +5,7 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: RAG Knowledge Base,
 
 info:
   coursenum: CS357
-  points: 100
+  points: 90
   purpose: "The code route through the RAG Knowledge Base lab: index a folder of your own documents in Chroma, then give a Pydantic AI agent a search tool and check its answers against your files."
   goals:
     - To split a set of documents into chunks and store them in a vector database that can search them by meaning

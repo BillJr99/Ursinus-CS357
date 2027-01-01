@@ -5,7 +5,7 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: Multi-Agent Pattern
 
 info:
   coursenum: CS357
-  points: 100
+  points: 90
   purpose: "The no-code route through the Multi-Agent Patterns lab: run the critique-and-refine loop, the debate, and the consensus pipeline as Open WebUI presets, moving text between chats and keeping the record in a spreadsheet, then change one setting in each pattern and record what changed."
   goals:
     - To run a critique-and-refine loop, a multi-agent debate, and a sample, cluster, and synthesize consensus pipeline, and read what each one does round by round
@@ -108,9 +108,9 @@ Choose a representative draft for each cluster by a rule you can state in one se
 
 ## Common Errors
 
-- A Critic that writes prose around its JSON: its system prompt, and the words "ONLY valid JSON".
-- Identical debaters: a seed left on a Debater preset.
-- A Synthesizer that lists the clusters one after another: its system prompt, and what you ask it to produce.
+- A Critic that writes prose around its JSON: its system prompt, and the words "ONLY valid JSON". Add them, and restart the chat.
+- Identical debaters: a seed left on a Debater preset. Clear the seed field and start fresh chats.
+- A Synthesizer that lists the clusters one after another: its system prompt, and what you ask it to produce. Ask for one answer that names where the clusters agree and differ.
 
 Stuck?  Reread the matching deck on the main page, then come to office hours.
 
