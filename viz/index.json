@@ -1,7 +1,7 @@
 {
  "course": "cs357",
  "site": "https://billjr99.github.io/Ursinus-CS357",
- "built": "2027-01-01 08:11",
+ "built": "2027-01-01 09:00",
  "examples": [
   {
    "id": "cs357-liascript-agentloop-1",
@@ -162,7 +162,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-observability.md",
-   "line": 384,
+   "line": 269,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-observability.md",
    "error": null,
    "steps": 92,
@@ -176,7 +176,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-observability.md",
-   "line": 524,
+   "line": 376,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-observability.md",
    "error": null,
    "steps": 66,
@@ -214,6 +214,20 @@
    ]
   },
   {
+   "id": "cs357-liascript-orchestrationworkshop-1",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-orchestrationworkshop.md",
+   "line": 387,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-orchestrationworkshop.md",
+   "error": null,
+   "steps": 39,
+   "modes": [
+    "run",
+    "explain"
+   ]
+  },
+  {
    "id": "cs357-liascript-orchestrationworkshop-3",
    "viz": "agent",
    "lang": "python",
@@ -228,25 +242,11 @@
    ]
   },
   {
-   "id": "cs357-liascript-orchestrationworkshop-1",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-orchestrationworkshop.md",
-   "line": 612,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-orchestrationworkshop.md",
-   "error": null,
-   "steps": 39,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
    "id": "cs357-liascript-orchestrationworkshop-4",
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-orchestrationworkshop.md",
-   "line": 686,
+   "line": 461,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-orchestrationworkshop.md",
    "error": null,
    "steps": 44,
@@ -260,7 +260,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-orchestrationworkshop.md",
-   "line": 743,
+   "line": 518,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-orchestrationworkshop.md",
    "error": null,
    "steps": 50,
@@ -274,7 +274,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-orchestrationworkshop.md",
-   "line": 791,
+   "line": 559,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-orchestrationworkshop.md",
    "error": null,
    "steps": 177,
@@ -288,7 +288,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-orchestrationworkshop.md",
-   "line": 880,
+   "line": 646,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-orchestrationworkshop.md",
    "error": null,
    "steps": 18,
