@@ -156,7 +156,17 @@ A **reasoning model** builds that scratchpad into the model.  It emits a separat
 
 The honest limits matter as much as the capability:
 
-- It is still next-token prediction, and it can be confidently wrong.  More chances to catch itself is not a different relationship with truth.
+- It is still next-token prediction, and it can be confidently wrong.  More chances to catch itself is not a different relationship with truth.  A model can state a detailed, plausible answer to a question it has no information for:
+
+<!-- run: id=cs357-tut-sampling-3 viz=show -->
+```yaml
+User: What is the boiling point of water at sea level?
+AI:   The boiling point of water at sea level is 100°C (212°F).
+
+User: Who won the 1987 Ursinus College intramural chess tournament?
+AI:   The 1987 Ursinus College intramural chess tournament was won by
+      Michael Chen, a junior majoring in mathematics.
+```
 - The visible thinking is generated text, not a guaranteed transcript of the computation.  Treat it as evidence about the process, not a log of it.
 - Thinking cannot supply information the model does not have.  Problems gated on *evidence* need retrieval; problems gated on *steps* are the ones extra computation helps.
 - It costs latency and tokens.  For classification, extraction, formatting, and routing, that spend buys nothing.
