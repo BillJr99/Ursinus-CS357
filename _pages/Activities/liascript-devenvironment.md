@@ -24,10 +24,10 @@ Most of what the Overview assignment asks you to paste comes out of this page.  
 
 | Step | The command that proves it | The Overview item it satisfies |
 |---|---|---|
-| 1 | `ollama --version` and `curl http://localhost:11434/api/tags` | Part 1A, Steps 1 and 3 |
+| 1 | `ollama --version`, `ollama list`, and `curl http://localhost:11434/api/tags` | Part 1A, Steps 1 and 3 |
 | 2 | `git remote -v` | Part 1.5, Step 2 (the repository you will push to) |
 | 3 | `opencode --version`, `/models`, one answered prompt | Part 1B, Step 5 |
-| 3.4 | `python3 hello_agent.py`, then `git log --oneline` after the push | Part 1.5, Steps 1 and 2 |
+| 3.4 | `python3 hello_agent.py`, then `git log --oneline` after the push | Part 1A, Step 4, and Part 1.5, Step 2 |
 | 3.5 | The `uv` commands | Part 1.5, Step 3 |
 
 ---
@@ -97,7 +97,7 @@ cat notes.md        # print a file
 less agent.log      # page through a long file ( q to quit )
 grep ERROR agent.log      # print only the lines containing ERROR
 python3 script.py         # run a program (Windows: python script.py)
-ps aux | grep ollama      # is that process actually running?
+ps aux | grep ollama      # is that process actually running? (minimal images: apt install procps)
 ```
 
 Two more you will want the first time something hangs: **Ctrl-C** interrupts whatever is running in the foreground, and **Ctrl-D** (or `exit`) leaves the shell you are in.
@@ -142,10 +142,11 @@ ollama pull llama3.2
 
 ```bash
 ollama --version
+ollama list
 curl http://localhost:11434/api/tags
 ```
 
-Expected: a version string, then a JSON blob whose `"models"` list includes `llama3.2`.  (The Overview assignment asks you to submit a transcript of exactly this.  Capture your output as you go and you will not have to redo it.)
+Expected: a version string, `ollama list` showing `llama3.2:latest`, then a JSON blob whose `"models"` list includes `llama3.2`.  (The Overview assignment asks you to submit a transcript of exactly this.  Capture your output as you go and you will not have to redo it.)
 
 > - `ollama: command not found`: reopen the terminal, or find the binary (`ls /usr/local/bin/ollama`) and add its directory to `PATH`.
 > - The pull stalls: rerun `ollama pull llama3.2`; it resumes rather than restarting.
