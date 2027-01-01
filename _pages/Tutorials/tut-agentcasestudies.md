@@ -50,6 +50,15 @@ Write the naming rules down before moving files.  Keep progress outside the conv
 
 A **charter** records the mission, ranked priorities, prohibitions, milestones and conditions for stopping.  A kickoff prompt tells an agent where to find that authority.  If the agent remembers a different rule, check the written rule.  If the work disagrees with the documentation, report the discrepancy before continuing.
 
+Compare the four rules often attributed to Karpathy with the charter. For each rule, find something the next person can check.
+
+| Rule | How the charter puts it into practice |
+|---|---|
+| Think before coding. | Read the task, state assumptions and document a plan before editing. |
+| Simplicity first. | Make the smallest useful change. Put speculative work in `FUTURE_WORK.md`. |
+| Surgical changes. | Keep each commit to one logical change. Leave unrelated files alone. |
+| Goal-driven execution. | Record completion criteria in `CURRENT_TASK.md` and run the regression tests. |
+
 Run this small routing example.  Which file tells the agent how to review?
 
 <!-- run: id=cs357-tut-agentgovernance-practice-viz viz=env -->
@@ -88,6 +97,18 @@ Keep stable rules separate from frequent updates.  The case project uses six fil
 Before stopping for any reason, update the task and session records.  Put a proposed change in a request for comments and preserve the reason for the final choice in a decision record.  Version the kickoff prompt with the project.  State the role, goal, authoritative files, required checks, prohibited actions and stopping condition.
 
 Trade records with someone who has no chat history.  Ask them to name what they would verify first.  If they must guess, repair the record.
+
+### Try a mid-session swap
+
+An agent has spent 40 minutes refactoring a parser. Its quota runs out in about 10 minutes. Two of 14 tests fail. The handoff steps below are scrambled.
+
+- **A.** Commit the passing subset as one logical change with its documentation.
+- **B.** Append the scope, completed work, test output, remaining work and names of both failing cases to `SESSION.md`. Include the Next Safe Action.
+- **C.** Stop taking on new work as soon as you see the limit approaching.
+- **D.** Update the reality check in `CURRENT_TASK.md` with the command and the 12 passing tests out of 14. Name the first failing case as the immediate next task.
+- **E.** Start a different agent with `AGENT_HANDOFF_KICKOFF.md`. Have it follow the reading order and state the mission, active task and Next Safe Action before it works.
+
+Put A through E in order. Which omission would most likely lead the next agent to repeat or destroy work? Defend your choice. How could you tell whether the last two tests failed or never ran? Why ask the next agent to state the mission before continuing?
 
 ## Case B. Find a campsite
 
@@ -131,6 +152,8 @@ For the campsite agent, name what must stay confidential, which values must keep
 Never enable automatic approval on an unrestricted host.  The case project used a disposable, privilege-restricted container with only the project mounted.  Agents shared the environment and used local inference for routine work.  Repeated low-value prompts risk approval fatigue.  Reserve human decisions for actions that carry real consequences.
 
 The mounted repository survives the container.  A destructive command can still damage it.  Use version history, narrow permissions and charter prohibitions.  Keep secrets outside the workspace.  Before allowing a write, ask whether a read would suffice and whether you could undo the change.
+
+Use **privilege separation**. Give the agent that summarizes incoming email permission to read messages. Keep permission to send mail separate. If a message tricks the summarizer into trying to forward private information, which permission would it need to finish the action?
 
 ### Respond to an incident
 
@@ -179,6 +202,6 @@ The practice exercises and reflections here are optional.  You do not submit the
 - The judge you build in the Judge Pipeline Workshop, and the judge-and-refine loop in the Measuring Multi-Agent Patterns tutorial that reuses it, which industrialize the verification mindset of all three cases.
 - The course template set for this tutorial: [Agent Operating System Templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md).
 - Andrej Karpathy.  "Software 2.0."  *Medium* (2017).  The framing that motivates treating specs and docs as the durable program.
-- The Menon Lab.  "The Karpathy CLAUDE.md: Four Rules That Fix AI Coding Agents." https://themenonlab.blog/blog/karpathy-claude-md-four-rules-ai-coding-agents: the community distillation compared in Model 2.
+- The Menon Lab.  "The Karpathy CLAUDE.md: Four Rules That Fix AI Coding Agents." https://themenonlab.blog/blog/karpathy-claude-md-four-rules-ai-coding-agents: the community distillation compared with the charter in Case A.
 - AI Builder Club.  "Karpathy's agents.md: What It Is and Why It Matters." https://www.aibuilderclub.com/blog/karpathy-agents-md-framework: on instruction files as the control layer for coding agents.
 - This course: [The Karpathy Coding Approach]({{ site.baseurl }}/Tutorials/VibeCoding) (the workflow this tutorial governs), [Skills: Design One, Then Measure It](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-skills.md) (the `AGENTS.md` layer beneath the charter), and [Terminal and Filesystem Isolation for Agent Safety]({{ site.baseurl }}/Tutorials/FilesystemIsolation) (the sandbox layer beneath the devbox).
