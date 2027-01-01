@@ -73,13 +73,13 @@ By the end, you'll have a working connection to a real service, a transcript tha
 
 ## Three Deliverables
 
-The lab is handed out **Thursday October 15** and has three hand-ins. The rubric rows above cover all 100 points; the First Draft row is the 10-point all-or-nothing hand-in.
+This lab has three hand-ins. The [course schedule]({{ site.baseurl }}/) lists the date of each one. The rubric rows above cover all 100 points; the First Draft row is the 10-point all-or-nothing hand-in.
 
-| Deliverable | What you hand in | Points | Due |
-|---|---|---|---|
-| Part 1 | A working connection: the tool list, then one successful call, and a question where the tool should not fire | 35 | Thu October 22 |
-| First draft | A complete attempt at the rest: the credential and narrowing evidence and the five writeup questions | 10 | Thu October 29 |
-| Part 2 final | The revised writeup, with a short note on how the draft feedback changed the work | 55 | Thu November 5 |
+| Deliverable | What you hand in | Points |
+|---|---|---|
+| Part 1 | A working connection: the tool list, then one successful call, and a question where the tool should not fire | 35 |
+| First draft | A complete attempt at the rest: the credential and narrowing evidence and the five writeup questions | 10 |
+| Part 2 final | The revised writeup, with a short note on how the draft feedback changed the work | 55 |
 
 The first draft is graded all or nothing: a complete attempt earns the 10 points, an incomplete or late draft earns zero. I return written feedback on it, and the final is graded partly on how you used that feedback. The rules are on the [first draft page]({{ site.baseurl }}/Assignments/Draft). Part 1 is the connection checkpoint; the draft and the final cover the rest of the lab.
 
@@ -174,7 +174,7 @@ You should see `mcp ok`.  Run the `source` line again in each new terminal, befo
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
 | Code: `mcp_client.py` and its full output.  No-code: the reviewed `opencode.json` and the exported session | Discovery, then a successful invocation, and a question where the tool did not fire | MCP Round Trip (35, Part 1) |
-| The first draft: a complete attempt at the credential and narrowing evidence and the five writeup questions | A complete attempt at the rest of the lab, submitted by October 29 | First Draft (10, all or nothing) |
+| The first draft: a complete attempt at the credential and narrowing evidence and the five writeup questions | A complete attempt at the rest of the lab, submitted on time | First Draft (10, all or nothing) |
 | How you signed in, where the credential is stored (a file listing, not its contents), and the tool list before and after your narrowing | The credential is outside the chat and the config, and the server's reach is deliberate | Credentials and Scope (15) |
 | Answers to the five Part C questions | What MCP standardizes, what you are trusting, and why the tool fired | Understanding (20) |
 | A writeup with the route and the server named at the top, the commands you ran, and an AI-use disclosure | A reader could repeat your connection | Writeup and Reproducibility (15) |
@@ -185,8 +185,8 @@ You should see `mcp ok`.  Run the `source` line again in each new terminal, befo
 ## Self-Check Before You Submit
 
 - [ ] The route and the server are named at the top of the writeup.
-- [ ] Part 1 (the connection) is complete by October 22.
-- [ ] The first draft (the credential and narrowing evidence and the five writeup questions) is complete and submitted by October 29.
+- [ ] Part 1 (the connection) is submitted on time.
+- [ ] The first draft (the credential and narrowing evidence and the five writeup questions) is complete and submitted on time.
 - [ ] The final writeup is revised using the draft feedback, with a note naming the feedback that changed the work.
 - [ ] The transcript shows the tool list first, and then one successful call with its result.
 - [ ] One question where the tool did not fire, or should not, with the reason.
