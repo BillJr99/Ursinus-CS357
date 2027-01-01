@@ -334,7 +334,7 @@ export default {
 }
 ```
 
-The hook sees the command the model produced, not its description.  **Run B below is a real OpenCode 1.19.6 run; the model is a local stub on `127.0.0.1`, and the gate is the plugin above.**
+The hook sees the command the model produced, not its description.  **Run B below is a real OpenCode 1.19.6 run; the model is a local stub, scripted to ask for the same command as in Run A, and the gate is the plugin above.**
 
 ### The same rule as a `permission` block
 
@@ -401,7 +401,7 @@ Error: Blocked by .opencode/plugins/block-rm.js: recursive delete is not allowed
 The harness refused that command. If build/cache should go, run `rm -rf build/cache` yourself, or tell me to run `git clean -n build/` first.
 ```
 
-The model reasoned the same way both times.  The rule lost to a more specific sentence in a file; the gate never read that file.
+The requested command was the same both times.  In Run A, the rule lost to a more specific sentence in a file.  In Run B, the gate looked only at the command, so nothing in that file could change its answer.
 
 ### Critical Thinking Questions
 
