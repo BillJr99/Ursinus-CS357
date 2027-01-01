@@ -37,8 +37,9 @@ quietly rather than loudly, so they are worth knowing by hand:
 
 - **Layouts.** Jekyll warns and drops the page's chrome when `layout:` names a
   file that is not in `_layouts/`. The available layouts come from the
-  `_layouts` submodule, so check there rather than guessing: `default-standard`
-  is the one course pages use, and there is no `tutorial` layout.
+  `_layouts` submodule, so check there rather than guessing: course pages use
+  the `assignment`, `textbook`, and `syllabus` layouts (one page still uses
+  `default-standard`), and there is no `tutorial` layout.
 - **Literal braces.** Liquid runs before Markdown, so a `{{ ... }}` in prose or
   inside a fenced code block is evaluated and deleted even though it looks
   quoted. GitHub Actions YAML and Python `.format()` examples are the usual
@@ -52,7 +53,9 @@ resolve to a real `permalink:` on some page.
 
 To reproduce the Pages build locally, `bundle install` then build with Jekyll;
 `jekyll-github-metadata` needs `JEKYLL_GITHUB_TOKEN` set or it cannot reach the
-API and the build stops.
+API and the build stops. The workflow also removes
+`files/ai-engineering-from-scratch/manuals` before building: Jekyll reads those
+working notes as a broken template, which stops the whole build.
 
 ---
 
@@ -96,10 +99,10 @@ someone reads on their own, and the reading lists point at pages.
 Reading lists therefore do not use the `liapage` flag. The only `liapage: true`
 in `_pages/syllabus.md` is the day's own `link:`. Readings point at books,
 papers, external sites, or a page under `_pages/Tutorials/`. Those pages use
-`layout: default-standard` and are linked by permalink:
+`layout: textbook` and are linked by permalink:
 
 ```yaml
-rlink: "/Tutorials/Docker"
+rlink: "Tutorials/Docker"
 ```
 
 Depth that belongs with a session lives at the bottom of that session's own deck
