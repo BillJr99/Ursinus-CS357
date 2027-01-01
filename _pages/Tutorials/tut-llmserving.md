@@ -1,6 +1,9 @@
 ---
 layout: textbook
 permalink: /Tutorials/LLMServing
+redirect_from:
+  - /Tutorials/RESTLLMAPI
+  - /Tutorials/AgenticOpenWebUI
 title: 'CS357: Foundations of Artificial Intelligence - Serving and Calling Models: Latency, Cost, and the HTTP API'
 info:
   coursenum: CS357
@@ -56,7 +59,7 @@ Not all latency is equal.  A streaming chat user notices the wait for the first 
 
 ## Part II: KV Cache and Batching
 
-During decode, attention needs the key and value tensors for every previous token.  Without a cache, generating token *t* would recompute them for tokens 1 through *t*-1, so a 200-token response would cost 1 + 2 + ... + 200 forward passes instead of 200.  The **KV cache** stores them after prefill and appends one token's tensors per step.  The cost: the cache grows with context length, layers, and head dimension, and that memory is unavailable for weights or other requests.  Batch size and context length are therefore in tension.
+During decode, attention needs the key and value tensors for every previous token.  Without a cache, generating token *t* would recompute them for tokens 1 through *t*-1, so a 200-token response would process 1 + 2 + ... + 200 token positions instead of 200.  The **KV cache** stores them after prefill and appends one token's tensors per step.  The cost: the cache grows with context length, layers, and head dimension, and that memory is unavailable for weights or other requests.  Batch size and context length are therefore in tension.
 
 **Static batching** runs a fixed group together.  A 10-token response and a 500-token response in the same batch finish together, so the short request's slot idles.  **Continuous batching** treats each forward pass as a scheduling opportunity: as soon as one request finishes, the next waiting request takes its slot.  The simulation below models both and shows the throughput difference.
 
@@ -207,7 +210,7 @@ Ollama also serves a **native API** on `/api/...` with Ollama-specific field nam
 | Streams by default | Yes | No |
 {: .tb-full}
 
-Code that reads `response["message"]["content"]` breaks silently against the OpenAI-compatible endpoint, which wraps the reply in a `choices` array.  That is the source of most "empty response" bugs.  The OpenAI Python SDK is only a wrapper around this HTTP: it takes a `base_url`, so pointing it at `http://localhost:11434/v1` with any `api_key` (the server ignores it) is enough.
+Code that reads `response["message"]["content"]` fails against the OpenAI-compatible endpoint, which wraps the reply in a `choices` array.  That is the source of most "empty response" bugs.  The OpenAI Python SDK is only a wrapper around this HTTP: it takes a `base_url`, so pointing it at `http://localhost:11434/v1` with any `api_key` (the server ignores it) is enough.
 
 ### The Request, Field by Field
 
@@ -247,16 +250,18 @@ LiteLLM accepts an OpenAI-format request and translates it for 100+ providers, s
 
 A real system rarely hand-writes `content`; it fills a template.  `"Context:\n{context}\n\nQuestion: {question}".format(...)` is the single mechanism behind memory (a `{history}` blank), RAG (a `{context}` blank), and few-shot prompting (an `{examples}` blank).  Three moves build on it:
 
-- **Consensus (self-consistency).**  Sample the same filled template several times at nonzero temperature and take a majority vote for a discrete answer, or pass the candidates to an aggregator prompt for open text.  The disagreement rate tells you how confident the model is.
+- **Consensus (self-consistency).**  Sample the same filled template several times at nonzero temperature and take a majority vote for a discrete answer, or pass the candidates to an aggregator prompt for open text.  The disagreement rate is a rough sign of how sure the model is; a model can also agree with itself and be wrong.
 - **Chaining.**  Feed one prompt's structured JSON output into the next prompt's blanks, so a program can branch on fields the first stage emitted.
-- **Injection caution.**  A template is also an injection point: user text containing `{` or `}` can break `.format()` or reference other fields.  Escape it, or build the message from a structured `messages` array so roles stay distinct.
+- **Injection caution.**  User text can carry instructions of its own, so keep it in its own entry of the `messages` array, where the roles stay distinct.  Never paste it into the template *before* you call `.format()`: a stray `{` or `}` then raises an error or reads another field.
 
 > Templating is stateless.  The injected text lives only in this one request; if the model must still "know" it next turn, you fill the blank again.
 {: .tb-pitfall data-title="Common Misconception"}
 
 ## Part V: OpenWebUI as an Agent Frontend
 
-OpenWebUI is usually a chat window, but it is also a server that registers tools, holds uploaded knowledge, manages models, and exposes an OpenAI-compatible API your Python can drive.  The Local Agent lab's no-code path configures a persona as a custom Model with two Tools and a second JSON-forcing Model, then audits a five-query evaluation from exported transcripts.  The optional planner/worker/critic workflow built from successive API calls, and a no-code Power Automate integration, are described in the original Agentic OpenWebUI tutorial, which now lives here.
+OpenWebUI is usually a chat window, but it is also a server that registers tools, holds uploaded knowledge, manages models, and exposes an OpenAI-compatible API your Python can drive.  The Local Agent lab's no-code path configures a persona as a custom Model with two Tools and a second JSON-forcing Model, then audits a five-query evaluation from exported transcripts.
+
+That API also supports a small multi-agent workflow.  Your Python makes one call as a **planner** (split the goal into steps), one call per step as a **worker**, and one call as a **critic** (judge the results against the goal).  Each call gets its own system prompt, your program stores the results in between, and a "revise" verdict sends the work back to the worker.
 
 <!-- run: id=cs357-tut-agenticopenwebui-practice-viz viz=env -->
 ```python
@@ -268,6 +273,16 @@ if tool["name"] == "current_unit":
     result = current_unit()
     print({"role": "tool", "content": result})
 ```
+
+## Optional: The No-Code Route, Microsoft Power Automate
+
+Most organizations also connect services without code.  In **Power Automate** (Zapier, Make, and IFTTT are close cousins) you build a **flow** from ready-made **connectors**:
+
+- **Trigger:** the event that starts the flow, such as a new email or a submitted form.  A trigger responds only to the event its connector watches.
+- **Connector actions:** the steps that follow, such as creating a calendar event.  You sign in once with OAuth 2.0 and the platform stores the token, so the flow holds no password or key.
+- **HTTP action** *(premium)*: a call to any REST endpoint, including `/v1/chat/completions` with the request body from Part IV.
+
+To build one, sign in at **make.powerautomate.com**, choose **Create -> Automated cloud flow**, pick a trigger, add an action, and map the trigger's fields into it with the **dynamic content** picker.  Test it before you turn it on.  Compared with your own server or an MCP server, you trade control for speed.
 
 ## Practice
 

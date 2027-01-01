@@ -1,6 +1,9 @@
 ---
 layout: textbook
 permalink: /Tutorials/SamplingAndTemperature
+redirect_from:
+  - /Tutorials/TokensEmbeddingsAttention
+  - /Tutorials/ModelTypes
 title: 'CS357: Foundations of Artificial Intelligence - How Models Generate: Sampling, Temperature, Tokens, and Model Types'
 info:
   coursenum: CS357
@@ -29,7 +32,7 @@ A language model computes a **probability distribution over the next token**, an
 | Term | Plain-English Definition | Where You'll Meet It |
 |------|--------------------------|--------------------------|
 | **Token** | A unit of text (roughly a word, a word-part, or a punctuation mark) that the model reads and writes one at a time | "The cat sat." is four tokens |
-| **Softmax** | A function that turns the model's raw scores (logits) into probabilities that add to 1.0 | Logits (5, 2, -1) become about (0.95, 0.05, 0.001) |
+| **Softmax** | A function that turns the model's raw scores (logits) into probabilities that add to 1.0 | Logits (5, 2, -1) become about (0.95, 0.05, 0.002) |
 | **Temperature** | A number that sets how peaked or flat the distribution is.  Low makes the likely token nearly certain; high lets unlikely tokens compete | The `temperature` in Ollama's `options` |
 | **Top-k sampling** | Keep only the k highest-probability tokens before sampling | With k=5, only the five most probable next words are considered |
 | **Top-p (nucleus) sampling** | Keep the smallest group of tokens whose combined probability reaches p | With p=0.9, a token at 0.92 alone is kept; ten tokens at 0.09 each are all kept |
@@ -229,7 +232,7 @@ print("alpha =", alpha.tolist())
 print("context =", (alpha[:,None] * v).sum(axis=0).tolist())
 ```
 
-**Semantic search in twenty lines** is just: embed every chunk, embed the query, rank by cosine similarity, and paste the top few into the prompt.  The RAG tutorial and the RAG Knowledge Base lab build that pipeline and measure it.
+**Semantic search** follows from this: embed every chunk, embed the query, rank by cosine similarity, and paste the top few into the prompt.  The RAG tutorial and the RAG Knowledge Base lab build that pipeline and measure it.
 
 ---
 
@@ -245,14 +248,6 @@ Every model begins as the same thing: a next-token predictor trained on text.  T
 | **Vision** | Trained on image-text pairs so images become tokens | Screenshots, diagrams, receipts | Text-only work at a higher cost |
 
 The stages run in order: pretraining, supervised fine-tuning, preference alignment, then (for reasoning and vision models) the extra training that adds the capability.  Read a model picker as a position on that pipeline, not a quality ranking.
-
-<!-- run: id=cs357-tut-modeltypes-practice-viz viz=env -->
-```python
-def add(a, b):
-    return a + b
-
-print(add(2, 3))
-```
 
 ## Practice
 
@@ -274,7 +269,7 @@ You can now predict and control how a model answers.  The next step is serving i
 
 ## Further Reading
 
-- Holtzman et al. "The Curious Case of Neural Text Degeneration." arXiv:1904.09751 (2019).  Nucleus sampling.
-- Mehta et al. "Faith and Fate: Limits of Transformers on Compositionality."  On what chain-of-thought does and does not show.
-- OpenAI. "Learning to Reason with LLMs."  The o1 announcement on outcome-trained reasoning.
-- Karpukhin et al. "Dense Passage Retrieval for Open-Domain Question Answering." arXiv:2004.04906 (2020).  Embeddings in search.
+- Ari Holtzman et al. "The Curious Case of Neural Text Degeneration."  *ICLR* (2020).  The paper that introduced nucleus sampling.
+- Tom Yeh.  *AI by Hand*, softmax worksheets.
+- Melanie Mitchell.  *AI: A Guide for Thinking Humans*, Chapter 3.
+- Ollama parameter reference (the `options` block: `temperature`, `top_k`, `top_p`, `repeat_penalty`, `num_predict`, `seed`, `stop`): https://github.com/ollama/ollama/blob/main/docs/modelfile.mdx#valid-parameters-and-values and the API docs at https://github.com/ollama/ollama/blob/main/docs/api.md

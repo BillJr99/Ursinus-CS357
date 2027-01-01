@@ -1,6 +1,8 @@
 ---
 layout: textbook
 permalink: /Tutorials/LocalModels
+redirect_from:
+  - /Tutorials/Hardware
 title: 'CS357: Foundations of Artificial Intelligence - Running Models Locally: Families, Quantization, and Hardware'
 info:
   coursenum: CS357
@@ -159,7 +161,7 @@ def get_weather(city: str) -> dict:
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localmodels-2) <!-- code-viz link -->
 
-A function-calling fine-tune emits that JSON directly.  In practice a 7B model tuned for tool calls reliably beats a 70B general model on structured tool tasks; the larger model is smarter but does not reliably produce the right shape.
+A function-calling fine-tune emits that JSON directly.  In practice a 7B model tuned for tool calls often beats a 70B general model on structured tool tasks; the larger model is smarter but may not produce the right shape every time.
 
 > Many beginners assume a bigger general model will be better at function calling than a smaller specialized one.  For structured tool calls it is the format training that decides, not the parameter count.
 {: .tb-pitfall data-title="Common Misconception"}
@@ -177,8 +179,12 @@ ollama pull phi4               # ~9 GB, needs 16 GB RAM
 
 # Run each model interactively
 ollama run llama3.2:3b
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localmodels-4) <!-- code-viz link -->
 
-# Or query via Python (pip install openai)
+Or send all five prompts from Python (`pip install openai`):
+
+```python
 from openai import OpenAI
 client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
 
@@ -196,7 +202,6 @@ for prompt in prompts:
     )
     print(response.choices[0].message.content)
 ```
-[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-localmodels-4) <!-- code-viz link -->
 
 *You've succeeded when:* You have a 5x2 comparison table with a 1-5 rating and a one-sentence justification for each cell.
 
