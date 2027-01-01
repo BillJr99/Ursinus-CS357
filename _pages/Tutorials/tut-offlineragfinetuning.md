@@ -4,7 +4,7 @@ permalink: /Tutorials/OfflineRAGFineTuning
 title: "CS357: Foundations of Artificial Intelligence - Offline RAG: Build, Reopen, and Query on Your Own Machine"
 info:
   coursenum: CS357
-  purpose: "To build a retrieval-augmented system that runs with the network unplugged: index a small handbook into a persistent vector store, answer with citations or an honest abstention, and put the same retrieval behind a Pydantic AI agent. No model is fine-tuned."
+  purpose: "To build a retrieval-augmented system that runs with the network unplugged: index a small handbook into a persistent vector store, answer with citations or an honest abstention, and put the same retrieval behind a Pydantic AI agent. The model weights never change."
   eyebrow: "Tutorial"
   numbering: false
 tags:
@@ -473,7 +473,7 @@ The two models also split on the PVC question. `llama3.2` gets Path 1 wrong (a w
 
 *Technical*: a distance cutoff is a coarse filter, not an abstention policy. Name one question where the right chunk was retrieved and the model still got it wrong, and say which half of the system, retrieval or generation, you would change.
 
-*Personal*: before this tutorial, which would you have reached for first to make a model "know" your course handbook, a persistent retrieval index or a model fine-tune? Name the decision you would make for your own project and why.
+*Personal*: you have probably kept a note that went stale. What made you notice, and what would have made the update easier? Connect that to where the fact lives and who updates it.
 
 *Societal*: a model that cites sources in the right format looks trustworthy even when the source does not exist. Who is harmed when a format is mistaken for evidence, and whose job is it to check?
 
