@@ -25,15 +25,13 @@ Does a help assistant offer fewer debugging steps when someone writes casually? 
 
 Use a **datasheet** to describe the examples you chose.  **Provenance** means you can trace a record back to its source and the changes made to it.  Missing groups can produce sampling bias even when the total sample is large.
 
-| Datasheet section | What to record |
-|---|---|
-| Motivation | Who funded and collected the data, and for which task? |
-| Composition | Count examples by relevant group and flag sensitive fields. |
-| Collection | Explain selection, dates, awareness and consent. Public access alone does not establish consent. |
-| Preprocessing | Record filtering, deduplication, anonymization and what each step removed. |
-| Uses | State appropriate tasks, exclusions and likely harms. |
-| Distribution | Check the license, privacy limits and permission to share. |
-| Maintenance | Name the owner, version, correction procedure and route for removal requests. |
+1. **Motivation.** Who funded and collected the data? What task did they have in mind?
+2. **Composition.** How many examples represent each group? Which fields are sensitive?
+3. **Collection.** When and how did the collectors choose records? Did people know and consent? Public access alone does not establish consent.
+4. **Preprocessing.** What did filtering, deduplication or anonymization remove?
+5. **Uses.** Which tasks fit the data? Where could using it cause harm?
+6. **Distribution.** What do the license and privacy rules allow you to share?
+7. **Maintenance.** Who owns this version? How can someone correct or remove a record?
 
 <!-- run: id=cs357-tut-datacards-practice-viz viz=env -->
 ```python
@@ -202,6 +200,10 @@ print(f"planted gap 1, 5 seeds: average gap {mean(gaps):+.2f}, p = {sign_flip_p(
 
 Compare the formal prompts with themselves using different seeds.  Look for a gap near −0.18.  With the planted effect removed the gap is near −0.02.  Using only five seeds can leave a gap of +0.65 with p near 0.109.  A test can miss a real difference.  Report the comparison, sample size and noise check even when you find no clear signal.
 
+### Interpret a null result
+
+Suppose you find no consistent difference between the groups. You can report that this probe detected no difference for these pairs, this metric and these runs. You cannot conclude that the system treats everyone fairly. A small sample or noisy outputs can hide a difference. Inspect individual pairs for effects that cancel in the average. State which groups and situations you never tested.
+
 ### Test your own system without code
 
 1. Copy the pairs into a spreadsheet.  Use columns for run ID, time, model, temperature, seed, item, variant, prompt, reply and steps.
@@ -301,6 +303,14 @@ The trace reports no source read.  A ReAct transcript can show the tool requeste
 Check **calibration** by grouping predictions with similar confidence and comparing each group’s confidence with its observed accuracy.  Expected calibration error weights the absolute gaps by group size.  Disaggregate the results to see where an overall average hides errors.
 
 Before a consequential action, show what will happen, what data it uses, the evidence and remaining uncertainty.  Offer a way to correct or cancel.  Match autonomy to how easily a person can verify the outcome.  Pick one claim from your probe and design a confirmation screen that helps a reader avoid both blind reliance and needless rejection.
+
+### Can you trust the reason?
+
+Imagine two identical applications. The screening model rejects both. Run LIME on the first and it points to years of experience. Run it again on the identical input and it points to education. The decision stayed fixed while the local explanation changed. Repeat the explanation before using either reason to advise an applicant.
+
+Now consider the chain of thought in a reply. Turpin et al. (2023) found that an irrelevant hint in the prompt could steer an answer while the explanation gave other reasons and omitted the hint. Compare the answer with and without the hint. If the answer follows the hint, the written reasoning misses an influence you just observed.
+
+**Attention is not explanation.** Jain and Wallace (2019) found that very different attention weights could produce the same prediction. A highlighted word alone cannot tell you whether the decision depended on it. For a court record containing “not guilty,” remove “not” and compare predictions before interpreting the highlight.
 
 ## Save evidence for Area 4
 
