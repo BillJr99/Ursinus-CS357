@@ -238,7 +238,7 @@ Then `opencode service set env MY_API_KEY "..."` and `opencode service start`.  
 
 A **skill** adds instructions the model may load; a **plugin** adds code that runs whether the model likes it or not.  A skill is a directory holding a `SKILL.md`; there is no install command, because opencode reads each `SKILL.md` and offers the skill when its `description` matches.  Put project skills in `.agents/skills/` and user skills in `~/.config/opencode/skills/`.  Two rules cause almost every failure: the directory name must match `name:`, and the `description` names the occasion, not the topic.  [Agent Skills and Plugins]({{ site.baseurl }}/Tutorials/AgentSkills) covers authoring one worth installing.
 
-A plugin is JavaScript or TypeScript that runs at defined moments and can refuse a tool call.  This optional one queries each provider on startup and fills the `models` map, so you do not hand-edit it after every `ollama pull`.  Restart opencode after adding a plugin.
+A plugin is JavaScript or TypeScript that runs at defined moments and can refuse a tool call.  This optional one queries each provider on startup and fills the `models` map, so you do not hand-edit it after every `ollama pull`.  It needs opencode 1.18.29+ on v1 or 2.0.x on v2.  Restart opencode after adding a plugin.
 
 <!-- run: id=cs357-tut-opencodesetup-14 viz=show -->
 ```json
@@ -249,8 +249,6 @@ A plugin is JavaScript or TypeScript that runs at defined moments and can refuse
 }
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-opencodesetup-14) <!-- code-viz link -->
-
-This optional plugin queries each provider on startup and fills the `models` map, so you do not hand-edit it every time you `ollama pull` something new.  It needs opencode 1.18.29+ on v1 or 2.0.x on v2.  Restart opencode after adding a plugin.
 
 ## 8.  Write `AGENTS.md` and Close the Permission Gates
 
