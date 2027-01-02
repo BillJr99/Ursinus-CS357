@@ -69,7 +69,7 @@ tags:
 
 **Criteria:** Every milestone is evaluated on three dimensions, approach (was the work deliberate and grounded?), professionalism and process (did the team follow its playbook?), and product (does the artifact serve its audience?); see the rubric below for the full breakdown.
 
-> **Time budget.** About two to three hours per person each week whenever a milestone is open.  The survey and the charter are under an hour each, the stakeholder brief and the proposal run several hours, and the sprints are the largest block; the [Final Project milestone timeline]({{ site.baseurl }}/Projects/FinalProject#milestone-timeline) carries the sprint budget.
+> **Time budget.** About two to three hours per person each week while a milestone is open; the [Final Project milestone timeline]({{ site.baseurl }}/Projects/FinalProject#milestone-timeline) carries the sprint budget.
 
 ## Assignment Goals
 
@@ -157,11 +157,11 @@ Every artifact below has its own assignment or activity page.  The table is the 
 | 11 | **Charter revisit** | Midpoint: the team re-reads its charter, discusses what held and what did not, and files a revision. | [Team Charter and Norms activity]({{ site.baseurl }}/Tutorials/AgentTeams#writing-and-revisiting-a-team-charter) |
 | 12 | **Intra-team check-in 2** | Submit the signed progress report and confidential pulse, including peer evaluation. | [Check-ins]({{ site.baseurl }}/Projects/Teams#5-check-ins) |
 | 13 | **Proposal** | Draft October 29, revision November 5. Use the literature review and stakeholder brief. | [Proposal]({{ site.baseurl }}/Projects/FinalProjectProposal) |
-| 14 | **Sprints 1-3** | Rotate roles, demonstrate progress, evaluate the result and ask the partner for feedback. | [Sprint checkpoints]({{ site.baseurl }}/Projects/FinalProject#sprint-checkpoints) |
+| 14 | **Sprints 1-3** | Three sprints with rotating roles and a partner feedback pass at each boundary. | [Sprint checkpoints]({{ site.baseurl }}/Projects/FinalProject#sprint-checkpoints) |
 | 15 | **Peer review round 2** | Cross-team SQR critique of the proposals, in class at the *Project Sprint* session. | [Structured Peer Review activity]({{ site.baseurl }}/Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins) |
 | 16 | **Sprint check** | Prepare your evidence line and demo for the combined ten-minute check.  The December 1 check includes the Sprint 3 pulse. | [Sprint Check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) |
 | 17 | **Gallery walk + peer review round 3** | Walk each other's work with SQR cards at the final studio. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
-| 18 | **Final submission and Demo Day** | The final project is due on the last day of class, and teams present on final exam day: a technical demo, a non-technical stakeholder-facing segment, a disseminable artifact, and the Responsible AI Report on the team's own work. Demo Day is also the team's deliberate adjourning: the final reflection, contribution statements, and your professional portfolio artifact close the thread. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
+| 18 | **Final submission and Demo Day** | The thread closes at the final submission on the last day of class and Demo Day on final exam day. The presentation, partner-facing artifact, Responsible AI Report, reflection, contribution statements, and portfolio artifact are specified on the Final Project page. | [Final Project]({{ site.baseurl }}/Projects/FinalProject#phase-5-final-submission-and-demo-day-45-points) |
 
 The [Final Project milestone timeline]({{ site.baseurl }}/Projects/FinalProject#milestone-timeline) carries the sprint boundaries. Send a private pulse at each deadline.
 
@@ -232,7 +232,7 @@ Show your approach in steps 4 through 8, 10 and 13.  Document your process from 
 
 1.  **Milestones are evaluated on approach, professionalism/process, and product, in that order of emphasis early on.** Early milestones weight the *how* heavily; the final project weights the *what* more. A team that interviews thoughtfully, logs its decisions, and reports honestly will outscore a team with a slicker artifact and no visible process.
 2.  **Your final-project grade combines team output, individual contribution, and individual understanding.** See [How the Grade Works]({{ site.baseurl }}/Projects/FinalProject#how-the-grade-works); riding along is not a strategy, and neither is doing everything yourself.
-3.  **Authorship and AI use are always visible.** Every team document names a **primary author for each section** (every student is primary author of at least one section of every team document), and every milestone carries an **AI-use disclosure**: what was AI-assisted, with what tool, and how the team verified the output. Disclosed, verified AI assistance is a professional practice; undisclosed AI assistance is an integrity violation.
+3.  **Authorship and AI use are always visible.** Every team document names a **primary author for each section**, and every milestone carries an **AI-use disclosure**. The standing rules are on the [Final Project page]({{ site.baseurl }}/Projects/FinalProject#two-standing-rules); disclosed, verified assistance is professional practice, and undisclosed assistance is an integrity violation.
 
 ### The Same Artifact, Read More Than Once
 
