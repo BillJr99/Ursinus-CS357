@@ -18,6 +18,12 @@ The reason is cost.  In ordinary software a mistake gets cheaper to fix the earl
 
 You already own one of the two artifacts this scales up: the charter you wrote in *How I AI*, which settles a project's recurring questions once.  The other is the start, stop, restart, and handoff protocol you write as a `SKILL.md` later in the term; today's protocol section is a first draft of it, written while the design is still cheap to change.  Both become rows in one table for the system your team proposed.
 
+**Learning Goals:**
+- Right-size the design of an agent system before building it.
+- Fill the agent table: one row per agent, what it can touch, how it fails, and how you undo it.
+- Run a pre-mortem and a cross-team design critique on the plan.
+- Draft the start, stop, restart, and handoff protocol while the design is still cheap to change.
+
 ---
 
 ## Directions and Group Roles
