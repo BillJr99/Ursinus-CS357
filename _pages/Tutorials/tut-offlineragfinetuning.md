@@ -515,13 +515,13 @@ For a company policy assistant, RAG usually beats fine-tuning: policies change, 
 
 ## LoRA: Fine-Tuning at Low Cost
 
-Full fine-tuning updates every weight in the model.  **LoRA (Low-Rank Adaptation)** freezes them all, and trains two small matrices beside each large one that you choose.  For a frozen weight matrix $W \in \mathbb{R}^{d \times k}$, it trains $A \in \mathbb{R}^{d \times r}$ and $B \in \mathbb{R}^{r \times k}$ with a small rank $r$, and the layer computes
+Full fine-tuning updates every weight in the model.  **LoRA (Low-Rank Adaptation)** freezes them all, and trains two small matrices beside each large one that you choose.  For a frozen weight matrix $$W \in \mathbb{R}^{d \times k}$$, it trains $$A \in \mathbb{R}^{d \times r}$$ and $$B \in \mathbb{R}^{r \times k}$$ with a small rank $$r$$, and the layer computes
 
 $$
 Wx + \frac{\alpha}{r}ABx
 $$
 
-where $\alpha$ is a scaling constant that you choose.  For example, a $4096 \times 4096$ matrix holds 16,777,216 weights.  At rank 16, LoRA trains $2 \times 4096 \times 16 = 131{,}072$, or about 0.78% as many.  **QLoRA** saves more memory by storing the frozen weights in 4 bits.
+where $$\alpha$$ is a scaling constant that you choose.  For example, a $$4096 \times 4096$$ matrix holds 16,777,216 weights.  At rank 16, LoRA trains $$2 \times 4096 \times 16 = 131{,}072$$, or about 0.78% as many.  **QLoRA** saves more memory by storing the frozen weights in 4 bits.
 
 The result is an **adapter**: a few megabytes of files that work only with the exact base model they were trained on, and only while they are loaded or merged into the weights.  An adapter learns format more readily than facts, so a wrong answer can come back looking more trustworthy.
 
