@@ -161,7 +161,7 @@ Moved here from the *Coding Agents* activity so the deck stays short; the exerci
 
 A **hook** runs inside the harness, before the tool executes, on the actual arguments the model produced.  It returns allow or deny with a reason, and the model cannot skip it.  Use rules for what the agent should prefer and hooks for what must hold every time.
 
-### The opencode plugin gate (the one you run)
+## The opencode plugin gate (the one you run)
 
 OpenCode 1.19.6 loads every `.ts` and `.js` file in `.opencode/plugins/`; the default export needs an `id` and a `server()` returning the hooks, and a throw inside one is the refusal.  Put this at `.opencode/plugins/block-rm.js`:
 
@@ -188,7 +188,7 @@ export default {
 
 The hook sees the command the model produced, not its description.  **Run B below is a real OpenCode 1.19.6 run; the model is a local stub, scripted to ask for the same command as in Run A, and the gate is the plugin above.**
 
-### The same rule as a `permission` block
+## The same rule as a `permission` block
 
 opencode also expresses the gate as a `permission` block in `opencode.json`: values are `allow`, `ask`, or `deny`, keys are tool names, a value may be a pattern map, and the last match wins.
 
@@ -205,7 +205,7 @@ opencode also expresses the gate as a `permission` block in `opencode.json`: val
 
 A pattern matches whole commands, so a longer line still needs the plugin.  **OpenCode Studio, Part 3b, asks you to build this gate** for your own project.
 
-### The Claude Code `PreToolUse` hook (second example)
+## The Claude Code `PreToolUse` hook (second example)
 
 Claude Code blocks the same way from `.claude/settings.json`, by exiting the hook script with 2:
 
