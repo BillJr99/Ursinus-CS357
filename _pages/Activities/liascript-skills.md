@@ -16,6 +16,12 @@ In *Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log*
 
 We read a skill to predict when it fires, design one spec-first (job, trigger, instructions, test), and measure it with and without on two local models against a six-item rubric.
 
+**Learning Goals:**
+- Explain what a skill is and the four ways to instruct an agent.
+- Write a skill spec-first: job, trigger, instructions, and a test for each rule.
+- Measure a skill with and without on two local models against a six-item rubric.
+- Name what a hook enforces that a skill only requests.
+
 ---
 
 ## Directions and Group Roles
