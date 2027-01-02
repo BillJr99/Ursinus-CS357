@@ -278,3 +278,10 @@ Each member answers both, under their own name, in the Phase 2 PDF, keyed to the
 
 ---
 
+
+## Self-Check Before You Submit
+
+- [ ] Each annotation notes how I found the source (database, search terms, or citation chain).
+- [ ] We noted honestly where our sources are weakest.
+- [ ] If nothing about the plan changed, we have said why the sources leave it standing.
+- [ ] Every claim traces to a citation, and every citation traces to a source someone on the team read.
