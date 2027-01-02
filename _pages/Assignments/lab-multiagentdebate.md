@@ -119,7 +119,7 @@ The lab is worth 115 points in two hand-ins.  The [course schedule]({{ site.base
 | First draft | A complete attempt at Parts A to C: each Practice run saved, and the readme started with your path, your plan, and the commands | 15 | The first draft rubric below |
 | Final | The finished lab, with a note on how the draft feedback changed your work | 100 | The rubric rows above |
 
-The first draft is scored 1 to 3 in five categories, for 15 points, and the usual late penalty of 10% per day applies to it as to all work.  I return written feedback, and the final is graded partly on how you used it.
+The first draft is scored 1 to 3 in five categories, for 15 points, and the usual late-work policy applies to it as to all work.  I return written feedback, and the final is graded partly on how you used it.
 
 ---
 

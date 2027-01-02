@@ -125,7 +125,7 @@ This lab has three hand-ins, and the lab is worth 115 points in all. The [course
 | First draft | A complete attempt at the rest: the persona and two tools, the five-task evaluation with one mitigation, and the writeup | 15 | The first draft rubric below |
 | Part 2 final | The revised persona, evaluation, and writeup, with a short note on how the draft feedback changed the work | 65 | The rubric rows above |
 
-The first draft is scored 1 to 3 in five categories, for 15 points, and the usual late penalty of 10% per day applies to it as to all work. I return written feedback on it, and the final is graded partly on how you used that feedback. Part 1 is the loop checkpoint; the draft and the final cover the rest of the lab.
+The first draft is scored 1 to 3 in five categories, for 15 points, and the usual late-work policy applies to it as to all work. I return written feedback on it, and the final is graded partly on how you used that feedback. Part 1 is the loop checkpoint; the draft and the final cover the rest of the lab.
 
 **Project tie-in.**  Choose a persona and one tool that your team's outside partner or project track could use, and say in the writeup how the agent would help them. The agent is a first step toward the project, not a separate exercise.
 

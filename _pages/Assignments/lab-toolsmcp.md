@@ -98,7 +98,7 @@ This lab has three hand-ins, and the lab is worth 115 points in all. The [course
 | First draft | A complete attempt at the rest: the credential and narrowing evidence and the five writeup questions | 15 | The first draft rubric below |
 | Part 2 final | The revised writeup, with a short note on how the draft feedback changed the work | 65 | The rubric rows above |
 
-The first draft is scored 1 to 3 in five categories, for 15 points, and the usual late penalty of 10% per day applies to it as to all work. I return written feedback on it, and the final is graded partly on how you used that feedback. Part 1 is the connection checkpoint; the draft and the final cover the rest of the lab.
+The first draft is scored 1 to 3 in five categories, for 15 points, and the usual late-work policy applies to it as to all work. I return written feedback on it, and the final is graded partly on how you used that feedback. Part 1 is the connection checkpoint; the draft and the final cover the rest of the lab.
 
 **Project tie-in.** Choose a server, and one tool it offers, that your team's outside partner or project track could use, and say in the writeup how connecting to it would help them. The connection is a first step toward the project, not a separate exercise.
 

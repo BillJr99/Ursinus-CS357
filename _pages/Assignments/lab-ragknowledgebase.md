@@ -108,7 +108,7 @@ This lab has two hand-ins, and the lab is worth 115 points in all. The [course s
 | First draft | A complete attempt at the whole lab: the corpus and index, the agent, the three golden questions with their checks, and the writeup | 15 | The first draft rubric below |
 | Final | The revised lab, with a short note on how the draft feedback changed the work | 100 | The rubric rows above |
 
-The first draft is scored 1 to 3 in five categories, for 15 points, and the usual late penalty of 10% per day applies to it as to all work. I return written feedback on it, and the final is graded partly on how you used that feedback.
+The first draft is scored 1 to 3 in five categories, for 15 points, and the usual late-work policy applies to it as to all work. I return written feedback on it, and the final is graded partly on how you used that feedback.
 
 **Project tie-in.** Use your team's stakeholder material (interview notes, your partner's public documents, your evidence folder) as the corpus, where your partner agreed to share it, and say in the writeup how the agent would help them. The lab is a first step toward the project, not a separate exercise. Leave out personal details about the people you interviewed.
 
