@@ -12,7 +12,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Project Studio and Gallery Walk
 
-This deck covers two sessions: *Project Studio and Gallery Walk*, and *Project Studio: Final Integration and Demo Rehearsal* (see the Session Two section below).  Today the classroom becomes a studio.  The *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* session gave you an audited judge and a threat model; today you show the result.  You get structured work time, a formal gallery walk (a peer review where teams rotate through each other's live demos), and a release-readiness checklist that turns the feedback into your final sprint's backlog.  We take today in this order: stand-up, gallery walk, triage, release checklist.
+This deck covers two sessions: *Project Studio and Gallery Walk*, and *Project Studio: Final Integration and Demo Rehearsal* (the rehearsal steps are in the [Demo Day guide](https://www.billmongan.com/Ursinus-CS357/Tutorials/DemoDay)).  Today the classroom becomes a studio.  The *Project Sprint* session gave you an audited judge and a threat model; today you show the result.  You get structured work time, a formal gallery walk, and a release-readiness checklist that turns the feedback into your final sprint's backlog.  We take today in this order: stand-up, gallery walk, triage, release checklist.
 
 ---
 
@@ -42,21 +42,13 @@ Anything marked self-paced is for outside class, and nothing graded assumes it.
 1. Stand-up (section 1), with your artifact already displayed and your SQR (Strength, Question, Risk) cards in hand
 2. Gallery walk (section 2): every team sees every other team's work
 3. Triage (section 3): sort what the walk surfaced into a dated backlog
-4. Release readiness checklist (section 4) and one commitment per team for the next session
-
----
-
-## Session Two: Final Integration and Demo Rehearsal
-
-The second session is a rehearsal, not a work session.  The rehearsal rule: if your system does not run end to end at the start of class, that is the thing to fix, before anything else on the backlog.  Skip the gallery walk (section 2) in this second session and run these numbered sections in order: the stand-up in section 1, with the current number from your harness; triage in section 3, applied to whatever your integration work surfaced since the gallery walk; the release readiness checklist in section 4, which the Evaluator signs off with evidence; and Exercise 3, the 90-second explainability story, repeated until every teammate can deliver it solo.
+4. Release readiness checklist (in the [Demo Day guide](https://www.billmongan.com/Ursinus-CS357/Tutorials/DemoDay)) and one commitment per team for the next session
 
 ---
 
 ## Model 1: Stand-Up and Readiness Assessment
 
 Stand-ups exist to surface the truth quickly.  In this first section, each team answers four fixed questions, no more.  You use the stand-up to put the current state of your project in the room: real metrics, real blockers, and the single riskiest unfinished piece.  Getting this right before the gallery walk helps you point visitors at the things that most need feedback.
-
-The instinct to say "it's going pretty well" instead of "the evaluation harness reports 41%" is understandable but counterproductive.  The point of a stand-up is to get the real number into the room so the team and the instructor can help.  Think of it as a 120-second system health check: inputs (what you did), outputs (what the numbers say), and blockers (what is in the way).
 
 ### 1.  Stand-Up
 
@@ -81,8 +73,6 @@ Each team answers exactly four questions at the board: What works end-to-end tod
 *You have put your team's blockers and metrics on the table in the stand-up.  Now leave your station to evaluate other teams' work critically, and host visitors at your own.  The gallery walk gives everyone a structured role and a specific three-field card to fill out, so no feedback is wasted on vague praise.*
 
 ## Model 2: Gallery Walk Protocol
-
-The gallery walk is structured so that you get useful feedback rather than polite feedback.  The card format forces specificity.  "Good job on the UI" does not help anyone; "the citation pane made the RAG answer checkable in one glance" is a named strength that can be preserved and built on.  In the same way, "the demo looked fine" is not a risk assessment; "the system fails silently when retrieval returns nothing" is a named risk with a clear fix path.
 
 ### 2.  Gallery Walk Protocol
 
@@ -118,7 +108,7 @@ Hosts demonstrate honestly.  Every station must show at least one *known failure
 
 ---
 
-> **Common Misconception:** Students sometimes treat the gallery walk card as a formality and write vague feedback ("nice work," "interesting approach") to avoid seeming critical.  This defeats the purpose of the exercise.  Vague positive feedback gives the receiving team nothing to act on.  The most useful feedback you can give is a concrete risk or a real question: something the team can investigate and either fix or explicitly disclose.  Kindness and specificity are not opposites.
+> **Common Misconception:** "The gallery walk card is a formality, so vague praise is fine." Vague positive feedback gives the receiving team nothing to act on.  The most useful feedback you can give is a concrete risk or a real question: something the team can investigate and either fix or explicitly disclose.  Kindness and specificity are not opposites.
 
 ---
 
@@ -158,36 +148,6 @@ Print this (or copy it into your team's living document) and fill one row per pi
 ---
 
 *With your backlog triaged and your disclosures drafted, the final step is a formal readiness check.  The Evaluator's sign-off is valid only if each "Yes" comes with evidence (a time, a link, a run result) and not confidence alone.*
-
-## 4.  Release Readiness Checklist
-
-Before demo day, every team verifies each item and the Evaluator signs off on it.  "Yes" requires evidence (a number, a transcript, a test run), not belief alone.
-
-| Item | Check | Evidence Required |
-|------|-------|-------------------|
-| 1. The end-to-end happy path runs from a fresh start in under 3 minutes | Yes / No | Time it, with a teammate watching the clock |
-| 2. The evaluation table (harness, metrics, monolith baseline comparison) is current and in the repository | Yes / No | Link to the file in the repository; confirm the date on the most recent run |
-| 3. The governance document's sections 3 through 7 match what the system actually does today | Yes / No | Read sections 3-7 aloud and check each claim against the current system |
-| 4. One failure case is rehearsed and its disclosure is worded | Yes / No | The Scribe can read the disclosure wording from the triage table |
-| 5. Every teammate can deliver the 90-second explainability story solo | Yes / No | Each teammate delivers it once to the rest of the team before leaving today |
-| 6. Reproducibility: seeds fixed, model versions pinned and listed, setup steps tested by the teammate who did not write them | Yes / No | The teammate who did not write the README has successfully set up the system from scratch |
-
-The Evaluator signs off only when all six items are Yes with evidence.  A partial checklist is not done.
-
-### Examples of Acceptable Evidence
-
-| Item | Acceptable evidence | Not acceptable |
-|------|---------------------|----------------|
-| 1. Happy path in under 3 minutes | "Fresh clone to answer: 2 min 41 s, timed by Sam on the Scribe's laptop." | "It runs pretty fast." |
-| 2. Evaluation table current | A link to `eval_results.md` in the repository, with the date of the last run (and the commit that produced it). | A table that lives only in a slide, or one last run in October. |
-| 3. Governance document matches the system | "Read sections 3 to 7 aloud; section 5 said the system logs prompts, so we checked the log file and it does." | "We wrote it carefully." |
-| 4. One failure rehearsed, disclosure worded | The disclosure sentence in the triage table, and the input that triggers the failure, which the team showed once. | A failure the team can describe but cannot reproduce. |
-| 5. Everyone can give the 90-second story | Each teammate delivered it once to the rest of the team, with a time (for example 1:22) and the Evaluator's note. | "We all know how it works." |
-| 6. Reproducible | "Priya, who did not write the README, set it up from scratch on her own laptop; the seed is 42, the model is llama3.2, and the dependencies are pinned in `requirements.txt`." | "It works on my machine." |
-
-[[___ Evaluator sign-off and notes here ___]]
-
----
 
 ## Exercises
 
@@ -259,7 +219,7 @@ Write a combined reflection of 150-200 words addressing at least two of the thre
 
 ---
 
-## 5.  Further Reading
+## Further Reading
 
 - Your project specification's presentation rubric, reread before Demo Day.
 - Amershi et al. "Guidelines for Human-AI Interaction."  *CHI* (2019), for last-mile demo polish.
