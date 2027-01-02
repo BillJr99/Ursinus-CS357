@@ -8,42 +8,77 @@ info:
   tilt:
     task: "Run the starter, change one line and test the result on examples you invent."
     criteria: "Show what stayed the same, what changed and which outputs support your conclusion."
-  points: 90
+  points: 100
   goals:
     - To save a reusable skill and compare two versions in the course workbench
     - To isolate one change and test it on new inputs
     - To explain a limitation using the recorded results
   rubric:
-    - weight: 35
+    - weight: 30
       description: "One change and a prediction"
       preemerging: "No change is shown."
       beginning: "Several instructions change at once."
       progressing: "One change is clear but the prediction is too general to test."
       proficient: "Show the original and revised line and predict an observable difference."
-    - weight: 20
+    - weight: 17
       description: "Baseline and comparison"
       preemerging: "No runs or documented fallback are submitted."
       beginning: "Only one version has saved results."
       progressing: "Both versions have results, but a run is missing or the model or input differs between versions."
       proficient: "Save both SKILL.md files and four outputs from the same workbench model on two matched inputs. If the tool fails, document the failure and supply the corresponding paper traces."
-    - weight: 30
+    - weight: 25.5
       description: "Tests you designed"
       preemerging: "No new input is tested."
       beginning: "Only one new input is tested."
       progressing: "Two inputs are tested but a prediction or result is missing."
       proficient: "Test both versions on two new inputs, including one that challenges your change. Compare each prediction with what happened."
-    - weight: 15
+    - weight: 12.5
       description: "Evidence and revision"
       preemerging: "No conclusion is supplied."
       beginning: "The conclusion states a preference without evidence."
       progressing: "The conclusion cites a result but omits a limitation or the revision note."
       proficient: "Use a result to explain where the change helps or fails. Identify a limitation and explain your response to feedback."
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
+  first_draft:
+    description: "A complete paper attempt at the study planner change, scored 1 to 3 in each category. I return written feedback; use it in the revision."
+    rubric:
+      - description: "Baseline run"
+        one: "No baseline is recorded."
+        two: "A baseline is recorded but the minutes do not add up or a task is missing."
+        three: "The baseline records both tasks with minutes scheduled and still needed, and they add up to the time available."
+      - description: "One change"
+        one: "No change is shown, or several lines differ."
+        two: "One line differs, but the old and the new version are not both shown."
+        three: "The original and revised rule 1 are both shown, and only one line differs."
+      - description: "Prediction"
+        one: "No prediction is recorded."
+        two: "A prediction is recorded after the second run, or it is too general to test."
+        three: "A prediction about which task finishes is recorded before the second run."
+      - description: "Second result"
+        one: "No second run is recorded."
+        two: "A second run is recorded but the result is incomplete or not compared with the prediction."
+        three: "The second run is recorded and compared with the prediction, whether the prediction was right or wrong."
+      - description: "Submitted on time"
+        one: "Submitted two or more days late, or not at all."
+        two: "Submitted up to one day late."
+        three: "Submitted on or before the due date and time."
 tags:
   - skills
   - prompting
 ---
 
-## August 25 to September 1 | Individual draft, 10 points
+## August 25 to September 1 | Individual draft, 15 points
 
 A skill is a set of instructions you can reuse. For the draft, act as the agent using paper or a text editor. For the revision, use the workbench from September 1. You need no programming or OpenCode Studio lab experience.
 
@@ -72,9 +107,9 @@ Now make your **baseline run**. Plan 30 minutes for outlining an essay (25 minut
 
 Change just rule 1. For example, try the shorter task first, keeping the original order for ties. Predict which task will be finished. Run the same 30-minute example again and record what happened.
 
-Submit your baseline, the old and new line, your prediction and the second result. A [complete attempt]({{ site.baseurl }}/Assignments/Draft) earns 10 points. Missing or incomplete drafts earn zero. A prediction can be wrong and still earn full credit.
+Submit your baseline, the old and new line, your prediction and the second result. The first draft rubric below scores each part 1 to 3, for 15 points. A prediction can be wrong and still earn full credit.
 
-## September 1 to 8 | Individual revision, 90 points
+## September 1 to 8 | Individual revision, 100 points
 
 ### Save both versions
 

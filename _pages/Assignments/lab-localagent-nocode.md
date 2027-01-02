@@ -152,6 +152,6 @@ This is Part 3 run through the UI: a fixed task set, a defined metric, an accura
 
 Apply one focused skill from [Matt Pocock's skills](https://github.com/mattpocock/skills) or [Poteto's Noodle skills](https://github.com/poteto/noodle/tree/main/skills) to a small change in your agent (a testing skill for the task-set checks, a review skill for the tool descriptions).  Record the skill, the change, and how you checked it.
 
-**The first draft.**  Hand in a complete attempt at the whole lab (Part 1 evidence, both exported Models, `tool-config-notes.md`, `task_set.md`, `structured-output-runs.json`, `transcripts/`, the failure excerpt, the readme).  A complete attempt earns the 10 draft points; an incomplete or late draft earns zero.  I return written feedback.
+**The first draft.**  Hand in a complete attempt at the whole lab (Part 1 evidence, both exported Models, `tool-config-notes.md`, `task_set.md`, `structured-output-runs.json`, `transcripts/`, the failure excerpt, the readme).  The first draft rubric on the main page scores it 1 to 3 in five categories, for 15 points.  I return written feedback.
 
 **Part 2.**  Revise the persona, tools, evaluation, and writeup using the draft feedback, and add a short note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/LocalAgent#self-check-before-you-submit) on the main page.

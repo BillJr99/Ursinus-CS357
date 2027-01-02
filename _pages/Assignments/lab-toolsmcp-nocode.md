@@ -154,6 +154,6 @@ When you are done, sign out: `opencode mcp logout <name>` for browser sign-in se
 
 > **You should see.**  An `ls -l` line showing that the credential file exists, which goes in your submission, and, after you sign out and revoke, the app no longer listed in the service's account settings.  For a no-sign-in server, there is no file to find; say so in Part C.
 
-**The first draft.**  Hand in a complete attempt at the whole lab: the reviewed `opencode.json`, the exported session showing discovery, one invocation, and a question where the tool did not fire, the credential evidence from Step B.5, and answers to the five Part C questions on the main page.  A complete attempt earns 10 points; an incomplete or late draft earns zero.  I return written feedback.
+**The first draft.**  Hand in a complete attempt at the whole lab: the reviewed `opencode.json`, the exported session showing discovery, one invocation, and a question where the tool did not fire, the credential evidence from Step B.5, and answers to the five Part C questions on the main page.  The first draft rubric on the main page scores it 1 to 3 in five categories, for 15 points.  I return written feedback.
 
 **Part 2.**  Revise the writeup using the draft feedback, and add a note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/ToolsMCP#self-check-before-you-submit) on the main page.

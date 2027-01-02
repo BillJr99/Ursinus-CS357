@@ -9,7 +9,7 @@ info:
   tilt:
     task: "With your standing team, write a 2-3 page proposal that declares your Final Project direction (A, B, or C), grounds it in your Stakeholder Brief and an initial evidence base, sketches the implementation and assessment plan with a GANTT-style timeline, includes the direction-specific elements, and discloses AI use."
     criteria: "I grade this on three course families worth 60% of it: Approach (a defended direction and argued design decisions), Process and Professionalism (authorship, timeline, signatures, check-in, and disclosure), and Plan Quality (scope, feasibility, and stakeholder grounding).  The other 40 percent come from the four AAC&U VALUE Problem Solving criteria that a plan can demonstrate.  The rubric below breaks it down in full."
-  points: 22.5
+  points: 25
   goals:
     - To declare one Final Project direction and defend it against the two you did not choose, naming what your team gains and gives up
     - To carry the stakeholder problem forward from the Stakeholder Brief into a scoped, buildable plan, and to state the gap the project addresses specifically enough that the team can cite evidence from the Literature Review (Goals 11, 12)
@@ -18,48 +18,83 @@ info:
     - To anticipate failure before it happens through a pre-mortem, a preliminary risk hypothesis, or a verified gap, depending on direction
     - To practice visible, professional team process at the first milestone of the project, with per-section primary authorship, all-member signatures, and an honest AI-use disclosure (Goal 13)
   rubric:
-    - weight: 22
+    - weight: 19
       description: Approach, a defended direction and argued design decisions
       preemerging: No direction is declared, or a direction is named with no reasoning; design decisions are absent or are unexplained defaults; the direction-specific proposal elements are missing
       beginning: A direction is declared but the justification is generic ("it seemed most interesting") rather than tied to the team's stakeholder problem or capabilities; design choices are asserted rather than argued; several direction-specific elements are missing or filled in with placeholders
       progressing: The direction is declared and reasonably defended, most major design decisions are justified with reference to course patterns or evidence, and the direction-specific elements are present and substantially complete, with minor gaps in how the alternatives were weighed or in the specificity of one or more elements
       proficient: The direction is declared and defended against the two rejected alternatives in terms of the team's stakeholder problem and capabilities; every major design decision names the alternative that was rejected and the course pattern, principle, or evidence that motivated the choice; and all direction-specific elements are complete and specific (Direction A - an agent design table with per-agent temperature justification and isolated evaluations, a defended topology, a memory and context plan, a 5-row pre-mortem each with its owning checker or gate, and an evaluation plan naming the baseline and numeric metrics; Direction B - a named deployed system with an identified operator, affected populations traced to decisions, a framework choice defended against the two alternatives, a written-in-advance risk hypothesis, and two independent sources evidencing sufficient public information; Direction C - a stranger-legible artifact description, two to three specific user types, an exact install sequence, a gap verified against the closest existing alternative with linked evidence, a one-sentence minimum viable scope with stretch goals, and a governance sketch naming prohibited uses)
-    - weight: 18
+    - weight: 15
       description: Process and Professionalism, authorship, timeline, signatures, check-in, and disclosure
       preemerging: The proposal shows no evidence of team process, no per-section primary authors, no timeline, and no signatures
       beginning: Some process artifacts exist but are thin, the timeline is a list of tasks without owners or sprint boundaries, the role-rotation plan is missing, one or more members are not primary author of any section, or signatures are incomplete
       progressing: Per-section primary authorship, a GANTT-style timeline mapped to the three sprints, a role-rotation plan, and all-member signatures are all present, and the second intra-team check-in was submitted, but one element is thin, late, or inconsistent with what the rest of the proposal says (Goal 13)
       proficient: "Every student is named primary author of at least one section, editable by teammates; the GANTT-style timeline maps tasks to the three sprints with named owners and honest durations, and is consistent with the scope claimed elsewhere in the proposal; the role-rotation plan assigns Coordinator, Builder, Evaluator, and Scribe across sprint boundaries so every member holds every role; the document's version or commit history shows a real drafting trajectory rather than a single late paste; the proposal carries all members' signatures; and the second intra-team check-in was submitted on time and its content is visibly reflected in the proposal's scope (Goal 13)"
-    - weight: 20
+    - weight: 17
       description: "Plan Quality: scope, feasibility, and stakeholder grounding"
       preemerging: The plan is too generic to act on, the scope is unbounded or unrelated to the team's stakeholder, and there is no evidence the work could be completed in three sprints
       beginning: The scope is stated but is either far too large for three sprints or so small it would not exercise the direction's requirements; the stakeholder connection is nominal, a sentence asserting relevance rather than a problem framed in the partner's terms
       progressing: The scope is plausible for three sprints and the plan builds on the Stakeholder Brief and an initial evidence base, but sprint boundaries are uneven, one milestone carries most of the risk, or the account of what the partner's needs imply for scope is thin
       proficient: The scope is specific, accessible, and demonstrably sized to three sprints, with each sprint producing a runnable increment or evidenced stage checkpoint and no single boundary carrying disproportionate risk; the problem appears in the partner's terms, the gap the project addresses is named specifically enough that the Literature Review that follows could confirm or refute it, and the proposal states explicitly what the partner's stated needs imply for scope, including what the team has decided not to do (Goals 11, 12)
-    - weight: 9
+    - weight: 7.5
       description: "Define Problem (AAC&U VALUE Problem Solving); here, the stakeholder problem carried from your Brief into the proposal"
       preemerging: Demonstrates a limited ability in identifying a problem statement or related contextual factors.
       beginning: Begins to demonstrate the ability to construct a problem statement with evidence of most relevant contextual factors, but problem statement is superficial.
       progressing: Demonstrates the ability to construct a problem statement with evidence of most relevant contextual factors, and problem statement is adequately detailed.
       proficient: Demonstrates the ability to construct a clear and insightful problem statement with evidence of all relevant contextual factors.
-    - weight: 7
+    - weight: 6
       description: "Identify Strategies (AAC&U VALUE Problem Solving); here, the directions and architectures you weighed before choosing"
       preemerging: Identifies one or more approaches for solving the problem that do not apply within a specific context.
       beginning: Identifies only a single approach for solving the problem that does apply within a specific context.
       progressing: Identifies multiple approaches for solving the problem, only some of which apply within a specific context.
       proficient: Identifies multiple approaches for solving the problem that apply within a specific context.
-    - weight: 14
+    - weight: 12
       description: "Propose Solutions/Hypotheses (AAC&U VALUE Problem Solving); here, the proposed project itself and its design decisions"
       preemerging: Proposes a solution/hypothesis that is difficult to evaluate because it is vague or only indirectly addresses the problem statement.
       beginning: Proposes one solution/hypothesis that is "off the shelf" rather than individually designed to address the specific contextual factors of the problem.
       progressing: "Proposes one or more solutions/hypotheses that indicates comprehension of the problem. Solutions/hypotheses are sensitive to contextual factors as well as the one of the following: ethical, logical, or cultural dimensions of the problem."
       proficient: "Proposes one or more solutions/hypotheses that indicates a deep comprehension of the problem. Solution/hypotheses are sensitive to contextual factors as well as all of the following: ethical, logical, and cultural dimensions of the problem."
-    - weight: 10
+    - weight: 8.5
       description: "Evaluate Potential Solutions (AAC&U VALUE Problem Solving); here, your pre-mortem, risk hypothesis, or gap verification, and the alternatives you rejected"
       preemerging: "Evaluation of solutions is superficial (for example, contains cursory, surface level explanation) and includes the following: considers history of problem, reviews logic/reasoning, examines feasibility of solution, and weighs impacts of solution."
       beginning: "Evaluation of solutions is brief (for example, explanation lacks depth) and includes the following: considers history of problem, reviews logic/reasoning, examines feasibility of solution, and weighs impacts of solution."
       progressing: "Evaluation of solutions is adequate (for example, contains thorough explanation) and includes the following: considers history of problem, reviews logic/reasoning, examines feasibility of solution, and weighs impacts of solution."
       proficient: "Evaluation of solutions is deep and elegant (for example, contains thorough and insightful explanation) and includes, deeply and thoroughly, all of the following: considers history of problem, reviews logic/reasoning, examines feasibility of solution, and weighs impacts of solution."
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
+  first_draft:
+    description: "A complete attempt at all eight proposal sections, scored 1 to 3 in each category. I return written feedback; use it in the revision."
+    rubric:
+      - description: "Direction defended"
+        one: "No direction declared, or no reasoning."
+        two: "A direction is declared but the justification is generic."
+        three: "The direction is defended against the two rejected alternatives in terms of the team's stakeholder problem and capabilities."
+      - description: "Evidence and grounding"
+        one: "No evidence base, and the plan is unrelated to the stakeholder."
+        two: "The plan cites the Stakeholder Brief or sources, but the gap is generic."
+        three: "The plan carries the stakeholder problem forward and states a specific gap the Literature Review could confirm or refute."
+      - description: "Design decisions argued"
+        one: "Decisions are unexplained defaults."
+        two: "Some decisions are asserted rather than argued."
+        three: "Every major design decision names the alternative rejected and the course pattern, principle, or evidence behind the choice."
+      - description: "Sprint timeline and owners"
+        one: "No timeline or owners."
+        two: "A timeline lists tasks without owners or sprint boundaries."
+        three: "A GANTT-style timeline maps tasks to three sprints with named owners and a role-rotation plan."
+      - description: "Submitted on time"
+        one: "Submitted two or more days late, or not at all."
+        two: "Submitted up to one day late."
+        three: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Agent Teams"
       rlink: "../Tutorials/AgentTeams"
@@ -76,9 +111,9 @@ tags:
   - governance
 ---
 
-**First draft, October 20 to 29.** Submit all eight proposal sections. A [complete attempt]({{ site.baseurl }}/Assignments/Draftproposal) earns 2.5 points. An incomplete or missing draft earns zero. I will return written feedback. The revision opens when the draft is due and closes November 5 for 22.5 points. Include a short note explaining what you changed and why. The ten-day late window does not extend the revision deadline.
+**First draft, October 20 to 29.** Submit all eight proposal sections. The first draft rubric below scores it 1 to 3 in five categories, for 15 points. I will return written feedback. The revision opens when the draft is due and closes November 5 for 25 points. Include a short note explaining what you changed and why. The ten-day late window does not extend the revision deadline.
 
-Write a 2-3 page proposal with your standing team. Declare your direction, state the problem in your partner’s terms, justify your design decisions and name an owner for each task. Use your [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) and [Literature Review]({{ site.baseurl }}/Assignments/LitReview) to support the plan. The proposal earns 25 points including the draft. Three sprint checkpoints earn 10 each. The [final submission and Demo Day]({{ site.baseurl }}/Projects/FinalProject) earn 45.
+Write a 2-3 page proposal with your standing team. Declare your direction, state the problem in your partner’s terms, justify your design decisions and name an owner for each task. Use your [Stakeholder Brief]({{ site.baseurl }}/Assignments/StakeholderBrief) and [Literature Review]({{ site.baseurl }}/Assignments/LitReview) to support the plan. The proposal earns 40 points in all: 15 for the draft and 25 for the revision. Three sprint checkpoints earn 10 each. The [final submission and Demo Day]({{ site.baseurl }}/Projects/FinalProject) earn 45.
 
 Start with your partner interview, lab designs and check-ins.  Settle the scope and name the risks before Sprint 1.
 
