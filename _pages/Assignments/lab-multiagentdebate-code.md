@@ -484,4 +484,4 @@ You should see one line per test, then `Ran N tests` and `OK`.  A test that only
 
 Stuck?  Reread the matching deck on the main page, then come to office hours.
 
-Then go on to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/MultiAgentDebate#self-check-before-you-submit) on the main page.
+Then go on to the [Deliverables]({{ site.baseurl }}/Assignments/MultiAgentDebate#deliverables) on the main page.
