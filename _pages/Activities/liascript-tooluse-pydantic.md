@@ -14,6 +14,12 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 This self-paced extension moved out of [Tool Use and Function Calling](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-tooluse.md), where it was the "Checking Tool Calls With Pydantic" extension. Run the setup cell once, then each cell in order. Run `pip install pydantic` in your course container first.
 
+**Learning Goals:**
+- Write a Pydantic model for a tool's arguments and generate its JSON Schema.
+- Validate a tool call before running it, and send the refusal back to the model.
+- Build a validated tool registry whose tool list comes from the models.
+- Ask for structured output, and tell valid shape from correct meaning.
+
 ## Setup: the class deck's tools
 
 The extension's cells run on their own page. This cell defines the two-tool agent from the class deck, so any cell that refers to `TOOLS`, `REGISTRY` or `agent()` has them.

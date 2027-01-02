@@ -18,6 +18,12 @@ The bench has four parts, built in order: **the shell** (Step 0), **a model serv
 
 Work through the steps in order.  Each practice step shows the command *and* the output you should expect.  If your machine cannot run any part of this, the *Fallbacks* section at the end covers Codespaces and lab machines.
 
+**Learning Goals:**
+- Use the shell commands and the read-before-you-run habit the course relies on.
+- Install Ollama on your host and confirm it serves a model.
+- Create a versioned workspace repository on GitHub and push to it.
+- Install a coding agent, point it at your own model, and hand it one small job.
+
 ## What each step produces for the Overview assignment
 
 Capture the output of each proof command as you go; it is what the Overview assignment asks for.

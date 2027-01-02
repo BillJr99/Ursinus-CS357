@@ -16,6 +16,12 @@ In *Hallucinations and Evaluating Agent Outputs*, you matched tool use to the ha
 
 This session connects to the [Local Agent lab](https://www.billmongan.com/Ursinus-CS357/Assignments/LocalAgent); the [Tools and MCP lab](https://www.billmongan.com/Ursinus-CS357/Assignments/ToolsMCP) builds on it and on the MCP session.
 
+**Learning Goals:**
+- Explain why structured function calling beats parsing free text for a call.
+- Write a tool schema and read the `tool_calls` field a model returns.
+- Build a two-tool agent against Ollama and trace its perceive-plan-act loop.
+- Weigh the token cost of tools in the context window and the safety boundary of a registry.
+
 ---
 
 ## Directions and Group Roles

@@ -85,7 +85,7 @@ The Final Integration and Demo Rehearsal session is a rehearsal, not a work sess
 
 ### Release Readiness Checklist
 
-Before demo day, every team verifies each item and the Evaluator signs off on it. The project roles (Coordinator, Builder, Evaluator, Scribe) are defined in the [Project Studio deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-projectstudio.md).  "Yes" requires evidence (a number, a transcript, a test run), not belief alone.
+Before demo day, every team verifies each item and the Evaluator signs off on it. The project roles are defined in the [team role table]({{ site.baseurl }}/Projects/Teams#roles).  "Yes" requires evidence (a number, a transcript, a test run), not belief alone.
 
 | Item | Check | Evidence Required |
 |------|-------|-------------------|

@@ -14,6 +14,12 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 A model that writes fluently can be fluently wrong.  In *The Karpathy Loop and the Gauntlet Loop* you scored each round of an agent's work against a rubric you wrote first.  Today you take up the case that defeats a rubric: an output whose criteria all pass and whose content is still false.  A **hallucination** is a model output that is confident and fluent but false.  This module explains why next-token prediction produces hallucinations, sorts them into three types that need three different fixes, and builds your first evaluation harness: a program that scores a model on questions with known answers.  An agent you cannot measure is an agent you cannot trust or improve.
 
+**Learning Goals:**
+- Explain why next-token prediction produces fluent hallucinations.
+- Sort hallucinations into factual, faithfulness, and reasoning errors, and name the fix each needs.
+- Build an evaluation harness with a fixed question set and automatic scoring.
+- Design a benchmark that is not saturated and that measures what you care about.
+
 ## Directions and Group Roles
 
 Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Think each question through on your own first, then talk it over.  The Recorder posts your answers to the Class Activity Questions board; the Presenter reports out where you disagreed.  After class, answer the reflective prompt in your notebook.

@@ -14,6 +14,12 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 This deck covers two sessions: *Project Studio and Gallery Walk*, and *Project Studio: Final Integration and Demo Rehearsal* (the rehearsal steps are in the [Demo Day guide](https://www.billmongan.com/Ursinus-CS357/Tutorials/DemoDay)).  Today the classroom becomes a studio.  The *Project Sprint* session gave you an audited judge and a threat model; today you show the result.  You get structured work time, a formal gallery walk, and a release-readiness checklist that turns the feedback into your final sprint's backlog.  We take today in this order: stand-up, gallery walk, triage, release checklist.
 
+**Learning Goals:**
+- Run a stand-up that reports exact numbers.
+- Run a gallery-walk station and leave one SQR card per station.
+- Show one known failure case and triage the feedback into Fix, Disclose, and Future work.
+- Sign off the release-readiness checklist with evidence before Demo Day.
+
 ---
 
 ## Directions and Group Roles

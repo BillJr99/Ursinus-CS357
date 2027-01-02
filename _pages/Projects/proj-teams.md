@@ -14,14 +14,18 @@ tags:
 
 ## Roles
 
-Class sessions run on the POGIL roles. Project work runs on the four project roles. The two sets do not compete.
+The project roles are **Coordinator**, **Builder**, **Evaluator** and **Scribe**.
 
-| When | Roles | Who holds them | What they do |
-|---|---|---|---|
-| In a POGIL class session | **Manager**, **Recorder**, **Presenter**, **Reflector** | Rotates each session | Manager keeps the task and time moving; Recorder writes down the team's answers; Presenter reports the team out; Reflector names what worked and what to change. |
-| In project work, from the proposal through Demo Day | **Coordinator**, **Builder**, **Evaluator**, **Scribe** | Rotates weekly until the midpoint review, then at each sprint boundary | Coordinator runs the meeting and owns the plan and blockers; Builder does the work; Evaluator checks it against the rubric; Scribe records decisions and action items. |
+| Role | Who holds it | What they do |
+|---|---|---|
+| **Coordinator** | Rotates weekly until the midpoint review, then at each sprint boundary | Runs the meeting and owns the plan and blockers. |
+| **Builder** | Rotates the same way | Does the work. |
+| **Evaluator** | Rotates the same way | Checks it against the rubric. |
+| **Scribe** | Rotates the same way | Records decisions and action items. |
 
 Everyone takes every project role, and no one trades one away. Record the rotation in your charter and in your contribution statements.
+
+Class sessions use the four POGIL roles instead, and they rotate each session. The **Manager** keeps the task and time moving; the **Recorder** writes down the team's answers; the **Presenter** reports the team out; the **Reflector** names what worked and what to change.
 
 ## Why This Page
 
