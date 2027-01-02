@@ -49,21 +49,13 @@ tags:
 
 This is the **code route** through the [Local Agent lab]({{ site.baseurl }}/Assignments/LocalAgent); the setup, self-check, deliverables, and rubrics are on the main page and the [Part 1 page]({{ site.baseurl }}/Assignments/LocalAgentPart1).  **Part 1** (Part 0 and Part 1), the **first draft**, and **Part 2** (Parts 2 and 3, revised) are separate hand-ins; the [course schedule]({{ site.baseurl }}/) lists the date of each.
 
+Every step below has an optional *Or have opencode do it* prompt; all of them are on the [Code Route with OpenCode]({{ site.baseurl }}/Assignments/LocalAgentOpencode) page.  Read what opencode wrote against the step before you run it.
+
 ---
 
 ## Before You Start
 
-*Code path.*  Python 3 and `requests`.  The course container has it; otherwise use a virtual environment:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-python3 -m pip install requests
-python3 -c "import requests; print('requests ok')"
-```
-
-> **If `pip` says `externally-managed-environment`.**  The virtual environment above is the fix; do not use `--break-system-packages`.
-> **If `venv` says `ensurepip is not available`.**  Run `sudo apt install python3-venv`, delete the partial folder with `rm -rf .venv`, and start again.
+*Code path.*  Python 3 and `requests`.  The [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell) covers the virtual environment; the [uv tutorial]({{ site.baseurl }}/Tutorials/Uv) is the course standard.  If `pip` says `externally-managed-environment`, the virtual environment is the fix; do not use `--break-system-packages`.
 
 ---
 
@@ -83,25 +75,11 @@ The *Running Your Own AI* activity's *Part IIb: Build It in Five Small Steps* gi
 | 4. Skill | `step4_skill.py` plus `.agents/skills/terse-helper/SKILL.md` | Ask any question; then rename the skill folder and ask again | `[skill loaded: True]` and a `Next step:` line appear, then both disappear |
 | 5. Command | `step5_command.py` | Ask it to use a command; approve one with `YES`, decline another | The approved command's output appears as `[observation]`; the declined one never runs |
 
-Or have opencode do each step, one at a time:
-
-```text
-In localagent/part0/, create stepN_<name>.py exactly as shown in Section 4<letter>
-(4a through 4e, in Part IIb) of the Running Your Own AI activity.  Do not add features.  Then tell me the one
-command to run it and what output means it worked.  Create nothing else.
-```
-
 Read what opencode wrote before you run it, especially Step 5, which runs commands.  Part 0 is not scored; include `part0/` in your ZIP.
 
 ### Part 1: The Loop
 
-Implement an agent loop against your local Ollama server.  The loop must:
-
-1. Accept a goal string and a configurable step budget (budget, model name, and temperature live in a JSON config file, not the source).
-2. Keep a message history across steps.
-3. Prompt the model to respond in Thought/Action/Final Answer format.
-4. Parse actions, execute them, and append observations to the history.
-5. Stop on a final answer or when the budget runs out, and report which one happened.
+Implement an agent loop against your local Ollama server.  It takes a goal and a step budget from a JSON config file, keeps a message history, prompts the model for Thought/Action/Final Answer, parses and runs the action, appends the observation, and stops on a final answer or when the budget runs out, reporting which one happened.
 
 Wrap every network and parsing operation in an exception handler that prints a located message (for example, `[lab1:run_agent] {e}`) followed by a traceback.  Never silently swallow an error.
 
@@ -141,18 +119,6 @@ Model name, temperature, seed, and step budget live in a config file so the eval
 >
 Keep `config.json` out of a public repository and never paste the key into a writeup.  Some providers ignore `seed`; say so if you switch.
 
-Or have opencode do it:
-
-```text
-Create localagent/config.json in this repository with keys for model, temperature,
-seed, step_budget, provider_url, and api_key, matching the values in the lab handout.
-If I am using a hosted provider, use the placeholders PASTE-PROVIDER-URL and
-PASTE-YOUR-KEY instead of real values, and do not ask me for the key.  Create
-nothing else, and tell me the full path of the file.
-```
-
-If you are on a hosted provider, replace the placeholders yourself; never type the key into the prompt.  Check that the seed and step budget are there.
-
 #### Step 1.2: Write the model call function
 
 `call_model` sends the whole message history and returns the reply string.  It is the only place in the loop that touches the network.
@@ -174,17 +140,6 @@ def call_model(messages, config):
 ```
 
 POST the history to `config["provider_url"]` with temperature and seed.  If `api_key` is set, send it as a Bearer token.  Match the URL's shape ([Serving and Calling Models]({{ site.baseurl }}/Tutorials/LLMServing#part-iv-calling-a-model-over-http)).  Set `"stream": False` and a 60-second timeout, and wrap the call so a failure prints a located message and the traceback.
-
-Or have opencode do it:
-
-```text
-In localagent/agent.py, write load_config() to read config.json, and call_model()
-to POST the full message history to config["provider_url"] and return the model's
-reply as a string.  Pass temperature and seed from the config.  If config["api_key"]
-is set, send it as a Bearer token.  If the URL ends in /chat/completions, use the
-OpenAI request and reply shape; otherwise use Ollama's.  Use requests.  Write no
-other functions.
-```
 
 Read the result for where the network call can fail.
 
@@ -214,16 +169,6 @@ def parse_response(text):
     ...
 ```
 
-Or have opencode do it:
-
-```text
-In localagent/agent.py, write parse_response(text) that returns the three-tuple
-("action", tool_name, argument) when the reply contains an Action line,
-("final", None, answer_text) when it contains a Final Answer line, and
-("unknown", None, text) when it contains neither.
-Change nothing else in the file.
-```
-
 Feed the parser a reply with a missing closing parenthesis, a differently capitalized tool name, and both an `Action` and a `Final Answer` line.  Part 3 asks you to classify a `PARSE_FAIL` you have seen.
 
 #### Step 1.4: Write the main agent loop
@@ -240,16 +185,6 @@ def run_agent(goal, config, tools):
     Returns (final_answer, steps_used, termination_reason)
     """
     ...
-```
-
-Or have opencode do it:
-
-```text
-In localagent/agent.py, write run_agent(goal, config, tools) as a perceive, plan,
-act loop: call the model, parse the reply, run the requested tool, append the
-observation to the message history, and repeat until a final answer arrives or
-config["step_budget"] is reached.  Assume build_system_prompt exists; do not write it.  Print
-each step so the run is readable.
 ```
 
 Check what the function returns when the budget runs out: a loop that returns nothing reads as `HALLUCINATION` in Part 3 when it was `BUDGET_EXHAUSTED`.
@@ -288,15 +223,6 @@ Steps used: 1 | Reason: final_answer
 > - `ConnectionRefusedError: [Errno 111]`: run `ollama serve` in a second terminal.
 > - `KeyError: 'message'`: print `response.json()`; make sure `"stream": False` is in the payload.
 > - No `Action:` or `Final Answer:`: write `build_system_prompt` in Part 2, then re-run.
-
-Or have opencode do it:
-
-```text
-Add a temporary build_system_prompt to localagent/agent.py that tells the model to
-answer with "Final Answer: ..." and nothing else.  Add a __main__ block that runs
-one goal through run_agent.  Then run python3 agent.py from the localagent folder
-and show me the full output.
-```
 
 If it scrolls until the budget stops it, the parser is not recognizing the final answer: a Step 1.3 problem.
 
@@ -354,15 +280,6 @@ TOOLS = {
 }
 ```
 
-Or have opencode do it:
-
-```text
-In localagent/agent.py, add two tool functions and a TOOLS registry mapping each
-name to its function.  Give each a one-line docstring written for a reader, because
-the system prompt is built from those docstrings.  Ask me what the two tools should
-do before you write them.
-```
-
 The tools are yours to design: an agent asked for "two tools" hands you a calculator and a string reverser every time.
 
 #### Step 2.2: Write the system prompt with all five elements
@@ -375,15 +292,6 @@ The TOOLS section is built from each function's docstring, so the model reads th
 def build_system_prompt(tools):
     """Return the system prompt string for this agent's tools."""
     ...
-```
-
-Or have opencode do it:
-
-```text
-Replace build_system_prompt in localagent/agent.py with one that emits all five
-elements: ROLE, GOAL, TOOLS, FORMAT, GUARDRAILS.  Build the TOOLS section from the
-docstrings in the TOOLS registry rather than hard-coding it.  Leave ROLE and
-GUARDRAILS as placeholders for me to fill in.
 ```
 
 #### Step 2.3: Wire everything together and run
@@ -428,14 +336,6 @@ Steps: 3 | Termination: final_answer
 > - Wrong tool name: the prompt must list the exact name from `TOOLS`.
 > - An Action and a Final Answer together, or a ignored guardrail: make FORMAT and the refusal explicit.
 
-Or have opencode do it:
-
-```text
-Replace the __main__ block in localagent/agent.py so that it passes TOOLS and a
-goal that requires both tools, then run python3 agent.py and show me the full
-step-by-step output.
-```
-
 Read the printed steps, not just the final answer: a goal that needs both tools but gets the right answer from one is invisible.
 
 #### Step 2.4: Apply one developer skill
@@ -479,15 +379,6 @@ TASKS = [
 ]
 ```
 
-Or have opencode do it:
-
-```text
-Create localagent/task_set.py with a TASKS list of five entries, each with an id,
-a goal, a check function that decides correctness, and the tool you expect to be
-used.  Base the goals on the two tools in agent.py.  Show me the checks before you
-write the file.
-```
-
 Read the check functions closely: a substring check passes an answer with the right number inside a wrong sentence, and your accuracy then measures the check rather than the agent.
 
 #### Step 3.2: Run the evaluation loop
@@ -513,26 +404,11 @@ def evaluate(tasks, config, tools, output_csv="results.csv"):
 Accuracy: 4/5 = 80.0%
 ```
 
-Or have opencode do it:
-
-```text
-Create localagent/evaluate.py that imports run_agent, load_config, and TOOLS from
-agent.py and TASKS from task_set.py, runs every task, and writes id, goal, answer,
-passed, and steps to results.csv.  Then run it and show me the file.
-```
-
 Confirm the seed reaches the model call: an evaluation you cannot re-run is a single observation, not a measurement.
 
 #### Step 3.3: Capture and annotate a failure transcript
 
 > **Do this.**  For each task that `passed == False`, copy the full step-by-step output into your readme and label it `PARSE_FAIL`, `TOOL_MISUSE`, `HALLUCINATION`, or `BUDGET_EXHAUSTED`.  If all pass, add a harder task until one fails.
-
-Or have opencode do it, for the copying:
-
-```text
-Read results.csv and list every task where passed is False, with its id and goal.
-For each, quote the step-by-step output from the run.  Do not classify the failures.
-```
 
 The classification is yours: `TOOL_MISUSE` vs `HALLUCINATION` means deciding what the model was trying to do.
 
@@ -550,14 +426,6 @@ Change one thing: a prompt edit, a parser hardening, a budget adjustment.  For `
 > **If it fails.**
 > - All five pass but the agent hallucinated a matching answer: the check is too loose.  Parse the number and compare with `abs(parsed - expected) < 0.01`.
 > - `budget_exhausted` often: raise `step_budget` to see the transcript, then diagnose whether the loop gets no observation, ignores it, or re-calls the same tool.
-
-Or have opencode do it:
-
-```text
-I am mitigating [name the failure type] by [name the single change].  Make only
-that change in localagent/, then re-run evaluate.py and show me the before and
-after accuracy.
-```
 
 Keep it to one change: an agent asked to fix a failure will improve the prompt, harden the parser, and raise the budget at once.
 
