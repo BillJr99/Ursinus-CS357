@@ -481,6 +481,71 @@ The two models also split on the PVC question. `llama3.2` gets Path 1 wrong (a w
 
 The [RAG Knowledge Base lab]({{ site.baseurl }}/Assignments/RAGKnowledgeBase) asks you to index your own corpus and query it through a Pydantic AI agent with a retrieval tool. This tutorial goes further, into a persistent offline index. The [RAG deck]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-rag.md) has the in-class build-along and the measurement exercises.
 
+## What a Real Embedding Changes {#what-a-real-embedding-changes}
+
+The *RAG Worked Example* deck uses a bag-of-words stand-in so every intermediate value stays readable.  This is what a real embedding model changes.
+
+The bag-of-words stand-in shares a weakness with any keyword search: "Who do I tell if I get hurt?" scores zero against the injury passage, which never says "hurt."  With a real embedding model (`nomic-embed-text:v1.5` through Ollama, on the same four files), that question finds the right passage first:
+
+| Question | Top passage | Score |
+|---|---|---|
+| Who do I tell if I get hurt? | `safety-1`, "Report any injury to the shift volunteer..." | 0.625 |
+| Does the co-op sell new bikes? | `hours-0`, the opening hours, which do not answer it | 0.642 |
+
+No file answers the bikes question, and it scored higher than the right answer did.  So no score threshold separates them: any cutoff that rejects bikes also rejects the injury passage.  The grounding instruction is what is supposed to catch it, and your golden set, run more than once, is how you find out whether it did.
+
+With `llama3.2:1b`, retrieval was right every time and the answers were not: over seven runs of each question, the model wrongly refused the injury question once, and on the bikes question it invented an answer once and contradicted itself once.  Retrieval working does not mean the answer is right.
+
+[cs357-rag-demo-docker.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-rag-demo-docker.sh) runs this comparison with nothing but Docker and removes everything afterward.
+
+## Fine-Tuning, RAG, and Prompting {#fine-tuning-rag-and-prompting}
+
+The *RAG: Building and Measuring a Knowledge Base* deck closes with this decision.
+
+Your project may not need retrieval at all.  Start with the cheapest option, and move on only when you can show that it fails: **prompting, then RAG, then fine-tuning**.
+
+| Ask | If yes |
+|---|---|
+| Can the model already do this with good instructions and a few examples? | Prompt |
+| Do the facts change, or live in documents that the model never saw? | RAG |
+| Must users be able to check a source? | RAG |
+| Must thousands of outputs follow one exact format or style, and do you have hundreds of labeled examples? | Fine-tune |
+
+For a company policy assistant, RAG usually beats fine-tuning: policies change, and employees need the citation.
+
+## LoRA: Fine-Tuning at Low Cost
+
+Full fine-tuning updates every weight in the model.  **LoRA (Low-Rank Adaptation)** freezes them all, and trains two small matrices beside each large one that you choose.  For a frozen weight matrix $$W \in \mathbb{R}^{d \times k}$$, it trains $$A \in \mathbb{R}^{d \times r}$$ and $$B \in \mathbb{R}^{r \times k}$$ with a small rank $$r$$, and the layer computes
+
+$$
+Wx + \frac{\alpha}{r}ABx
+$$
+
+where $$\alpha$$ is a scaling constant that you choose.  For example, a $$4096 \times 4096$$ matrix holds 16,777,216 weights.  At rank 16, LoRA trains $$2 \times 4096 \times 16 = 131{,}072$$, or about 0.78% as many.  **QLoRA** saves more memory by storing the frozen weights in 4 bits.
+
+The result is an **adapter**: a few megabytes of files that work only with the exact base model they were trained on, and only while they are loaded or merged into the weights.  An adapter learns format more readily than facts, so a wrong answer can come back looking more trustworthy.
+
+A team wants a 7B model to always reply in one JSON format.  They have 800 labeled examples and one 40 GB GPU.  Which approach fits best?
+
+a)  Full fine-tuning of all 7B parameters
+b)  LoRA or QLoRA: freeze the base weights and train a small adapter
+c)  RAG that retrieves the JSON schema for each call
+d)  Pre-training from scratch on JSON text
+
+<details markdown="1"><summary>Answer</summary>
+
+**b)** LoRA or QLoRA: freeze the base weights and train a small adapter.  The task is a consistent format, the labeled set is small, and an adapter learns format more readily than facts.
+
+</details>
+
+### Questions to Work Through
+
+1.  A startup's support bot answers from product documentation that changes every two weeks.  Work through the table and defend your choice.
+
+2.  A legal firm wants every summary in the same seven-section structure, and has 2,000 examples.  Does your answer change if it has only 50?
+
+3.  When would you combine RAG with fine-tuning?  Say what each one contributes.
+
 ## Further Reading
 
 - Chroma: [clients and persistence](https://docs.trychroma.com/docs/run-chroma/clients), [embedding functions](https://docs.trychroma.com/docs/embeddings/embedding-functions), [Ollama embeddings](https://docs.trychroma.com/integrations/embedding-models/ollama), [updating data](https://docs.trychroma.com/docs/collections/update-data)

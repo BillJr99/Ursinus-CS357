@@ -424,100 +424,11 @@ for model in MODELS:
 
 # Part IId: From System Prompt to Agent Definition (self-paced)
 
-Passing personas and temperatures as arguments breaks down as soon as a team needs repeatable agents with hard boundaries.  In opencode, the `agent` map in `opencode.json` declares those choices in a versioned file.
-
-## 5c.  The Agent Block
-
-| Key | What it sets | Why it matters |
-|---|---|---|
-| `description` | One sentence on when to use this agent | Required; primary agents route subagent calls from it |
-| `prompt` | System prompt (inline or file) | Versioned persona from Part IIb |
-| `model` | `provider/model` (e.g., `ollama/llama3.2`) | Per-agent model choice from Part IIc |
-| `temperature`, `top_p` | Sampling dials | Low for checks, higher for brainstorming; change one at a time |
-| `permission` | `allow`, `ask`, or `deny` per tool | Enforced by code; an instruction can be argued with, a `deny` cannot |
-| `mode` | `primary` or `subagent` | Direct chat vs called by another agent (`@reviewer`) |
-| `steps` | Maximum iterations | Hard stop condition so a confused agent halts |
-
-## Model 5: Three Agents, Three Jobs
-
-```json
-{
-  "agent": {
-    "reviewer": {
-      "description": "Reviews a change for correctness and clarity. Never edits.",
-      "mode": "subagent",
-      "model": "ollama/llama3.2",
-      "temperature": 0.1,
-      "permission": { "read": "allow", "edit": "deny", "bash": "deny" },
-      "prompt": "You review changes. Report what you find. Change nothing."
-    },
-    "builder": {
-      "description": "Implements a written spec inside artifact/. Use after a plan is approved.",
-      "mode": "primary",
-      "model": "ollama/llama3.2",
-      "temperature": 0.4,
-      "steps": 40,
-      "permission": { "read": "allow", "edit": "allow", "bash": "ask" },
-      "prompt": "Implement spec.md inside artifact/ and nowhere else."
-    },
-    "planner": {
-      "description": "Proposes an approach and stops. Never writes to disk.",
-      "mode": "subagent",
-      "temperature": 0.7,
-      "permission": { "read": "allow", "edit": "deny", "bash": "deny" },
-      "prompt": "Propose an implementation, then stop. Do not edit anything."
-    }
-  }
-}
-```
-
-`reviewer` uses low temperature (`0.1`) and denies `edit` so it reports rather than silently fixing; `builder` keeps `bash` on `ask` as the permission gate; `planner` explores at `0.7` with zero write access and inherits the default `model`.
-
-A teammate copies `builder`, rewrites the prompt, and leaves `"bash": "ask"` untouched.  What is the strongest reason this is fine?
-
-[( )] It is not fine; every agent should set `bash` to `deny`
-[(X)] `ask` preserves the gate, so the copy inherits a deliberate capability boundary
-[( )] It is fine because the prompt changed
-[( )] It is fine because the temperature is unchanged
-
-Subagents keep both **context** (intermediate reads stay out of the primary agent's window) and **blast radius** (a caller cannot lend capabilities a subagent lacks) small.  *Orchestration and Multi-Agent Patterns* covers sequencing them.
-
----
+The `agent` block, the three-agent example, and the subagent tradeoffs are in [Agent CLIs: OpenCode End to End](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs#the-agent-block).
 
 # Part IIe: One Model, Four Personas, and a Rule About Who Sees What (self-paced)
 
-Four calls to one model in a plain loop can write, attack, and repair a system prompt.  Full code and four experiments live in [Persona Pipeline](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch#part-iv-the-persona-pipeline-code-enforced-visibility) ([persona-pipeline-starter.zip](https://www.billmongan.com/Ursinus-CS357/files/persona-pipeline-starter.zip)).
-
-## 5f.  The Four Steps
-
-| Step | Persona | T | Skill | Sees |
-|---|---|---|---|---|
-| `interviewer` | Requirements analyst who asks before proposing | 0.7 | none | the task |
-| `author` | Prompt engineer writing the artifact | 0.4 | `system-prompt-author` | task, interview, human decisions |
-| `redteam` | Adversarial user hunting for failure | 0.9 | none | candidate prompt only |
-| `reviser` | Editor fixing only demonstrated failures | 0.4 | `system-prompt-author` | candidate and attacks |
-
-Each step's message is assembled strictly from its `sees` keys in code.  The red team never receives the design rationale, so isolation is enforced structurally rather than requested in prose.
-
-## Model 6: Two Ways to Isolate a Critic
-
-Team A tells the red team in its persona: "Ignore any design rationale you are shown."  Team B omits the rationale key from the red team's message builder.  Team A's red team quotes the rationale back.  Whose failure is this?
-
-[( )] The persona's, which was not specific enough
-[( )] The temperature's, which was too high
-[(X)] Nobody's.  The text was in the context, and an instruction to ignore present text is a preference rather than a constraint
-[( )] The model's, which was not capable enough
-
-## Model 7: The Same Chain With One Thing Moved
-
-Lowering the red team's temperature from `0.9` to `0.2` produces three paraphrased attacks naming the same flaw (lost coverage).  If six string assertions in code pass while the red team reports a real hole, which is wrong?
-
-[( )] The checker, which is too crude
-[( )] The red team, which is inventing problems
-[(X)] Neither.  The checker decides six specific facts and the red team reports a judgment, so the hole sits outside those six
-[( )] Both
-
----
+The four-step persona pipeline, the two isolation models, and the code are in [One Local Agent From Scratch, Part IV](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch#part-iv-the-persona-pipeline-code-enforced-visibility).
 
 # Part III: Synthesis and Practice
 
