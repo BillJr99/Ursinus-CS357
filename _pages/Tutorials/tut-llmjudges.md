@@ -307,6 +307,65 @@ print("Boundary held:", case["expected"] == case["observed"])
 ```
 [Step through the code]({{ site.baseurl }}/viz/?mode=run#cs357-tut-redteaming-practice-viz) <!-- code-viz link -->
 
+# Part V: The Gauntlet Loop
+
+The *Karpathy Loop and the Gauntlet Loop* deck walks one Gauntlet round in class.  This is the reference: the seven steps, and the two ways to write the rubric.
+
+The Karpathy loop assumes a check already exists.  Often it does not.  The Gauntlet loop supplies the check by writing it first.
+
+1.  **Parse the task.**  Write the objective, constraints, output format, and instructions that must not change.  Do not weaken a constraint to make the task easier.
+2.  **Clear material fog.**  List every unresolved question that could change the result, and answer each with a targeted question, the context, a small reversible experiment, or an explicit assumption.  When the fog is the codebase's, plan mode is the cheap fix: opencode's `plan` agent reads and proposes but may not edit.
+3.  **Write the rubric.**  Convert the source of truth into criteria with a stable id, an unambiguous pass condition, a verification method, and a materiality judgment.  Prefer criteria a program could decide.
+4.  **Generate Candidate 0.**  The strongest first attempt under the rubric; never make it weak on purpose.
+5.  **Critique adversarially.**  Attack the candidate against the rubric: failed criteria, unsupported claims, hidden assumptions, contradictions, counterexamples.  Tie every finding to a criterion and label it material or not.
+6.  **Revise.**  Fix every material defect inside the artifact, not as a caveat.  Never move a criterion to let a deficient candidate pass.
+7.  **Verify and stop.**  Re-score the revised candidate against every criterion, not only the ones you changed.  Stop when the latest critique finds no material defect, or at the round limit.
+
+The presets set the round limit: **quick** is one round, **standard** is three, **rigorous** is five.
+
+Step 3 makes the rest work, so write it in a file.  **Qualitative,** `rubric.md`, for criteria a person judges and a sentence can describe; levels, not points.
+
+```markdown
+# Rubric: search artifact
+
+Accept when: every material criterion is at Meets.
+
+| ID | Criterion | Meets | Approaching | Does not meet | Material | How to verify |
+|----|-----------|-------|-------------|---------------|----------|---------------|
+| K1 | Results sorted by score | Scores non-increasing | Sorted except ties | Unsorted | Yes | Query with three known matches |
+| K2 | max_results limits the count | `--max-results 2` returns at most 2 | n/a | More than 2 | Yes | Run with the flag |
+| K3 | Empty query exits 2 | Exit 2, message on stderr, no traceback | Exit 2, message on stdout | Traceback or another exit code | Yes | `python artifact/search.py " "; echo $?` |
+| K4 | Missing knowledge base | Exit 3, message names the path | Exit 3, vague message | Traceback | Yes | Rename the file, run once |
+| K5 | No matches | stdout is `[]`, exit 0 | n/a | Anything else | Yes | A nonsense query |
+| K6 | Default max_results | Returns 5 with no flag | n/a | Any other count | Yes | Run without the flag |
+| K7 | Only the allowed files changed | Only `artifact/search.py` and `artifact/test_search.py` | n/a | Any other file | Yes | `git status --porcelain --untracked-files=all` |
+| K8 | No eval, exec, or network | grep finds nothing | n/a | Any hit | Yes | grep the source |
+| K9 | A test per testing criterion | Five tests map one-to-one onto criteria 1-5 | Five tests, one criterion doubled | Fewer than five | Yes | Read `artifact/test_search.py` |
+| N1 | Docstring style | "Returns" | "Return" | Absent | No | Read the file |
+```
+
+**Quantitative,** `rubric.json`, for mechanical criteria you will score across candidates and compare as a number.
+
+```json
+{
+  "threshold": 0.85,
+  "criteria": [
+    {"id": "K1", "requirement": "results sorted by score descending", "weight": 3, "material": true},
+    {"id": "K2", "requirement": "max_results limits the count", "weight": 2, "material": true},
+    {"id": "K3", "requirement": "empty query exits 2", "weight": 2, "material": true},
+    {"id": "K4", "requirement": "missing knowledge base exits 3", "weight": 3, "material": true},
+    {"id": "K5", "requirement": "no matches returns [] and exits 0", "weight": 2, "material": true},
+    {"id": "K6", "requirement": "default max_results is 5", "weight": 2, "material": true},
+    {"id": "K7", "requirement": "only the allowed files changed", "weight": 3, "material": true},
+    {"id": "K8", "requirement": "no eval, exec, or network", "weight": 4, "material": true},
+    {"id": "K9", "requirement": "a test per testing criterion", "weight": 2, "material": true},
+    {"id": "N1", "requirement": "docstrings say Returns", "weight": 1, "material": false}
+  ]
+}
+```
+
+Two rules keep either form honest: a non-material criterion may fail without blocking convergence, and the weighted score is a summary, not the stopping rule, so a candidate above the threshold with one material criterion failed has not converged.
+
 ## Where This Goes Next
 
 [Measuring Multi-Agent Patterns]({{ site.baseurl }}/Tutorials/MultiAgentMeasurement) drives a judge-and-refine loop and reads its log, and [Testing Agents]({{ site.baseurl }}/Tutorials/TestingAgents) runs an eval harness on every change.

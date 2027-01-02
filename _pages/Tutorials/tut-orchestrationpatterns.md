@@ -325,6 +325,26 @@ for question in ("approval rule", "known fact", "proposed task"):
 
 ---
 
+## Unattended Loops
+
+A loop that removes you from the gate entirely: the agent finishes, a script restarts it, and it keeps going while you sleep.  Each iteration begins with a fresh context window, and the memory lives on disk.  The *Karpathy Loop and the Gauntlet Loop* deck introduces the habit; this is the reference.
+
+| Pattern | What it is | How it stops | Safety model |
+|---|---|---|---|
+| **Ralph loop** (Geoffrey Huntley) | A brute-force `while` loop that re-runs the same prompt file | A human stops it, or a "task complete" check trips | The test suite plus `git revert` |
+| **autoresearch** (Karpathy's variant) | The same loop pointed at ML research instead of code | A target validation metric is reached | The metric is the guardrail; a worse score is discarded |
+| **gnhf** ("good night, have fun") | An overnight orchestrator that splits a goal into small steps | A step budget, or the goal's acceptance check | Success commits; failure runs `git reset --hard`; worktrees isolate parallel agents |
+| **firstmate** (a "crew") | An agent distro that turns one general agent into a coordinated crew | You end the primary session | One primary session delegates to sub-agents |
+
+The controls that must exist before you let a loop run itself:
+
+1.  A step budget, so a stuck loop cannot run up a bill.
+2.  An acceptance check the loop cannot edit: held-out tests, a metric, or a rubric kept outside the files the agent may touch.
+3.  Per-step rollback on a dedicated branch, so a failed iteration leaves nothing behind.
+4.  Fresh context each iteration, with the state in `.ai/` and `git` rather than in a conversation.
+5.  A human gate before merge.  The loop may commit to its branch all night; it does not merge to `main`.
+
+---
 # Part IV: Try One Pattern on Your Own Task
 
 Choose a small task with an output you can check. Write it in one sentence as input and output. Ask the deciding question: can you list the steps and their order before the run starts? If yes, start with a pipeline. If each input is one of a few kinds and each kind has one handler, put a router in front. Use a supervisor only if the next step depends on what an earlier step finds. Write one check a program can do; if you cannot write any check without a model, write that down, because it is the problem the critique-and-judge session takes up. Predict the number of model calls, run it, and record what actually happened.

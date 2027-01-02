@@ -442,6 +442,43 @@ print(published)
 
 ---
 
+## The Four-Persona Pipeline in the Deck
+
+The *Prompt Engineering as Agent Design* deck walks the same four steps with two isolation models.  Four calls to one model in a plain loop can write, attack, and repair a system prompt; full code and four experiments live in Part IV above.
+
+Four calls to one model in a plain loop can write, attack, and repair a system prompt.  Full code and four experiments live in [Persona Pipeline](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch#part-iv-the-persona-pipeline-code-enforced-visibility) ([persona-pipeline-starter.zip](https://www.billmongan.com/Ursinus-CS357/files/persona-pipeline-starter.zip)).
+
+## 5f.  The Four Steps
+
+| Step | Persona | T | Skill | Sees |
+|---|---|---|---|---|
+| `interviewer` | Requirements analyst who asks before proposing | 0.7 | none | the task |
+| `author` | Prompt engineer writing the artifact | 0.4 | `system-prompt-author` | task, interview, human decisions |
+| `redteam` | Adversarial user hunting for failure | 0.9 | none | candidate prompt only |
+| `reviser` | Editor fixing only demonstrated failures | 0.4 | `system-prompt-author` | candidate and attacks |
+
+Each step's message is assembled strictly from its `sees` keys in code.  The red team never receives the design rationale, so isolation is enforced structurally rather than requested in prose.
+
+## Model 6: Two Ways to Isolate a Critic
+
+Team A tells the red team in its persona: "Ignore any design rationale you are shown."  Team B omits the rationale key from the red team's message builder.  Team A's red team quotes the rationale back.  Whose failure is this?
+
+[( )] The persona's, which was not specific enough
+[( )] The temperature's, which was too high
+[(X)] Nobody's.  The text was in the context, and an instruction to ignore present text is a preference rather than a constraint
+[( )] The model's, which was not capable enough
+
+## Model 7: The Same Chain With One Thing Moved
+
+Lowering the red team's temperature from `0.9` to `0.2` produces three paraphrased attacks naming the same flaw (lost coverage).  If six string assertions in code pass while the red team reports a real hole, which is wrong?
+
+[( )] The checker, which is too crude
+[( )] The red team, which is inventing problems
+[(X)] Neither.  The checker decides six specific facts and the red team reports a judgment, so the hole sits outside those six
+[( )] Both
+
+---
+
 ## Exercises
 
 1. **Log every command in `tiny_agent.py`.**  Append timestamp, command, gate decision, and exit code to `logs/agent-actions.md` in `take_turn()`.  *You've succeeded when* the log records both approved and refused commands.

@@ -536,42 +536,4 @@ The third reply passes validation, because it is well formed and cites a chunk. 
 
 # Extension: Fine-Tuning, RAG, and Prompting (self-paced)
 
-Your project may not need retrieval at all.  Start with the cheapest option, and move on only when you can show that it fails: **prompting, then RAG, then fine-tuning**.
-
-| Ask | If yes |
-|---|---|
-| Can the model already do this with good instructions and a few examples? | Prompt |
-| Do the facts change, or live in documents that the model never saw? | RAG |
-| Must users be able to check a source? | RAG |
-| Must thousands of outputs follow one exact format or style, and do you have hundreds of labeled examples? | Fine-tune |
-
-For a company policy assistant, RAG usually beats fine-tuning: policies change, and employees need the citation.
-
-## LoRA: Fine-Tuning at Low Cost
-
-Full fine-tuning updates every weight in the model.  **LoRA (Low-Rank Adaptation)** freezes them all, and trains two small matrices beside each large one that you choose.  For a frozen weight matrix $W \in \mathbb{R}^{d \times k}$, it trains $A \in \mathbb{R}^{d \times r}$ and $B \in \mathbb{R}^{r \times k}$ with a small rank $r$, and the layer computes
-
-$$
-Wx + \frac{\alpha}{r}ABx
-$$
-
-where $\alpha$ is a scaling constant that you choose.  For example, a $4096 \times 4096$ matrix holds 16,777,216 weights.  At rank 16, LoRA trains $2 \times 4096 \times 16 = 131{,}072$, or about 0.78% as many.  **QLoRA** saves more memory by storing the frozen weights in 4 bits.
-
-The result is an **adapter**: a few megabytes of files that work only with the exact base model they were trained on, and only while they are loaded or merged into the weights.  An adapter learns format more readily than facts, so a wrong answer can come back looking more trustworthy.
-
-A team wants a 7B model to always reply in one JSON format.  They have 800 labeled examples and one 40 GB GPU.  Which approach fits best?
-
-[( )] Full fine-tuning of all 7B parameters
-[(X)] LoRA or QLoRA: freeze the base weights and train a small adapter
-[( )] RAG that retrieves the JSON schema for each call
-[( )] Pre-training from scratch on JSON text
-
-### Questions to Work Through
-
-1.  A startup's support bot answers from product documentation that changes every two weeks.  Work through the table and defend your choice.
-
-2.  A legal firm wants every summary in the same seven-section structure, and has 2,000 examples.  Does your answer change if it has only 50?
-
-3.  When would you combine RAG with fine-tuning?  Say what each one contributes.
-
-To train an adapter on your own laptop and compare it with RAG, work through [*Offline RAG and LoRA, End to End*](https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning).
+The prompting-then-RAG-then-fine-tuning decision table, the LoRA and QLoRA explanation, and the three questions are in [Offline RAG and LoRA, End to End]({{ site.baseurl }}/Tutorials/OfflineRAGFineTuning).

@@ -365,6 +365,31 @@ for name, status in spans:
 ```
 [Step through the code]({{ site.baseurl }}/viz/?mode=run#cs357-tut-observability-practice-viz) <!-- code-viz link -->
 
+## Evaluation Beyond Accuracy
+
+Benchmark accuracy is one signal and rarely enough to decide a real deployment.  Real-world evaluation combines several methods.
+
+**Human evaluation** judges outputs directly, in three common formats: *pairwise preference* (which of two responses is better; more reliable than absolute ratings and used in RLHF and LMArena), *Likert scales* (rate 1 to 5 on dimensions such as helpfulness and safety), and *task completion rate* (does a human reach the goal within a set number of turns).  Humans catch tone, appropriateness, and safety edge cases that keyword filters miss; the cost is money, time, annotator bias, and drift as guidelines change.
+
+**Automatic metrics** give cheap, repeatable signals with known blind spots:
+
+| Metric | What It Measures | Key Blind Spot | When to Use It |
+|--------|-----------------|----------------|----------------|
+| BLEU | N-gram overlap with a reference | Penalizes valid paraphrases | Rough filter for translation |
+| ROUGE | Recall-oriented n-gram overlap | Surface overlap, not accuracy | Sanity check for summarization |
+| BERTScore | Semantic similarity via contextual embeddings | Can miss factual errors | Generation quality, not facts |
+| G-Eval / LLM-as-Judge | A model scores output on a rubric | Inherits the judge's biases and style preferences | Large-scale evaluation when humans are scarce |
+
+**Live production evaluation** closes the loop with real users: *canary queries* (fixed prompts inserted silently into traffic, scored automatically, catching regressions early) and *A/B testing* (route a fraction of users to a new version and compare task completion, escalation rate, and feedback).
+
+### Critical Thinking Questions
+
+6.  When is human evaluation worth the extra cost?  Describe a scenario where automatic metrics alone would give a dangerously misleading picture of agent quality.
+
+   > *Hint:* A metric can name the right drug and still miss the wrong dose.
+
+---
+
 ## Where This Goes Next
 
 The [LLM Judges and promptfoo]({{ site.baseurl }}/Tutorials/LLMJudges) tutorial builds the judge from a rubric as data and audits its agreement, and [Testing Agents]({{ site.baseurl }}/Tutorials/TestingAgents) runs an eval harness on every change.
