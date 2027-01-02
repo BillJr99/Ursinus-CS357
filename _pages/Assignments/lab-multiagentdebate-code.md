@@ -142,7 +142,8 @@ def critique_draft(draft, rubric, config):
     # Try to parse JSON; fail closed on malformed output
     try:
         # Strip markdown code fences if present
-        clean = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+        fence = "`" * 3
+        clean = raw.strip().removeprefix(fence + "json").removeprefix(fence).removesuffix(fence).strip()
         critique = json.loads(clean)
         assert "verdict" in critique and "issues" in critique
         return critique
