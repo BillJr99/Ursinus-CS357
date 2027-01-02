@@ -45,7 +45,7 @@ tags:
 
 This is **Direction A** of the [Final Project]({{ site.baseurl }}/Projects/FinalProject): a custom agent team built, evaluated, and presented on your local stack.  The shared arc (proposal, sprints, gallery walk, Demo Day), the community-partner touchpoints, the Responsible AI Report, the publish gate, the self-check, and the rubric are on the main page.  This page holds what is specific to Direction A.
 
-> **Time budget.** The sprints are the largest single commitment of the term, about two to three hours per person each week while a milestone is open, as the [Project Thread]({{ site.baseurl }}/Projects/PBLThread) says.  The proposal work before Sprint 1 is budgeted separately on the [proposal page]({{ site.baseurl }}/Projects/FinalProjectProposal).
+See the [Final Project milestone timeline]({{ site.baseurl }}/Projects/FinalProject#milestone-timeline) for the time budget, the dates and the owner role at every checkpoint, and [Working as a Team]({{ site.baseurl }}/Projects/Teams#roles) for the class and project roles.
 
 ---
 
@@ -57,9 +57,9 @@ Design, build, evaluate, and present a **custom agent team**: cooperating, speci
 
 ### Direction A sprints
 
-- **Sprint 1 (November 5 to 12).**  Build the monolith baseline first: by the sprint check it answers one evaluation task end to end, with the evaluation set drafted.  By the end of the sprint, finalize and freeze the 10-task evaluation set, draft the agent design table, and set up the repository with a CI placeholder.  *You are done when* the baseline has a result for all 10 tasks.
-- **Sprint 2 (November 12 to 24).**  Implement all the agents, and commit a first draft of GOVERNANCE.md.  *You are done when* each agent passes a test on its own, and at least 5 evaluation tasks have run.
-- **Sprint 3 (November 24 to December 1).**  Run the full evaluation against the baseline, document at least 3 failure modes with transcripts, and re-measure one mitigation.  *You are done when* the baseline and multi-agent numbers sit side by side, and the mitigation has a before and an after.
+- **Sprint 1.**  Build the monolith baseline first: by the sprint check it answers one evaluation task end to end, with the evaluation set drafted.  By the end of the sprint, finalize and freeze the 10-task evaluation set, draft the agent design table, and set up the repository with a CI placeholder.  *You are done when* the baseline has a result for all 10 tasks.
+- **Sprint 2.**  Implement all the agents, and commit a first draft of GOVERNANCE.md.  *You are done when* each agent passes a test on its own, and at least 5 evaluation tasks have run.
+- **Sprint 3.**  Run the full evaluation against the baseline, document at least 3 failure modes with transcripts, and re-measure one mitigation.  *You are done when* the baseline and multi-agent numbers sit side by side, and the mitigation has a before and an after.
 
 ### Direction A build requirements
 

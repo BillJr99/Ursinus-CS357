@@ -299,6 +299,72 @@ Put this block in the **project** `opencode.json` of the repository it serves; a
 
 ---
 
+## The Agent Block: From System Prompt to Agent Definition {#the-agent-block}
+
+Passing personas and temperatures as arguments breaks down as soon as a team needs repeatable agents with hard boundaries.  In opencode, the `agent` map in `opencode.json` declares those choices in a versioned file.  The *Prompt Engineering as Agent Design* deck introduces the idea; this is the reference.
+
+| Key | What it sets | Why it matters |
+|---|---|---|
+| `description` | One sentence on when to use this agent | Required; primary agents route subagent calls from it |
+| `prompt` | System prompt (inline or file) | Versioned persona from the prompt-engineering deck |
+| `model` | `provider/model` (e.g., `ollama/llama3.2`) | Per-agent model choice from the prompt-engineering deck |
+| `temperature`, `top_p` | Sampling dials | Low for checks, higher for brainstorming; change one at a time |
+| `permission` | `allow`, `ask`, or `deny` per tool | Enforced by code; an instruction can be argued with, a `deny` cannot |
+| `mode` | `primary` or `subagent` | Direct chat vs called by another agent (`@reviewer`) |
+| `steps` | Maximum iterations | Hard stop condition so a confused agent halts |
+
+## Three Agents, Three Jobs
+
+```json
+{
+  "agent": {
+    "reviewer": {
+      "description": "Reviews a change for correctness and clarity. Never edits.",
+      "mode": "subagent",
+      "model": "ollama/llama3.2",
+      "temperature": 0.1,
+      "permission": { "read": "allow", "edit": "deny", "bash": "deny" },
+      "prompt": "You review changes. Report what you find. Change nothing."
+    },
+    "builder": {
+      "description": "Implements a written spec inside artifact/. Use after a plan is approved.",
+      "mode": "primary",
+      "model": "ollama/llama3.2",
+      "temperature": 0.4,
+      "steps": 40,
+      "permission": { "read": "allow", "edit": "allow", "bash": "ask" },
+      "prompt": "Implement spec.md inside artifact/ and nowhere else."
+    },
+    "planner": {
+      "description": "Proposes an approach and stops. Never writes to disk.",
+      "mode": "subagent",
+      "temperature": 0.7,
+      "permission": { "read": "allow", "edit": "deny", "bash": "deny" },
+      "prompt": "Propose an implementation, then stop. Do not edit anything."
+    }
+  }
+}
+```
+
+`reviewer` uses low temperature (`0.1`) and denies `edit` so it reports rather than silently fixing; `builder` keeps `bash` on `ask` as the permission gate; `planner` explores at `0.7` with zero write access and inherits the default `model`.
+
+A teammate copies `builder`, rewrites the prompt, and leaves `"bash": "ask"` untouched.  What is the strongest reason this is fine?
+
+a)  It is not fine; every agent should set `bash` to `deny`
+b)  `ask` preserves the gate, so the copy inherits a deliberate capability boundary
+c)  It is fine because the prompt changed
+d)  It is fine because the temperature is unchanged
+
+<details markdown="1"><summary>Answer</summary>
+
+**b)** `ask` preserves the gate, so the copy inherits a deliberate capability boundary.  The prompt is a request the model can argue with; the permission entry is enforced by the harness, and leaving it at `ask` keeps that boundary intact.
+
+</details>
+
+Subagents keep both **context** (intermediate reads stay out of the primary agent's window) and **blast radius** (a caller cannot lend capabilities a subagent lacks) small.  *Orchestration and Multi-Agent Patterns* covers sequencing them.
+
+---
+
 # Part III: The Local Gateway
 
 ## 10.  One Address, Three Ways to Write It

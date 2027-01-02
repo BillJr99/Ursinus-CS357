@@ -405,7 +405,7 @@ for operation, scope in required.items():
 
 ---
 
-## Part IV: The Persona Pipeline (Code-Enforced Visibility)
+## Part IV: The Persona Pipeline (Code-Enforced Visibility) {#part-iv-the-persona-pipeline-code-enforced-visibility}
 
 A multi-step agent system at small scale is a `for` loop over one model where each step changes four things: **persona**, **temperature**, optional **skill body**, and **`sees` list** (which earlier outputs the step may read).
 
@@ -439,6 +439,53 @@ for text, rule in inputs:
 print(published)
 ```
 [Step through the code]({{ site.baseurl }}/viz/?mode=run#cs357-tut-personapipeline-practice-viz) <!-- code-viz link -->
+
+---
+
+## The Four-Persona Pipeline in the Deck
+
+The *Prompt Engineering as Agent Design* deck walks the same four steps with two isolation models.  Four calls to one model in a plain loop can write, attack, and repair a system prompt; full code and four experiments live in Part IV above.
+
+## The Four Steps
+
+| Step | Persona | T | Skill | Sees |
+|---|---|---|---|---|
+| `interviewer` | Requirements analyst who asks before proposing | 0.7 | none | the task |
+| `author` | Prompt engineer writing the artifact | 0.4 | `system-prompt-author` | task, interview, human decisions |
+| `redteam` | Adversarial user hunting for failure | 0.9 | none | candidate prompt only |
+| `reviser` | Editor fixing only demonstrated failures | 0.4 | `system-prompt-author` | candidate and attacks |
+
+Each step's message is assembled strictly from its `sees` keys in code.  The red team never receives the design rationale, so isolation is enforced structurally rather than requested in prose.
+
+## Two Ways to Isolate a Critic
+
+Team A tells the red team in its persona: "Ignore any design rationale you are shown."  Team B omits the rationale key from the red team's message builder.  Team A's red team quotes the rationale back.  Whose failure is this?
+
+a)  The persona's, which was not specific enough
+b)  The temperature's, which was too high
+c)  Nobody's.  The text was in the context, and an instruction to ignore present text is a preference rather than a constraint
+d)  The model's, which was not capable enough
+
+<details markdown="1"><summary>Answer</summary>
+
+**c)** Nobody's.  The text was in the context, and an instruction to ignore present text is a preference rather than a constraint.  Isolation has to be enforced by the message builder, not requested in the persona.
+
+</details>
+
+## The Same Chain With One Thing Moved
+
+Lowering the red team's temperature from `0.9` to `0.2` produces three paraphrased attacks naming the same flaw (lost coverage).  If six string assertions in code pass while the red team reports a real hole, which is wrong?
+
+a)  The checker, which is too crude
+b)  The red team, which is inventing problems
+c)  Neither.  The checker decides six specific facts and the red team reports a judgment, so the hole sits outside those six
+d)  Both
+
+<details markdown="1"><summary>Answer</summary>
+
+**c)** Neither.  The checker decides six specific facts and the red team reports a judgment, so the hole sits outside those six.  Passing the assertions does not prove the artifact is sound; it proves those six facts hold.
+
+</details>
 
 ---
 

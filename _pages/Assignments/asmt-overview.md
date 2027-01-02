@@ -55,11 +55,9 @@ tags:
 
 ---
 
-In this warmup you install your local AI stack and your coding agent, and write a short baseline reflection on your experiences with AI.  I have kept the stakes low here on purpose.  It exists to make sure your tools work before the labs depend on them, and to capture a snapshot of your thinking that you will come back to at the end of the semester.
+In this warmup you install your local AI stack and your coding agent, and write a short baseline reflection on your experiences with AI.  The stakes are low on purpose: the point is working tools before the labs depend on them, and a snapshot of your thinking to revisit at the end of the term.
 
-There are no wrong answers in the reflection.  This is a starting point, and I am not evaluating what you know.
-
-Two administrative notes.  Your team charter is **not** part of this assignment; it is handed out separately once teams are announced (see [Working as a Team]({{ site.baseurl }}/Projects/Teams#3-charter-one-page)).  And see the course schedule for this onboarding assignment's due date; it is assessed within the Class Activities and Participation category.
+There are no wrong answers in the reflection.  Your team charter is **not** part of this assignment; it comes separately once teams are announced (see [Working as a Team]({{ site.baseurl }}/Projects/Teams#3-charter-one-page)).  See the course schedule for the due date; this assignment sits in Class Activities and Participation.
 
 > **Time budget.** About four and a half to six hours: two to two and a half hours for the tool setup (Ollama, the model pull, the REST API check, the Python call, and the coding agent), one to one and a half hours for the command-line, git, and uv checkpoint, and one to one and a half hours for the baseline reflection.  The model pull is about 2 GB and is the longest wait, so start it first and write the reflection while it runs.
 
@@ -80,7 +78,7 @@ This is the first thing you install for the course, and it needs no container.  
 | A GitHub account | Part 1.5 pushes a repository there, and you keep that repository all semester |
 | About 4 GB of free disk | The model is about 2 GB; the tools and Python packages take the rest |
 
-If any of those is a problem, say so this week rather than in week four.  There is a lab-machine route, and it takes some scheduling.  If your machine cannot run the local model at all, see *Fallbacks* at the end of this page.
+If any of those is a problem, say so this week rather than in week four.  A lab-machine route exists and takes some scheduling; if your machine cannot run the local model at all, see [Fallbacks and Frequently Asked Questions]({{ site.baseurl }}/Assignments/OverviewFallbacks).
 
 ### The setup map
 
@@ -132,10 +130,6 @@ On Windows PowerShell the Python command is `python --version`.  In WSL2 and Lin
 
 The full beginner's treatment is in the [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell).
 
-> - `python3: command not found` on Windows: Windows installs Python as `python`, so use that spelling.  If the Microsoft Store opens instead, close it and turn off the `python.exe` and `python3.exe` entries under **Manage app execution aliases**.
-> - `python3: command not found` on macOS or Linux: install Python from the [python.org installer](https://www.python.org/downloads/), or `brew install python@3.12` on a Mac with Homebrew, then open a new terminal.
-> - `No module named pip`: `python3 -m ensurepip --upgrade` on macOS and Windows, `sudo apt install python3-pip` on Ubuntu or WSL2.
-
 **Paste.**  Your operating system name and version, and the Python and pip version lines.
 
 **Next:** Step 1.
@@ -156,9 +150,6 @@ ollama list
 
 **Paste.**  The `ollama --version` line and the `ollama list` table.
 
-> - `ollama: command not found` right after installing: the terminal predates the install, or the binary is not on your `PATH`.  Open a new terminal; if it persists, find the binary (`ls /usr/local/bin/ollama`) and add its directory to `PATH`.
-> - The download stalls or fails partway: rerun `ollama pull llama3.2`; it resumes rather than restarting.
-
 **Next:** Step 2.
 
 ---
@@ -174,8 +165,6 @@ ollama run llama3.2 "Say hello in five words."
 > **What you should see:** one short line of text from the model.  The exact words vary.  On CPU-only hardware the first reply can take a minute, which is normal.
 
 **Paste.**  The command and the reply.
-
-> - A connection error means the Ollama server is not running, which is separate from Ollama being installed.  See the Step 3 fixes.
 
 **Next:** Step 3.
 
@@ -195,9 +184,6 @@ curl http://localhost:11434/api/tags
 > ```
 
 **Paste.**  The JSON.  Trim it to the first few lines if it is long.
-
-> - `Connection refused` means the server is not running.  Start the Ollama desktop app, or run `ollama serve` in a second terminal and leave that terminal open.
-> - On Windows, `'curl' is not recognized`: open a fresh PowerShell window, which ships `curl.exe`.
 
 **Next:** Step 4.
 
@@ -247,17 +233,7 @@ On Windows in PowerShell the command is `python ollama_check.py`.  If you used u
 
 **Paste.**  The printed JSON.
 
-> - `ModuleNotFoundError: No module named 'requests'` means the install landed in a different Python than the one you ran.  Use `python3 -m pip install requests` (PowerShell: `python -m pip`) from the same terminal, then rerun.
-> - `error: externally-managed-environment` is the operating system refusing to let pip change its own Python.  Create and activate the virtual environment, or use uv from Part 1.5, Step 3.
-> - `Activate.ps1 cannot be loaded because running scripts is disabled` in PowerShell is the execution policy.  Run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once, then retry.
-> - `can't open file ... No such file or directory` means you are in a different directory than the one you saved into.  `ls`, or `dir` on Windows, shows which.
-
-#### Part 1A Checklist
-
-- [ ] `ollama --version` returns a version string
-- [ ] `ollama list` shows at least one downloaded model
-- [ ] The `curl` command to `/api/tags` returns JSON (not a connection error)
-- [ ] Your Python script prints a response that includes a `"content"` field
+> - `can't open file ... No such file or directory` means you are in a different directory than the one you saved into.  `ls`, or `dir` on Windows, shows which.  The other common errors in this step are in the troubleshooting table.
 
 **Next:** Step 5, or the optional OpenWebUI install first.
 
@@ -265,7 +241,7 @@ On Windows in PowerShell the command is `python ollama_check.py`.  If you used u
 
 ### Optional: Install OpenWebUI, the chat interface over Ollama
 
-OpenWebUI gives you a browser chat over the same model, and the no-code paths in later labs use it.  Nothing in this assignment depends on it; the install routes are in the [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell).
+OpenWebUI gives you a browser chat over the same model, and the no-code paths in later labs use it.  Nothing in this assignment depends on it; the install routes are in [Shell: Later in the Course]({{ site.baseurl }}/Tutorials/ShellLater).
 
 ---
 
@@ -281,9 +257,9 @@ The agent is **OpenCode**, and every install route lives at [opencode.ai](https:
 | Any system with Node.js 20 or newer | `npm i -g opencode-ai` |
 | Native Windows, in PowerShell | `choco install opencode` or `scoop install opencode` |
 
-> **Note.**  That page also offers a desktop app, in beta.  Install the command-line version too, because this assignment and every lab ask for terminal output.
+> **Note.**  Install the command-line version, not only the beta desktop app, because this assignment and every lab ask for terminal output.
 
-**Point it at your model.**  OpenCode reads a configuration file named `opencode.json`, never `config.json`; a wrong name is silently ignored.  A copy at a project root configures that project; a copy in your home directory configures everything.  Create the folder if needed, then save this where you want it to apply.  Because OpenCode runs natively here, `localhost` is correct:
+**Point it at your model.**  OpenCode reads `opencode.json`, never `config.json`; a wrong name is silently ignored.  Save it at a project root for that project, or in your home directory for everything.  Because OpenCode runs natively here, `localhost` is correct:
 
 ```json
 {
@@ -309,22 +285,10 @@ Then start `opencode`, type `/models`, and confirm your Ollama provider is liste
 
 **Paste.**  The version string, and the question with the agent's answer.
 
-> - `opencode: command not found` right after the installer succeeded: the installer puts the binary in `~/.opencode/bin`, which is not on your `PATH` yet.  Reopen the terminal (the installer adds a PATH line to your shell config), or run `export PATH="$HOME/.opencode/bin:$PATH"` for this session.
-> - An empty provider list means the file name or location is wrong.  Check the name first, then the location, then that the JSON parses with `python3 -m json.tool opencode.json`.
-
-#### Part 1B Checklist
-
-- [ ] `opencode --version` returns a version string
-- [ ] `/models` lists your Ollama provider
-- [ ] The agent answered one prompt from your local model
-
-#### Install a second agent: Oh My Pi (optional)
-
-**Oh My Pi** (`omp`) is a second coding agent, so that later you can give two agents one task and compare them.  It is not graded.  Install it from [omp.sh](https://omp.sh/) for your system, then run `omp --version`.
 
 ## Part 1.5: Command-Line and Git Checkpoint
 
-Every lab this semester runs from a terminal, lives in a git repository, and depends on a reproducible Python environment.  This checkpoint makes sure those tools work before the labs depend on them.  Complete each step and capture the terminal output.  If a command is unfamiliar, the [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell) walks through it.
+Every lab this semester runs from a terminal, lives in a git repository, and depends on a reproducible Python environment.  Complete each step and capture the terminal output; the [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell) explains any unfamiliar command.
 
 ### Step 1. Navigate and search
 
@@ -407,7 +371,7 @@ gh auth status
 ssh -T git@github.com
 ```
 
-> **What you should see:** `gh auth status` names github.com, your account, the protocol, and scopes.  `ssh -T` asks you to accept GitHub's host fingerprint the first time (`yes`), then greets you by username; the "does not provide shell access" line is success.  **Paste the `gh auth status` block.**
+> **What you should see:** `gh auth status` names github.com, your account, the protocol and scopes.  `ssh -T` asks you to accept GitHub's host fingerprint the first time (`yes`), then greets you by username; the "does not provide shell access" line is success.  **Paste the `gh auth status` block.**
 
 **2d. Get the repository onto your machine.**  Use your course GitHub Classroom repository, or a throwaway one.  If it exists on GitHub:
 
@@ -441,7 +405,6 @@ git log --oneline
 
 > - `git commit` without `-m` drops you into an editor.  If it is `vim`, `:q!` leaves it.
 > - `git push` complains if your default branch is not named `main`: `git branch -M main` fixes it.
-> - `git@github.com: Permission denied (publickey)`: `ssh-add -l` lists loaded keys and `ssh-add ~/.ssh/id_ed25519` loads yours; confirm the public half appears under Settings -> SSH and GPG keys, then retest with `ssh -T git@github.com`.
 > - On native Windows, if `ssh-add` reports that the agent is not running, start it once from an elevated PowerShell with `Set-Service -Name ssh-agent -StartupType Manual` then `Start-Service ssh-agent`.
 
 **Next:** Step 3.
@@ -479,18 +442,11 @@ uv run python -c "import requests; print(requests.__version__)"
 > - `uv add` complains that no `pyproject.toml` was found: run `uv init` in the same directory first.
 > - If you cannot install uv, fall back to `python3 -m venv .venv`, `source .venv/bin/activate`, and `python3 -m pip install requests` (PowerShell: `.\.venv\Scripts\Activate.ps1`), and note in your submission that you used the fallback.
 
-### Part 1.5 Checklist
-
-- [ ] A shell transcript showing directory creation, navigation, and a `grep`/`rg` search
-- [ ] A `gh auth status` transcript showing you are signed in to GitHub
-- [ ] A `git log --oneline` transcript showing at least one commit pushed to a remote (command line or GitHub Desktop)
-- [ ] A `uv` (or documented fallback) transcript importing `requests`
-
 ---
 
 ## Part 2: Baseline Reflection
 
-Write approximately one page addressing all four prompts below.  This is captured now so you can compare it to your thinking at the end of the semester.  There are no wrong answers.
+Write about one page addressing all four prompts below, captured now to compare with your thinking at the end of the term.  There are no wrong answers.
 
 **Reflection Template** (use these as section headings; write a paragraph under each):
 
@@ -540,19 +496,6 @@ Work down this table before you post in the course channel.  If none of it helps
 
 ---
 
-## Self-Check Before You Submit
-
-Hold your submission against the rubric's `proficient` column:
-
-- [ ] One file, PDF or Markdown, with each component **clearly labeled**.
-- [ ] Setup transcript covers all five steps, including the coding-agent check, and states your **OS and version numbers**.
-- [ ] Transcript output is **copied verbatim**, not retyped or paraphrased.
-- [ ] Any failure is quoted exactly, with a hypothesis and what you tried.
-- [ ] Part 1.5: shell navigation and a search, a `gh auth status` block, a `git log --oneline` showing a pushed commit, and the uv (or documented fallback) output.
-- [ ] Reflection has **four** labeled sections and is about a page.
-- [ ] The reflection says what you actually think, not what you expect the course to want.
-- [ ] Collaboration, AI-disclosure, and hours questions answered at the end.
-
 ---
 
 ## Deliverables
@@ -562,22 +505,6 @@ Submit a single PDF or markdown file containing:
 - Your command-line and git checkpoint transcript (Part 1.5: navigation, `gh auth status`, git commit/push, uv environment)
 - Your baseline reflection (one page, four sections)
 
----
+## If You Cannot Install Locally
 
-## Fallbacks: When You Cannot Install Locally
-
-**Codespaces.** If your machine cannot run the tools, or you are on a lab machine you cannot install on, GitHub Codespaces runs the same course in a cloud development container: create a codespace on your `cs357-work` repository and run the commands there.  Give the first boot ten minutes.
-
-**Shared GPU time.** If your laptop cannot run a local model, use Codespaces or a lab machine and tell me in the first week.  If the course gets shared GPU time, I announce it in class.
-
-**Session 5: the course container.** The single container (OpenCode, Oh My Pi, and `herdr`) arrives alongside Local AI in session 5, and nothing in Week 1 assumes it.  Then the [Course Container tutorial]({{ site.baseurl }}/Tutorials/CourseContainer) builds it, and the [Docker tutorial]({{ site.baseurl }}/Tutorials/Docker) explains images, ports, volumes, and isolation.  Inside it, your code reaches the host Ollama server at `http://host.docker.internal:11434` instead of `localhost`.
-
----
-
-## Frequently Asked Questions
-
-**Q: I don't have a machine that can run Ollama.  What should I do?**
-A: Use a lab machine or a Codespace, or contact the instructor before the due date, and document which machine you used.
-
-**Q: My Python call errors or the model is slow.  Is that okay?**
-A: Slow is fine for a small model on older hardware.  An error is fine if you document it fully: quote it, say what you tried, and say whether it was resolved.
+If a step fails, use the [Troubleshooting](#troubleshooting) table.  If your machine cannot run the tools, see [Fallbacks and Frequently Asked Questions]({{ site.baseurl }}/Assignments/OverviewFallbacks). It covers Codespaces, lab machines, shared GPU time, the session 5 course container, and the two most common questions.

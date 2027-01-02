@@ -142,7 +142,8 @@ def critique_draft(draft, rubric, config):
     # Try to parse JSON; fail closed on malformed output
     try:
         # Strip markdown code fences if present
-        clean = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+        fence = "`" * 3
+        clean = raw.strip().removeprefix(fence + "json").removeprefix(fence).removesuffix(fence).strip()
         critique = json.loads(clean)
         assert "verdict" in critique and "issues" in critique
         return critique
@@ -484,4 +485,4 @@ You should see one line per test, then `Ran N tests` and `OK`.  A test that only
 
 Stuck?  Reread the matching deck on the main page, then come to office hours.
 
-Then go on to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/MultiAgentDebate#self-check-before-you-submit) on the main page.
+Then go on to the [Deliverables]({{ site.baseurl }}/Assignments/MultiAgentDebate#deliverables) on the main page.

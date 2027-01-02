@@ -69,7 +69,7 @@ Anything marked self-paced is for outside class, and nothing graded assumes it.
 ---
 ## Step 0: The Shell, Briefly
 
-A shell reads one line, runs the command at the front, and prints the result.  The full beginner's treatment, with files, pipes, redirection, environment variables and processes, is the [Setup and Shell tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell).  The table is the vocabulary the rest of this page assumes.
+A shell reads one line, runs the command at the front, and prints the result.  The full beginner's treatment, with files, pipes, redirection and environment variables, is the [Setup and Shell tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell); its [later page](https://www.billmongan.com/Ursinus-CS357/Tutorials/ShellLater) adds processes.  The table is the vocabulary the rest of this page assumes.
 
 | Term | What it means | How you see it |
 |------|---------------|----------------|
@@ -479,6 +479,6 @@ The full shell treatment is in the [Setup and Shell tutorial](https://www.billmo
 
 ## Further Reading
 
-- [The Setup and Shell tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell): the terminal, files, pipes, environment variables, and processes, in full
+- [The Setup and Shell tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell): the terminal, files, pipes and environment variables, in full; [Shell: Later in the Course](https://www.billmongan.com/Ursinus-CS357/Tutorials/ShellLater) adds processes
 - [The Course Container tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/CourseContainer): session 5's single container, built and verified
 - [The Docker tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker): images, containers, ports, volumes, and isolation

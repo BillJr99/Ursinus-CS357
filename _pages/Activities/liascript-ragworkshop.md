@@ -14,17 +14,17 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # RAG Worked Example: Build the Pipeline Together
 
-*RAG: Building and Measuring a Knowledge Base* gave you the pieces: the open-book insight, a pipeline in fifty lines, chunking, and recall@k.  Today we put them together and build one small, complete knowledge base end to end, in the order the [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357/Assignments/RAGKnowledgeBase) asks for it: **ingest → chunk → embed → retrieve → generate → measure**.  Every step prints its intermediate output, so you can see exactly what the next step receives.  The first half runs in this page.  Part II runs the same corpus through the lab's own code on your machine (or, on the no-code route, through the lab's Langflow flow) and measures both the same way.  In class we check that one route works, and you finish Part II on your own.  The session ends with a clinic for your Final Project Proposal.
+*RAG: Building and Measuring a Knowledge Base* gave you the pieces.  Today we build one small knowledge base end to end, in the order the [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357/Assignments/RAGKnowledgeBase) asks for it: **ingest → chunk → embed → retrieve → generate → measure**.  Every step prints its intermediate output, so you can see what the next step receives.  Part I runs in this page; Part II runs the same corpus through the lab's code on your machine, or through its Langflow flow, and measures both the same way.  The session ends with a clinic for your Final Project Proposal.
 
-The corpus is four short files about an invented bicycle co-op.  Every fact in them is synthetic, so you can change and test against them freely.  The measurement at the end is the habit the lab's Step 4 depends on: a golden set written before you tune anything, recall@k for the retriever, and a grounding check for the answer.
+The corpus is four short files about an invented bicycle co-op; every fact is synthetic, so you can change and test against them freely.  The measurement is the habit the lab's Step 4 depends on: a golden set written before you tune anything, recall@k for the retriever, and a grounding check for the answer.
 
-For the corpus in the [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357/Assignments/RAGKnowledgeBase), you may use your team's stakeholder material (interview notes, your partner's public documents, your evidence folder), so that the lab also moves your project forward.  If you do, use only material your partner agreed to share, and leave out personal details about the people you interviewed.
+For the lab, you may use your team's stakeholder material (interview notes, your partner's public documents, your evidence folder).  Use only material your partner agreed to share, and leave out personal details about the people you interviewed.
 
 ---
 
 ## Directions and Group Roles
 
-Work in your POGIL (Process Oriented Guided Inquiry Learning) team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  This is a build-along session.  One laptop per team runs the cells in this page.  In Part II, we run the same corpus on the lab's route and compare its answer with Part I's.  The Manager calls each checkpoint and asks for a prediction before the cell runs.  The Recorder keeps the team's golden set and the two results tables.  The Presenter reports the one number that changed most between the two chunkings.  The Reflector notes every place where the stand-in in this page and the real model on the machine disagreed.  In the Proposal Clinic, the Manager keeps time and takes the card's lines in order.  The Recorder writes the card and puts it in your weekly team note as its first entry.  The Presenter brings line 2 to me, and the Reflector checks line 4 against your charter's meeting cadence.  After class, answer the reflective prompt on your own in your notebook.
+Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  One laptop per team runs the cells in this page; the Manager calls each checkpoint and asks for a prediction before the cell runs.  The Recorder keeps the golden set and the two results tables; the Presenter reports the number that changed most between the two chunkings; the Reflector notes where the stand-in and the real model disagree.  After class, answer the reflective prompt on your own in your notebook.
 
 ---
 
@@ -44,24 +44,18 @@ Work in your POGIL (Process Oriented Guided Inquiry Learning) team with your rot
 
 ### Before You Start
 
-**Have ready:** the lab's code-route setup from its *Before You Start* section (a virtual environment with `pydantic-ai-slim[openai]==2.54.0` and `chromadb==1.5.9`, and `ollama pull qwen2.5:3b`), or, for the no-code route, Langflow with `llama3.2` and `nomic-embed-text` pulled.  Part I needs nothing; its cells run in this page.  In Part II, I run the code route for the room, and the no-code route needs Langflow on one laptop per team.
-
-**Run the cells in order.**  Each cell uses what the cell before it built.  If a cell reports a `NameError`, run the cells above it first.
+**Have ready:** the lab's code-route setup from its *Before You Start* section, or Langflow with `llama3.2` and `nomic-embed-text` pulled.  Part I needs nothing.  **Run the cells in order**; each uses what the cell before it built.
 
 ---
 
 ## Today's Plan
 
 1. The corpus, and the golden set written before anything runs
-2. Part I, Steps 1 and 2: ingest and chunk (Checkpoint 1)
-3. Part I, Steps 3 and 4: embed and retrieve (Checkpoint 2)
-4. Part I, Step 5: the grounded prompt and the answer (Checkpoint 3)
-5. Part I, Step 6: measure recall@k and grounding, then fix the chunking and measure again (Checkpoint 4)
-6. Part II, the same corpus on a real model: I run the lab's finished code route on the projector, teams that chose the no-code route confirm their Langflow flow on one laptop, and everyone records one golden-set answer (Checkpoint 5).  The rest of Part II is self-paced lab work
-7. Proposal Clinic: one card per team, four lines
-8. The lab, and what to have ready for the next session
+2. Part I, Steps 1 to 6: ingest, chunk, embed, retrieve, generate, measure (Checkpoints 1 to 4)
+3. Part II, the same corpus on the lab's code route or its Langflow flow (Checkpoint 5); the rest is self-paced
+4. Proposal Clinic: one card per team, four lines
 
-Part III, the exercise on a golden set for your own lab corpus, is self-paced.
+Part III, the exercise on a golden set for your own corpus, is self-paced.
 
 ---
 # Part I: The Whole Pipeline, One Step at a Time
@@ -85,7 +79,7 @@ The last row is the lab's "one question your notes do not answer."  A golden set
 
 ## Step 1 and Step 2: Ingest and Chunk
 
-**Goal:** every file read in with its name, and split into chunks with stable IDs, exactly as the lab's `index.py` does it: one chunk per paragraph, separated by blank lines, with the ID `{file stem}-{paragraph number}` and the file name kept beside the text.
+**Goal:** every file read in with its name and split into chunks with stable IDs, as the lab's `index.py` does: one chunk per blank-line-separated paragraph, ID `{file stem}-{paragraph number}`, file name beside the text.
 
 <!-- run: id=cs357-liascript-ragworkshop-1 viz=env -->
 ```python
@@ -147,7 +141,7 @@ Indexed 12 chunks from 4 files.
 
 ## Step 3 and Step 4: Embed and Retrieve
 
-**Goal:** a vector for every chunk, and a search that returns the three closest chunks to a question, best first, each labeled with its file.  On your machine, Chroma embeds each chunk for you when you call `upsert`, and `collection.query(query_texts=[...], n_results=3)` embeds the question and searches.  In this page, `toy_embed` counts the words that remain after dropping common words, and `cosine` compares two of those counts.  A real embedding model does far better on wording that differs, and Step 6 shows where the stand-in fails because of it.
+**Goal:** a vector for every chunk and a search that returns the three closest chunks to a question, best first, each labeled with its file.  On your machine, Chroma embeds each chunk on `upsert`, and `collection.query(query_texts=[...], n_results=3)` embeds the question and searches.  Here `toy_embed` counts the words left after dropping common ones, and `cosine` compares two counts; a real embedding does far better on differing wording, and Step 6 shows where the stand-in fails.
 
 ```python
 # Steps 3 and 4: embed every chunk, then retrieve the top k for a question.
@@ -208,7 +202,7 @@ Q: How much does a membership cost for a student? -> {'membership': 1, 'cost': 1
 
 ## Step 5: Generate a Grounded Answer
 
-**Goal:** the retrieved passages and the question assembled into the lab's grounding prompt, then an answer that names its file, or an abstention.  The prompt below is the lab's no-code prompt (Step N3) word for word; the code route puts the same three rules into the agent's `instructions`.  The prompt is the whole of what the model sees, so print it.
+**Goal:** the retrieved passages and the question assembled into the lab's grounding prompt, then an answer that names its file or abstains.  The prompt is the lab's no-code prompt (Step N3) word for word; the code route puts the same three rules into the agent's `instructions`.  It is the whole of what the model sees, so print it.
 
 ```python
 # Step 5: build the grounded prompt, then generate.  In this page a stand-in plays the model.
@@ -253,13 +247,13 @@ ANSWER: # Membership [membership.md]
 ANSWER: I could not find that in your notes.
 ```
 
-The second answer is right: the co-op notes never mention selling bikes, and the stand-in abstained because nothing it retrieved scored above `min_score`.  The first answer is useless, and the prompt shows why: the passage that holds `$10` was in the prompt, but the stand-in copied from the top passage, the bare heading.  On your machine a language model reads all three passages and may well do better, which is exactly why you measure rather than assume.
+The second answer is right: the notes never mention selling bikes, and the stand-in abstained because nothing it retrieved scored above `min_score`.  The first is useless: the passage with `$10` was in the prompt, but the stand-in copied from the top passage, the bare heading.  On your machine a language model reads all three and may do better, which is why you measure rather than assume.
 
 > **Checkpoint 3.**  Point at the line of the printed prompt the model needs for the first question, and the line it should ignore.  Then say which component, if any, was at fault for the useless answer: the chunker, the retriever, or the generator.
 
 ## Step 6: Measure Recall@k and Grounding
 
-**Goal:** two numbers and a verdict per question, from the golden set you wrote first.  `recall_at_k` checks whether the evidence phrase appears in any of the top $k$ chunks; it measures the retriever.  `grounded` checks whether every content word of the answer appears in a retrieved passage from the file the answer names; it measures whether the answer stayed inside its evidence.  Neither one alone tells you the answer was right, so the report checks that too.
+**Goal:** two numbers and a verdict per question, from the golden set you wrote first.  `recall_at_k` checks whether the evidence phrase appears in the top $k$ chunks; it measures the retriever.  `grounded` checks whether every content word of the answer appears in a retrieved passage from the file it names; it measures whether the answer stayed inside its evidence.  Neither alone tells you the answer was right, so the report checks that too.
 
 ```python
 # Step 6: measure.  A golden set, written before any tuning, scored two ways.
@@ -329,7 +323,7 @@ for reply in ["Students with a college ID pay $10. [membership.md]",
   grounded=False  Students with a college ID pay $10. [tools.md]
 ```
 
-Read the report row by row.  Recall@1 is 0.60 because two of the five answerable questions do not have their evidence at rank 1: the membership question lost rank 1 to a bare heading, and the injury question found nothing, because "tell" and "hurt" share no words with "Report any injury."  That second miss is a vocabulary mismatch, and it belongs to the stand-in embedding; a real embedding model is built to place "hurt" near "injury."  The three hand-written replies at the bottom show what grounding catches: an invented amount, and a correct fact attributed to the wrong file.  It does not catch a fact copied faithfully from the wrong sentence, which is why the report keeps "right" and "grounded" as separate words.
+Recall@1 is 0.60 because two of the five answerable questions lack their evidence at rank 1: the membership question lost rank 1 to a bare heading, and the injury question found nothing, because "tell" and "hurt" share no words with "Report any injury."  That second miss is a vocabulary mismatch in the stand-in embedding; a real embedding places "hurt" near "injury."  The three hand-written replies show what grounding catches: an invented amount and a correct fact attributed to the wrong file.  It does not catch a fact copied from the wrong sentence, which is why the report keeps "right" and "grounded" separate.
 
 Now fix the chunking, and measure again with the same golden set.
 
@@ -367,7 +361,7 @@ Top passage now: Membership: A semester membership costs $15 and includes unlimi
 Answer: Membership: A semester membership costs $15 and includes unlimited stand time. [membership.md]
 ```
 
-Recall@1 rose from 0.60 to 0.80 with no change to the retriever: `membership-0` is now the passage that answers the question, and its heading travels with it.  The golden set did not need editing, because it names evidence by phrase, not by chunk ID.  The membership answer is still wrong, and now the fault has moved: retrieval found the right passage and the answer is grounded in it, but the stand-in copied the `$15` sentence instead of the `$10` sentence.  That is a generation failure, and no amount of retrieval tuning would fix it.
+Recall@1 rose from 0.60 to 0.80 with no change to the retriever: `membership-0` is now the passage that answers the question, and its heading travels with it.  The golden set needed no editing, because it names evidence by phrase, not chunk ID.  The membership answer is still wrong, but the fault moved: retrieval found the right passage and the answer is grounded in it, yet the stand-in copied the `$15` sentence instead of the `$10` one.  That is a generation failure, and no retrieval tuning would fix it.
 
 **Checkpoint 4.**  Fill in this table from the two reports, and have the Recorder keep it for Part II.
 
@@ -378,34 +372,23 @@ Recall@1 rose from 0.60 to 0.80 with no change to the retriever: `membership-0` 
 
 ### Common Mistakes
 
-- **Writing the golden set after looking at the answers.**  A golden set written after you have seen what the pipeline returns measures your agreement with it, not its quality.  Write the questions, evidence, and facts first, as above.
-- **Naming gold evidence by chunk ID.**  `membership-1` became `membership-0` the moment the chunking changed.  Name evidence by a phrase only the right passage contains.
-- **Counting the unanswerable question in recall.**  It has no evidence to find.  `recall_at_k` scores only the answerable questions; the abstention gets its own verdict.
-- **Treating grounded as correct.**  The membership answer was grounded and wrong.  Check the fact separately, as the lab's Step 4 does: "was it right, and does the file it named actually say that?"
+- **Writing the golden set after looking at the answers.**  It then measures your agreement with the pipeline, not its quality.  Write the questions, evidence, and facts first.
+- **Naming gold evidence by chunk ID.**  `membership-1` became `membership-0` when the chunking changed.  Name evidence by a phrase only the right passage contains.
+- **Counting the unanswerable question in recall.**  It has no evidence to find; `recall_at_k` scores only the answerable questions, and the abstention gets its own verdict.
+- **Treating grounded as correct.**  The membership answer was grounded and wrong.  Check the fact separately: was it right, and does the file it named actually say that?
 - **Tuning two things at once.**  Change the chunking or the number of results, not both, and rerun the same golden set after each change.
-- **Leaving bare headings in the index.**  They win searches on one shared word and carry no answer.  Fold them into the paragraphs below them, or drop them.
+- **Leaving bare headings in the index.**  They win searches on one shared word and carry no answer.  Fold them into the paragraphs below them.
 
 ### What a Real Embedding Changes
 
-The bag-of-words stand-in shares a weakness with any keyword search: "Who do I tell if I get hurt?" scores zero against the injury passage, which never says "hurt."  With a real embedding model (`nomic-embed-text:v1.5` through Ollama, on the same four files), that question finds the right passage first:
-
-| Question | Top passage | Score |
-|---|---|---|
-| Who do I tell if I get hurt? | `safety-1`, "Report any injury to the shift volunteer..." | 0.625 |
-| Does the co-op sell new bikes? | `hours-0`, the opening hours, which do not answer it | 0.642 |
-
-No file answers the bikes question, and it scored higher than the right answer did.  So no score threshold separates them: any cutoff that rejects bikes also rejects the injury passage.  The grounding instruction is what is supposed to catch it, and your golden set, run more than once, is how you find out whether it did.
-
-With `llama3.2:1b`, retrieval was right every time and the answers were not: over seven runs of each question, the model wrongly refused the injury question once, and on the bikes question it invented an answer once and contradicted itself once.  Retrieval working does not mean the answer is right.
-
-[cs357-rag-demo-docker.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-rag-demo-docker.sh) runs this comparison with nothing but Docker and removes everything afterward.
+A real embedding model (`nomic-embed-text`) finds the injury passage the stand-in missed.  Retrieval was right every time with `llama3.2:1b`, and the model still answered badly.  The comparison table and the runs behind it are in [Offline RAG and LoRA, End to End](https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning#what-a-real-embedding-changes).
 
 ---
 # Part II: The Same Corpus on Your Machine
 
 > **In class.**  I run the finished code route on the projector, and a team on the no-code route saves the corpus and runs its flow on one laptop.  We ask one golden-set question.  If the answer names its source file, you have the first row of Checkpoint 5.  The rest of this part is self-paced lab work.
 
-Now replace both stand-ins.  Save the four co-op files as a `corpus/` folder, then follow the lab on the route you chose.  The measurement is the same on both routes: the golden set from Part I, recall@3, and a right-and-grounded check on every answer.
+Now replace both stand-ins.  Save the four co-op files as a `corpus/` folder, then follow the lab on the route you chose.  The measurement is the same on both: the golden set from Part I, recall@3, and a right-and-grounded check on every answer.
 
 ```python
 # save_corpus.py: write the four co-op files into corpus/ for the lab's code or Langflow.
@@ -421,9 +404,9 @@ print(sorted(p.name for p in Path("corpus").iterdir()))
 
 > **Runs on your machine, not here.**  These scripts talk to Chroma on disk and to the Ollama server on your own laptop at `localhost:11434`, which a web page has no route to.
 
-1.  **Ingest, chunk, and embed.**  Finish the lab's `index.py` from its Step 2, save it next to `corpus/`, and run `python index.py`.  You should see `Indexed 12 chunks from 4 files.`, the same twelve paragraph chunks as Step 2 above, now embedded by Chroma's own embedding model.
-2.  **Retrieve and generate.**  Finish the lab's `rag_agent.py` from its Step 3 and run `python rag_agent.py "How much does a membership cost for a student?"`.  You should see a `[tool call] search_notes(...)` line, a `[tool result]` line that begins with a file name in brackets, and an answer that names a file.
-3.  **Measure.**  Save the script below as `measure.py` in the same folder and run `python measure.py`.  It imports `collection` and `agent` from `rag_agent.py` (the file's `__main__` guard keeps the import from asking a question), computes recall@1 and recall@3 against Chroma, then asks the agent each golden question and checks the answer.
+1.  **Ingest, chunk, and embed.**  Finish the lab's `index.py` (its Step 2), save it next to `corpus/`, and run `python index.py`.  You should see `Indexed 12 chunks from 4 files.`, the same twelve chunks, now embedded by Chroma's model.
+2.  **Retrieve and generate.**  Finish the lab's `rag_agent.py` (its Step 3) and run `python rag_agent.py "How much does a membership cost for a student?"`.  Look for a `[tool call] search_notes(...)` line, a `[tool result]` line beginning with a bracketed file name, and an answer that names a file.
+3.  **Measure.**  Save the script below as `measure.py` and run it.  It imports `collection` and `agent` from `rag_agent.py` (its `__main__` guard keeps the import from asking a question), computes recall@1 and recall@3, then asks the agent each golden question and checks the answer.
 
 ```python
 # measure.py: score the lab's index and agent against the golden set from Part I.
@@ -484,7 +467,7 @@ if __name__ == "__main__":
               f"names a file it was given={names_returned_file}\n  A: {answer}")
 ```
 
-The script automates what a machine can check: whether the agent searched, whether the answer contains the right fact or abstains when it should, and whether it names a file that the search actually returned.  It cannot check that the named file *says* the claim; that is the lab's one-line human check per question, and it stays yours.
+The script automates what a machine can check: whether the agent searched, whether the answer has the right fact or abstains, and whether it names a file the search returned.  It cannot check that the named file *says* the claim; that stays yours.
 
 > **Checkpoint 5 (code route).**  Add a row for Chroma to the Checkpoint 4 table.  Did Chroma's embedding model find the injury passage that the stand-in missed?  Did the bare headings still cost you rank 1 on the membership question?  If recall@1 is below recall@3, fold the headings into their paragraphs in `index.py` (the `heading_chunks` rule from Step 6), delete `chroma_db`, rerun `index.py`, and measure again.
 

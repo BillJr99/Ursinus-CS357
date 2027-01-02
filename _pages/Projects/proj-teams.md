@@ -12,11 +12,20 @@ tags:
 - project-thread
 ---
 
+## Roles
+
+Class sessions run on the POGIL roles. Project work runs on the four project roles. The two sets do not compete.
+
+| When | Roles | Who holds them | What they do |
+|---|---|---|---|
+| In a POGIL class session | **Manager**, **Recorder**, **Presenter**, **Reflector** | Rotates each session | Manager keeps the task and time moving; Recorder writes down the team's answers; Presenter reports the team out; Reflector names what worked and what to change. |
+| In project work, from the proposal through Demo Day | **Coordinator**, **Builder**, **Evaluator**, **Scribe** | Rotates weekly until the midpoint review, then at each sprint boundary | Coordinator runs the meeting and owns the plan and blockers; Builder does the work; Evaluator checks it against the rubric; Scribe records decisions and action items. |
+
+Everyone takes every project role, and no one trades one away. Record the rotation in your charter and in your contribution statements.
+
 ## Why This Page
 
 Use steps 1 through 4 to form your team.  Follow steps 5 through 7 during the project and step 8 at the end.  Use the templates in step 9 throughout.
-
-Rotate **Manager**, **Recorder**, **Presenter** and **Reflector** within POGIL class sessions.  Record the project rotation in your charter.  Rotate **Coordinator**, **Builder**, **Evaluator** and **Scribe** weekly until the midpoint review so everyone practices every job before the final project.  From the proposal through Demo Day, rotate at each sprint boundary and record your roles in your contribution statements.  Everyone must take every role.  You cannot trade them away.
 
 Tuckman (1965) found that teams pass through forming, storming, norming, and performing. Storming is a stage, not a malfunction. Edmondson (1999) found that psychological safety, the belief that you can speak up without punishment, is what lets a team surface problems early.
 

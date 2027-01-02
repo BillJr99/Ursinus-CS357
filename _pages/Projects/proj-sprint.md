@@ -35,4 +35,6 @@ info:
 
 Use your existing project submission. Each sprint earns up to 10 points. Link the result, the test or evidence and your retrospective. Keep the private peer pulse out of the repository.
 
+Sprint boundaries and owner roles are on the [Final Project milestone timeline]({{ site.baseurl }}/Projects/FinalProject#milestone-timeline), and the class and project roles are on [Working as a Team]({{ site.baseurl }}/Projects/Teams#roles).
+
 See the [course schedule]({{ site.baseurl }}/) for the current handout and deadline.

@@ -102,9 +102,7 @@ A model's first draft often looks fine until you check it against a list.  You c
 - **Part B: Debate.**  Three agents answer a question alone, then each reads the others' answers and answers again.  You combine the final answers by majority vote and by a judge agent.
 - **Part C: Consensus.**  One model answers the same question six times, the answers are grouped by meaning, and a synthesizer writes one answer from the groups.
 
-Each Part has a **Practice** run on a given input and a **Try It** run on a task you choose, beside a single model call, with one sentence on whether the pattern helped and what it cost in calls.  Your task can come from another course, a club, or your team's [final project]({{ site.baseurl }}/Projects/FinalProject).
-
-I give you each Part's specification, the code the Parts call, and the rubric.  You design the pattern code, write your tests, and plan the work.  The optional [Measuring Multi-Agent Patterns]({{ site.baseurl }}/Tutorials/MultiAgentMeasurement) tutorial reuses your code.
+Each Part has a **Practice** run on a given input and a **Try It** run on a task you choose, beside a single model call, with one sentence on whether the pattern helped and what it cost in calls.  Your task can come from another course, a club, or your team's [final project]({{ site.baseurl }}/Projects/FinalProject).  The optional [Measuring Multi-Agent Patterns]({{ site.baseurl }}/Tutorials/MultiAgentMeasurement) tutorial reuses your code.
 
 **Pair policy.**  You may do this lab in pairs: driver and navigator roles, a swap at least every 30 minutes, and a swap log.  You submit the same files, name each other, and earn the same grade.  You may work alone; say so in your readme.
 
@@ -119,7 +117,7 @@ The lab is worth 115 points in two hand-ins.  The [course schedule]({{ site.base
 | First draft | A complete attempt at Parts A to C: each Practice run saved, and the readme started with your path, your plan, and the commands | 15 | The first draft rubric below |
 | Final | The finished lab, with a note on how the draft feedback changed your work | 100 | The rubric rows above |
 
-The first draft is scored 1 to 3 in five categories, for 15 points, and the usual late-work policy applies to it as to all work.  I return written feedback, and the final is graded partly on how you used it.
+The first draft is scored 1 to 3 in five categories for 15 points; the usual late-work policy applies, and the final is graded partly on how you used the feedback I return.
 
 ---
 
@@ -286,15 +284,9 @@ Submit one ZIP.  The readme names your path at the top.
 
 ## Self-Check Before You Submit
 
-- [ ] My readme names my path, and my plan.
-- [ ] **Part A:** the loop ran to a printed stop, and my transcript shows a draft changing in response to a critique.
-- [ ] **Part B:** a three-agent, two-round debate ran, combined by majority vote and by the judge.
-- [ ] **Part C:** six samples were clustered and synthesized, and I wrote whether the clusters match my reading.
-- [ ] Each Part has one changed setting and one Try It run beside a single call, with call counts.
 - [ ] Code path: every model and embedding call sits inside a located exception handler.  No-code path: every preset setting is in the readme.
-- [ ] Versions, the container command, the Learning Log, the AI-use disclosure, and any pair log are in the readme.
-- [ ] The workbench files are committed, and my readme names the draft feedback that changed my work.
 
+---
 
 ## Learning Log
 
