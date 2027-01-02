@@ -14,18 +14,24 @@ info:
     - To provide the structured information about availability, working style, and interests that I use to form compatible semester-long project teams, as the first step in collaborating to develop a strategic intervention (Goal 13)
     - To reflect on your own habits, energy patterns, and values as a teammate before joining a team
   rubric:
-    - weight: 50
+    - weight: 47.5
       description: Completeness
       preemerging: The survey is not submitted, or most items are blank
       beginning: The survey is submitted but several items are skipped or answered with a single word where the item asks for specifics
       progressing: Every item is answered, with a minor gap such as availability windows that are too vague to schedule against (e.g., "evenings" with no days)
       proficient: Every item is answered concretely, availability names specific days and time windows, the deadline-style and energy items commit to an answer rather than "either is fine," and at least two project-domain interests are ranked (Goal 13)
-    - weight: 50
+    - weight: 47.5
       description: Thoughtfulness
       preemerging: Answers are perfunctory or copied between items
       beginning: Answers are generic, they could describe any student ("I like teams that communicate well") and give me nothing to match on
       progressing: Answers are specific to you, with at least one item (challenges, energy sources, pet peeves, or what matters most) revealing something a teammate would want to know, but the free-response items are thin
       proficient: The free-response items are specific and self-aware, the challenges and pet-peeve answers describe real situations rather than abstractions, the "what matters most" answer takes a position, and the whole survey would let a stranger predict what you are like to work with (Goal 13)
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "The Project Thread (semester map and team playbook)"
       rlink: "../Projects/PBLThread"
