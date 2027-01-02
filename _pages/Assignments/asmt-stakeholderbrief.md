@@ -165,7 +165,7 @@ Roster partners expect your message. If none fits, choose a named office or orga
 
 If neither list fits, ask me for an introduction; I’ll arrange one within a week.
 
-- **Campus offices:** sustainability, library, registrar, accessibility services, career services, admissions, facilities, dining
+- **Campus offices:** sustainability, library, registrar, accessibility services, career services, admissions, facilities, dining, the Center for Writing and Speaking, Community Engagement/UCARE, Athletics operations
 - **Local organizations:** nonprofits, community centers, historical societies, food banks, small businesses, municipal offices
 - **Other disciplines** include biology, education, environmental studies, economics, art and health sciences. Ask about research or operational problems.
 
