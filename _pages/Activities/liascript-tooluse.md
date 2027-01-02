@@ -362,7 +362,7 @@ Why does offering an agent *fewer, well-chosen* tools tend to improve tool-selec
 [( )] The model can only read the first tool in any list
 [( )] Fewer tools disable the context window limit
 
-> **Common Misconception:** Giving every tool is not free: each schema costs tokens every turn and adds a wrong choice.  Offer the minimum and push overflow to subagents.
+> **Common Misconception:** "More tools can only help."  Each schema costs tokens every turn and adds a wrong choice.  Offer the minimum and push overflow to subagents.
 
 ---
 

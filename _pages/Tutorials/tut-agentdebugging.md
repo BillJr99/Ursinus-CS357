@@ -278,7 +278,7 @@ The hook in Part V blocks one shape of command.  The same mechanism covers the o
 | A tool result that needs scrubbing | A `PostToolUse` hook that rewrites an MCP tool's result before the model reads it |
 | Tests that must pass before the agent stops | A `Stop` hook that runs the suite and exits 2 while it is red |
 
-Every one of these has an edge.  A scrubber catches what has a pattern and misses a person's name in running text.  A `Stop` hook cannot tell a needed delete from a harmful one.  The [AI Coding Agent Security](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentDebugging#part-i-why-agent-debugging-is-hard) tutorial works through the threat model.
+Every one of these has an edge.  A scrubber catches what has a pattern and misses a person's name in running text.  A `Stop` hook cannot tell a needed delete from a harmful one.  The [Red-Teaming LLMs](https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMJudges#part-iv-red-teaming) section covers the attacks.
 
 ---
 # Part VI: The Local Agent Stack

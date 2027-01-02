@@ -84,7 +84,7 @@ A team wants to run a 70B-parameter model quantized to 4 bits on a laptop with 1
 [( )] About 70 GB regardless of quantization
 [( )] Quantization makes memory use independent of parameter count
 
-> **Common Misconception:** 4-bit is not four times worse than 16-bit.  The serious drop is at 2-bit and below; choose by what fits in RAM, not by fear.
+> **Common Misconception:** "A 4-bit model is four times worse than a 16-bit one."  The loss is usually small.  The serious drop is at 2-bit and below; choose by what fits in RAM, not by fear.
 
 ---
 
@@ -228,7 +228,7 @@ The Python argument and the OpenWebUI slider are the same knob.
 
    > *Hint: Other things can move: which machine served the request, how numbers round on your hardware.  Temperature 0 buys repeatability, not a guarantee.*
 
-> **Common Misconception:** Temperature is neither creativity nor accuracy.  At 0 the model states the same wrong fact every time; lower temperature makes it repeatable, not right.
+> **Common Misconception:** "Low temperature makes the answers accurate."  At 0 the model states the same wrong fact every time; lower temperature makes it repeatable, not right.
 
 ## 3d.  Point opencode at Your Local Model (self-paced)
 
@@ -325,7 +325,7 @@ Everything else stays the same.
 
    > *Hint: Drop old turns, or replace them with a short summary.  Which preserves more of what mattered?*
 
-> **Common Misconception:** The server keeps nothing between calls; memory is the resent list.  Past the context window it falls off the front, the problem *Memory and the Small Context Window* solves.
+> **Common Misconception:** "The server remembers the conversation."  It keeps nothing between calls; memory is the list you resend.  Past the context window the oldest turns fall off the front, the problem *Memory and the Small Context Window* solves.
 
 ---
 
@@ -438,7 +438,7 @@ python step2_remember.py "What is my name?  One word."
 
 Open `history.json` between runs: it is the memory.  Success is "Sam" on the second run and silence after `rm`.
 
-> **Common Misconception:** The model did not remember; your program read a file.  Same mechanism as `.ai/MEMORY.md`.
+> **Common Misconception:** "The model remembered Sam."  Your program read a file.  Same mechanism as `.ai/MEMORY.md`.
 
 ## 4c.  Step 3: Iterate with a Loop
 
@@ -597,7 +597,7 @@ while True:
 
 `strip_front_matter` matches the Persona Pipeline helper, and the prompt is rebuilt each start, so edits apply next run.  Success is `[skill loaded: True]` and every answer ending `Next step:`.
 
-> **Common Misconception:** Here the body is pasted every turn; in opencode the `description` triggers and the body loads on a match.
+> **Common Misconception:** "opencode loads skills the same way."  Here the body goes into every prompt; opencode reads the `description` first and loads the body only on a match.
 
 ## 4e.  Step 5: Execute a Command, With Permission
 
@@ -702,7 +702,7 @@ Run it twice: ask for a command and approve it, then ask again and decline.  You
 
 With `llama3.2` the first proposal is often `ls | grep python`; without a shell the pipe is never interpreted.  That failure is the design working.
 
-> **Common Misconception:** A prompt instruction is a request.  The `input("Type YES...")` line is the gate in the only code path that can run a command.
+> **Common Misconception:** "Telling the model to ask first is enough."  A prompt instruction is a request.  The `input("Type YES...")` line is the gate in the only code path that can run a command.
 
 > **Windows note.**  `dir` and `type` are shell built-ins; run this step in the container or WSL, or ask for real programs.
 

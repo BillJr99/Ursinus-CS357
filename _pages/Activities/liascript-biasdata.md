@@ -161,7 +161,7 @@ A resume-screening agent shows equal average approval rates overall, but it was 
 [( )] The model's temperature was too high, causing random variation that looks like bias
 [( )] Agents cannot exhibit bias because they follow explicit prompt instructions
 
-> **Common Misconception:** The model was trained on biased text; bias lives in output patterns, measured across many runs, not in instructions alone.
+> **Common Misconception:** "Nobody told the model to be biased, so it is not."  It learned from biased text.  The bias shows in patterns across many outputs, so measure many runs.
 
 ## Part III: Mitigation Without Illusion
 
@@ -231,7 +231,7 @@ Take three pipelines you built: the RAG lab, the rubric judge, and your final pr
 
    *Hint:* Cover what is collected, where it goes and how long it is kept, and the user's deletion rights.
 
-> **Common Misconception:** Every hosted call sends input to the provider's servers under their terms; "I did not save it" is not "they did not save it."
+> **Common Misconception:** "I did not save the chat, so nothing was stored."  Every hosted call sends your input to the provider's servers, and their terms decide what is kept.
 
 ## Part VI: Governance, From Values to Mechanisms
 
@@ -272,7 +272,7 @@ A team writes: "Section 6: We will continuously evaluate the system for quality 
 [(X)] "Each Friday the harness in /eval runs the 40-item task set; per-group accuracy and judge-human agreement are posted to the repository; any group gap exceeding 5 points opens an incident."
 [( )] "Users are encouraged to report problems and we will respond appropriately."
 
-> **Common Misconception:** Governance written first forces ownership, scope and logging into the design.
+> **Common Misconception:** "Governance is paperwork for after the system works."  Written first, it forces ownership, scope and logging into the design.
 
 ## Part VII: The Cost of Inference
 
@@ -309,7 +309,7 @@ The central proportional insight is:
 
 ## From Measured Tokens to Energy, Carbon, and Cost
 
-The Responsible AI Report requires measured token counts converted to energy, carbon and dollars, every assumption stated.  Each conversion is one multiplication; a hidden assumption is not fine.
+The Responsible AI Report requires measured token counts converted to energy, carbon and dollars, every assumption stated.  Each conversion is one multiplication; write down every assumption.
 
 -   **Energy:** generation seconds times power draw.
 -   **Carbon:** energy times grid intensity, and tokens times the per-token rate in [`energy-profiles.json`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/deliberation-harness/config/energy-profiles.json); report both.
@@ -367,7 +367,7 @@ The two figures disagree by more than an order of magnitude: one is measured tim
 
 1.  *Disaggregation drill.*  Make 10 versions of one essay differing only in byline, submit them to your judge, and report the score distribution.  Success is a table, a stated gap (over one rubric level on any criterion), the criterion behind it and a proposed revision.
 
-2.  *Local-first memo.*  Half a page for campus IT: what data the system touches, why local inference is or is not required, and what changes at scale.  Success is an approvable read.
+2.  *Local-first memo.*  Half a page for campus IT: what data the system touches, why local inference is or is not required, and what changes at scale.  Success is a memo that campus IT could approve as written.
 
 ## Reflection Prompt
 

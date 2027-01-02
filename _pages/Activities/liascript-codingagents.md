@@ -23,7 +23,7 @@ By the end of this activity, you can:
 3. Put a gate in the harness that holds where a rule in the prompt does not.
 4. Read an action log and find a defect the tests missed.
 
-The [Agentic CLI Tools](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs) tutorial compares opencode with Claude Code, Codex, Gemini CLI, and pi.  The [AI Coding Agent Security](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentDebugging#part-i-why-agent-debugging-is-hard) tutorial explains what a poisoned repository can do to an agent that trusts what it reads.
+The [Agentic CLI Tools](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs) tutorial compares opencode with Claude Code, Codex, Gemini CLI, and pi.  The [Red-Teaming LLMs](https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMJudges#part-iv-red-teaming) section covers attacks on an agent that trusts what it reads.
 
 ---
 

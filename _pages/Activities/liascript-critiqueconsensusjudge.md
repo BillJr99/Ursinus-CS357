@@ -408,7 +408,7 @@ Five agents at temperature 1.0 propose salsa recipes: three roast, one boils, on
 
 Both patterns amplify what the model's distribution over-represents.  For checkable facts that helps; for taste, values or policy it can erase a legitimate minority, and the erasure looks like consensus.  Hence the lab's one-line disclosure rule.
 
-Independence is the load-bearing assumption: if the drafts share a bias, they agree confidently and are wrong together, and a large cluster still looks like consensus.
+This works only when the drafts are independent.  If they share a bias, they agree confidently and are wrong together, and a large cluster still looks like consensus.
 
 ### Critical Thinking Questions
 
