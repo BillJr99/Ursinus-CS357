@@ -141,13 +141,13 @@ The no-sign-in servers are the quickest path and are a fine choice on either rou
 
 > **Why no app registration?**  The browser sign-in servers support *dynamic client registration*.  When opencode first gets a 401 from one of them, it registers itself with the server, opens your browser to the service's own sign-in page, and stores the token it gets back.  The OneNote server ships with its own public client ID and uses the *device code* flow: it prints a short code, you enter that code at Microsoft's sign-in page in your browser, and the server stores the token.  In neither case do you create anything in a developer portal, and in neither case does a secret pass through the chat.  The [MCP, REST, and OAuth 2.0 tutorial]({{ site.baseurl }}/Tutorials/LocalAgentFromScratch#part-iii-mcp-rest-and-oauth-20) explains what is happening behind that sign-in page, if you are curious.
 
-> **OneNote, specifically.**  Microsoft does not publish an official OneNote MCP server.  The example uses `@softeria/ms-365-mcp-server`, an open-source community server, which makes it a good case for the trust question in Part C.  Sign in with a **personal** Microsoft account, and set `MS365_MCP_TENANT_ID=consumers` so the sign-in survives its first refresh.  A college account may be blocked by an administrator-consent screen.  If you see one, switch to a personal account or pick another server; do not ask IT to approve it for a lab.
+> **OneNote, specifically.**  Microsoft does not publish an official OneNote MCP server.  The example uses `@softeria/ms-365-mcp-server`, an open-source community server, which makes it a good case for the trust question in Part 2.  Sign in with a **personal** Microsoft account, and set `MS365_MCP_TENANT_ID=consumers` so the sign-in survives its first refresh.  A college account may be blocked by an administrator-consent screen.  If you see one, switch to a personal account or pick another server; do not ask IT to approve it for a lab.
 
 > **Avoid for this lab.**  Any server whose instructions start with "register an application," "create an OAuth client," or "paste your personal access token into the config."  Those servers work, but they put a long-lived secret in a place you then have to protect, and that is a different lesson.
 
 ---
 
-## Part C: Both Routes, the Writeup
+## Part 2: Both Routes, the Writeup
 
 Answer each question in a short paragraph, and point at your own transcript or configuration as you go.
 
@@ -170,7 +170,7 @@ Answer each question in a short paragraph, and point at your own transcript or c
 | A local server fails on the first run with `Connection closed` | `uvx` or `npx` was still downloading the server when the client gave up waiting | Run the server's command once by hand (for example `uvx mcp-server-time --help`), then run the client again |
 | `uvx: command not found` or `npx: command not found` | uv or Node.js is not installed | Install uv (`python3 -m pip install uv`, with your virtual environment active) or Node.js, or pick a remote server instead |
 | `error: externally-managed-environment` from `pip install` | Your operating system manages its own Python and refuses packages installed directly into it, because they could break the tools that depend on it | Install inside a virtual environment, with the commands below this table |
-| The agent answers from memory and never calls the tool | The question does not match the tool's description, or the model was not told the tools exist | Ask more specifically, or ask first what tools it has.  Note it in Part C, question 5: it is a finding, not a failure |
+| The agent answers from memory and never calls the tool | The question does not match the tool's description, or the model was not told the tools exist | Ask more specifically, or ask first what tools it has.  Note it in Part 2, question 5: it is a finding, not a failure |
 | A local server works on your host but not from inside the course container | Inside a container, `localhost` and the installed programs are the container's own | Run the client, and the server it launches, on the same side of the container wall |
 
 **Fixing `externally-managed-environment`.**  You ran `pip install` outside a virtual environment.  These commands give this lab its own Python and packages, and the last line checks that the SDK loads:
@@ -193,7 +193,7 @@ You should see `mcp ok`.  Run the `source` line again in each new terminal, befo
 | Code: `mcp_client.py` and its full output.  No-code: the reviewed `opencode.json` and the exported session | Discovery, then a successful invocation, and a question where the tool did not fire | MCP Round Trip (35, Part 1) |
 | The first draft: a complete attempt at the credential and narrowing evidence and the five writeup questions | A complete attempt at the rest of the lab, submitted on time | First Draft Rubric (15) |
 | How you signed in, where the credential is stored (a file listing, not its contents), and the tool list before and after your narrowing | The credential is outside the chat and the config, and the server's reach is deliberate | Credentials and Scope (15) |
-| Answers to the five Part C questions | What MCP standardizes, what you are trusting, and why the tool fired | Understanding (20) |
+| Answers to the five Part 2 questions | What MCP standardizes, what you are trusting, and why the tool fired | Understanding (20) |
 | A writeup with the route and the server named at the top, the commands you ran, and an AI-use disclosure | A reader could repeat your connection | Writeup and Reproducibility (15) |
 | The draft-feedback note (final) | What the draft feedback changed in the writeup, the configuration, or the evidence | Using the Draft Feedback (10) |
 
@@ -210,5 +210,5 @@ You should see `mcp ok`.  Run the `source` line again in each new terminal, befo
 - [ ] No password, key, or token appears anywhere in the submission, the configuration, or the chat.
 - [ ] The writeup says where you signed in and where the credential is stored, or why there is none.
 - [ ] One narrowing of the server's reach, with the tool list before and after.
-- [ ] All five Part C questions are answered, each pointing at your own evidence.
+- [ ] All five Part 2 questions are answered, each pointing at your own evidence.
 - [ ] You signed out and revoked access when you were done (sign-in servers only).

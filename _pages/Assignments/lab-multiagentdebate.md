@@ -184,7 +184,7 @@ Every run happens on one workbench.  Assemble it in this order.  Each piece leav
 
 ---
 
-## Part A: Critique and Refine (26 points) {#part-a-critique-and-refine-30-points}
+## Part A: Critique and Refine (26 points) {#part-a-critique-and-refine-26-points}
 
 **Practice input.**  Write a docstring for `merge_sorted_lists`, which merges two sorted integer lists.  Save the critic's criteria as `rubric.json`:
 
@@ -255,7 +255,7 @@ One line each: the symptom, where to look, and the fix.  The route pages list mo
 
 | Symptom | Where to look | Fix |
 |---|---|---|
-| Connection refused, or an error tagged `[lab3:...]` or `[lab4:...]` with a connection message | Whether Ollama is running on your computer, and which `provider_url` the container uses | Start Ollama with `ollama serve`; from inside the container use `http://host.docker.internal:11434` |
+| Connection refused, or an error tagged `[critique_refine:...]` or `[lab4:...]` with a connection message | Whether Ollama is running on your computer, and which `provider_url` the container uses | Start Ollama with `ollama serve`; from inside the container use `http://host.docker.internal:11434` |
 | The critic says "revise" every round | The `json_parse` line and the raw reply, then the descriptors in `rubric.json` | Fix the reply format if the JSON does not parse; loosen one descriptor as a test |
 | `ANSWER = None` with a `[lab4:extract_answer] WARNING` | The raw reply: how the model wrote the `ANSWER:` label | Strip the `**` markers from the reply before you look for the label, or rerun |
 | All debate agents agree in round 1 every time | `temperature_schedule`, and whether the question has one obvious answer | Raise the temperatures (try `[0.9, 0.5]`), or pick a question people often get wrong |
@@ -276,7 +276,7 @@ Submit one ZIP.  The readme names your path at the top.
 | `config.json`, `rubric.json`, `rubric_mytask.json`, `critique_refine.py`, `run_a.py`, `practice_a.txt`, and `tryit_a.txt` (no-code: the Generator, Reviser, and Critic presets and the Part A spreadsheet tab) | The loop running to a stop, a draft changing in response to a critique, your changed setting, and the Try It comparison | Part A: Critique and Refine (26) |
 | `lab4.py`, `run_b.py`, `practice_b.txt`, and `tryit_b.txt` (no-code: the Debater and Debate Judge presets, the chats, and the Part B tab) | A three-agent, two-round debate combined by vote and by judge, your changed setting, and the Try It comparison | Part B: Debate (21) |
 | `lab4.py`, `run_c.py`, `practice_c.txt`, and `tryit_c.txt` (no-code: the Sampler and Synthesizer presets, the chats, and the Part C tab with your clusters) | Six samples, their clusters, the synthesis, your reading of the clusters, your changed setting, and the Try It comparison | Part C: Consensus (21) |
-| `test_lab.py` (code path), `AGENTS.md`, `opencode.json`, one gate transcript, `kanban/`, and `reviews/` | Your tests and the workbench, as evidence for the runs above | Evidence for the Part rows and Writeup and Reproducibility (17) |
+| `test_lab.py` (code path), `AGENTS.md`, `opencode.json`, one gate transcript, `kanban/`, and `reviews/` | Your tests and the workbench, as evidence for the runs above | Evidence for the Part rows |
 | A readme with your path, plan, model and package versions (`pip show requests sentence-transformers scikit-learn numpy`), the commands you ran and the container command, the three changed-setting lines, the three Try It sentences side by side with their call counts, the Learning Log, a pair log if you worked in a pair, and an AI-use disclosure (no-code: the Open WebUI version and every preset setting) | A reader could rerun everything | Writeup and Reproducibility (17) |
 | A note in the readme naming the draft feedback that changed your work and where the change shows | You used the feedback | Using the Draft Feedback (10) |
 
