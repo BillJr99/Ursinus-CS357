@@ -405,7 +405,7 @@ for operation, scope in required.items():
 
 ---
 
-## Part IV: The Persona Pipeline (Code-Enforced Visibility)
+## Part IV: The Persona Pipeline (Code-Enforced Visibility) {#part-iv-the-persona-pipeline-code-enforced-visibility}
 
 A multi-step agent system at small scale is a `for` loop over one model where each step changes four things: **persona**, **temperature**, optional **skill body**, and **`sees` list** (which earlier outputs the step may read).
 
@@ -446,7 +446,7 @@ print(published)
 
 The *Prompt Engineering as Agent Design* deck walks the same four steps with two isolation models.  Four calls to one model in a plain loop can write, attack, and repair a system prompt; full code and four experiments live in Part IV above.
 
-## 5f.  The Four Steps
+## The Four Steps
 
 | Step | Persona | T | Skill | Sees |
 |---|---|---|---|---|
@@ -457,23 +457,35 @@ The *Prompt Engineering as Agent Design* deck walks the same four steps with two
 
 Each step's message is assembled strictly from its `sees` keys in code.  The red team never receives the design rationale, so isolation is enforced structurally rather than requested in prose.
 
-## Model 6: Two Ways to Isolate a Critic
+## Two Ways to Isolate a Critic
 
 Team A tells the red team in its persona: "Ignore any design rationale you are shown."  Team B omits the rationale key from the red team's message builder.  Team A's red team quotes the rationale back.  Whose failure is this?
 
-[( )] The persona's, which was not specific enough
-[( )] The temperature's, which was too high
-[(X)] Nobody's.  The text was in the context, and an instruction to ignore present text is a preference rather than a constraint
-[( )] The model's, which was not capable enough
+a)  The persona's, which was not specific enough
+b)  The temperature's, which was too high
+c)  Nobody's.  The text was in the context, and an instruction to ignore present text is a preference rather than a constraint
+d)  The model's, which was not capable enough
 
-## Model 7: The Same Chain With One Thing Moved
+<details markdown="1"><summary>Answer</summary>
+
+**c)** Nobody's.  The text was in the context, and an instruction to ignore present text is a preference rather than a constraint.  Isolation has to be enforced by the message builder, not requested in the persona.
+
+</details>
+
+## The Same Chain With One Thing Moved
 
 Lowering the red team's temperature from `0.9` to `0.2` produces three paraphrased attacks naming the same flaw (lost coverage).  If six string assertions in code pass while the red team reports a real hole, which is wrong?
 
-[( )] The checker, which is too crude
-[( )] The red team, which is inventing problems
-[(X)] Neither.  The checker decides six specific facts and the red team reports a judgment, so the hole sits outside those six
-[( )] Both
+a)  The checker, which is too crude
+b)  The red team, which is inventing problems
+c)  Neither.  The checker decides six specific facts and the red team reports a judgment, so the hole sits outside those six
+d)  Both
+
+<details markdown="1"><summary>Answer</summary>
+
+**c)** Neither.  The checker decides six specific facts and the red team reports a judgment, so the hole sits outside those six.  Passing the assertions does not prove the artifact is sound; it proves those six facts hold.
+
+</details>
 
 ---
 

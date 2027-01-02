@@ -256,11 +256,36 @@ In Model 2, which single gate, had it existed, would have prevented the most dam
 
 ## 6.  The Seven Steps
 
-The Karpathy loop assumes a check already exists; often it does not.  The Gauntlet loop supplies the check by writing it first.  The seven steps, and the two rubric forms with the K1-K9 criteria, are in [LLM Judges and promptfoo]({{ site.baseurl }}/Tutorials/LLMJudges).
+The Karpathy loop assumes a check already exists; often it does not.  The Gauntlet loop supplies the check by writing it first:
+
+1.  **Parse the task.**  Write the objective, constraints, output format, and what must not change.
+2.  **Clear material fog.**  List every unresolved question that could change the result, and answer each one.
+3.  **Write the rubric.**  Turn the source of truth into criteria with a stable id, a pass condition, a verification method, and a materiality judgment.
+4.  **Generate Candidate 0.**  The strongest first attempt under the rubric.
+5.  **Critique adversarially.**  Attack the candidate against the rubric; tie every finding to a criterion.
+6.  **Revise.**  Fix every material defect inside the artifact, never by moving a criterion.
+7.  **Verify and stop.**  Re-score every criterion; stop when no material defect remains, or at the round limit.
+
+The full qualitative and quantitative forms are in [LLM Judges and promptfoo](https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMJudges#part-v-the-gauntlet-loop).
 
 ## 7.  The Rubric, Two Ways
 
-Step 3 makes the rest work, so write it in a file.  The qualitative and quantitative forms, and the two rules that keep either honest, are in the same tutorial.
+Step 3 makes the rest work, so write it in a file.  The quantitative form, as data, is one row per criterion:
+
+| ID | Criterion | Weight | Material |
+|---|---|---:|---|
+| K1 | Results sorted by score descending | 3 | Yes |
+| K2 | `max_results` limits the count | 2 | Yes |
+| K3 | Empty query exits 2 | 2 | Yes |
+| K4 | Missing knowledge base exits 3 | 3 | Yes |
+| K5 | No matches returns `[]` and exits 0 | 2 | Yes |
+| K6 | Default `max_results` is 5 | 2 | Yes |
+| K7 | Only the allowed files changed | 3 | Yes |
+| K8 | No `eval`, `exec`, or network | 4 | Yes |
+| K9 | A test per testing criterion | 2 | Yes |
+| N1 | Docstrings say Returns | 1 | No |
+
+The threshold is **0.85**.  Two rules keep either form honest: a non-material criterion may fail without blocking convergence, and the weighted score is a summary, not the stopping rule, so a candidate above the threshold with a material criterion failed has not converged.  The full `rubric.md` and `rubric.json` are in the same tutorial.
 
 ## Model 3: One Gauntlet Round, From Prompt to Convergence
 
@@ -406,14 +431,20 @@ One question separates them: is the thing you want *true or false*, or is it a *
 
 ## 8b.  One Loop for a Whole Project
 
-The same habit scales from one function to a whole app.  [From Requirements to Deployment with a Coding Agent]({{ site.baseurl }}/Tutorials/FullStackWithAgents) walks the requirements, the interview, the seams, the slices, the review, the clean run and CI, and the gated deploy, in that order.
+The same habit scales from one function to a whole app.  [From Requirements to Deployment with a Coding Agent](https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents) walks the requirements, the interview, the seams, the slices, the review, the clean run and CI, and the gated deploy, in that order.
 
 
 ## 9.  Loops That Run Themselves
 
 A loop that removes you from the gate entirely: the agent finishes, a script restarts it, and it keeps going while you sleep.  Each iteration begins with a fresh context window, and the memory lives on disk.
 
-The four unattended patterns (Ralph, autoresearch, gnhf, firstmate) and the five controls that must exist before you let a loop run itself are in [Orchestration Patterns, Handoff, and Production Operations]({{ site.baseurl }}/Tutorials/OrchestrationPatterns#unattended-loops).
+The four unattended patterns (Ralph, autoresearch, gnhf, firstmate) are in [Orchestration Patterns, Handoff, and Production Operations](https://www.billmongan.com/Ursinus-CS357/Tutorials/OrchestrationPatterns#unattended-loops).  The five controls that must exist before you let a loop run itself:
+
+1.  A step budget, so a stuck loop cannot run up a bill.
+2.  An acceptance check the loop cannot edit: held-out tests, a metric, or a rubric kept outside the files it may touch.
+3.  Per-step rollback on a dedicated branch, so a failed iteration leaves nothing behind.
+4.  Fresh context each iteration, with the state in `.ai/` and `git` rather than in a conversation.
+5.  A human gate before merge.  The loop may commit to its branch all night; it does not merge to `main`.
 
 ### Auto mode, and the isolation it requires
 

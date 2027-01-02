@@ -424,11 +424,11 @@ for model in MODELS:
 
 # Part IId: From System Prompt to Agent Definition (self-paced)
 
-The `agent` block, the three-agent example, and the subagent tradeoffs are in [Agent CLIs: OpenCode End to End]({{ site.baseurl }}/Tutorials/AgentCLIs).
+The `agent` block, the three-agent example, and the subagent tradeoffs are in [Agent CLIs: OpenCode End to End](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs#the-agent-block).
 
 # Part IIe: One Model, Four Personas, and a Rule About Who Sees What (self-paced)
 
-The four-step persona pipeline, the two isolation models, and the code are in [One Local Agent From Scratch, Part IV]({{ site.baseurl }}/Tutorials/LocalAgentFromScratch#part-iv-the-persona-pipeline-code-enforced-visibility).
+The four-step persona pipeline, the two isolation models, and the code are in [One Local Agent From Scratch, Part IV](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch#part-iv-the-persona-pipeline-code-enforced-visibility).
 
 # Part III: Synthesis and Practice
 

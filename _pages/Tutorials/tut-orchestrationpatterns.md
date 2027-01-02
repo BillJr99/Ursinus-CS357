@@ -325,7 +325,7 @@ for question in ("approval rule", "known fact", "proposed task"):
 
 ---
 
-## Unattended Loops
+## Unattended Loops {#unattended-loops}
 
 A loop that removes you from the gate entirely: the agent finishes, a script restarts it, and it keeps going while you sleep.  Each iteration begins with a fresh context window, and the memory lives on disk.  The *Karpathy Loop and the Gauntlet Loop* deck introduces the habit; this is the reference.
 

@@ -384,7 +384,7 @@ Benchmark accuracy is one signal and rarely enough to decide a real deployment. 
 
 ### Critical Thinking Questions
 
-6.  When is human evaluation worth the extra cost?  Describe a scenario where automatic metrics alone would give a dangerously misleading picture of agent quality.
+1.  When is human evaluation worth the extra cost?  Describe a scenario where automatic metrics alone would give a dangerously misleading picture of agent quality.
 
    > *Hint:* A metric can name the right drug and still miss the wrong dose.
 

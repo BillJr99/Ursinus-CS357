@@ -299,21 +299,21 @@ Put this block in the **project** `opencode.json` of the repository it serves; a
 
 ---
 
-## 9b.  The Agent Block: From System Prompt to Agent Definition
+## The Agent Block: From System Prompt to Agent Definition {#the-agent-block}
 
 Passing personas and temperatures as arguments breaks down as soon as a team needs repeatable agents with hard boundaries.  In opencode, the `agent` map in `opencode.json` declares those choices in a versioned file.  The *Prompt Engineering as Agent Design* deck introduces the idea; this is the reference.
 
 | Key | What it sets | Why it matters |
 |---|---|---|
 | `description` | One sentence on when to use this agent | Required; primary agents route subagent calls from it |
-| `prompt` | System prompt (inline or file) | Versioned persona from Part IIb |
-| `model` | `provider/model` (e.g., `ollama/llama3.2`) | Per-agent model choice from Part IIc |
+| `prompt` | System prompt (inline or file) | Versioned persona from the prompt-engineering deck |
+| `model` | `provider/model` (e.g., `ollama/llama3.2`) | Per-agent model choice from the prompt-engineering deck |
 | `temperature`, `top_p` | Sampling dials | Low for checks, higher for brainstorming; change one at a time |
 | `permission` | `allow`, `ask`, or `deny` per tool | Enforced by code; an instruction can be argued with, a `deny` cannot |
 | `mode` | `primary` or `subagent` | Direct chat vs called by another agent (`@reviewer`) |
 | `steps` | Maximum iterations | Hard stop condition so a confused agent halts |
 
-## Model 5: Three Agents, Three Jobs
+## Three Agents, Three Jobs
 
 ```json
 {
@@ -350,10 +350,16 @@ Passing personas and temperatures as arguments breaks down as soon as a team nee
 
 A teammate copies `builder`, rewrites the prompt, and leaves `"bash": "ask"` untouched.  What is the strongest reason this is fine?
 
-[( )] It is not fine; every agent should set `bash` to `deny`
-[(X)] `ask` preserves the gate, so the copy inherits a deliberate capability boundary
-[( )] It is fine because the prompt changed
-[( )] It is fine because the temperature is unchanged
+a)  It is not fine; every agent should set `bash` to `deny`
+b)  `ask` preserves the gate, so the copy inherits a deliberate capability boundary
+c)  It is fine because the prompt changed
+d)  It is fine because the temperature is unchanged
+
+<details markdown="1"><summary>Answer</summary>
+
+**b)** `ask` preserves the gate, so the copy inherits a deliberate capability boundary.  The prompt is a request the model can argue with; the permission entry is enforced by the harness, and leaving it at `ask` keeps that boundary intact.
+
+</details>
 
 Subagents keep both **context** (intermediate reads stay out of the primary agent's window) and **blast radius** (a caller cannot lend capabilities a subagent lacks) small.  *Orchestration and Multi-Agent Patterns* covers sequencing them.
 

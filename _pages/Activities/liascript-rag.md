@@ -536,4 +536,4 @@ The third reply passes validation, because it is well formed and cites a chunk. 
 
 # Extension: Fine-Tuning, RAG, and Prompting (self-paced)
 
-The prompting-then-RAG-then-fine-tuning decision table, the LoRA and QLoRA explanation, and the three questions are in [Offline RAG and LoRA, End to End]({{ site.baseurl }}/Tutorials/OfflineRAGFineTuning).
+The prompting-then-RAG-then-fine-tuning decision table, the LoRA and QLoRA explanation, and the three questions are in [Offline RAG and LoRA, End to End](https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning#fine-tuning-rag-and-prompting).

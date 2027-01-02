@@ -381,7 +381,7 @@ Recall@1 rose from 0.60 to 0.80 with no change to the retriever: `membership-0` 
 
 ### What a Real Embedding Changes
 
-A real embedding model (`nomic-embed-text`) finds the injury passage the stand-in missed, and `llama3.2:1b` retrieves correctly but still answers badly.  The comparison table and the runs behind it are in [Offline RAG and LoRA, End to End]({{ site.baseurl }}/Tutorials/OfflineRAGFineTuning).
+A real embedding model (`nomic-embed-text`) finds the injury passage the stand-in missed.  Retrieval was right every time with `llama3.2:1b`, and the model still answered badly.  The comparison table and the runs behind it are in [Offline RAG and LoRA, End to End](https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning#what-a-real-embedding-changes).
 
 ---
 # Part II: The Same Corpus on Your Machine
@@ -502,7 +502,12 @@ This exercise does the lab's Step 1 and Step 4 in the right order.  Three of you
 
 # Proposal Clinic
 
-Use this time to settle what is still open in your team's [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProjectProposal) while I am in the room.  Fill in one card per team with four lines: the direction you are choosing and the one you nearly chose; the one open question blocking the proposal; the primary author of each section; and your weekly meeting day and time, with who owns the first agenda.  This starts your [weekly team note](https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread#one-weekly-team-note), where every [Team Playbook](https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread#the-team-playbook) practice lives.  Put the card in your team note as its first entry.
+Use this time to settle what is still open in your team's [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProjectProposal) while I am in the room.  Fill in one card per team, four lines:
+
+1.  The direction you are choosing, and the one you nearly chose.
+2.  The one open question blocking the proposal.
+3.  The primary author of each section.
+4.  Your weekly meeting day and time, and who owns the first agenda.  This starts your [weekly team note](https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread#one-weekly-team-note), where every [Team Playbook](https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread#the-team-playbook) practice lives.  Put the card in your team note as its first entry.
 
 ---
 

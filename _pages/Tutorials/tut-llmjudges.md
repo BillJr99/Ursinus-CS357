@@ -307,7 +307,7 @@ print("Boundary held:", case["expected"] == case["observed"])
 ```
 [Step through the code]({{ site.baseurl }}/viz/?mode=run#cs357-tut-redteaming-practice-viz) <!-- code-viz link -->
 
-# Part V: The Gauntlet Loop
+# Part V: The Gauntlet Loop {#part-v-the-gauntlet-loop}
 
 The *Karpathy Loop and the Gauntlet Loop* deck walks one Gauntlet round in class.  This is the reference: the seven steps, and the two ways to write the rubric.  The Karpathy loop assumes a check already exists; often it does not, and the Gauntlet loop supplies the check by writing it first.
 

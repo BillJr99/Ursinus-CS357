@@ -481,7 +481,7 @@ The two models also split on the PVC question. `llama3.2` gets Path 1 wrong (a w
 
 The [RAG Knowledge Base lab]({{ site.baseurl }}/Assignments/RAGKnowledgeBase) asks you to index your own corpus and query it through a Pydantic AI agent with a retrieval tool. This tutorial goes further, into a persistent offline index. The [RAG deck]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-rag.md) has the in-class build-along and the measurement exercises.
 
-## What a Real Embedding Changes
+## What a Real Embedding Changes {#what-a-real-embedding-changes}
 
 The *RAG Worked Example* deck uses a bag-of-words stand-in so every intermediate value stays readable.  This is what a real embedding model changes.
 
@@ -498,7 +498,7 @@ With `llama3.2:1b`, retrieval was right every time and the answers were not: ove
 
 [cs357-rag-demo-docker.sh](https://www.billmongan.com/Ursinus-CS357/files/docker-demos/cs357-rag-demo-docker.sh) runs this comparison with nothing but Docker and removes everything afterward.
 
-## Fine-Tuning, RAG, and Prompting
+## Fine-Tuning, RAG, and Prompting {#fine-tuning-rag-and-prompting}
 
 The *RAG: Building and Measuring a Knowledge Base* deck closes with this decision.
 
@@ -527,10 +527,16 @@ The result is an **adapter**: a few megabytes of files that work only with the e
 
 A team wants a 7B model to always reply in one JSON format.  They have 800 labeled examples and one 40 GB GPU.  Which approach fits best?
 
-[( )] Full fine-tuning of all 7B parameters
-[(X)] LoRA or QLoRA: freeze the base weights and train a small adapter
-[( )] RAG that retrieves the JSON schema for each call
-[( )] Pre-training from scratch on JSON text
+a)  Full fine-tuning of all 7B parameters
+b)  LoRA or QLoRA: freeze the base weights and train a small adapter
+c)  RAG that retrieves the JSON schema for each call
+d)  Pre-training from scratch on JSON text
+
+<details markdown="1"><summary>Answer</summary>
+
+**b)** LoRA or QLoRA: freeze the base weights and train a small adapter.  The task is a consistent format, the labeled set is small, and an adapter learns format more readily than facts.
+
+</details>
 
 ### Questions to Work Through
 
@@ -539,8 +545,6 @@ A team wants a 7B model to always reply in one JSON format.  They have 800 label
 2.  A legal firm wants every summary in the same seven-section structure, and has 2,000 examples.  Does your answer change if it has only 50?
 
 3.  When would you combine RAG with fine-tuning?  Say what each one contributes.
-
-To train an adapter on your own laptop and compare it with RAG, work through [*Offline RAG and LoRA, End to End*](https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning).
 
 ## Further Reading
 

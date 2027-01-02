@@ -216,7 +216,7 @@ A benchmark is released publicly with all test examples available for download. 
 
 ## Evaluation Beyond Accuracy
 
-Benchmark accuracy is one signal and rarely enough.  Human evaluation, automatic metrics (BLEU, ROUGE, BERTScore, G-Eval), and live production evaluation each have their place and their blind spots; the methods and the table are in [Measuring Multi-Agent Patterns]({{ site.baseurl }}/Tutorials/MultiAgentMeasurement).
+Benchmark accuracy is one signal and rarely enough.  Human evaluation, automatic metrics (BLEU, ROUGE, BERTScore, G-Eval), and live production evaluation each have their place and their blind spots; the methods and the table are in [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement).
 
 # Part III: Synthesis and Practice
 
