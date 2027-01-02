@@ -428,7 +428,7 @@ The page is one static file that calls the API. Save it as `public/index.html`:
 <body>
   <h1>Questions Board</h1>
   <form id="ask">
-    <input id="text" maxlength="280" placeholder="Ask a question" required>
+    <input id="text" maxlength="280" placeholder="Ask a question" aria-label="Your question" required>
     <button>Ask</button>
   </form>
   <p id="problem" role="alert"></p>
@@ -444,6 +444,7 @@ The page is one static file that calls the API. Save it as `public/index.html`:
         text.textContent = q.text;
         const vote = document.createElement("button");
         vote.textContent = "▲ " + q.votes;
+        vote.setAttribute("aria-label", `Upvote: ${q.text} (${q.votes} votes)`);
         vote.onclick = async () => { await fetch(`/api/questions/${q.id}/upvote`, { method: "POST" }); load(); };
         li.append(text, vote);
         return li;
@@ -463,7 +464,7 @@ The page is one static file that calls the API. Save it as `public/index.html`:
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-15) <!-- code-viz link -->
 
-**Why does the page use `textContent` and never `innerHTML`?** A student who types `<img src=x onerror=...>` into the box cannot run script in someone else's browser. The input's `maxlength="280"` enforces the spec's length rule in the browser too.
+**Why does the page use `textContent` and never `innerHTML`?** A student who types `<img src=x onerror=...>` into the box cannot run script in someone else's browser. The input's `maxlength="280"` enforces the spec's length rule in the browser too. The `aria-label` text tells a screen reader user what the box and each vote button are for.
 
 ### Run It Yourself
 
