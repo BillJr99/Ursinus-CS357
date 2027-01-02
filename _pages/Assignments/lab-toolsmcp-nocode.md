@@ -5,7 +5,7 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: Tools and MCP, No-c
 
 info:
   coursenum: CS357
-  points: 55
+  points: 65
   purpose: "The no-code route through the Tools and MCP lab: have opencode configure an existing MCP server, sign in outside the chat, and show discovery, one invocation, and a question where the tool should not fire. Part 1 is the connection; the first draft and Part 2 are the credential evidence and the writeup."
   goals:
     - To have opencode add an MCP server to a project configuration and review what it wrote
@@ -152,8 +152,8 @@ Find out where the credential went.  opencode stores browser sign-in tokens in `
 
 When you are done, sign out: `opencode mcp logout <name>` for browser sign-in servers, or `npx -y @softeria/ms-365-mcp-server --logout` for OneNote.  Then revoke the app's access in the service's own account settings.
 
-> **You should see.**  An `ls -l` line showing that the credential file exists, which goes in your submission, and, after you sign out and revoke, the app no longer listed in the service's account settings.  For a no-sign-in server, there is no file to find; say so in Part C.
+> **You should see.**  An `ls -l` line showing that the credential file exists, which goes in your submission, and, after you sign out and revoke, the app no longer listed in the service's account settings.  For a no-sign-in server, there is no file to find; say so in Part 2.
 
-**The first draft.**  Hand in a complete attempt at the whole lab: the reviewed `opencode.json`, the exported session showing discovery, one invocation, and a question where the tool did not fire, the credential evidence from Step B.5, and answers to the five Part C questions on the main page.  The first draft rubric on the main page scores it 1 to 3 in five categories, for 15 points.  I return written feedback.
+**The first draft.**  Hand in a complete attempt at the whole lab: the reviewed `opencode.json`, the exported session showing discovery, one invocation, and a question where the tool did not fire, the credential evidence from Step B.5, and answers to the five Part 2 questions on the main page.  The first draft rubric on the main page scores it 1 to 3 in five categories, for 15 points.  I return written feedback.
 
 **Part 2.**  Revise the writeup using the draft feedback, and add a note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/ToolsMCP#self-check-before-you-submit) on the main page.

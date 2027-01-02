@@ -5,7 +5,7 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: Tools and MCP, Code
 
 info:
   coursenum: CS357
-  points: 55
+  points: 65
   purpose: "The code route through the Tools and MCP lab: write a short Python MCP client, connect it to an existing server, and show tool discovery followed by one successful invocation. Part 1 is the connection; the first draft and Part 2 are the narrowing and the writeup."
   goals:
     - To connect a client to an existing MCP server and show tool discovery followed by a successful invocation
@@ -107,7 +107,7 @@ except Exception as e:
     traceback.print_exc()
 ```
 
-Notice what is **not** in this file.  There is no list of tools, no description of `microsoft_docs_search`, and no schema for its arguments.  The client learned all of that from the server at runtime.  In other words, the only thing the client knew ahead of time was where the server lives.  That is the thing a hand-rolled `tools` list cannot do, and Part C asks you to say why it matters.
+Notice what is **not** in this file.  There is no list of tools, no description of `microsoft_docs_search`, and no schema for its arguments.  The client learned all of that from the server at runtime.  In other words, the only thing the client knew ahead of time was where the server lives.  That is the thing a hand-rolled `tools` list cannot do, and Part 2 asks you to say why it matters.
 
 **Predict:** the file names one tool, `microsoft_docs_search`.  Where will the names of any *other* tools come from when you run it?
 
@@ -202,10 +202,10 @@ Your client calls the tool because you told it to.  An agent decides for itself.
 
 **Goal:** limit what the server can do, and capture the tool list before and after.
 
-Pick one limit your server offers: read-only mode, a tool preset or allowlist, or a single folder for the filesystem server.  Turn it on in the server command or the client configuration, and run the discovery step again.  The main page's Part C question 3 asks for the tool list before and after.
+Pick one limit your server offers: read-only mode, a tool preset or allowlist, or a single folder for the filesystem server.  Turn it on in the server command or the client configuration, and run the discovery step again.  The main page's Part 2 question 3 asks for the tool list before and after.
 
 > **You should see.**  Two tool lists, with at least one tool or capability gone from the second.  If your server offers no limit, say so and explain what a public endpoint implies; the Credentials row on the main page covers this case.
 
-**The first draft.**  Hand in a complete attempt at the whole lab: `mcp_client.py` and its full output, the tool list before and after your narrowing, and answers to the five Part C questions on the main page.  The first draft rubric on the main page scores it 1 to 3 in five categories, for 15 points.  I return written feedback.
+**The first draft.**  Hand in a complete attempt at the whole lab: `mcp_client.py` and its full output, the tool list before and after your narrowing, and answers to the five Part 2 questions on the main page.  The first draft rubric on the main page scores it 1 to 3 in five categories, for 15 points.  I return written feedback.
 
 **Part 2.**  Revise the writeup using the draft feedback, and add a note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/ToolsMCP#self-check-before-you-submit) on the main page.

@@ -5,7 +5,7 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: RAG Knowledge Base,
 
 info:
   coursenum: CS357
-  points: 90
+  points: 100
   purpose: "The no-code route through the RAG Knowledge Base lab: build the same index and query path as one Langflow flow, and check its answers against your files."
   goals:
     - To split a set of documents into chunks and store them in a vector database that can search them by meaning

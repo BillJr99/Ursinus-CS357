@@ -5,7 +5,7 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: Multi-Agent Pattern
 
 info:
   coursenum: CS357
-  points: 90
+  points: 100
   purpose: "The code route through the Multi-Agent Patterns lab: finish and run the critique-and-refine loop, the debate, and the consensus pipeline in Python against Ollama, reading one config.json, then change one setting in each pattern and record what changed."
   goals:
     - To run a critique-and-refine loop, a multi-agent debate, and a sample, cluster, and synthesize consensus pipeline, and read what each one does round by round
@@ -101,7 +101,7 @@ def generate_draft(task_description, previous_draft=None, critique=None, config=
         response.raise_for_status()
         return response.json()["message"]["content"]
     except Exception as e:
-        print(f"[lab3:generate_draft] {e}")
+        print(f"[critique_refine:generate_draft] {e}")
         traceback.print_exc()
         raise
 
@@ -136,7 +136,7 @@ def critique_draft(draft, rubric, config):
         response.raise_for_status()
         raw = response.json()["message"]["content"]
     except Exception as e:
-        print(f"[lab3:critique_draft:network] {e}")
+        print(f"[critique_refine:critique_draft:network] {e}")
         traceback.print_exc()
         raise
     # Try to parse JSON; fail closed on malformed output
@@ -148,7 +148,7 @@ def critique_draft(draft, rubric, config):
         assert "verdict" in critique and "issues" in critique
         return critique
     except Exception as e:
-        print(f"[lab3:critique_draft:json_parse] Malformed critic output, failing closed. Raw: {raw!r}")
+        print(f"[critique_refine:critique_draft:json_parse] Malformed critic output, failing closed. Raw: {raw!r}")
         return {"verdict": "revise", "issues": [f"[JSON parse failure] Raw output: {raw[:200]}"]}
 ```
 

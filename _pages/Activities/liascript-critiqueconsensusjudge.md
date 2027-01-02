@@ -96,7 +96,7 @@ Loop until the verdict is `accept`, with a maximum number of rounds.  When the b
 
 # Part II: Use One, a Critic That Feeds Issues Back
 
-Run one round by hand, then study its three failure modes.  [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement) measures each one; the lab spec is [Part A](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate#part-a-critique-and-refine-30-points).
+Run one round by hand, then study its three failure modes.  [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement) measures each one; the lab spec is [Part A](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate#part-a-critique-and-refine-26-points).
 
 ## 3.  One Round of the Loop, by Hand
 
@@ -477,7 +477,7 @@ A reasoning model is steadier at multi-criterion bookkeeping, but its trace is g
 
 # Part V: Synthesis and Practice
 
-Today's loops feed the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate).  Its Part A has its own specification at [Critique and Refine](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate#part-a-critique-and-refine-30-points); do Part A first, because the later parts reuse its scaffolding.
+Today's loops feed the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate).  Its Part A has its own specification at [Critique and Refine](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate#part-a-critique-and-refine-26-points); do Part A first, because the later parts reuse its scaffolding.
 ## 11.  Exercises
 
 1.  **Debate versus single-shot, with cost accounting.**

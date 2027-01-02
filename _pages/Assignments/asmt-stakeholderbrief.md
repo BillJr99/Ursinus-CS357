@@ -281,11 +281,15 @@ Phases 1 through 4 show how you identified and researched the problem; Phase 3 d
 
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
-| The 2-3 page brief (six sections, primary author named per section), in the team PDF via the LMS by the brief's due date | The issue in the stakeholder's own terms, the disciplinary perspectives and where they conflict, the problem statement, the track fit, and what you do not yet know | Problem Identification and Research Grounding (30); Multi-Disciplinary Understanding (30); Writeup, Process, and Submission (20) |
-| Interview packet appendix (prep questions, notes, consent record, follow-up exchange) | That the interview followed the full protocol | Interview Quality (20) |
-| All team members' typed signatures, re-affirming your charter | That every member stands behind the submission | Writeup, Process, and Submission (20) |
-| AI-use disclosure (what, if anything, was AI-assisted, with what tool, and how the team verified it) | How the team used tools and checked their output | Writeup, Process, and Submission (20) |
-| Reflection prompt answers, written individually | What changed in your understanding | Writeup, Process, and Submission (completeness) |
+| The 2-3 page brief (six sections, primary author named per section), in the team PDF via the LMS by the brief's due date | The issue in the stakeholder's own terms, the disciplinary perspectives and where they conflict, the problem statement, the track fit, and what you do not yet know | Problem Identification and Research Grounding (26); Multi-Disciplinary Understanding (25); Writeup, Process, and Submission (17) |
+| Interview packet appendix (prep questions, notes, consent record, follow-up exchange) | That the interview followed the full protocol | Interview Quality (17) |
+| All team members' typed signatures, re-affirming your charter | That every member stands behind the submission | Writeup, Process, and Submission (17) |
+| AI-use disclosure (what, if anything, was AI-assisted, with what tool, and how the team verified it) | How the team used tools and checked their output | Writeup, Process, and Submission (17) |
+| Reflection prompt answers, written individually | What changed in your understanding | Writeup, Process, and Submission (17; completeness) |
+| The draft-feedback note (final) | What the draft feedback changed in the brief, the interview packet, or the writeup | Use of first-draft feedback (10) |
+| Submitted on time | The final is submitted by its due date | Submitted on time (5) |
+
+The rubric rows above are weights out of 100; the final is worth 100 points.
 
 ---
 

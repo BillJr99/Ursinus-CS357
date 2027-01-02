@@ -817,7 +817,7 @@ schedule:
     rubricpath: "_pages/Projects/proj-finalproject.md"
 additional_links:
 - name: "Tutorials"
-  description: "Every tool and technique in this course has a tutorial you can work through at your own pace.  Each session's slide deck links that day's tutorials under Further Reading, and this section lists them all.  The first list follows the order of the course.  The second holds the tutorials that no session links to, for when a project or a question takes you there."
+  description: "Every tool and technique in this course has a tutorial you can work through at your own pace.  Each session's slide deck links that day's tutorials under Further Reading, and this section lists them all in the order of the course."
   items:
   - title: "Deliverable Calendar"
     link: "Tutorials/DeliverableCalendar"
