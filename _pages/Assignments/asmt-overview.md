@@ -355,7 +355,7 @@ git config --global --get user.name
 
 Confirm with `gh --version`.
 
-**2b. Sign in.**  `gh` offers a key you already trust first:
+**2b. Sign in.**  Look for a key you already trust first, because `gh` will offer to use it:
 
 ```bash
 ls -al ~/.ssh
@@ -371,7 +371,7 @@ gh auth status
 ssh -T git@github.com
 ```
 
-> **What you should see:** `gh auth status` names github.com, your account, the protocol and scopes.  `ssh -T` accepts GitHub's host fingerprint (`yes`) and greets you by username; "does not provide shell access" means success.  **Paste the `gh auth status` block.**
+> **What you should see:** `gh auth status` names github.com, your account, the protocol and scopes.  `ssh -T` asks you to accept GitHub's host fingerprint the first time (`yes`), then greets you by username; the "does not provide shell access" line is success.  **Paste the `gh auth status` block.**
 
 **2d. Get the repository onto your machine.**  Use your course GitHub Classroom repository, or a throwaway one.  If it exists on GitHub:
 
@@ -498,6 +498,13 @@ Work down this table before you post in the course channel.  If none of it helps
 
 ---
 
+## Deliverables
+
+Submit a single PDF or markdown file containing:
+- Your tool setup transcript (all five steps, including `opencode --version` and one answered prompt, plus version and OS info)
+- Your command-line and git checkpoint transcript (Part 1.5: navigation, `gh auth status`, git commit/push, uv environment)
+- Your baseline reflection (one page, four sections)
+
 ## If You Cannot Install Locally
 
-If your machine cannot run the tools, or the setup does not fit, see [Fallbacks and Frequently Asked Questions]({{ site.baseurl }}/Assignments/OverviewFallbacks). It covers Codespaces, lab machines, shared GPU time, the session 5 course container, and the two most common questions.
+If a step fails, use the [Troubleshooting](#troubleshooting) table.  If your machine cannot run the tools, see [Fallbacks and Frequently Asked Questions]({{ site.baseurl }}/Assignments/OverviewFallbacks). It covers Codespaces, lab machines, shared GPU time, the session 5 course container, and the two most common questions.

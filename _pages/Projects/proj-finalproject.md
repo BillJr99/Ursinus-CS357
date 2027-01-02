@@ -140,16 +140,16 @@ The owner role is accountable for the checkpoint; the other roles still contribu
 
 | Milestone | What is due | Owner role | Points |
 |---|---|---|---|
-| Literature review | September 8 to 29, before the stakeholder brief and proposal | Coordinator | Graded separately |
+| Literature review | September 8 to 29, before the stakeholder brief and proposal | Scribe | Graded separately |
 | Project handed out | Read the three directions October 20 and choose one for the proposal. | Coordinator | - |
 | Intra-team check-in 2 | A private check-in to me, due at the *Project Groups* session, before the proposal | Coordinator | - |
 | Proposal | The proposal, with direction declared, stakeholder grounding, and an AI-use disclosure | Coordinator | **25 / 100** |
-| Sprints 1, 2, and 3 | Rotating roles, a runnable increment (or evidenced stage checkpoint) at every sprint boundary, and a **partner feedback pass at every boundary**. At each boundary, send the partner one result they can inspect and ask what they would change; record the response, your decision, and the owner. Keep the private peer pulse separate. | Builder | 10 each |
+| Sprints 1, 2, and 3 | **Sprint 1: November 5 to 12.  Sprint 2: November 12 to 24.  Sprint 3: November 24 to December 1.**  Rotating roles, a runnable increment (or evidenced stage checkpoint) at every sprint boundary, and a **partner feedback pass at every boundary**. At each boundary, send the partner one result they can inspect and ask what they would change; record the response, your decision, and the owner. Keep the private peer pulse separate. | Builder | 10 each |
 | Sprint check | One combined ten-minute check at the start of class at the *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* session: a member I pick at random shows one thing running (Direction B: one cited finding), and the Coordinator says what is next and what is blocking.  Marked shown or not yet.  See [Sprint Check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) | Coordinator | 3 points, shown earns all 3 and not yet earns none, within Final Project and Project Thread Milestones |
 | Cross-team proposal critique | Exchange proposals at the Project Sprint session. | Evaluator | - |
 | Gallery walk and peer review (SQR cards) | The gallery walk at *Project Studio and Gallery Walk* | Evaluator | - |
-| Partner final review | **December 1.** Share a working demonstration or accessible walkthrough with your partner for review on December 1. Ask whether the result meets the initial success criterion and what remains unresolved. | Coordinator | - |
-| Final submission | Your direction's deliverables, the partner-facing artifact, the Responsible AI Report, the December 1 partner review and your response, contribution statements, reflections, and the final AI-use disclosure, all due on the last day of class | Coordinator | **45 / 100**, with Demo Day |
+| Partner final review | **December 1.** Share a working demonstration or accessible walkthrough with your partner for review on December 1. Ask whether the result meets the initial success criterion and what remains unresolved. | Evaluator | - |
+| Final submission | Your direction's deliverables, the partner-facing artifact, the Responsible AI Report, the December 1 partner review and your response, contribution statements, reflections, and the final AI-use disclosure, all due on the last day of class | Scribe | **45 / 100**, with Demo Day |
 | Demo Day | The presentation, on final exam day | Coordinator | *within the 45* |
 
 ---
