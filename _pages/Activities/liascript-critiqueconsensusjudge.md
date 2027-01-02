@@ -14,6 +14,12 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 Every pattern today is one loop: generate, evaluate, decide.  A critic feeds issues back to the generator; several generators produce answers that a vote or a clustering step compares by meaning; an evaluator scores one artifact against a rubric and emits JSON.  You leave with two runnable loops and a catalog of how each use fails, both built on by the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate), where the check that stopped the supervisor was a program and today has to be a model.
 
+**Learning Goals:**
+- Explain the one loop, generate-evaluate-decide, and why the evaluator is a separate call.
+- Run a critic that feeds issues back to a generator without showing it the rubric.
+- Compare answers by majority vote, a judge agent, and a clustering consensus.
+- Name how each use fails: reward hacking, correlated errors, position and verbosity bias.
+
 ## Directions and Group Roles
 
 Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Think each question through on your own first, then talk it over.  The Recorder posts your answers to the Class Activity Questions board; the Presenter reports out where you disagreed.  After class, answer the reflective prompt in your notebook.
