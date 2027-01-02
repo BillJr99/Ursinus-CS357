@@ -94,9 +94,7 @@ tags:
 
 In this Project Thread milestone, your team interviews its outside partner, learns their problem, and writes a 2-3 page Stakeholder Brief that states it in the partner's own words.  Your team names that partner in its charter; every team works with a real outside partner.
 
-A **stakeholder** (your outside partner) is the person or office that owns the problem: they experience it and can tell you when you have misunderstood it.
-
-A **discipline** is a field such as education or public health. Each has standards for evidence and for deciding when a problem is solved.
+A **stakeholder** (your outside partner) is the person or office that owns the problem: they experience it and can tell you when you have misunderstood it. A **discipline** is a field such as education or public health, with its own standards for evidence and for deciding when a problem is solved.
 
 I share the partner roster in class before kickoff. Each team interviews a real outside partner.
 
@@ -117,8 +115,6 @@ Follow these phases as a team. Check the [course schedule]({{ site.baseurl }}/) 
 | 3. Partner interview | Record consent, listen to the partner and send a follow-up message. | September 22 to 29 |
 | 4. Brief handout and draft | I hand out the brief September 29. Use your interview to prepare the 2-3 page brief and interview packet. Disclose any tools you used. | September 29 to October 6 |
 | 5. Peer exchange and revision | Exchange SQR cards October 6, then revise and submit. | October 6 to 15 |
-
-> **Plan ahead.** Confirm a partner by September 22 and interview them by September 29. The one-on-one course interview is separate. Write your individual problem statement before drafting as a team. Exchange drafts October 6 and revise by October 15.
 
 ---
 
@@ -143,9 +139,7 @@ Follow these phases as a team. Check the [course schedule]({{ site.baseurl }}/) 
 - Message me on Teams to confirm a choice or request an introduction.
 - Read [Structured Peer Review]({{ site.baseurl }}/Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins) before exchanging drafts.
 
-Start contacting partners on September 8. Ask for an introduction on September 15 if you still need one.
-
-You may use AI for the team brief and peer exchange with disclosure. Trace each claim to your interview packet.
+Start contacting partners on September 8; ask for an introduction on September 15 if you still need one. You may use AI for the team brief and peer exchange with disclosure, and trace each claim to your interview packet.
 
 ---
 
@@ -168,9 +162,7 @@ Switch partners every four minutes. Both of you answer “What is a problem you 
 
 ## Phase 2: Identify a Real Stakeholder and Make Contact
 
-Roster partners expect your message. If none fits, choose a named office or organization outside CS with someone you can interview. Campus options include Disability and Access Services, the library, the Office of Sustainability, the Center for Writing and Speaking, Community Engagement/UCARE and Athletics operations. Any office serving real users counts.
-
-If neither list fits, ask me for an introduction. I’ll arrange one within a week. Other possibilities include the following.
+Roster partners expect your message. If none fits, choose a named office or organization outside CS with someone you can interview; any office serving real users counts. If neither list below fits, ask me for an introduction and I will arrange one within a week.
 
 - **Campus offices:** sustainability, library, registrar, accessibility services, career services, admissions, facilities, dining
 - **Local organizations:** nonprofits, community centers, historical societies, food banks, small businesses, municipal offices
@@ -236,11 +228,7 @@ Use your follow-up to check your understanding and keep in touch with your partn
 > 2. Include a two-or-three sentence summary of the problem as you understood it, and ask them to correct anything you got wrong.
 > 3. Save their confirmation (or correction) for the interview packet.
 
-> **Paste into your submission.** The interview packet, attached to the brief as an appendix:
-> - the prep questions you wrote in advance (at least six)
-> - your interview notes, showing who asked and who answered
-> - the consent record: whether the partner agreed to be named, and which quotes you may use
-> - the follow-up exchange: your thank-you and summary, and the partner's confirmation or corrections
+> **Paste into your submission.** Attach the interview packet as an appendix: your prep questions, notes, consent record and follow-up exchange.
 
 ---
 
@@ -255,21 +243,15 @@ Write 2-3 pages with the six sections below. Every section names its primary aut
 5. **Candidate track fit.** In two or three sentences each, show how all three [Final Project]({{ site.baseurl }}/Projects/FinalProject) directions could work. Consider a Custom Agent Team, a Responsible AI Audit of an existing or proposed system and an Open-Source Agent the community could adopt. Keep the choice open.
 6. **What you don't yet know.** Concrete open questions: missing facts, unverified assumptions, and things only the literature (or a second conversation) can answer. Use the review to identify which questions still need evidence.
 
-Across those sections, the brief must also explain how you checked your understanding with the partner and name one assumption you changed or verified.
+Across those sections, the brief must also explain how you checked your understanding with the partner, name one assumption you changed or verified, and record team disagreements as possible questions for section 6. Use permitted quotes and check each claim against the packet.
 
-Use permitted quotes and check each claim against the packet. Explain what each discipline misses. Record team disagreements as possible questions for section 6.
-
-> **Paste into your submission.** One PDF containing:
-> - the 2-3 page brief with all six sections, primary author named per section
-> - the interview packet appendix (prep questions, notes, consent record, follow-up exchange)
-> - all team members' typed signatures, re-affirming your charter
-> - an AI-use disclosure: what, if anything, was AI-assisted, with what tool, and how the team verified it
+> **Paste into your submission.** One PDF: the brief with all six sections and primary authors, the interview packet appendix, all members' signatures and the AI-use disclosure.
 
 ---
 
 ## Phase 5: Exchange Drafts and Revise
 
-Exchange drafts in class October 6 using [Structured Peer Review]({{ site.baseurl }}/Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins). Repeat this process at the proposal and gallery walk.
+Exchange drafts in class October 6 using [Structured Peer Review]({{ site.baseurl }}/Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins); repeat the process at the proposal and gallery walk.
 
 > **Do this.**
 > 1. Bring your team's draft brief to the session.
@@ -283,7 +265,7 @@ Exchange drafts in class October 6 using [Structured Peer Review]({{ site.baseur
 
 ## Deliverables
 
-Phases 1 through 4 show how you identified and researched the problem. Phase 3 documents interview quality. Phase 4, section 3 compares disciplines. Phases 4 and 5 show your writing, process and submission.
+Phases 1 through 4 show how you identified and researched the problem; Phase 3 documents interview quality and Phase 4, section 3 compares disciplines.
 
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
@@ -292,22 +274,6 @@ Phases 1 through 4 show how you identified and researched the problem. Phase 3 d
 | All team members' typed signatures, re-affirming your charter | That every member stands behind the submission | Writeup, Process, and Submission (20) |
 | AI-use disclosure (what, if anything, was AI-assisted, with what tool, and how the team verified it) | How the team used tools and checked their output | Writeup, Process, and Submission (20) |
 | Reflection prompt answers, written individually | What changed in your understanding | Writeup, Process, and Submission (completeness) |
-
----
-
-## Self-Check Before You Submit
-
-- [ ] The stakeholder is a **real person or organization** we interviewed, confirmed in our charter.
-- [ ] The brief reports what they said, with every quote or close paraphrase traced to the interview packet.
-- [ ] The problem is framed as **their** problem, in their terms, and would be recognizable to them.
-- [ ] Constraints they named are recorded even where they are inconvenient for the system we want to build.
-- [ ] We separated what they told us from what we inferred.
-- [ ] SQR cards given to another team: one Strength with evidence, one genuine Question, one Risk with a suggested mitigation.
-- [ ] The brief is 2-3 pages with all six sections, including a candidate track fit that works for all three final-project directions and a *what we don't yet know* section of concrete open questions.
-- [ ] At least two disciplinary perspectives beyond CS appear, each with what it notices, and we named at least one point where they pull against each other.
-- [ ] The interview packet (prep questions, notes, consent record, follow-up exchange) is attached as an appendix.
-- [ ] AI disclosure states what was AI-assisted and how we verified it.
-- [ ] Every section names its primary author, every member is primary author of at least one section, and the PDF carries all members' typed signatures.
 
 ---
 
