@@ -411,12 +411,4 @@ Your agents can now call tools reliably.  The wobble in *Why Different Answers E
 
 ---
 
-| Term | Plain-English Definition |
-|:-----|:------------------------|
-| **Model (Pydantic)** | A Python class, written with type annotations, that describes the shape a piece of data must have.  Unrelated to a language model; the word is shared by accident. |
-| **Validation** | Checking data against a model.  Valid data comes back as a typed object; invalid data raises `ValidationError`. |
-| **JSON Schema** | A standard JSON description of a data shape; Pydantic generates it from a model. |
-| **Structured output** | Asking for a reply in a fixed shape, described in the prompt or constrained by the server. |
-| **Semantic validity** | Whether valid data is also *correct*; a schema can require a date, not the right date. |
-
-The self-paced Pydantic extension (a model for each tool's arguments, validation before dispatch, a generated tool list, and structured output) is already built step by step in [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time): `Deadline` as a model, `Field` for its description, and an output validator with `NativeOutput`.
+The self-paced Pydantic extension (a model for each tool's arguments, validation before dispatch, a generated tool list, and structured output) now has its own page: [Checking Tool Calls With Pydantic](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-tooluse-pydantic.md).
