@@ -79,7 +79,7 @@ In the *Final Integration and Demo Rehearsal* studio, pair **across teams** for 
 
 ### Final Integration and Demo Rehearsal
 
-The second session is a rehearsal, not a work session.  The rehearsal rule: if your system does not run end to end at the start of class, that is the thing to fix, before anything else on the backlog.  Skip the gallery walk in this second session and run the stand-up, triage, and release readiness checklist from the [Project Studio deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-projectstudio.md) in order, then repeat Exercise 3, the 90-second explainability story, until every teammate can deliver it solo.
+The Final Integration and Demo Rehearsal session is a rehearsal, not a work session.  The rehearsal rule: if your system does not run end to end at the start of class, that is the thing to fix, before anything else on the backlog.  Skip the gallery walk in this second session and run the stand-up, triage, and release readiness checklist from the [Project Studio deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-projectstudio.md) in order, then repeat Exercise 3, the 90-second explainability story, until every teammate can deliver it solo.
 
 ---
 
@@ -109,7 +109,7 @@ The Evaluator signs off only when all six items are Yes with evidence.  A partia
 | 5. Everyone can give the 90-second story | Each teammate delivered it once to the rest of the team, with a time (for example 1:22) and the Evaluator's note. | "We all know how it works." |
 | 6. Reproducible | "Priya, who did not write the README, set it up from scratch on her own laptop; the seed is 42, the model is llama3.2, and the dependencies are pinned in `requirements.txt`." | "It works on my machine." |
 
-[[___ Evaluator sign-off and notes here ___]]
+Evaluator sign-off and notes:
 
 ### Taking It Further
 

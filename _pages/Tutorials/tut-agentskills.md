@@ -158,7 +158,7 @@ These two extensions come from the [Skills: Design One, Then Measure It](https:/
 
 ### Extension: A Skill Big Enough to Need a Filing System (self-paced)
 
-Optional; nothing above assumes it.  Inspect [small-model-orchestrator.skill](https://www.billmongan.com/Ursinus-CS357/files/small-model-orchestrator.skill) (a zip archive) before installing it:
+Optional; nothing in the deck assumes it.  Inspect [small-model-orchestrator.skill](https://www.billmongan.com/Ursinus-CS357/files/small-model-orchestrator.skill) (a zip archive) before installing it:
 
 ```bash
 unzip -l small-model-orchestrator.skill
@@ -231,7 +231,7 @@ Optional; closes the gap Exercise 3 leaves open ("touch no file" is invisible in
 **The limit:** the gate proves `.ai/CURRENT_TASK.md` exists, not that it holds a real interview.  **Every gate checks a proxy for the thing you care about**, and tightening the proxy is the same move as refining a rubric.
 
 - Hook cookbook: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Extension B.
-- Authoring for enforcement: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills#enforcing-what-a-skill-asks-for).
+- Authoring for enforcement: [Enforcing What a Skill Asks For](#enforcing-what-a-skill-asks-for).
 
 ---
 
