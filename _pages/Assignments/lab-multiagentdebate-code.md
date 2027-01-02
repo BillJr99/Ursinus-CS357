@@ -5,7 +5,7 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: Multi-Agent Pattern
 
 info:
   coursenum: CS357
-  points: 90
+  points: 100
   purpose: "The code route through the Multi-Agent Patterns lab: finish and run the critique-and-refine loop, the debate, and the consensus pipeline in Python against Ollama, reading one config.json, then change one setting in each pattern and record what changed."
   goals:
     - To run a critique-and-refine loop, a multi-agent debate, and a sample, cluster, and synthesize consensus pipeline, and read what each one does round by round

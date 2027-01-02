@@ -5,7 +5,7 @@ title: "CS357: Foundations of Artificial Intelligence - Lab: Tools and MCP, Code
 
 info:
   coursenum: CS357
-  points: 55
+  points: 65
   purpose: "The code route through the Tools and MCP lab: write a short Python MCP client, connect it to an existing server, and show tool discovery followed by one successful invocation. Part 1 is the connection; the first draft and Part 2 are the narrowing and the writeup."
   goals:
     - To connect a client to an existing MCP server and show tool discovery followed by a successful invocation

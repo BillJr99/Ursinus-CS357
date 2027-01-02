@@ -192,10 +192,13 @@ You should see `mcp ok`.  Run the `source` line again in each new terminal, befo
 |------------------|---------------|------------|
 | Code: `mcp_client.py` and its full output.  No-code: the reviewed `opencode.json` and the exported session | Discovery, then a successful invocation, and a question where the tool did not fire | MCP Round Trip (35, Part 1) |
 | The first draft: a complete attempt at the credential and narrowing evidence and the five writeup questions | A complete attempt at the rest of the lab, submitted on time | First Draft Rubric (15) |
-| How you signed in, where the credential is stored (a file listing, not its contents), and the tool list before and after your narrowing | The credential is outside the chat and the config, and the server's reach is deliberate | Credentials and Scope (15) |
-| Answers to the five Part 2 questions | What MCP standardizes, what you are trusting, and why the tool fired | Understanding (20) |
-| A writeup with the route and the server named at the top, the commands you ran, and an AI-use disclosure | A reader could repeat your connection | Writeup and Reproducibility (15) |
+| How you signed in, where the credential is stored (a file listing, not its contents), and the tool list before and after your narrowing | The credential is outside the chat and the config, and the server's reach is deliberate | Credentials and Scope (26) |
+| Answers to the five Part 2 questions | What MCP standardizes, what you are trusting, and why the tool fired | Understanding (34) |
+| A writeup with the route and the server named at the top, the commands you ran, and an AI-use disclosure | A reader could repeat your connection | Writeup and Reproducibility (25) |
 | The draft-feedback note (final) | What the draft feedback changed in the writeup, the configuration, or the evidence | Using the Draft Feedback (10) |
+| Submitted on time | The final is submitted by its due date | Submitted on time (5) |
+
+The Part 2 rows are rubric weights out of 100, and the Part 2 final is worth 65 points; the Part 1 (35) and first draft (15) rows are the separate deliverables.
 
 ---
 
