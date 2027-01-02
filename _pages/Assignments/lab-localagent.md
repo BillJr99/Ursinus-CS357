@@ -140,7 +140,7 @@ Both paths reach the same learning objectives and earn the same rubric.  Pick on
 | Path | What you build | What you need | Pick this if |
 |------|----------------|---------------|--------------|
 | [**Code**]({{ site.baseurl }}/Assignments/LocalAgentCode) | A Python perceive-plan-act loop against the Ollama API: a config file, a model call, an action parser, two tool functions, and an evaluation script (Parts 1-3) | Python 3, the `requests` library, and Ollama with `llama3.2` | You want to own every line of the loop and watch the parser fail before you fix it |
-| [**No-code**]({{ site.baseurl }}/Assignments/LocalAgentNocode) | The same persona agent as an OpenWebUI custom Model with two configured Tools, a second JSON-forcing Model, and a five-query evaluation audited from exported chat transcripts (the [No-code Path]({{ site.baseurl }}/Assignments/LocalAgentNocode) page) | Ollama with `llama3.2`, plus OpenWebUI; the install is in the [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell#optional-install-openwebui-the-chat-interface-over-ollama) | You would rather configure and audit than write Python; you still design the prompt, force structured output, and analyze failures |
+| [**No-code**]({{ site.baseurl }}/Assignments/LocalAgentNocode) | The same persona agent as an OpenWebUI custom Model with two configured Tools, a second JSON-forcing Model, and a five-query evaluation audited from exported chat transcripts (the [No-code Path]({{ site.baseurl }}/Assignments/LocalAgentNocode) page) | Ollama with `llama3.2`, plus OpenWebUI; the install is in [Shell: Later in the Course]({{ site.baseurl }}/Tutorials/ShellLater#optional-install-openwebui-the-chat-interface-over-ollama) | You would rather configure and audit than write Python; you still design the prompt, force structured output, and analyze failures |
 
 On the no-code path, read "log" as "exported chat transcript" and "code" as "configuration" wherever the rubric uses those words.
 
@@ -165,7 +165,7 @@ On the no-code path, read "log" as "exported chat transcript" and "code" as "con
 
 **Health check.**  Run `ollama list` before anything else; you should see `llama3.2:latest`.  If it hangs or errors, run `ollama serve` in a separate terminal.  To confirm the API, `curl http://localhost:11434/api/tags` returns JSON beginning `{"models":[{"name":"llama3.2:latest"`.
 
-> **Time budget.**  Across the three hand-ins, plan for about 4-5 hours: Part 0 45-60 minutes, Part 1 1-1.5 hours, Part 2 1-1.5 hours, Part 3 1.5-2 hours.  Do Part 0 first, in one sitting; start the evaluation runs early.
+> **Time budget.**  Across the three hand-ins, plan for about 4-5 hours: Part 0 45-60 minutes, Part 1 1-1.5 hours, Part 2 1-1.5 hours, Part 3 1.5-2 hours.  Do Part 0 first, in one sitting; finish Part 1 by its own due date; start the evaluation runs early.
 
 ---
 

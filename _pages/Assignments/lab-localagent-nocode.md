@@ -55,7 +55,7 @@ This is the **no-code route** through the [Local Agent lab]({{ site.baseurl }}/A
 
 ## Before You Start
 
-*No-code path.*  OpenWebUI, the chat interface over Ollama.  The install (Docker or pip) is in the [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell#optional-install-openwebui-the-chat-interface-over-ollama).  Do that first if you skipped it.
+*No-code path.*  OpenWebUI, the chat interface over Ollama.  The install (Docker or pip) is in [Shell: Later in the Course]({{ site.baseurl }}/Tutorials/ShellLater#optional-install-openwebui-the-chat-interface-over-ollama).  Do that first if you skipped it.
 
 ---
 
@@ -64,7 +64,7 @@ This is the **no-code route** through the [Local Agent lab]({{ site.baseurl }}/A
 In the no-code path OpenWebUI runs the loop, so Part 1 is a minimal agent: a custom Model with a short system prompt, shown completing three distinct goals.  The persona, the tools, and the evaluation come in Part 2.
 
 > **Do this.**
-> 1. If OpenWebUI is not installed yet, follow the [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell#optional-install-openwebui-the-chat-interface-over-ollama) (Docker or pip), then come back.
+> 1. If OpenWebUI is not installed yet, follow [Shell: Later in the Course]({{ site.baseurl }}/Tutorials/ShellLater#optional-install-openwebui-the-chat-interface-over-ollama) (Docker or pip), then come back.
 > 2. Log in and confirm `llama3.2:latest` appears in the **model selector at the top left** of the chat pane.  Send a test message ("Say hello in one sentence.") to confirm it answers.
 > 3. **Create a minimal custom Model.**  **Workspace**, **Models**, **+ Create a model**.  Name it, set the base model to `llama3.2:latest`, and write a two or three sentence **System Prompt** that says what the agent is for.  Under **Advanced Params**, set **temperature** to `0.2` and a fixed **seed** (for example `42`).  Record every setting in your notes file.  Save.
 > 4. **Run three distinct goals** in three new chats with your model (for example "Plan a three-step study schedule for a quiz on Friday", "Explain what a step budget is in two sentences", and "List three risks of running a local model").  Export each chat as a transcript.

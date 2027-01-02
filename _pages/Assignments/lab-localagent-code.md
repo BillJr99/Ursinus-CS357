@@ -79,7 +79,7 @@ Read what opencode wrote before you run it, especially Step 5, which runs comman
 
 ### Part 1: The Loop
 
-Implement an agent loop against your local Ollama server.  It takes a goal and a step budget from a JSON config file, keeps a message history, prompts the model for Thought/Action/Final Answer, parses and runs the action, appends the observation, and stops on a final answer or when the budget runs out, reporting which one happened.
+Implement an agent loop against your local Ollama server.  It takes a goal and a step budget from a JSON config file, keeps a message history, prompts the model for Thought/Action/Final Answer, parses and runs the action, appends the observation, and stops on a final answer or when the budget runs out, reporting which one happened.  The budget, model name, and temperature live in the JSON config file, not the source.
 
 Wrap every network and parsing operation in an exception handler that prints a located message (for example, `[lab1:run_agent] {e}`) followed by a traceback.  Never silently swallow an error.
 
