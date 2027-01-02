@@ -223,3 +223,4 @@ Write a combined reflection of 150-200 words addressing at least two of the thre
 
 - Your project specification's presentation rubric, reread before Demo Day.
 - Amershi et al. "Guidelines for Human-AI Interaction."  *CHI* (2019), for last-mile demo polish.
+- [From Requirements to Deployment with a Coding Agent](https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents): release readiness and the deployment checklist.

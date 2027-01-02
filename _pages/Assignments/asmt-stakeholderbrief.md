@@ -94,9 +94,7 @@ tags:
 
 In this Project Thread milestone, your team interviews its outside partner, learns their problem, and writes a 2-3 page Stakeholder Brief that states it in the partner's own words.  Your team names that partner in its charter; every team works with a real outside partner.
 
-A **stakeholder** (your outside partner) is the person or office that owns the problem: they experience it and can tell you when you have misunderstood it.
-
-A **discipline** is a field such as education or public health. Each has standards for evidence and for deciding when a problem is solved.
+A **stakeholder** (your outside partner) is the person or office that owns the problem: they experience it and can tell you when you have misunderstood it. A **discipline** is a field such as education or public health, with its own standards for evidence and for deciding when a problem is solved.
 
 I share the partner roster in class before kickoff. Each team interviews a real outside partner.
 
@@ -143,9 +141,7 @@ Follow these phases as a team. Check the [course schedule]({{ site.baseurl }}/) 
 - Message me on Teams to confirm a choice or request an introduction.
 - Read [Structured Peer Review]({{ site.baseurl }}/Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins) before exchanging drafts.
 
-Start contacting partners on September 8. Ask for an introduction on September 15 if you still need one.
-
-You may use AI for the team brief and peer exchange with disclosure. Trace each claim to your interview packet.
+Start contacting partners on September 8; ask for an introduction on September 15 if you still need one. You may use AI for the team brief and peer exchange with disclosure, and trace each claim to your interview packet.
 
 ---
 
@@ -255,13 +251,11 @@ Write 2-3 pages with the six sections below. Every section names its primary aut
 5. **Candidate track fit.** In two or three sentences each, show how all three [Final Project]({{ site.baseurl }}/Projects/FinalProject) directions could work. Consider a Custom Agent Team, a Responsible AI Audit of an existing or proposed system and an Open-Source Agent the community could adopt. Keep the choice open.
 6. **What you don't yet know.** Concrete open questions: missing facts, unverified assumptions, and things only the literature (or a second conversation) can answer. Use the review to identify which questions still need evidence.
 
-Across those sections, the brief must also explain how you checked your understanding with the partner and name one assumption you changed or verified.
-
-Use permitted quotes and check each claim against the packet. Explain what each discipline misses. Record team disagreements as possible questions for section 6.
+Across those sections, the brief must also explain how you checked your understanding with the partner, name one assumption you changed or verified, explain what each discipline misses, and record team disagreements as possible questions for section 6. Use permitted quotes and check each claim against the packet.
 
 > **Paste into your submission.** One PDF containing:
 > - the 2-3 page brief with all six sections, primary author named per section
-> - the interview packet appendix (prep questions, notes, consent record, follow-up exchange)
+> - the interview packet appendix (the list above)
 > - all team members' typed signatures, re-affirming your charter
 > - an AI-use disclosure: what, if anything, was AI-assisted, with what tool, and how the team verified it
 
@@ -269,7 +263,7 @@ Use permitted quotes and check each claim against the packet. Explain what each 
 
 ## Phase 5: Exchange Drafts and Revise
 
-Exchange drafts in class October 6 using [Structured Peer Review]({{ site.baseurl }}/Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins). Repeat this process at the proposal and gallery walk.
+Exchange drafts in class October 6 using [Structured Peer Review]({{ site.baseurl }}/Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins); repeat the process at the proposal and gallery walk.
 
 > **Do this.**
 > 1. Bring your team's draft brief to the session.
@@ -283,7 +277,7 @@ Exchange drafts in class October 6 using [Structured Peer Review]({{ site.baseur
 
 ## Deliverables
 
-Phases 1 through 4 show how you identified and researched the problem. Phase 3 documents interview quality. Phase 4, section 3 compares disciplines. Phases 4 and 5 show your writing, process and submission.
+Phases 1 through 4 show how you identified and researched the problem; Phase 3 documents interview quality and Phase 4, section 3 compares disciplines.
 
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
@@ -297,17 +291,7 @@ Phases 1 through 4 show how you identified and researched the problem. Phase 3 d
 
 ## Self-Check Before You Submit
 
-- [ ] The stakeholder is a **real person or organization** we interviewed, confirmed in our charter.
-- [ ] The brief reports what they said, with every quote or close paraphrase traced to the interview packet.
-- [ ] The problem is framed as **their** problem, in their terms, and would be recognizable to them.
-- [ ] Constraints they named are recorded even where they are inconvenient for the system we want to build.
-- [ ] We separated what they told us from what we inferred.
-- [ ] SQR cards given to another team: one Strength with evidence, one genuine Question, one Risk with a suggested mitigation.
-- [ ] The brief is 2-3 pages with all six sections, including a candidate track fit that works for all three final-project directions and a *what we don't yet know* section of concrete open questions.
-- [ ] At least two disciplinary perspectives beyond CS appear, each with what it notices, and we named at least one point where they pull against each other.
-- [ ] The interview packet (prep questions, notes, consent record, follow-up exchange) is attached as an appendix.
-- [ ] AI disclosure states what was AI-assisted and how we verified it.
-- [ ] Every section names its primary author, every member is primary author of at least one section, and the PDF carries all members' typed signatures.
+- [ ] We separated what the partner told us from what we inferred, and recorded the constraints they named even where they are inconvenient for the system we want to build.
 
 ---
 
