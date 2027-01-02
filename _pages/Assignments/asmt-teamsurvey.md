@@ -14,13 +14,13 @@ info:
     - To provide the structured information about availability, working style, and interests that I use to form compatible semester-long project teams, as the first step in collaborating to develop a strategic intervention (Goal 13)
     - To reflect on your own habits, energy patterns, and values as a teammate before joining a team
   rubric:
-    - weight: 47.5
+    - weight: 48
       description: Completeness
       preemerging: The survey is not submitted, or most items are blank
       beginning: The survey is submitted but several items are skipped or answered with a single word where the item asks for specifics
       progressing: Every item is answered, with a minor gap such as availability windows that are too vague to schedule against (e.g., "evenings" with no days)
       proficient: Every item is answered concretely, availability names specific days and time windows, the deadline-style and energy items commit to an answer rather than "either is fine," and at least two project-domain interests are ranked (Goal 13)
-    - weight: 47.5
+    - weight: 47
       description: Thoughtfulness
       preemerging: Answers are perfunctory or copied between items
       beginning: Answers are generic, they could describe any student ("I like teams that communicate well") and give me nothing to match on

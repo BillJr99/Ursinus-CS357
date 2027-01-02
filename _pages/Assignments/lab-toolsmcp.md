@@ -15,7 +15,7 @@ info:
     - To say precisely what MCP standardizes that a hand-rolled tools list does not
     - To keep credentials out of the model's reach and out of the chat, and to name the trust question raised by running someone else's tool definitions
   rubric:
-    - weight: 25.5
+    - weight: 26
       description: "Credentials and Scope"
       preemerging: "A password, key, or token appears in the chat, the configuration file, the code, or the submission."
       beginning: "No secret is exposed, but the writeup does not say where sign-in happened or where the credential is stored."
@@ -27,7 +27,7 @@ info:
       beginning: "The questions are answered in general terms that could describe any API."
       progressing: "The writeup says what MCP standardizes, names the trust question, and explains why the tool fired when it did."
       proficient: "As progressing, and each answer points at something in your own transcript or configuration rather than at the protocol in the abstract."
-    - weight: 25.5
+    - weight: 25
       description: "Writeup and Reproducibility"
       preemerging: "No writeup, or one that cannot be followed."
       beginning: "A writeup exists, but a reader could not repeat the connection from it."

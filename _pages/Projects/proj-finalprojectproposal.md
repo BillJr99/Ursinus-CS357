@@ -8,7 +8,7 @@ info:
   purpose: "To commit your team to one defensible plan before you start building: a declared direction, a stakeholder-grounded problem, an argued set of design decisions, and a sprint timeline with named owners, so that the sprint window is spent executing a plan rather than discovering one."
   tilt:
     task: "With your standing team, write a 2-3 page proposal that declares your Final Project direction (A, B, or C), grounds it in your Stakeholder Brief and an initial evidence base, sketches the implementation and assessment plan with a GANTT-style timeline, includes the direction-specific elements, and discloses AI use."
-    criteria: "I grade this on three course families worth 60% of it: Approach (a defended direction and argued design decisions), Process and Professionalism (authorship, timeline, signatures, check-in, and disclosure), and Plan Quality (scope, feasibility, and stakeholder grounding).  The other 40 percent come from the four AAC&U VALUE Problem Solving criteria that a plan can demonstrate.  The rubric below breaks it down in full."
+    criteria: "I grade this on three course families worth 51% of it: Approach (a defended direction and argued design decisions), Process and Professionalism (authorship, timeline, signatures, check-in, and disclosure), and Plan Quality (scope, feasibility, and stakeholder grounding).  Another 34 percent come from the four AAC&U VALUE Problem Solving criteria that a plan can demonstrate, and the last 15 percent are a first-draft-feedback row and a Submitted on time row.  The rubric below breaks it down in full."
   points: 25
   goals:
     - To declare one Final Project direction and defend it against the two you did not choose, naming what your team gains and gives up
@@ -36,7 +36,7 @@ info:
       beginning: The scope is stated but is either far too large for three sprints or so small it would not exercise the direction's requirements; the stakeholder connection is nominal, a sentence asserting relevance rather than a problem framed in the partner's terms
       progressing: The scope is plausible for three sprints and the plan builds on the Stakeholder Brief and an initial evidence base, but sprint boundaries are uneven, one milestone carries most of the risk, or the account of what the partner's needs imply for scope is thin
       proficient: The scope is specific, accessible, and demonstrably sized to three sprints, with each sprint producing a runnable increment or evidenced stage checkpoint and no single boundary carrying disproportionate risk; the problem appears in the partner's terms, the gap the project addresses is named specifically enough that the Literature Review that follows could confirm or refute it, and the proposal states explicitly what the partner's stated needs imply for scope, including what the team has decided not to do (Goals 11, 12)
-    - weight: 7.5
+    - weight: 8
       description: "Define Problem (AAC&U VALUE Problem Solving); here, the stakeholder problem carried from your Brief into the proposal"
       preemerging: Demonstrates a limited ability in identifying a problem statement or related contextual factors.
       beginning: Begins to demonstrate the ability to construct a problem statement with evidence of most relevant contextual factors, but problem statement is superficial.
@@ -54,7 +54,7 @@ info:
       beginning: Proposes one solution/hypothesis that is "off the shelf" rather than individually designed to address the specific contextual factors of the problem.
       progressing: "Proposes one or more solutions/hypotheses that indicates comprehension of the problem. Solutions/hypotheses are sensitive to contextual factors as well as the one of the following: ethical, logical, or cultural dimensions of the problem."
       proficient: "Proposes one or more solutions/hypotheses that indicates a deep comprehension of the problem. Solution/hypotheses are sensitive to contextual factors as well as all of the following: ethical, logical, and cultural dimensions of the problem."
-    - weight: 8.5
+    - weight: 8
       description: "Evaluate Potential Solutions (AAC&U VALUE Problem Solving); here, your pre-mortem, risk hypothesis, or gap verification, and the alternatives you rejected"
       preemerging: "Evaluation of solutions is superficial (for example, contains cursory, surface level explanation) and includes the following: considers history of problem, reviews logic/reasoning, examines feasibility of solution, and weighs impacts of solution."
       beginning: "Evaluation of solutions is brief (for example, explanation lacks depth) and includes the following: considers history of problem, reviews logic/reasoning, examines feasibility of solution, and weighs impacts of solution."
@@ -259,8 +259,9 @@ Every member signs, and every member is primary author of at least one section, 
 
 Use sections 1 and 3 to define the problem, 2 and 5 to compare strategies, 4 and 6 to propose a solution, and 5 and 6 to evaluate it.  Show your process in sections 4, 7 and 8 and your check-in.
 
-- Three **course families** worth 60% of it: **Approach** (a defended direction and argued design decisions), **Process and Professionalism** (authorship, timeline, signatures, check-in, and disclosure), and **Plan Quality** (scope, feasibility, and stakeholder grounding).
-- Four criteria worth 40% of it, quoted verbatim from the **Problem Solving VALUE Rubric** published by the Association of American Colleges and Universities (AAC&U) and reproduced here under its permission for classroom use.  AAC&U's four performance levels map onto this course's four: *Benchmark 1* is read as pre-emerging, *Milestone 2* as beginning, *Milestone 3* as progressing, and *Capstone 4* as proficient.  The translation into a graded course rubric, and the weights, are mine.
+- Three **course families** worth 51% of it: **Approach** (a defended direction and argued design decisions), **Process and Professionalism** (authorship, timeline, signatures, check-in, and disclosure), and **Plan Quality** (scope, feasibility, and stakeholder grounding).
+- Four criteria worth 34% of it, quoted verbatim from the **Problem Solving VALUE Rubric** published by the Association of American Colleges and Universities (AAC&U) and reproduced here under its permission for classroom use.  AAC&U's four performance levels map onto this course's four: *Benchmark 1* is read as pre-emerging, *Milestone 2* as beginning, *Milestone 3* as progressing, and *Capstone 4* as proficient.  The translation into a graded course rubric, and the weights, are mine.
+- A **first-draft-feedback** row worth 10% and a **Submitted on time** row worth 5%.
 
 Only four of AAC&U's six problem-solving criteria appear here, on purpose.  *Implement Solution* and *Evaluate Outcomes* cannot be demonstrated by a plan, so they are graded at Demo Day on the [Final Project rubric]({{ site.baseurl }}/Projects/FinalProject).  A proposal can show that you defined the problem, weighed the strategies, proposed something specific, and evaluated it honestly before committing.  That is why *Propose Solutions/Hypotheses* and *Evaluate Potential Solutions* carry the most weight of the four.
 

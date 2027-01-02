@@ -16,13 +16,13 @@ info:
     - To conduct a professional, well-prepared, listen-and-learn partner interview with appropriate consent and follow-up etiquette
     - To translate a stakeholder's account into a problem statement that an agent system could address, honestly scoped by what the team does not yet know
   rubric:
-    - weight: 25.5
+    - weight: 26
       description: Problem Identification and Research Grounding (Goal 11)
       preemerging: No outside partner is identified or interviewed, or the problem is the team's own idea with no partner behind it
       beginning: An outside partner is named but the issue is described in the team's words rather than the partner's, or the brief shows no preparation research about the partner's context
       progressing: The outside partner was interviewed and the issue is presented in their terms with supporting context, but the problem statement stops at the first framing rather than the problem behind it, drifts from the interview, or is too broad to act on
       proficient: The brief presents a real, named-with-consent outside partner, grounded in research about their context; the issue appears in the partner's own terms (at least two direct quotes or close paraphrases from the interview); the problem statement reaches the problem behind the stated problem, is specific, traceable to the interview, and framed as something an agent system could plausibly address; the "what we don't yet know" section names concrete open questions (Goal 11)
-    - weight: 25.5
+    - weight: 25
       description: Multi-Disciplinary Understanding (Goal 12)
       preemerging: The brief treats the problem as purely technical, with no disciplinary perspective beyond CS
       beginning: One non-CS perspective is name-checked ("this is also an education problem") without any account of how that discipline sees the issue

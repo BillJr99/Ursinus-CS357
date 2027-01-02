@@ -28,13 +28,13 @@ info:
       beginning: A second discipline appears in the source list but the annotations do not engage with how that discipline frames the problem
       progressing: The combined review spans two disciplinary perspectives including the stakeholder's discipline, and annotations engage each field's framing, but the perspectives never meet, no annotation or synthesis paragraph notes where the fields agree, disagree, or measure differently
       proficient: The team's combined review spans at least two disciplinary perspectives, at least one source comes from the stakeholder's discipline, and the writing shows the perspectives interacting, at least one explicit observation of where the disciplines converge, conflict, or define success differently, and what that means for the project (Goal 12)
-    - weight: 21.5
+    - weight: 22
       description: Team Synthesis and Gap Identification (Goals 11, 12)
       preemerging: No synthesis is submitted, or it is a list of the annotations restated
       beginning: The synthesis connects some sources to each other but not to the problem statement, or names no gap
       progressing: The five-page literature review connects the sources to the problem statement and proposes a gap, but the gap is generic ("more work is needed") or is not actually supported by the reviewed sources, or the account of what the evidence changes about the proposed plan is present but perfunctory
       proficient: The five-page literature review, with a named primary author, weaves the team's sources into a coherent account of what is known about the stakeholder's problem, states the specific gap the project addresses, shows that the gap follows from the reviewed sources (what exists, what is missing, why it matters to the stakeholder), states explicitly what the evidence confirms, complicates, or changes about the plan the team proposed (naming the affected element of the planned proposal, and where nothing changed, saying why the sources leave the plan standing), and honestly notes where the team's sources are weakest (Goals 11, 12)
-    - weight: 12.5
+    - weight: 12
       description: Information Literacy, Process, and Submission
       preemerging: An incomplete submission is provided
       beginning: Citations are incomplete or unformatted, search strategies are undocumented, or the Project Thread signatures are missing

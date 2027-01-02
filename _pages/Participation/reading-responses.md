@@ -13,7 +13,7 @@ info:
     - To arrive at discussion days and student-led Reading Group sessions ready to contribute
     - To give presenters an engaged audience and earn participation as a member of it
   rubric:
-    - weight: 28.5
+    - weight: 29
       description: "Takeaway: the single most important claim or result, in your own words"
       preemerging: "No takeaway, or the response only restates the title or a whole-thing summary."
       beginning: "A takeaway is present but is a broad summary rather than the one claim that matters, or is copied wording."
@@ -25,7 +25,7 @@ info:
       beginning: "An open question, but generic; it could be asked of almost any reading."
       progressing: "A genuine question specific to this reading: something you doubt, something unresolved, or something you would test."
       proficient: "A sharp question that names the assumption or evidence in doubt and suggests how it could be resolved or tested."
-    - weight: 28.5
+    - weight: 28
       description: "Connection to your own system: tie the reading to something you run or could run"
       preemerging: "No connection to a system you operate."
       beginning: "A vague gesture at relevance with no specific system, configuration, or decision named."

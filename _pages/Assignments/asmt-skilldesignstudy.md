@@ -26,13 +26,13 @@ info:
       beginning: "Only one version has saved results."
       progressing: "Both versions have results, but a run is missing or the model or input differs between versions."
       proficient: "Save both SKILL.md files and four outputs from the same workbench model on two matched inputs. If the tool fails, document the failure and supply the corresponding paper traces."
-    - weight: 25.5
+    - weight: 26
       description: "Tests you designed"
       preemerging: "No new input is tested."
       beginning: "Only one new input is tested."
       progressing: "Two inputs are tested but a prediction or result is missing."
       proficient: "Test both versions on two new inputs, including one that challenges your change. Compare each prediction with what happened."
-    - weight: 12.5
+    - weight: 12
       description: "Evidence and revision"
       preemerging: "No conclusion is supplied."
       beginning: "The conclusion states a preference without evidence."

@@ -7,13 +7,13 @@ info:
   points: 10
   purpose: "Use your existing project submission. Each sprint earns up to 10 points. Link the result, the test or evidence and your retrospective. Keep the private peer pulse out of the repository."
   rubric:
-    - weight: 47.5
+    - weight: 48
       description: "Working result (5 points)"
       preemerging: "No evidence submitted."
       beginning: "The submission identifies the task but omits the required evidence."
       progressing: "Some required evidence is missing."
       proficient: "Show the working increment or cited audit finding promised for this sprint."
-    - weight: 28.5
+    - weight: 28
       description: "Evaluation (3 points)"
       preemerging: "No evidence submitted."
       beginning: "The submission identifies the task but omits the required evidence."
