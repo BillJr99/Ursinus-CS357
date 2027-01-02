@@ -97,8 +97,6 @@ Choose a question in your team’s proposed domain on September 8. Have each mem
 
 > **Written feedback.** I will return comments by September 24. Use them to revise by September 29. In your revision note identify two changes and the evidence or feedback behind them.
 
-Survey the published evidence. Explain what researchers know, what they missed and why that gap matters to your partner.
-
 | Phase | Who submits | What you submit | How it is graded |
 |-------|-------------|-----------------|------------------|
 | **Phase 1: Individual Annotated Bibliography** | Each member, individually, via the LMS | 2-3 annotated sources, with how you found each one and a complete citation | A small completion rubric, so that you get feedback before the synthesis |
@@ -111,8 +109,6 @@ The bibliography is a separate three-point completion check. The team draft and 
 ---
 
 ## Phase 1: Individual Annotated Bibliography
-
-Write your own paragraph for each source. Summarize it, assess credibility and connect it to your team’s question.
 
 ### Step 1.1: Divide the territory with your team
 
@@ -165,8 +161,6 @@ faster feedback increases revision, and it complicates our success criterion,
 because we planned to measure final essay scores, and those may not move.
 ```
 
-State what the evidence supports, its limits and what changes for your problem.
-
 ### Step 1.6: Fill in the skeleton and submit
 
 Complete every line per source. Check the individual checklist before submitting through the LMS.
@@ -194,8 +188,6 @@ Weak:    Rivera and Chen studied automated feedback.  Okafor studied writing cen
 Strong:  Two of our sources agree that fast feedback increases revision, but neither
          finds better final essays, and that is the outcome our partner cares about.
 ```
-
-The second example makes one claim across sources.
 
 > Include at least two disciplines, including your partner’s. If you have only CS papers, return to step 1.2.
 
@@ -256,8 +248,6 @@ Every member reviews and signs.  The PDF holds the five-page literature review w
 ---
 
 ## Deliverables
-
-Steps 1.1 to 1.6 show breadth, source checks and individual annotations. Steps 2.1 to 2.3 show synthesis and the gap. Steps 1.6 and 2.4 document submission.
 
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
