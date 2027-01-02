@@ -310,3 +310,4 @@ In this part, you will extend and stress-test the agent you just built (changing
 
 - Shunyu Yao et al. "ReAct: Synergizing Reasoning and Acting in Language Models."  *ICLR* (2023).  The pattern implemented today.
 - Melanie Mitchell.  *AI: A Guide for Thinking Humans*, Chapter 2.
+- [Put the Pieces Together: One Small Agent System in a Throwaway Container](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentWorkbench), this course's wiring tutorial.
