@@ -147,7 +147,7 @@ Print this (or copy it into your team's living document) and fill one row per pi
 
 ---
 
-*With your backlog triaged and your disclosures drafted, the final step is a formal readiness check.  The Evaluator's sign-off is valid only if each "Yes" comes with evidence (a time, a link, a run result) and not confidence alone.*
+*With your backlog triaged and your disclosures drafted, the final step is the release readiness checklist in the [Demo Day guide](https://www.billmongan.com/Ursinus-CS357/Tutorials/DemoDay), where the Evaluator signs off with evidence.*
 
 ## Exercises
 
