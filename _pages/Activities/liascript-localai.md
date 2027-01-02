@@ -73,6 +73,8 @@ Sections 3b (API key), 3d (opencode wiring), and the two-model comparison are se
 
 A cloud service sends prompts off the machine; a local model does not.  For student records, health information, FERPA or IRB work, local inference is often the only responsible choice.  It also has no per-token bill, no rate limits and no surprise deprecations, and you pin the version.  The tradeoff is capability: a laptop model handles formatting, extraction, drafting, classification and retrieval, while multi-step reasoning, broad knowledge and creative work may need a frontier model.
 
+**A fallback for a weak laptop.**  Local models stay the main route for this course.  If your machine cannot run Ollama well, because of an old processor, less than about 8 GB of memory, or too little free disk, a free research cloud machine such as Jetstream2 can host the model instead.  Ask your instructor for the current fallback before you spend a class period on upgrades, and never put a credential in the repository.
+
 ## 2.  What a Model File Is
 
 A model file is weights plus metadata.  Its size follows the parameter count $N$ and bits per weight:
