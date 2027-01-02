@@ -26,6 +26,8 @@ Download Docker Desktop from [docker.com](https://www.docker.com/products/docker
 
 > **Disk note.** Docker Desktop plus the course image (the ML libraries are hefty) needs roughly **8-10 GB** free, on top of Ollama's models. Clear space now, not mid-download.
 
+> **Fallback for a weak laptop.** The local container stays the main route. If Docker or the model runs poorly on your machine, a free research cloud machine such as Jetstream2 can run the same image and model instead. Ask your instructor for the current fallback; do not put credentials in the repository.
+
 **Windows only: install Ubuntu on WSL2 first.** Docker Desktop on Windows runs containers inside WSL2. Open **PowerShell as Administrator** and run `wsl --install -d Ubuntu`, reboot if it asks, then launch **Ubuntu** from the Start menu and set the UNIX username and password it prompts for. Do the rest of this page from the Ubuntu terminal. If `wsl --install` is not recognized, update Windows or follow Microsoft's manual WSL2 install steps.
 
 **Windows only, after Docker Desktop is installed: check two settings.** Open Docker Desktop's **Settings** and verify both rows:

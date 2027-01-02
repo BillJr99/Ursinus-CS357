@@ -73,6 +73,8 @@ Imagine a doctor drafting a clinical summary from patient records, or a research
 
 The tradeoff is capability.  A laptop model is far smaller than a frontier cloud model.  A core skill is knowing which tasks small models do well (formatting, extraction, drafting, classification, retrieval) and which demand frontier capability (multi-step reasoning, broad knowledge, creative work).
 
+**A fallback for a weak laptop.**  Local models stay the main route for this course.  If your machine cannot run Ollama well, because of an old processor, less than about 8 GB of memory, or too little free disk, a free research cloud machine such as Jetstream2 can host the model instead.  Ask your instructor for the current fallback before you spend a class period on upgrades, and never put a credential in the repository.
+
 ## 2.  What a Model File Is
 
 A model file is a tensor (a large array of learned weights) plus metadata that tells Ollama how to run it.  Its size follows the parameter count $N$ and the quantization level (bits per weight):

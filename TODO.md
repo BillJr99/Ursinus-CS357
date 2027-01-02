@@ -9,7 +9,7 @@
 - [ ] Restructure lecture and assignment topics to be more focused; consolidate material to "do less and be awesome"
 - [x] Have a separate dev docker container that runs as the root user and runs opencode in auto mode (dropped: no root auto-mode container, Bill 2026-12-31), but that is isolated to a workspace subdirectory of the current directory
 - [x] Simplify software environment setup to OpenCode and a docker container with the required software including TUI OpencCode (CS357-T1/W1)
-- [ ] Consider continued use of Jetstream2 (added 2026-10-19)
+- [x] Consider continued use of Jetstream2 (added 2026-10-19; fallback paragraphs added to the local AI lesson and the course container tutorial, 2027-01-02)
 - [ ] Investigate NAIRR Classroom and apply for the next offering of the course: free GPUs, Jupyter notebooks, and hosted language models for students, from the National Science Foundation's National AI Research Resource. (added 2026-12-25)
   - **When:** apply at least two to three months before the first class (by May or June for a fall course). Review takes about a month, and setup about a week more. The call listed no deadline in December 2026, so check it first: https://nairrpilot.org/opportunities/education-call
   - **Eligibility:** instructors at US two- and four-year colleges; no grant needed. The course must include AI, and every participant must be US based. Coursework only, not research or software development.
