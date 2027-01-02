@@ -426,9 +426,13 @@ for model in MODELS:
 
 The `agent` block, the three-agent example, and the subagent tradeoffs are in [Agent CLIs: OpenCode End to End](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs#the-agent-block).
 
+> **Check.** Name one subagent tradeoff the Agent CLIs tutorial lists, and say when you would not spawn a subagent.
+
 # Part IIe: One Model, Four Personas, and a Rule About Who Sees What (self-paced)
 
 The four-step persona pipeline, the two isolation models, and the code are in [One Local Agent From Scratch, Part IV](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch#part-iv-the-persona-pipeline-code-enforced-visibility).
+
+> **Check.** Name the two isolation models the persona pipeline uses, and say what each one protects.
 
 # Part III: Synthesis and Practice
 
