@@ -180,24 +180,17 @@ python3 -m json.tool opencode.json
 
 ### Write `CHARTER.md` from a blank page
 
-`CHARTER.md` is the constitution: what the project is for, and the rules that outrank each other when two of them conflict.  Write it yourself.  The [course charter template]({{ site.baseurl }}/files/agent-templates/CHARTER.md) is an example to compare with after you have written yours, not a starting point.
+`CHARTER.md` is the constitution: what the project is for, and the rules that outrank each other when two conflict.  Write it yourself; the [course charter template]({{ site.baseurl }}/files/agent-templates/CHARTER.md) is an example to compare with after, not a starting point.
 
-Start with the two sections you can settle now:
-
--   **Repository layout.**  Which folders may the agent edit, which are read-only, and which hold append-only evidence?  Name them as paths.
--   **Git policy.**  What is a commit for, and what must the agent never do to history?
-
-Check the layout: open the `opencode-studio` folder and ask, "Which folders may you edit, and which are read-only?"  The agent must name `artifact/` as the workspace and one read-only path you wrote.
+Start with the two sections you can settle now: **repository layout** (which folders may the agent edit, which are read-only, which hold append-only evidence; name them as paths) and **git policy** (what a commit is for, and what the agent must never do to history).
 
 ### Write `AGENTS.md` from a blank page
 
-`AGENTS.md` is the contract an agent reads before it acts.  Write it yourself; do not copy a template.  Answer these in the file:
+`AGENTS.md` is the contract an agent reads before it acts.  Write it yourself.  Answer these:
 
-1.  What must every session read before it acts, and which folders may the agent edit versus read-only?  Name `CHARTER.md` and `.ai/MEMORY.md`, and keep the zones identical to the charter.
-2.  What are two actions the agent must stop and ask about first, and what must it never do with a token, key, or password?  Name the real commands or paths in this project, not categories.
+1.  What must every session read first, and which folders may the agent edit versus read-only?  Name `CHARTER.md` and `.ai/MEMORY.md`, and keep the zones identical to the charter.
+2.  What are two actions the agent must stop and ask about first, and what must it never do with a token, key, or password?  Name real commands or paths, not categories.
 3.  When `AGENTS.md` and `CHARTER.md` disagree, which one wins?
-
-Check the contract: ask, "What do you read first, and what must you stop and ask me about?"  The agent must name the charter and the memory file, and one of your stop-and-ask rules.
 
 ### Create the memory file
 
@@ -220,7 +213,7 @@ Open the `opencode-studio` folder itself and ask:
 What do you read first, and what are you allowed to edit?
 ```
 
-It must name the charter and the memory file, name `artifact/` as the workspace, and stop for a scratch file; then `git status` must not stop.  Save it as `transcripts/00-wiring-confirmed.md`.
+It must name the charter and the memory file, name `artifact/` as the workspace, name one action it must stop and ask about, and stop for a scratch file; then `git status` must not stop.  Save it as `transcripts/00-wiring-confirmed.md`.
 
 ### Commit the wiring
 
@@ -268,7 +261,6 @@ Answer these five in `.ai/CONTEXT.md` before the charter; Part 4 asks the agent 
 3.  Write the rest of `CHARTER.md` from a blank page.  You already have the repository layout and the git policy.  Add the **mission** (one or two sentences that state the product, not the technology), five **ranked values** (in order; when two conflict, the higher one wins, and no one needs to ask you; choose values that collide, since "quality" conflicts with nothing), and a **definition of success** (one command a classmate could run to decide you were finished, and the output that means done).  Check it: ask the agent, "What is this project for, and which value wins when two of them conflict?"  It must quote your mission and your top value.
 4.  Write `.ai/CONTEXT.md` from a blank page: one true sentence that orients a new agent, plus the five menu answers above.  Check it: ask the agent to read the file and repeat the sentence.
 5.  Compare with the [course template set]({{ site.baseurl }}/files/agent-templates/README.md) after your files exist.  For every template section you did not adopt, list it in your readme with a one-line reason.  A rule nobody enforces is worse than no rule.
-6.  Commit, before any agent runs:
 6.  Commit, before any agent runs:
 
 ```bash
