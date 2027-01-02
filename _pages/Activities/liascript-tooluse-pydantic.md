@@ -12,7 +12,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Checking Tool Calls With Pydantic
 
-This self-paced extension moved out of [Tool Use and Function Calling](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-tooluse.md), where it was the "Checking Tool Calls With Pydantic" extension. Run the setup cell once, then each cell in order. Run `pip install pydantic` in your course container first.
+This self-paced extension moved out of [Tool Use and Function Calling](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-tooluse.md), where it was the "Checking Tool Calls With Pydantic" extension. Run the setup cell once, then each cell in order. Run `pip install pydantic` in your course container first. The same ideas in a framework are in [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time).
 
 **Learning Goals:**
 - Write a Pydantic model for a tool's arguments and generate its JSON Schema.

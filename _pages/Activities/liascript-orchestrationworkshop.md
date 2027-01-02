@@ -42,6 +42,13 @@ Work in your POGIL team (**Manager**, **Recorder**, **Presenter**, **Reflector**
 | **Roster / Budget** | Fixed menu of allowed sub-agents and hard ceiling on turns in config | `ROSTER`, `SPAWN_BUDGET` |
 | **Fail closed** | Stop or hand off to a person when output cannot be parsed or trusted | Malformed JSON stop, `needs_human` |
 
+## Today's Plan
+
+1. Day 1: Part I, decomposition and the three foundational patterns; Part II, a pipeline and a router in code.
+2. Day 2: Part III, loops that recover; Part IV, the supervisor loop; Part V, one task through all three patterns.
+3. Part VI (self-paced): the same code on a real model.
+4. Part VII (self-paced): exercises and reflection.
+
 **Before you start:** Day 1 covers Parts I and II, and Day 2 covers Parts III to V. Part V's cells run in this page (run them in order). Parts II and IV run on your machine with local Ollama (`llama3.2`) and `requests`, or by hand in Open WebUI / Langflow on the no-code route.
 
 ---
