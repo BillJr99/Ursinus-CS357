@@ -487,4 +487,4 @@ The three safety models and the hook recipes for the other scenarios are in [Age
 - Claude Code hooks: https://code.claude.com/docs/en/hooks, the source for the `PreToolUse` hook shape, exit codes, and JSON decisions.
 - Lilian Weng.  "LLM Powered Autonomous Agents."  *Lil'Log* (2023). https://lilianweng.github.io/posts/2023-06-23-agent/
 - **OpenWork**, the open-source, opencode-powered alternative to Claude Cowork: https://github.com/different-ai/openwork.
-- [Put the Pieces Together: One Small Agent System in a Throwaway Container](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentWorkbench), this course's wiring tutorial.
+- [Put the Pieces Together: One Small Agent System in a Throwaway Container](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentWorkbench), this course's wiring tutorial.
