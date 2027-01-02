@@ -58,7 +58,7 @@ Create `opencode.json`.  OpenCode 1.19.6 reads the permission map and loads ever
 {
   "$schema": "https://opencode.ai/config.json",
   "permission": {
-    "*": "ask", "read": "allow", "edit": "ask",
+    "*": "ask", "read": "allow", "edit": "ask", "task": "allow",
     "bash": { "git *": "allow", "bash checks/*": "allow", "cat *": "deny", "rm *": "deny" }
   },
   "mcp": { "card": { "type": "local", "command": ["python3", "server.py"], "enabled": true } },
@@ -93,13 +93,13 @@ export default {
 ```
 **Checks:** call the exported hook twice with the same shape, once inside and once outside `artifact/`:
 ```console
-$ node --input-type=module -e "import('./.opencode/plugins/guard.js').then(async m => { const g = await m.default.server(); await g['tool.execute.before']({tool:'edit'}, {args:{filePath:'/work/artifact/note.txt'}}); console.log('ALLOWED'); }).catch(e => { console.error(e.message); process.exit(2); })"
+$ node --input-type=module -e "import('./.opencode/plugins/guard.js').then(async m => { const g = await m.default.server(); await g['tool.execute.before']({tool:'edit'}, {args:{filePath:process.cwd()+'/artifact/note.txt'}}); console.log('ALLOWED'); }).catch(e => { console.error(e.message); process.exit(2); })"
 ALLOWED
-$ node --input-type=module -e "import('./.opencode/plugins/guard.js').then(async m => { const g = await m.default.server(); await g['tool.execute.before']({tool:'edit'}, {args:{filePath:'/work/HANDOFF.md'}}); console.log('ALLOWED'); }).catch(e => { console.error(e.message); process.exit(2); })" || echo "hook exit=$?"
+$ node --input-type=module -e "import('./.opencode/plugins/guard.js').then(async m => { const g = await m.default.server(); await g['tool.execute.before']({tool:'edit'}, {args:{filePath:process.cwd()+'/HANDOFF.md'}}); console.log('ALLOWED'); }).catch(e => { console.error(e.message); process.exit(2); })" || echo "hook exit=$?"
 Blocked by .opencode/plugins/guard.js: edits stay inside artifact/
 hook exit=2
 ```
-A shell command such as `cat .env` never reaches this hook, which sees tool calls.  The `cat *` deny rule in `opencode.json` stops that one.
+A shell command such as `cat .env` never reaches this hook, which sees tool calls.  The `cat *` deny rule in `opencode.json` stops that one.  Other commands that can print a file, such as `head .env`, fall to the `ask` rule, so read what you approve.
 
 ## 5.  Skill and MCP server
 Create `.agents/skills/card-check/SKILL.md`:
@@ -164,14 +164,14 @@ $ docker exec cs357-work cat checks/card-check.log
 opencode.json parses
 CARD CHECK OK
 ```
-Host crontab line: `*/5 * * * * docker exec cs357-work sh -c 'cd /workspace && bash checks/card-check.sh >> checks/card-check.log 2>&1'`.  The path is `/workspace`, the mount point in the [course container]({{ site.baseurl }}/Tutorials/CourseContainer), not `/work`.
+Host crontab line: `*/5 * * * * docker exec cs357-work sh -c 'cd /workspace && bash checks/card-check.sh >> checks/card-check.log 2>&1'`.  The path is `/workspace`, the mount point in the [course container]({{ site.baseurl }}/Tutorials/CourseContainer).
 
 ## 7.  Review by a second model
 Ask the primary agent to call the reviewer by name, the way OpenCode 1.19.6 launches a subagent:
 ```console
 $ opencode run --agent build '@reviewer Read tasks/001-link-the-pieces.md. For each Done when box, answer met or not met with one line of evidence. Change nothing.'
 ```
-There is no `--auto`: the parent only reads, and the reviewer denies `edit` and `bash`, so auto-approve has nothing to wave through.  Approve the subagent call if the CLI asks.  **Check:** `ollama list` shows both models, and `grep -c '"mode": "subagent"' opencode.json` prints `1`.
+The command has no `--auto`.  The `task` rule in `opencode.json` allows the call to the reviewer, and the reviewer itself denies `edit` and `bash`.  **Check:** `ollama list` shows both models, and `grep -c '"mode": "subagent"' opencode.json` prints `1`.
 
 ## 8.  Whole-system check
 The card check covers the files and the gate, Step 4 covers the hook, Step 5 covers the MCP server, and Step 7 is the only step that needs a model.  When all of them answer, commit the folder in your throwaway clone and remove the container.
