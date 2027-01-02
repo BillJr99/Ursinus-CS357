@@ -45,7 +45,7 @@ tags:
 
 This is **Direction C** of the [Final Project]({{ site.baseurl }}/Projects/FinalProject): a published, documented, reusable agent or agent component with a community presence.  The shared arc (proposal, sprints, gallery walk, Demo Day), the community-partner touchpoints, the Responsible AI Report, the publish gate, the self-check, and the rubric are on the main page.  This page holds what is specific to Direction C.
 
-> **Time budget.** The sprints are the largest single commitment of the term, about two to three hours per person each week while a milestone is open, as the [Project Thread]({{ site.baseurl }}/Projects/PBLThread) says.  The proposal work before Sprint 1 is budgeted separately on the [proposal page]({{ site.baseurl }}/Projects/FinalProjectProposal).
+See the [Final Project milestone timeline]({{ site.baseurl }}/Projects/FinalProject#milestone-timeline) for the time budget, the dates and the owner role at every checkpoint, and [Working as a Team]({{ site.baseurl }}/Projects/Teams#roles) for the class and project roles.
 
 ---
 
@@ -69,9 +69,9 @@ A contribution reviewed by the maintainers of a real project is a strong portfol
 
 ### Direction C sprints
 
-- **Sprint 1 (November 5 to 12).**  Build a running minimum viable product (MVP) with the core feature only, and add at least 3 tests (1 unit and 2 property).  *You are done when* CI is green on the MVP.
-- **Sprint 2 (November 12 to 24).**  Implement a non-trivial feature, add a third property test, and draft the README quickstart.  *You are done when* a classmate has cold-tested the quickstart and you have written down what they hit.
-- **Sprint 3 (November 24 to December 1).**  Publish to a registry, tag v1.0.0, make your community post, and complete CONTRIBUTING.md and GOVERNANCE.md.  *You are done when* the package installs from the registry on a clean machine.
+- **Sprint 1.**  Build a running minimum viable product (MVP) with the core feature only, and add at least 3 tests (1 unit and 2 property).  *You are done when* CI is green on the MVP.
+- **Sprint 2.**  Implement a non-trivial feature, add a third property test, and draft the README quickstart.  *You are done when* a classmate has cold-tested the quickstart and you have written down what they hit.
+- **Sprint 3.**  Publish to a registry, tag v1.0.0, make your community post, and complete CONTRIBUTING.md and GOVERNANCE.md.  *You are done when* the package installs from the registry on a clean machine.
 
 ### Direction C build requirements
 

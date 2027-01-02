@@ -45,7 +45,7 @@ tags:
 
 This is **Direction B** of the [Final Project]({{ site.baseurl }}/Projects/FinalProject): a responsible AI audit of a specific deployed system, written for people who will make decisions from it.  The shared arc (proposal, sprints, gallery walk, Demo Day), the community-partner touchpoints, the Responsible AI Report, the publish gate, the self-check, and the rubric are on the main page.  This page holds what is specific to Direction B.
 
-> **Time budget.** The sprints are the largest single commitment of the term, about two to three hours per person each week while a milestone is open, as the [Project Thread]({{ site.baseurl }}/Projects/PBLThread) says.  The proposal work before Sprint 1 is budgeted separately on the [proposal page]({{ site.baseurl }}/Projects/FinalProjectProposal).
+See the [Final Project milestone timeline]({{ site.baseurl }}/Projects/FinalProject#milestone-timeline) for the time budget, the dates and the owner role at every checkpoint, and [Working as a Team]({{ site.baseurl }}/Projects/Teams#roles) for the class and project roles.
 
 ---
 
@@ -57,9 +57,9 @@ Perform a structured **responsible AI audit** of a publicly available, deployed 
 
 ### Direction B sprints
 
-- **Sprint 1 (November 5 to 12).**  Build an evidence folder with at least 5 sources, begin the framework mapping, and identify your first failure-mode candidates.  *You are done when* each candidate cites at least one source in the folder.
-- **Sprint 2 (November 12 to 24).**  Draft the risk analysis (4-6 pages, at least 8 citations, 3 mechanistic failure modes), and outline the governance document.  *You are done when* every major framework step has a specific finding with a citation.
-- **Sprint 3 (November 24 to December 1).**  Complete the governance document (monitoring plan, incident response, communication plan, appeal process), and rehearse the board presentation.  *You are done when* every recommendation traces to a specific risk finding.
+- **Sprint 1.**  Build an evidence folder with at least 5 sources, begin the framework mapping, and identify your first failure-mode candidates.  *You are done when* each candidate cites at least one source in the folder.
+- **Sprint 2.**  Draft the risk analysis (4-6 pages, at least 8 citations, 3 mechanistic failure modes), and outline the governance document.  *You are done when* every major framework step has a specific finding with a citation.
+- **Sprint 3.**  Complete the governance document (monitoring plan, incident response, communication plan, appeal process), and rehearse the board presentation.  *You are done when* every recommendation traces to a specific risk finding.
 
 ### Direction B build requirements (the audit)
 

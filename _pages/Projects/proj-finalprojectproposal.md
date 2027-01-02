@@ -165,7 +165,7 @@ Build this section on your [Stakeholder Brief]({{ site.baseurl }}/Assignments/St
 Plan for [three sprints]({{ site.baseurl }}/Projects/FinalProject#phase-3-sprints) (Goal 13).  Spread the risk across them.  End each with a working increment or evidence of progress.
 
 > **Paste into your submission.**
-> - Show who holds each role in each sprint.  Follow the [team rotation rules]({{ site.baseurl }}/Projects/Teams) so each member holds every role.
+> - Show who holds each role in each sprint.  Follow the [team role rules]({{ site.baseurl }}/Projects/Teams#roles) so each member holds every role.
 > - How progress will be assessed at each sprint boundary.
 > - A shared **GANTT-style timeline** mapping tasks to the three sprints, with a named owner and an honest duration on every task.  [Coordinating a Team Project]({{ site.baseurl }}/Tutorials/AgentTeams#a-gantt-style-timeline) shows one.
 > - A **Responsible AI measurement plan** for the Responsible AI Report your final submission must include.  Fill in this form, and start measuring in Sprint 1:
@@ -273,7 +273,7 @@ Only four of AAC&U's six problem-solving criteria appear here, on purpose.  *Imp
 
 - **Incomplete proposals are returned ungraded.**  Complete means every shared element and every direction-specific element is present.  It does not mean every one is perfect.
 - **Proposals whose scope is too generic, inaccessible, or infeasible in three sprints are redirected**, with specific guidance on what to cut or change.  A redirect is not a penalty.  It is much cheaper here than in week 14.
-- Sprint 1 runs November 5 to 12, Sprint 2 November 12 to 24 and Sprint 3 November 24 to December 1.
+- Sprint boundaries, dates and the owner role at each checkpoint are on the [Final Project milestone timeline]({{ site.baseurl }}/Projects/FinalProject#milestone-timeline).
 - Revisit the evidence whenever a design assumption changes.
 - Update the pre-mortem, decision log, timeline and Responsible AI measurement plan during the sprints.  Resubmit them in the final artifacts folder.
 
