@@ -365,7 +365,6 @@ for name, status in spans:
 ```
 [Step through the code]({{ site.baseurl }}/viz/?mode=run#cs357-tut-observability-practice-viz) <!-- code-viz link -->
 
-
 ## Where This Goes Next
 
 The [LLM Judges and promptfoo]({{ site.baseurl }}/Tutorials/LLMJudges) tutorial builds the judge from a rubric as data and audits its agreement, and [Testing Agents]({{ site.baseurl }}/Tutorials/TestingAgents) runs an eval harness on every change.
