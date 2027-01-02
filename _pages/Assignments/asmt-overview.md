@@ -241,7 +241,7 @@ On Windows in PowerShell the command is `python ollama_check.py`.  If you used u
 
 ### Optional: Install OpenWebUI, the chat interface over Ollama
 
-OpenWebUI gives you a browser chat over the same model, and the no-code paths in later labs use it.  Nothing in this assignment depends on it; the install routes are in the [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell).
+OpenWebUI gives you a browser chat over the same model, and the no-code paths in later labs use it.  Nothing in this assignment depends on it; the install routes are in [Shell: Later in the Course]({{ site.baseurl }}/Tutorials/ShellLater).
 
 ---
 
