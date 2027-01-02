@@ -25,7 +25,7 @@ The project roles are **Coordinator**, **Builder**, **Evaluator** and **Scribe**
 
 Everyone takes every project role, and no one trades one away. Record the rotation in your charter and in your contribution statements.
 
-Class sessions use the POGIL roles (**Manager**, **Recorder**, **Presenter**, **Reflector**), which rotate each session. They are a separate mechanism and do not compete with the project roles.
+Class sessions use the four POGIL roles instead, and they rotate each session. The **Manager** keeps the task and time moving; the **Recorder** writes down the team's answers; the **Presenter** reports the team out; the **Reflector** names what worked and what to change.
 
 ## Why This Page
 
