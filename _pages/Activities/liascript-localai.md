@@ -22,6 +22,12 @@ Every model you have used so far ran on someone else's server.  Today that stops
 >
 > In class we verify installs and fix stragglers.  Docker/OpenWebUI is optional.
 
+**Learning Goals:**
+- Explain the case for running a model locally: cost, privacy, and control.
+- Install Ollama, pull a model, and confirm the server answers.
+- Call the local server's REST API from your own code.
+- Read your hardware and set temperature in your own chatbot.
+
 ---
 
 ## Directions and Group Roles
