@@ -69,7 +69,7 @@ tags:
 
 **Criteria:** Every milestone is evaluated on three dimensions, approach (was the work deliberate and grounded?), professionalism and process (did the team follow its playbook?), and product (does the artifact serve its audience?); see the rubric below for the full breakdown.
 
-> **Time budget.** About two to three hours per person each week whenever a milestone is open.  The survey and the charter are under an hour each, the stakeholder brief and the proposal run several hours, and the sprints are the largest block; each milestone page carries its own budget.
+> **Time budget.** About two to three hours per person each week whenever a milestone is open.  The survey and the charter are under an hour each, the stakeholder brief and the proposal run several hours, and the sprints are the largest block; the [Final Project milestone timeline]({{ site.baseurl }}/Projects/FinalProject#milestone-timeline) carries the sprint budget.
 
 ## Assignment Goals
 
@@ -163,7 +163,7 @@ Every artifact below has its own assignment or activity page.  The table is the 
 | 17 | **Gallery walk + peer review round 3** | Walk each other's work with SQR cards at the final studio. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 | 18 | **Final submission and Demo Day** | The final project is due on the last day of class, and teams present on final exam day: a technical demo, a non-technical stakeholder-facing segment, a disseminable artifact, and the Responsible AI Report on the team's own work. Demo Day is also the team's deliberate adjourning: the final reflection, contribution statements, and your professional portfolio artifact close the thread. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 
-Sprint 1 runs November 5 to 12, Sprint 2 November 12 to 24 and Sprint 3 November 24 to December 1. Send a private pulse at each deadline.
+The [Final Project milestone timeline]({{ site.baseurl }}/Projects/FinalProject#milestone-timeline) carries the sprint boundaries. Send a private pulse at each deadline.
 
 ---
 
@@ -203,12 +203,12 @@ The decision log is what the approach rubric dimension reads, and it ends the la
 
 ### Meeting Agenda and Notes Discipline
 
-- Until the midpoint revisit: every meeting has a written agenda posted **before** the meeting and notes posted **after** (the POGIL Recorder owns this). Notes capture decisions, action items with owners and dates, and open questions.
+- Until the midpoint revisit: every meeting has a written agenda posted **before** the meeting and notes posted **after** (the project Scribe owns this). Notes capture decisions, action items with owners and dates, and open questions.
 - After the revisit: agendas may be a single line, but decisions and action items are still logged. Sprint retrospectives always get full notes.
 
-### POGIL Role Rotation Cadence
+### Project Role Rotation Cadence
 
-Follow the [role rotation schedule]({{ site.baseurl }}/Projects/Teams) and document your roles in your contribution statement.
+Follow the [team role table and rotation schedule]({{ site.baseurl }}/Projects/Teams#roles) and document your roles in your contribution statement.
 
 ### Private Peer Pulse at Every Sprint Boundary
 
