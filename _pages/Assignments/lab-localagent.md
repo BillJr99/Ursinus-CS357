@@ -140,11 +140,11 @@ Both paths reach the same learning objectives and earn the same rubric.  Pick on
 | Path | What you build | What you need | Pick this if |
 |------|----------------|---------------|--------------|
 | [**Code**]({{ site.baseurl }}/Assignments/LocalAgentCode) | A Python perceive-plan-act loop against the Ollama API: a config file, a model call, an action parser, two tool functions, and an evaluation script (Parts 1-3) | Python 3, the `requests` library, and Ollama with `llama3.2` | You want to own every line of the loop and watch the parser fail before you fix it |
-| [**No-code**]({{ site.baseurl }}/Assignments/LocalAgentNocode) | The same persona agent as an OpenWebUI custom Model with two configured Tools, a second JSON-forcing Model, and a five-query evaluation audited from exported chat transcripts (the [No-code Path]({{ site.baseurl }}/Assignments/LocalAgentNocode) page) | Ollama with `llama3.2`, plus OpenWebUI; the install steps are in the [Overview assignment]({{ site.baseurl }}/Assignments/Overview) | You would rather configure and audit than write Python; you still design the prompt, force structured output, and analyze failures |
+| [**No-code**]({{ site.baseurl }}/Assignments/LocalAgentNocode) | The same persona agent as an OpenWebUI custom Model with two configured Tools, a second JSON-forcing Model, and a five-query evaluation audited from exported chat transcripts (the [No-code Path]({{ site.baseurl }}/Assignments/LocalAgentNocode) page) | Ollama with `llama3.2`, plus OpenWebUI; the install is in [Shell: Later in the Course]({{ site.baseurl }}/Tutorials/ShellLater#optional-install-openwebui-the-chat-interface-over-ollama) | You would rather configure and audit than write Python; you still design the prompt, force structured output, and analyze failures |
 
 On the no-code path, read "log" as "exported chat transcript" and "code" as "configuration" wherever the rubric uses those words.
 
-**Driving the code path with opencode.**  Every code-path step carries an *Or have opencode do it* block: the prompt that asks the agent to write that piece.  The rubric is identical either way.  Read what comes back against the step before you run it: the code path is graded on your account of why the loop behaves as it does, and an agent cannot supply that for you.
+**Driving the code path with opencode.**  Every code-path step has an optional *Or have opencode do it* prompt on the [Code Route with OpenCode]({{ site.baseurl }}/Assignments/LocalAgentOpencode) page.  The rubric is identical either way.  Read what comes back against the step before you run it: the code path is graded on your account of why the loop behaves as it does, and an agent cannot supply that for you.
 
 ---
 
@@ -161,49 +161,11 @@ On the no-code path, read "log" as "exported chat transcript" and "code" as "con
 - [Shell tutorial]({{ site.baseurl }}/Tutorials/Shell): dictionaries, JSON, `try`, and `requests`, if you want a refresher.
 - [Serving and Calling Models]({{ site.baseurl }}/Tutorials/LLMServing#part-iv-calling-a-model-over-http): the HTTP call behind every step of Part 1.
 
-**Tools to install.**
+**Tools.**  Both paths need Ollama with `llama3.2`; the [Overview assignment]({{ site.baseurl }}/Assignments/Overview) installs and verifies it.  For the tool-calling parts, `qwen2.5:3b` calls tools more reliably than `llama3.2`; either is accepted, and if your tools do not fire, set `"model": "qwen2.5:3b"` in `config.json` and name it in your writeup.  If your computer cannot run a local model, the code page shows the three lines to change for a hosted provider; follow [Adding a provider]({{ site.baseurl }}/Tutorials/AgentCLIs#part-i-one-anatomy-many-tools) and never type a key into an opencode prompt.
 
-*Both paths.*  Ollama is a local server that runs open models on your machine; `llama3.2` (~2 GB) fits on most laptops.  If you finished the Overview assignment, you already have both.  If your computer cannot run a local model well, the code-route page (`lab-localagent-code.md`) shows the three lines to change for a hosted provider.
+**Health check.**  Run `ollama list` before anything else; you should see `llama3.2:latest`.  If it hangs or errors, run `ollama serve` in a separate terminal.  To confirm the API, `curl http://localhost:11434/api/tags` returns JSON beginning `{"models":[{"name":"llama3.2:latest"`.
 
-```bash
-# Install Ollama (macOS/Linux).  On Windows, download the installer from https://ollama.com/download
-curl -fsSL https://ollama.com/install.sh | sh
-
-# Pull a model (llama3.2 is a good starting point; ~2 GB)
-ollama pull llama3.2
-```
-
-> **For the tool-calling parts.**  `qwen2.5:3b` calls tools far more reliably than `llama3.2`.  Either model is accepted; if your tools do not fire reliably, set `"model": "qwen2.5:3b"` in `config.json` and name the model in your writeup.
-
-**Using a model other than your local Ollama?**  Follow [Adding a provider]({{ site.baseurl }}/Tutorials/AgentCLIs#part-i-one-anatomy-many-tools), and never type or paste a key into an opencode prompt.
-
-**Health check.**  Run this before you do anything else.  It asks the Ollama server which models it has on disk:
-
-```bash
-ollama list
-```
-
-```text
-NAME               ID              SIZE    MODIFIED
-llama3.2:latest    a80c4f17acd5    2.0 GB  2 minutes ago
-```
-
-> **If it fails.**
-> - `ollama list` hangs or errors: run `ollama serve` in a separate terminal and leave it open.
-> - The model is missing: run `ollama pull llama3.2` again.
-> - To confirm the HTTP API itself: `curl http://localhost:11434/api/tags` should return JSON beginning `{"models":[{"name":"llama3.2:latest"`.
-
-> **Time budget.**  Across the three hand-ins (see the course schedule for dates), plan for:
->
-> | Component | Estimated total time |
-> |-----------|----------------------|
-> | Part 0, the five small steps (code path) | 45-60 minutes |
-> | Part 1, the loop | 1-1.5 hours |
-> | Part 2, the persona and two tools | 1-1.5 hours |
-> | Part 3, the evaluation and the writeup | 1.5-2 hours |
-> | **Total** | **about 4-5 hours** |
->
-> Do Part 0 first, in one sitting.  Finish Part 1 by its own due date.  The evaluation runs take wall-clock time, so start them early: the draft already needs them.
+> **Time budget.**  Across the three hand-ins, plan for about 4-5 hours: Part 0 45-60 minutes, Part 1 1-1.5 hours, Part 2 1-1.5 hours, Part 3 1.5-2 hours.  Do Part 0 first, in one sitting; finish Part 1 by its own due date; start the evaluation runs early.
 
 ---
 
@@ -211,26 +173,18 @@ llama3.2:latest    a80c4f17acd5    2.0 GB  2 minutes ago
 
 Check each item against the rubric's `proficient` column.  On the no-code path, read "log" as "exported chat transcript" and "code" as "configuration".
 
-- [ ] The path I took (code or no-code) is named at the top of the writeup.
-- [ ] Part 1 (the loop) runs and is submitted on time.
-- [ ] The first draft (persona, evaluation, and writeup) is complete and submitted on time.
-- [ ] The persona and one tool tie to my team's outside partner or project track, and the writeup says how the agent would help them.
-- [ ] I applied one focused developer skill to a small change and recorded the skill, the change, and how I checked the result.
-- [ ] The agent completes **at least three distinct goals**, with the step count and final answer visible in a log, or each tool invocation visible in an exported transcript.
-- [ ] A step budget is enforced, and I have seen it fire (code path).
-- [ ] Action parsing survives a malformed response rather than crashing (code path).
-- [ ] The system prompt specifies all five elements: **role, goal, tools, format, guardrails**, and on the no-code path the writeup says where each element lives.
-- [ ] The writeup quotes each of the five, and cites the transcript line where the model used each tool correctly.
-- [ ] Each guardrail is explained in terms of what it prevents.
-- [ ] The task set has **five** goals, run at fixed temperature and seed.
-- [ ] Accuracy is reported as a fraction.
-- [ ] **One** failure mode, with a full transcript excerpt.
-- [ ] A mitigation is implemented for it, with the accuracy delta and a sentence on the mechanism.
-- [ ] Model name, temperature, seed, and step budget live in a **config file**, not in the source; on the no-code path, **both** custom Models are exported as JSON and every non-default setting is documented.
-- [ ] Network and parsing operations have located exception handlers, e.g. `[lab1:run_agent]`, printing a traceback (code path).
-- [ ] No-code path: `tool-config-notes.md` records each tool's name, description, parameter schema, valve settings, and search-engine choice; `structured-output-runs.json` holds five annotated runs; `transcripts/` holds all five evaluation chats.
-- [ ] No-code path: setup notes name the install route, every non-default setting, and the OpenWebUI (Settings, About), Ollama, and model versions, in enough detail for a classmate to reproduce the agent exactly.
-- [ ] If I worked in a pair: pair log with at least two timestamped role swaps and names.
+- [ ] The path I took is named at the top of the writeup.
+- [ ] Part 1 runs and is submitted on time; the first draft is complete and on time.
+- [ ] The persona and one tool tie to my team's partner or project track, and the writeup says how the agent would help them.
+- [ ] I applied one developer skill and recorded the skill, the change, and how I checked it.
+- [ ] The agent completes at least three distinct goals, with the step count and final answer visible (code) or each tool invocation in an exported transcript (no-code).
+- [ ] A step budget is enforced and I have seen it fire; action parsing survives a malformed response (code).
+- [ ] The system prompt specifies role, goal, tools, format, and guardrails; the writeup quotes each, cites the transcript line where each tool was used correctly, and explains what each guardrail prevents.
+- [ ] The task set has five goals at fixed temperature and seed; accuracy is a fraction; one failure mode has a full transcript excerpt; a mitigation is implemented with its delta and a sentence on the mechanism.
+- [ ] Model, temperature, seed, and step budget live in a config file (code); both no-code Models are exported as JSON with every non-default setting documented.
+- [ ] Network and parsing operations have located exception handlers (code).
+- [ ] No-code: `tool-config-notes.md`, `structured-output-runs.json`, `transcripts/`, and setup notes with the install route, non-default settings, and versions are present.
+- [ ] If I worked in a pair, the pair log has at least two timestamped role swaps and names.
 - [ ] Every reflection answer cites a specific observation from my own transcript.
 
 ---
