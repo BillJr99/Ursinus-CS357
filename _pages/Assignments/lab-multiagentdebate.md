@@ -282,6 +282,12 @@ Submit one ZIP.  The readme names your path at the top.
 
 ---
 
+## Self-Check Before You Submit
+
+- [ ] Code path: every model and embedding call sits inside a located exception handler.  No-code path: every preset setting is in the readme.
+
+---
+
 ## Learning Log
 
 Keep a learning log in your readme, in prose, bullets, or an annotated diagram.  (Prompt 4 adapts the AI-Assisted Learning Template by Marc Watkins.)
