@@ -1,7 +1,7 @@
 {
  "course": "cs357",
  "site": "https://billjr99.github.io/Ursinus-CS357",
- "built": "2027-01-02 13:41",
+ "built": "2027-01-02 14:34",
  "examples": [
   {
    "id": "cs357-liascript-agentloop-1",
@@ -1007,6 +1007,84 @@
    "page": "_pages/Tutorials/tut-fullstackwithagents.md",
    "line": 187,
    "page_url": "https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents",
+   "error": null,
+   "steps": 0,
+   "modes": [
+    "explain"
+   ]
+  },
+  {
+   "id": "cs357-tut-fullstackwithagents-9",
+   "viz": "show",
+   "lang": "json",
+   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
+   "line": 192,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/tut-fullstackwithagents",
+   "error": null,
+   "steps": 0,
+   "modes": [
+    "explain"
+   ]
+  },
+  {
+   "id": "cs357-tut-fullstackwithagents-10",
+   "viz": "show",
+   "lang": "jsonc",
+   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
+   "line": 216,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/tut-fullstackwithagents",
+   "error": null,
+   "steps": 0,
+   "modes": [
+    "explain"
+   ]
+  },
+  {
+   "id": "cs357-tut-fullstackwithagents-11",
+   "viz": "show",
+   "lang": "js",
+   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
+   "line": 251,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/tut-fullstackwithagents",
+   "error": null,
+   "steps": 0,
+   "modes": [
+    "explain"
+   ]
+  },
+  {
+   "id": "cs357-tut-fullstackwithagents-12",
+   "viz": "show",
+   "lang": "js",
+   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
+   "line": 273,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/tut-fullstackwithagents",
+   "error": null,
+   "steps": 0,
+   "modes": [
+    "explain"
+   ]
+  },
+  {
+   "id": "cs357-tut-fullstackwithagents-15",
+   "viz": "show",
+   "lang": "html",
+   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
+   "line": 415,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/tut-fullstackwithagents",
+   "error": null,
+   "steps": 0,
+   "modes": [
+    "explain"
+   ]
+  },
+  {
+   "id": "cs357-tut-fullstackwithagents-16",
+   "viz": "show",
+   "lang": "shell",
+   "page": "_pages/Tutorials/tut-fullstackwithagents.md",
+   "line": 481,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/tut-fullstackwithagents",
    "error": null,
    "steps": 0,
    "modes": [
