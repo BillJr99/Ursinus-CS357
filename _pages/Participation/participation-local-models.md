@@ -7,7 +7,7 @@ info:
   coursenum: CS357
   points: 10
   purpose: "To come to the local-models session with one claim about what running a model on your own machine changes, and one question about choosing a model you can actually run."
-  submission: "Post a first response of 150 to 250 words before class on the local-models day, and one reply to a classmate by the start of the next class meeting."
+  submission: "Post a first response of 150 to 250 words before class on the local-models day, and one reply to a classmate by 11:59 PM the same day."
   goals:
     - To read about model families, quantization and hardware with one claim in hand
     - To connect the reading to the model you ran or would run on your own machine
@@ -21,16 +21,16 @@ info:
       proficient: "One precise claim in the student's own words, resting on a named part of the tutorial, with a sentence that says why that part supports it."
     - weight: 25
       description: "Connection to the course"
-      preemerging: "No connection to a local model, quantization choice or hardware limit."
-      beginning: "A gesture at running a model locally with no specific model, size or setting named."
-      progressing: "Names a model or setting and ties it to the claim, but the consequence is unclear."
-      proficient: "Names the exact model or setting, states what it would change on the student's own machine, and says what it would cost or risk."
+      preemerging: "No connection to the course beyond naming a topic."
+      beginning: "Names a course topic, but not a specific mechanism, artifact or decision."
+      progressing: "Names the mechanism and connects it to the claim, but not to the student's own setup."
+      proficient: "Names the exact mechanism, states what it changes in the student's own setup, and gives the cost or risk."
     - weight: 20
       description: "Question or test"
-      preemerging: "No question, or a recall question the tutorial answers directly."
-      beginning: "An open question, but generic enough to ask of any local-model guide."
-      progressing: "A real question or proposed test tied to the reading, without a way to resolve it."
-      proficient: "A sharp question or a runnable test that names what would settle it, tied to something we installed or ran in the session."
+      preemerging: "The board question is not answered, or the answer is a one-line generality."
+      beginning: "An answer is present but lacks a concrete example, prompt, corpus, trace or number."
+      progressing: "A concrete answer with a specific example, and some tie to the reading or the course."
+      proficient: "A specific, well-evidenced answer that sharpens the claim from Part 1 and could be acted on."
     - weight: 20
       description: "Reply to a classmate"
       preemerging: "No reply, or only agreement."
@@ -42,7 +42,7 @@ info:
       preemerging: "Not submitted before it closes, 10 days after the due date."
       beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
       progressing: "Submitted up to one day late. The 10% late penalty also applies."
-      proficient: "First post before class on the board day and reply by the start of the next class meeting."
+      proficient: "First post before class on the board day and reply by 11:59 PM that day."
 tags:
   - discussion
   - participation
@@ -59,14 +59,14 @@ Write one post that does both parts below.
 
 **Part 1: A claim in your own words.** Make one claim about what quantization trades away and what it buys, and point to the place in the tutorial it rests on: the family table, the quantization explanation or the hardware notes. Say why that part supports your claim.
 
-**Part 2: A question or test tied to this course.** Connect the claim to the model you ran or would run on your own machine. Ask a real question or propose a small test: for example, which model fits your laptop, and what would you measure to know whether the smaller one is good enough?
+**Part 2: What changed once the model ran on your own machine?** Tie it to the claim from Part 1: name the model or setting that changed, and what it now makes you responsible for that a hosted model did not.
 
 ## Posting and Replying
 
-Your first post is 150 to 250 words and is due before class on the day we meet about running your own AI. Then reply to one classmate by the start of the next class meeting. A good reply adds evidence, a counter-example or a better question. "I agree" is not a reply.
+Your first post is 150 to 250 words and is due before class on the day we meet about running your own AI. Then reply to one classmate by 11:59 PM the same day, after class. A good reply adds evidence, a counter-example or a better question. "I agree" is not a reply.
 
 Plan 20 to 40 minutes of work after the reading. Share only what you are comfortable sharing with classmates.
 
 ## How It Is Graded
 
-Worth 10 points, scored on a 100-point scale: claim and evidence 30, connection to the course 25, question or test 20, reply to a classmate 20, submitted on time 5. The full four-level rubric is on this page in the course site.
+Worth 10 points, scored on a 100-point scale: claim and evidence 30, connection to the course 25, question or test 20, reply to a classmate 20, submitted on time 5. The full rubric is on the course page for this board.

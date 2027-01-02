@@ -16,7 +16,7 @@ tags:
 
 ---
 
-You cannot debug an agent you have only read about, and you cannot discuss a paper you have only skimmed.  A reading response is a short note, three sentences, that you write *before* a discussion day or a classmate's Reading Group session.  It means you arrive with something to say, and the conversation starts from real engagement instead of a cold open.  This page explains how to write one and gives a bank of reading-linked prompts for each unit.
+You cannot debug an agent you have only read about, and you cannot discuss a paper you have only skimmed.  A reading response is a short note that follows three moves, which you write *before* a discussion day or a classmate's Reading Group session.  It means you arrive with something to say, and the conversation starts from real engagement instead of a cold open.  The three moves are the skeleton, not the length: a graded board post written from them runs 150 to 250 words.  This page explains how to write one and gives a bank of reading-linked prompts for each unit.
 
 > **Time budget.** About two to three hours across the term: fifteen to twenty minutes for each of the eight marked responses.
 
@@ -26,11 +26,11 @@ Reading responses do two things.  They make you an active reader (turning a pass
 
 ## Before You Start
 
-**Keep it short**, and please keep it that way.  A reading response is not an essay.  It is evidence that you arrived with something to say.  If yours regularly takes an hour, you are writing the wrong thing.
+Keep the three moves in that order; they are the skeleton, not the length.  A graded board post written from them runs 150 to 250 words, enough to carry the example and the evidence.  A response is not an essay, but it is also not three bare sentences: it is evidence that you arrived with something to say.
 
 **When they are due:** the syllabus schedule marks eight sessions with a graded discussion board and its due date, and the timing is load-bearing: several sessions start from the positions people staked out beforehand, so a post made afterwards cannot do its job.
 
-**Where they are graded:** eight sessions carry a graded discussion board worth 10 points, marked on the schedule.  Your first post on that board is the response described below, and it also earns participation.
+**Where they are graded:** eight sessions carry a graded discussion board worth 10 points, marked on the schedule.  Your first post on that board is the response described below; the reply to a classmate is due by 11:59 PM the same day, and it also earns participation.
 
 **What earns credit:** engagement rather than agreement, and specificity rather than length.  A response that says "I did not follow the argument on page 40, and here is where I lost it" is worth more than one that summarizes the whole chapter competently.
 
@@ -40,7 +40,7 @@ Reading responses do two things.  They make you an active reader (turning a pass
 
 ## How to Write a Reading Response
 
-Keep it to three sentences, one for each move, posted to the discussion board before the marked session.  A strong response has three moves:
+Keep the three moves in order. They are the skeleton of a longer post, posted to the discussion board before the marked session.  A strong response has three moves:
 
 1.  **One takeaway.**  The single most important claim or result, in your own words, not a summary of the whole thing.
 2.  **One question.**  A real question the reading raised for you: something you doubt, something unresolved, or something you would test.

@@ -346,6 +346,7 @@ schedule:
     points: "10"
     discussionboard: true
     discussionpath: "_pages/Participation/participation-coding-agents.md"
+    rubricpath: "_pages/Participation/participation-coding-agents.md"
   readings:
   - rtitle: "Lilian Weng, \"LLM Powered Autonomous Agents\" (2023), tool use section"
     rlink: "https://lilianweng.github.io/posts/2023-06-23-agent/"
@@ -380,6 +381,7 @@ schedule:
     points: "10"
     discussionboard: true
     discussionpath: "_pages/Participation/participation-local-models.md"
+    rubricpath: "_pages/Participation/participation-local-models.md"
   readings:
   - rtitle: "Mitchell, Chapter 3, part 1 of 4"
   - rtitle: "Running Models Locally: Families, Quantization, and Hardware (CS357 tutorial)"
@@ -463,6 +465,7 @@ schedule:
     points: "10"
     discussionboard: true
     discussionpath: "_pages/Participation/participation-evaluating-outputs.md"
+    rubricpath: "_pages/Participation/participation-evaluating-outputs.md"
   readings:
   - rtitle: "Mitchell, Chapter 3, part 4 of 4"
   - rtitle: "Liu et al., \"G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment\" (2023)"
@@ -529,6 +532,7 @@ schedule:
     points: "10"
     discussionboard: true
     discussionpath: "_pages/Participation/participation-rag.md"
+    rubricpath: "_pages/Participation/participation-rag.md"
   readings:
   - rtitle: "Mitchell, Chapter 4"
   - rtitle: "Lewis et al., \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\" (2020)"
@@ -627,6 +631,7 @@ schedule:
     points: "10"
     discussionboard: true
     discussionpath: "_pages/Participation/participation-multi-agent-patterns.md"
+    rubricpath: "_pages/Participation/participation-multi-agent-patterns.md"
   readings:
   - rtitle: "Measuring Multi-Agent Patterns (CS357 tutorial), Part III and token accounting"
     rlink: "Tutorials/MultiAgentMeasurement"
@@ -745,6 +750,7 @@ schedule:
     points: "10"
     discussionboard: true
     discussionpath: "_pages/Participation/participation-observability.md"
+    rubricpath: "_pages/Participation/participation-observability.md"
   readings:
   - rtitle: "Charity Majors, \"Observability is a Many-Splendored Thing\" (2020)"
     rlink: "https://charity.wtf/2020/03/03/observability-is-a-many-splendored-thing/"
@@ -814,6 +820,7 @@ schedule:
     points: "10"
     discussionboard: true
     discussionpath: "_pages/Participation/participation-cost-and-governance.md"
+    rubricpath: "_pages/Participation/participation-cost-and-governance.md"
   readings:
   - rtitle: "Carr, The Glass Cage, Chapters 2-3"
   - rtitle: "Crawford, Atlas of AI, Chapter 1, Earth"
@@ -857,6 +864,7 @@ schedule:
     points: "10"
     discussionboard: true
     discussionpath: "_pages/Participation/participation-deployment-design.md"
+    rubricpath: "_pages/Participation/participation-deployment-design.md"
   readings:
   - rtitle: "From Requirements to Deployment with a Coding Agent"
     rlink: "Tutorials/FullStackWithAgents"
@@ -1010,7 +1018,7 @@ Our meetings are hands-on POGIL sessions.  You work in your team through activit
 This is a course you do rather than one you watch.  This component values the daily work of showing up prepared, contributing to the shared build, and engaging seriously with your classmates' work.  I assess it across four dimensions: **preparation, contribution, collaboration, and reflection.**  It takes several forms on purpose:
 
 - **In-class activities.**  Your team rotates the POGIL roles (**Manager, Recorder, Presenter, and Reflector**) so that on different days you facilitate, capture the group's thinking, report out, or synthesize.  Posting your team's answers to the class discussion board is participation the whole class learns from.
-- **Graded discussion boards.**  Eight sessions carry a graded discussion board, worth 10 points each, built from that day's source.  The first post and a reply to a classmate are due around the session, and the **[reading responses](Participation/ReadingResponses)** guide explains the three moves the post uses.  They are marked on the schedule.
+- **Graded discussion boards.**  Eight sessions carry a graded discussion board, worth 10 points each, built from that day's source.  The first post is due before class and the reply by 11:59 PM the same day, and the **[reading responses](Participation/ReadingResponses)** guide explains the three moves the post uses.  They are marked on the schedule.
 - **The student-led Reading Group.**  When a classmate leads a [Reading Group]({{ site.baseurl }}/Assignments/ReadingGroup) discussion, the *audience* has a job too: engaging with the presenter's source and question is part of your participation grade: post on the leader's thread in the board of that week when there is one, and the [reading responses](Participation/ReadingResponses) guide explains the moves.  (Leading a session remains separately available for extra credit.)
 - **Project-Thread peer review.**  The structured **SQR** peer reviews (one concrete Strength with evidence, one genuine Question, one Risk with a suggested mitigation) that you give other teams at the stakeholder-brief, proposal, and gallery-walk stages are participation of the most professional kind, and they count here.
 

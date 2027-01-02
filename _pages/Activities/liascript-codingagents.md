@@ -464,7 +464,7 @@ The same loop works when the "files" are a spreadsheet, a slide deck, and a brow
 
 > *Hint:* What new roles followed compilers, high-level languages and autocomplete?
 
-*Reflection Question:* Describe one time you accepted AI-generated code or text without really reading it, and what would have caught what you missed.
+*Reflection Question:* Bring what you posted to the coding-agents discussion board: one time you accepted AI-generated code or text without really reading it, and what would have caught what you missed.
 
 ---
 

@@ -7,7 +7,7 @@ info:
   coursenum: CS357
   points: 10
   purpose: "To come to the evaluation session with one claim about why an automatic score can still miss what a human would catch, and one test you could run on an output of your own."
-  submission: "Post a first response of 150 to 250 words before class on the evaluating-outputs day, and one reply to a classmate by the start of the next class meeting."
+  submission: "Post a first response of 150 to 250 words before class on the evaluating-outputs day, and one reply to a classmate by 11:59 PM the same day."
   goals:
     - To read an evaluation method actively and take a position on its limits
     - To connect the reading to the hallucination and judge work of the session
@@ -21,16 +21,16 @@ info:
       proficient: "One precise claim in the student's own words, resting on a named part of the paper, with a sentence that says why that part supports it."
     - weight: 25
       description: "Connection to the course"
-      preemerging: "No connection to a judge, rubric, metric or hallucination example."
-      beginning: "A gesture at evaluation with no specific judge, metric or output named."
-      progressing: "Names a judge, rubric or metric and ties it to the claim, but the consequence is unclear."
-      proficient: "Names the exact criterion or output, states what it would change in the student's own evaluation, and says what it would cost or risk."
+      preemerging: "No connection to the course beyond naming a topic."
+      beginning: "Names a course topic, but not a specific mechanism, artifact or decision."
+      progressing: "Names the mechanism and connects it to the claim, but not to the student's own setup."
+      proficient: "Names the exact mechanism, states what it changes in the student's own setup, and gives the cost or risk."
     - weight: 20
       description: "Question or test"
-      preemerging: "No question, or a recall question the paper answers directly."
-      beginning: "An open question, but generic enough to ask of any evaluation paper."
-      progressing: "A real question or proposed test tied to the reading, without a way to resolve it."
-      proficient: "A sharp question or a runnable test that names what would settle it, tied to an agent output we produced or judged in the session."
+      preemerging: "The board question is not answered, or the answer is a one-line generality."
+      beginning: "An answer is present but lacks a concrete example, prompt, corpus, trace or number."
+      progressing: "A concrete answer with a specific example, and some tie to the reading or the course."
+      proficient: "A specific, well-evidenced answer that sharpens the claim from Part 1 and could be acted on."
     - weight: 20
       description: "Reply to a classmate"
       preemerging: "No reply, or only agreement."
@@ -42,7 +42,7 @@ info:
       preemerging: "Not submitted before it closes, 10 days after the due date."
       beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
       progressing: "Submitted up to one day late. The 10% late penalty also applies."
-      proficient: "First post before class on the board day and reply by the start of the next class meeting."
+      proficient: "First post before class on the board day and reply by 11:59 PM that day."
 tags:
   - discussion
   - participation
@@ -59,14 +59,14 @@ Write one post that does both parts below.
 
 **Part 1: A claim in your own words.** Make one claim about why a strong LLM judge can still disagree with a human reader, and point to the place in G-Eval it rests on: a section, a formula or one of their findings. Say why that part supports your claim.
 
-**Part 2: A question or test tied to this course.** Connect the claim to the hallucination and evaluation work of our session. Ask a real question or propose a small test: for example, pick one prompt where a model gave you a confidently wrong answer and say how you would check it by hand, or name one rubric criterion you would want a human to confirm.
+**Part 2: Bring three prompts where a model gave you a confidently wrong answer.** Read them against the claim from Part 1: for each, say which evaluation cue in G-Eval would have flagged it, and which one a human still has to confirm.
 
 ## Posting and Replying
 
-Your first post is 150 to 250 words and is due before class on the day we meet about hallucinations and evaluating outputs. Then reply to one classmate by the start of the next class meeting. A good reply adds evidence, a counter-example or a better question. "I agree" is not a reply.
+Your first post is 150 to 250 words and is due before class on the day we meet about hallucinations and evaluating outputs. Then reply to one classmate by 11:59 PM the same day, after class. A good reply adds evidence, a counter-example or a better question. "I agree" is not a reply.
 
 Plan 20 to 40 minutes of work after the reading. Share only what you are comfortable sharing with classmates.
 
 ## How It Is Graded
 
-Worth 10 points, scored on a 100-point scale: claim and evidence 30, connection to the course 25, question or test 20, reply to a classmate 20, submitted on time 5. The full four-level rubric is on this page in the course site.
+Worth 10 points, scored on a 100-point scale: claim and evidence 30, connection to the course 25, question or test 20, reply to a classmate 20, submitted on time 5. The full rubric is on the course page for this board.
