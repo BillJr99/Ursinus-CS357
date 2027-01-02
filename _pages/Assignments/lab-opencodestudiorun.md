@@ -45,7 +45,7 @@ info:
       preemerging: An incomplete submission is provided
       beginning: The artifact and files are submitted, but not according to the directions in one or more ways
       progressing: The submission follows the directions with a minor omission, with at least superficial responses to the reflection prompts
-      proficient: "The submission contains every deliverable in the stated layout; the readme names the artifact route taken and lists every template section deleted with its reason; the model name and the opencode version are recorded; and every reflection answer cites a specific line from your own transcript, session log, or scored rubric rather than restating the prompt"
+      proficient: "The submission contains every deliverable in the stated layout; the readme names the artifact route taken and lists every template section you did not adopt with its reason; the model name and the opencode version are recorded; and every reflection answer cites a specific line from your own transcript, session log, or scored rubric rather than restating the prompt"
     - weight: 5
       description: "Submitted on time"
       preemerging: "Not submitted before it closes, 10 days after the due date."

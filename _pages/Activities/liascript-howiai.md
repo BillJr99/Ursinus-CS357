@@ -150,7 +150,7 @@ Every layer is swappable (swap `hermes`, `herdr`, or Tailscale and the vault doe
 
 > **The repository is the durable memory for the project.  Conversation history is not durable project state.**
 
-Use the course skeletons in [`files/agent-templates/`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md): `START_HERE.md` (read order), `CHARTER.md` (constitution), `.ai/CURRENT_TASK.md` (active milestone), `.ai/SESSION.md` (append-only journal ending with a **Next Safe Action**), and `.ai/KNOWN_ISSUES.md` (verified defects with stable IDs).
+Write these files yourself, a few lines at a time, and compare them afterwards with the course examples in [`files/agent-templates/`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md): `START_HERE.md` (read order), `CHARTER.md` (constitution), `.ai/CURRENT_TASK.md` (active milestone), `.ai/SESSION.md` (append-only journal ending with a **Next Safe Action**), and `.ai/KNOWN_ISSUES.md` (verified defects with stable IDs).
 
 ## 3b.  The Charter: Ranked Values and Traceability
 
@@ -269,7 +269,7 @@ Use the rest of class on: (1) a lab that is not running (bring error + command +
 ## 4.  Do This Now (Self-Paced)
 
 Pick `cs357-work` or your Project Thread repo:
-1. Copy [`CHARTER.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/CHARTER.md) and fill in Mission, **five ranked values**, and Definition of success.
+1. Write `CHARTER.md` from a blank page: Mission, **five ranked values**, and Definition of success.  Compare it with the [example charter](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/CHARTER.md) afterwards.
 2. Create `.ai/` with `CONTEXT.md`, `CURRENT_TASK.md`, and `SESSION.md`.
 3. Write `AGENTS.md` with at least three real **Stop and ask** items and a pointer to `CHARTER.md`.
 4. Commit everything before running an agent (your reversibility line).
