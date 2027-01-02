@@ -14,6 +14,12 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 In *The Agent Loop: Perceive, Plan, Act*, two-thirds of our calculator agent's design lived in one string: its system prompt.  A prompt is a **program written in natural language**, and in an agentic system the system prompt *is* the agent's job description.  Today moves from the anatomy of a prompt and core patterns, to personas and eval-driven prompt development, to hardening a persona against drift, and finally to a fair comparison of two models on the same prompt.
 
+**Learning Goals:**
+- Name the three channels of instruction in a prompt and what each one controls.
+- Build a persona that holds up under drift, with layers, failure modes, and six principles.
+- Develop a prompt against a golden set, reading the eval instead of guessing.
+- Compare two models on the same prompt at a pinned temperature and seed.
+
 ---
 
 ## Directions and Group Roles

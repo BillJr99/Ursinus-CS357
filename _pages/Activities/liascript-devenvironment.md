@@ -483,6 +483,26 @@ The full shell treatment is in the [Setup and Shell tutorial](https://www.billmo
 
 ---
 
+## Exercises
+
+1. **Run the setup end to end on a fresh repository.** Create a new `cs357-work`, pull `llama3.2`, point `opencode.json` at `http://localhost:11434/v1`, and ask the agent to explain one file in the repo.
+   *You've succeeded when:* `curl http://localhost:11434/api/tags` lists the model, and the agent's reply names the file's actual contents.
+
+2. **Break one thing on purpose, then fix it.** Rename `opencode.json` or point it at a port with nothing listening, run a task, and record the exact error and the fix. Restore the working state before you leave.
+   *You've succeeded when:* your log names the symptom, the cause, and the command that restored the setup.
+
+---
+
+## Reflection Prompt
+
+**Personal:** Which step took you the longest, and was the problem the tool or the instruction?
+
+**Technical:** The workbench gives an agent read and write access to one folder. Which property (observability, isolation, or reversibility) would you add first, and what would it cost?
+
+**Societal:** A student who cannot run the tools at home leans on Codespaces or a lab machine. What does that dependency do to who can take the course?
+
+---
+
 ## Further Reading
 
 - [The Setup and Shell tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell): the terminal, files, pipes and environment variables, in full; [Shell: Later in the Course](https://www.billmongan.com/Ursinus-CS357/Tutorials/ShellLater) adds processes
