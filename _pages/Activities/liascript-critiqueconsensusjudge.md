@@ -46,7 +46,7 @@ Anything marked self-paced is for outside class, and nothing graded assumes it.
 
 ## 1.  Generate, Evaluate, Decide
 
-The loop has three steps, and each pattern today is a choice of who fills each one.
+The loop has three steps; each pattern chooses who fills each.
 
 | Step | Critique and refine | Debate and consensus | LLM as judge |
 |---|---|---|---|
@@ -54,13 +54,11 @@ The loop has three steps, and each pattern today is a choice of who fills each o
 | Evaluate | A critic checks the draft against a rubric | Agents read each other's answers, or embeddings group them by meaning | A judge scores the artifact against a rubric |
 | Decide | Revise with the issues list, accept, or stop at the budget | Majority vote, a judge agent, or a synthesizer following the largest cluster | Emit JSON scores, then a human audits them |
 
-Two rules hold in every column.  The evaluate step must add something the generate step did not have: a rubric the generator never saw, a second sample that failed differently, or a level descriptor with quoted evidence; an extra round that adds no new information adds only cost.  The decide step needs a stopping rule written in your code: the model will not stop on its own, and a loop that runs "until it is good" runs forever.
+Two rules hold in every column.  Evaluate must add what generate did not have: a rubric the generator never saw, a second sample that failed differently, or a level descriptor with quoted evidence.  Decide needs a stopping rule in your code; a loop that runs "until it is good" runs forever.
 
 ## 2.  Why the Evaluator Is a Separate Call
 
-The best feedback you ever received on a piece of writing probably came from someone reading it fresh, applying standards you had already agreed on.  A writer who evaluates their own draft in the same sitting tends to approve it, remembering what they meant to say.  A model asked to "write it and make sure it's good" has the same problem: generation explores, evaluation judges, and one context doing both gives neither job its full attention.
-
-Separating the roles also lets the critic hold a rubric the generator never sees.  "Make it better" produces drift; "under 100 words, a source for each claim, reading level for first-years" produces convergence.  The critic returns structured output so the generator knows exactly what to fix:
+A writer who evaluates a draft in the same sitting tends to approve it.  A model asked to "write it and make sure it's good" has the same problem: generation explores, evaluation judges, and one context doing both serves neither.  Separating them also lets the critic hold a rubric the generator never sees: "make it better" drifts, while "under 100 words, a source per claim" converges.  The critic returns structured output so the generator knows exactly what to fix:
 
 ```json
 {"verdict": "revise", "issues": ["word count is 142, must be under 100", "claim 2 has no citation"]}
@@ -92,11 +90,11 @@ Loop until the verdict is `accept`, with a maximum number of rounds.  When the b
 
 # Part II: Use One, a Critic That Feeds Issues Back
 
-Run one round of the loop by hand, then study the three ways it fails.  The [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement) tutorial measures each one; the lab specification is at [Part A: Critique and Refine](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate#part-a-critique-and-refine-30-points).
+Run one round by hand, then study its three failure modes.  [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement) measures each one; the lab spec is [Part A](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate#part-a-critique-and-refine-30-points).
 
 ## 3.  One Round of the Loop, by Hand
 
-The loop repeats one round until the critic accepts or the budget runs out:
+The loop repeats until the critic accepts or the budget runs out:
 
 ```text
 draft = generate(task)
@@ -106,7 +104,7 @@ repeat at most max_rounds times:
     draft = revise(draft, verdict's issues)
 ```
 
-The code below runs one round on a class announcement.  Three design decisions implement Part I: the generator and critic are separate calls with different system prompts; the critic receives the RUBRIC and the generator sees only the issues list; and the budget sets a hard maximum.  The generator runs warm (0.8 then 0.3), the critic cold (0.0).
+The code runs one round on a class announcement.  The generator and critic are separate calls; the critic gets the rubric, the generator sees only the issues; the budget caps rounds.  Generator warm (0.8 then 0.3), critic cold (0.0).
 
 Run it locally with `ollama run llama3.2` in one terminal and the script in another:
 
@@ -197,7 +195,7 @@ if verdict["verdict"] != "accept":
 
 4.  The generator runs warm and the critic cold.  Justify each choice: what goes wrong if the critic runs at 0.8?  What goes wrong if the first draft runs at 0.0?
 
-   > *Hint:* Warm critic, same draft, different verdicts.
+   > *Hint:* A warm critic gives different verdicts on the same draft.
 
 5.  The fallback when the critic emits invalid JSON is to demand revision (failing *closed*).  Argue which default is correct for (a) a class announcement and (b) a medical summary.
 
@@ -209,13 +207,13 @@ if verdict["verdict"] != "accept":
 
 ## 4.  Three Ways the Critic Loop Fails
 
-Each failure has a measurable signature; you detect it by instrumenting the loop, not by checking the output.  Build the measurement into your lab code from the start.
+Instrument the loop, not the output: each failure has a measurable signature.
 
-**Rubber-stamping.**  The critic accepts everything: the criteria are vague, it sees the generator's reasoning and is anchored, or the model is trained to be agreeable.  Detect it by the acceptance rate on deliberately flawed drafts.
+**Rubber-stamping:** the critic accepts everything (vague criteria, anchored on the generator's reasoning, or agreeable training).  Measure acceptance on deliberately flawed drafts.
 
-**Oscillation.**  Fixing issue 1 reintroduces issue 2, and the loop cycles without net progress.  Detect it by tracking issues across rounds.
+**Oscillation:** fixing issue 1 reintroduces issue 2.  Track issues across rounds.
 
-**Reward hacking.**  The generator satisfies the letter of the rubric while betraying its intent, such as "exactly 3 sentences" achieved with a semicolon run-on.  Detect it with a human spot-audit of accepted outputs.
+**Reward hacking:** the letter of the rubric passes while its intent fails, such as "exactly 3 sentences" met with a run-on.  Spot-audit accepted outputs.
 
 | Failure | Measurement | Failure looks like |
 |---|---|---|
@@ -236,11 +234,9 @@ The principal reason the critic receives a rubric while the generator does not i
 
 ## 5.  Independent Errors and Structured Conflict
 
-A second opinion helps most when the second person reasoned independently: the same answer by a different route raises confidence, a different answer is information.  Debate formalizes this: agents answer independently, then critique each other's reasoning, so flaws surface that no single agent would catch alone.  If they read each other first, that diversity disappears.
+A second opinion helps when it is independent: agreement by a different route raises confidence; a different answer is information.  Debate runs that way, then has agents critique each other's reasoning, so flaws surface no single agent would catch.  Reading each other first destroys the diversity.
 
-Sampling lets two copies of one model disagree usefully: at nonzero temperature, independent runs explore different paths, and their errors are partially independent despite identical training.  Debate adds structure: each agent must see the others' answers and rebut or concede with reasons, forcing errors into the open.
-
-The canonical protocol (Du et al., 2023): round 1 every agent answers independently; later rounds each agent sees the others' latest answers and revises; after the last round, aggregate by majority vote or a judge agent.  Costs are real: a 3-agent, 2-round debate makes about 6 times as many calls as one answer, and it can converge on a confidently shared mistake if the agents' errors correlate.  It is a tool for questions where verification is easier than generation, not a universal accuracy upgrade.
+At nonzero temperature, independent samples of one model explore different paths, so their errors are partly independent.  The canonical protocol (Du et al., 2023): round 1 independent answers; later rounds each agent sees the others and revises; then majority vote or a judge.  A 3-agent, 2-round debate costs about six calls per question and can converge on a shared mistake when errors correlate.  Use it where verification is easier than generation.  [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement) prices it.
 
 ## Model 3: Where Debate Pays
 
@@ -259,7 +255,7 @@ The canonical protocol (Du et al., 2023): round 1 every agent answers independen
 
 ## 6.  Three Agents, Two Rounds, One Vote
 
-The code below runs the Du et al. (2023) protocol in about 70 lines.  The important design choice is the temperature schedule: 0.9 in round 1, because agents should explore, and 0.5 in round 2, because they refine.  The seed is absent on purpose, so round 1 runs are random and independent; without that diversity there is nothing to debate.
+The code runs the Du et al. protocol.  Temperature matters: 0.9 in round 1 to explore, 0.5 in round 2 to refine.  No seed, so round 1 is independent; without that diversity there is nothing to debate.
 
 Run this locally with:
 
@@ -353,23 +349,21 @@ print("Correct answer: 10 dollars")
 
 ## Model 4: Autopsy of a Debate
 
-Predict how many round 1 agents will say 15 dollars.  The correct answer is **10**: if the bottle costs $x$ and the backpack $x + 10$, then $x + (x+10) = 30$, so $x = 10$.  The common wrong answer, 15, ignores the 10-dollar difference.
+Predict how many round 1 agents say 15 dollars.  Correct is **10**: bottle $x$, backpack $x+10$, so $x+(x+10)=30$.  The common 15 ignores the difference.
 
 ### Critical Thinking Questions
 
 8.  Did round 2 repair the error or spread it?  Quote the decisive sentence from the transcript, and say whether the change was persuasion by evidence or by social pressure.
 
-   > *Hint:* Look for a changed answer and its reason.
+   > *Hint:* Find the changed answer and its reason.
 
 9.  Round 1 uses 0.9 and round 2 uses 0.5.  Explain this as an "explore then commit" strategy, and say what goes wrong at temperature 0.0 everywhere.
 
-   > *Hint:* At 0.0 every agent starts identically.
+   > *Hint:* At 0.0 every agent starts the same.
 
 ## 7.  Voting on Meaning Instead of Strings
 
-The debate vote works because short answers compare as strings.  Paragraph answers do not: "simmer the tomatillos" and "boil them briefly" should count together.  Stochastic consensus is the same loop with the evaluate step done on meaning.
-
-At high temperature a model is a sampler, not an oracle: six runs give six drafts, any one of which might be idiosyncratic or wrong.  Group them by meaning and the group sizes show which positions the model keeps returning to and which are flukes.  Embeddings map each draft to a vector so similar meanings land close together; normalize, cluster by cosine distance, and six drafts become three positions with support counts.  A low-temperature synthesizer receives one representative per cluster plus its support count and writes one answer that follows the majority and discloses a close split.  Disclosure is the honesty mechanism: when the samples split, the user deserves to know.
+Short answers compare as strings; paragraph answers do not ("simmer the tomatillos" and "boil them briefly" belong together).  Stochastic consensus does the evaluate step on meaning: embed each draft, cluster by cosine distance, and the cluster sizes show which positions recur.  A low-temperature synthesizer takes one representative per cluster plus its support count, follows the majority, and discloses a close split.
 ```
 question --> sample k drafts at high temperature
                     |
@@ -386,11 +380,11 @@ question --> sample k drafts at high temperature
    single answer, majority-following, close-disagreement disclosed
 ```
 
-Three aggregations are not interchangeable: self-consistency votes on the answer (short, checkable ones), clustered consensus votes on the meaning, and synthesis writes the merged view and names real disagreements in a context kept small on purpose.  The lab turns two dials: temperature and distance threshold.
+Three aggregations are not interchangeable: self-consistency votes on short answers, clustered consensus votes on meaning, synthesis writes the merged view and names disagreement.  The lab turns temperature and distance threshold.
 
 ## Model 5: Five Recipes, Three Positions
 
-Five agents at temperature 1.0 propose tomatillo salsa recipes: three roast the tomatillos, one boils them, one uses them raw; all include cilantro; opinions split on jalapeño versus serrano.  Work these out on paper before the lab builds them.
+Five agents at temperature 1.0 propose salsa recipes: three roast, one boils, one uses raw; all use cilantro; jalapeño splits from serrano.  Work these out on paper first.
 
 | Agent | Cooking technique | Chile | Key aromatics | Cluster |
 |---|---|---|---|---|
@@ -408,13 +402,13 @@ Five agents at temperature 1.0 propose tomatillo salsa recipes: three roast the 
 
 11.  State precisely why exact-match voting on the full recipe texts yields five singleton answers.  The distinction you need is string identity versus semantic identity.
 
-   > *Hint:* String identity: texts match. Semantic: meanings match.
+   > *Hint:* String identity matches texts; semantic identity matches meanings.
 
 ## 8.  When Agreement Misleads
 
-Debate and consensus both aggregate the model's distribution, so both amplify whatever that distribution over-represents: popular framings, mainstream defaults, training-data majorities.  For factual questions with a checkable answer, that is a feature; for questions of taste, values, or contested policy, it is a hazard.  "The average of six samples" can erase a legitimate minority position, and the erasure looks like a strong result: a big cluster, a confident synthesis, no visible dissent.  This is why the [Multi-Agent Patterns lab](https://www.billmongan.com/Ursinus-CS357/Assignments/MultiAgentDebate) requires your synthesizer to disclose a close disagreement in one line rather than resolve it silently.
+Both patterns amplify what the model's distribution over-represents.  For checkable facts that helps; for taste, values or policy it can erase a legitimate minority, and the erasure looks like consensus.  Hence the lab's one-line disclosure rule.
 
-Independence is the load-bearing assumption.  If all the drafts share a systematic bias, whether a model misconception or a misleading phrase in your prompt, they agree confidently and are wrong together; a large cluster looks exactly like consensus.  The lab's shootout includes intuitive-but-wrong questions so you can watch this happen.
+This works only when the drafts are independent.  If they share a bias, they agree confidently and are wrong together, and a large cluster still looks like consensus.
 
 ### Critical Thinking Questions
 
@@ -430,11 +424,7 @@ The third use turns the loop outward: the artifact already exists and the model'
 
 ## 9.  Judgment at Scale
 
-Think of academic peer review: reviewers score a paper against criteria with written justifications, and editors synthesize.  LLM-as-judge automates that: the rubric is the checklist, the prompt is the call to review, the JSON output is the report.  A vague criterion ("is this paper good?") produces reviews that disagree; a precise one ("does the methodology specify sample size, exclusion criteria, and statistical tests?") produces agreement.
-
-Human judgment is the gold standard and does not scale: grading 200 essays takes a week, and a harness needs thousands of judgments per experiment.  Used well, a judge agrees strongly with humans on well-specified criteria; used carelessly, it imports every bias of the underlying model into your measurements, silently.
-
-The judge has known pathologies, systematic errors it makes consistently.  *Position bias*: judges favor the first-presented response in A/B comparisons.  *Verbosity bias*: longer answers score higher at equal quality.  *Self-preference*: models rate their own outputs more generously.  *Leniency drift*: scores compress toward the top over many judgments.  Countermeasures: randomized order, length-blind criteria, a different judge model than the generator, anchor examples for each level.
+LLM-as-judge automates peer review: the rubric is the checklist, the prompt is the call to review, JSON is the report.  Vague criteria produce disagreement; precise ones produce agreement.  Human judgment does not scale, but a careless judge imports the model's biases silently.  Known pathologies and countermeasures: *position bias* (randomize order), *verbosity bias* (length-blind criteria), *self-preference* (a different judge model), *leniency drift* (anchor examples per level).  The [LLM Judges tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMJudges) builds and audits the pipeline.
 
 ## Model 6: Rubric Autopsy
 
@@ -458,7 +448,7 @@ A draft rubric for short essays: (1) "Well written, 40 percent"; (2) "Good use o
 
 ## 10.  Auditing the Judge
 
-A judge is a model, so the loop needs one more evaluate step: someone has to score the judge.  The instrument is a calibration set, a small collection of artifacts already scored by people.  Run the judge on it and compare, criterion by criterion, before trusting it on new work.  Temperature 0 makes the judge consistent, and consistency is not accuracy: a judge that reliably over-scores verbose essays is worse than a slightly noisy but calibrated one, because the bias is systematic and invisible.
+Someone has to score the judge: run it on a calibration set already scored by people, criterion by criterion, before trusting it.  Temperature 0 gives consistency, not accuracy; a judge that reliably over-scores verbosity is worse than a noisy calibrated one.
 
 The most important safeguard before trusting an LLM judge's scores on real student work is:
 
@@ -469,8 +459,7 @@ The most important safeguard before trusting an LLM judge's scores on real stude
 
 ### Judging With a Reasoning Model
 
-Someone will propose a reasoning model as the judge, on the theory that deliberation grades more carefully.  That instinct is half right.  Multi-criterion rubrics are the shape of problem extra dependent steps help with, and a reasoning model is steadier at that bookkeeping than one forward pass.  What it does not buy is a justification.  The visible trace is generated text from the same next-token mechanism as the verdict, and research on chain-of-thought faithfulness finds cases where the stated reasoning does not match what drove the answer.
-> **Never paste a reasoning trace into a rubric as evidence.**  A judge prompt that demands quoted evidence *from the essay* does real work: a quote is checkable against the source, a trace is not.  A trace saying "the essay lacks a clear thesis" asserts the score again in longer form.  A fluent trace is also more persuasive to you, the auditor, so verbosity bias worsens: score the same essays with the trace shown and hidden and compare agreement.
+A reasoning model is steadier at multi-criterion bookkeeping, but its trace is generated text, not a justification; chain-of-thought faithfulness research finds traces that do not match what drove the answer.  **Never paste a reasoning trace into a rubric as evidence.**  Demand a quote from the essay instead: a quote is checkable, a trace is not.  A fluent trace also worsens verbosity bias, so score the same essays with the trace shown and hidden.
 
 #### Critical Thinking Questions
 
@@ -498,11 +487,11 @@ Today's loops feed the [Multi-Agent Patterns lab](https://www.billmongan.com/Urs
 
 ## Reflection Prompt
 
-*Personal:* Think of the best feedback you ever received.  Did it resemble Transcript A or Transcript B?  Would you hand that reviewer's implicit rubric to an AI critic today, and what would you add to make it machine-usable?
+*Personal:* Did the best feedback you received resemble Transcript A or B?  Would you hand that reviewer's implicit rubric to an AI critic, and what would you add?
 
-*Technical:* Design a hybrid for the debate: majority vote as the primary signal, escalate to a judge agent only when the vote is not unanimous, and require the judge to quote evidence from the transcripts.  Write the decision logic in pseudocode and name the pathology the evidence requirement catches.
+*Technical:* Design a hybrid debate: majority vote first, a judge agent only on a split vote, and quoted evidence required.  Write the decision logic in pseudocode and name the pathology the evidence rule catches.
 
-*Societal:* Debate has been proposed as a safety mechanism, and LLM judges are already used in hiring and admissions.  What is the fundamental limitation of using AI models to check other AI models trained on the same data, and who should run the calibration audit before such a system touches a person's outcome?
+*Societal:* LLM judges are used in hiring and admissions.  What limits models checking models trained on the same data, and who should run the calibration audit before such a system touches a person's outcome?
 
 ---
 
@@ -521,101 +510,4 @@ Today's loops feed the [Multi-Agent Patterns lab](https://www.billmongan.com/Urs
 - Zheng et al. "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena."  *NeurIPS* (2023).
 - Hashemi et al. "LLM-Rubric: A Multidimensional, Calibrated Approach to Automated Evaluation."  *ACL* (2024).
 
-# Extension: Human-in-the-Loop (self-paced)
-
-Optional, and not assumed by the parts above.  The harder design question is where a *person* goes in the loop: what gets escalated, who approves what, and how much autonomy fits a given blast radius.  Your final project answers this in the human oversight section of its governance one-pager, so read this before your team drafts that section.
-
-## Key Concepts
-
-| Term | Plain-English Definition | Example |
-|------|--------------------------|---------|
-| **Human-in-the-Loop (HITL)** | A human must review and approve specific actions before they execute | An agent pauses before sending an email to 847 customers |
-| **Human-on-the-Loop** | The agent acts immediately but a human monitors and can intervene | An agent files tickets while a supervisor watches a dashboard |
-| **Escalation trigger** | A condition that makes the agent pause and ask | "If the estimated cost exceeds $50, always ask" |
-| **Approval fatigue** | Too many prompts train a reviewer to click "approve" without reading | A human approves 200 checkpoints a day in 1.5 seconds each |
-| **Minimal footprint** | Prefer the smallest scope, fewest side effects, highest reversibility | Move duplicates to an archive folder rather than delete them |
-| **Trust calibration** | Adjust autonomy from measured error rate: more as it proves reliable, less if errors rise | Tighten the escalation threshold after three wrong classifications in a row |
-
-### The Autonomy Spectrum and Checkpoint Criteria
-
-Deployment runs from fully manual to fully autonomous, with two modes between: human-on-the-loop (act now, monitor, intervene) for low-stakes reversible work, and human-in-the-loop (pause before acting) for high-stakes, irreversible, or ambiguous situations.  Five triggers promote an action to human review:
-
-1.  **Irreversibility**: deletion, sent email, transaction, published post.
-2.  **High stakes**: production deployment, external communication to many people, legally binding document.
-3.  **Low confidence**: the agent's uncertainty is above a threshold.
-4.  **Novelty**: the situation matches no prior successful pattern.
-5.  **Ambiguity**: several reasonable readings lead to different actions.
-
-Escalate *before* large actions, not after.  Prefer the option with the smallest footprint, and rank "clean up this folder" options from move-to-archive (smallest) to delete (largest).
-
-### The Escalation Protocol
-
-When a trigger fires, the agent pauses, preserves state, tells the human why in a format that supports a real decision, and resumes or aborts later.  A production implementation suspends asynchronously rather than blocking.
-
-```python
-def execute_action(action, context, confidence):
-    reasons = []
-    if action.is_irreversible():
-        reasons.append(f"irreversible: {action.describe_side_effects()}")
-    if action.estimated_cost > COST_THRESHOLD:
-        reasons.append(f"cost exceeds threshold: ${action.estimated_cost:.2f}")
-    if confidence < CONFIDENCE_THRESHOLD:
-        reasons.append(f"confidence below threshold: {confidence:.2f}")
-    if action.category in HIGH_STAKES_CATEGORIES:
-        reasons.append(f"action category requires approval: {action.category}")
-
-    if reasons:
-        checkpoint = Checkpoint(
-            task_id=context.task_id,
-            action=action,
-            reasons=reasons,
-            state_snapshot=context.serialize())
-        checkpoint.save()
-        notify_human(checkpoint)
-        raise EscalationPending(checkpoint.id)
-
-    return sandbox.execute(action, context)
-```
-
-The snapshot must contain the task description, what the agent has done, the action it wants to take, the files it changed, and the tool-call history.  Tie the human's response to the specific checkpoint, not to "the last thing," so an old approval cannot be replayed.  Keep the HTTP connection question in mind: synchronous long-polls time out, so return a task id and let the client poll or use a WebSocket.
-
-> **Common Misconception:** "Human-in-the-loop" does not mean a human watches every action.  That is not scalable and produces worse oversight: humans who approve hundreds of actions a day stop reading.  Good HITL is selective.  The goal is quality of oversight, not quantity of approvals.
-
-### Approval Fatigue and Trust Calibration
-
-When the approval rate nears 100 percent and average review time drops under two seconds, the human is providing a rubber stamp, not oversight.  Compare two designs for 50 tickets a day:
-
-| Metric | Checkpoint-heavy | Trigger-based |
-|--------|----------|----------|
-| Approvals per day | ~200 | ~8 |
-| Review time | 1.5 seconds, skimming | 45 seconds, engaged |
-| Catches a real error | Low | High |
-| Agent latency | High | Low |
-
-**Trust calibration** periodically reviews autonomous decisions in shadow mode, where the agent acts but a human also reviews the same cases after the fact, and adjusts thresholds: fewer checkpoints as the agent proves reliable, tighter ones when errors climb.  Keep a minimum checkpoint frequency and a category of actions that always require review, no matter how well calibrated the agent becomes.
-
-#### Questions to Work Through
-
-1.  Creating a calendar event is reversible, so the table marks it "no escalation."  Describe a realistic scenario where creating one *should* escalate anyway, and name the property that changes the calculus.
-
-   > *Hint:* A recurring invite has a side effect delete cannot undo.
-
-2.  The agent wants to send an email to 847 customers.  Design the notification a human needs to decide in under 60 seconds, and list its fields.
-
-   > *Hint:* Why, size, git, reject case, backup, reversibility.
-
-3.  A reviewer approved 312 of 315 checkpoints last month in 2.1 seconds each.  Is oversight functioning?  Give two changes and one metric that would show whether they helped.
-
-   > *Hint:* Compare the three rejections; raise the threshold.
-
----
-
-### Reflection Prompt
-
-*Personal:* Describe a time you clicked "approve" or "accept" without reading.  What was the designer assuming about your attention that turned out to be wrong?
-
-*Technical:* Write an escalation policy for a coding agent, a support agent, or a research agent: trigger conditions with thresholds, a trust calibration schedule, and a minimum checkpoint frequency that cannot be reduced.
-
-*Societal:* HITL has real costs: latency, limited attention, approval fatigue, humans on call.  As agents reach higher-stakes domains, is HITL sustainable, or must it evolve into something else?  What would that look like?
-
----
+The self-paced Human-in-the-Loop extension (escalation triggers, the checkpoint protocol, approval fatigue, trust calibration) now lives in [Agent Case Studies, Part VI](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCaseStudies#part-vi-human-in-the-loop).

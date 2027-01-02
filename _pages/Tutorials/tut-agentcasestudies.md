@@ -195,6 +195,107 @@ The practice exercises and reflections here are optional.  You do not submit the
 
 *Societal:* This tutorial's system lets one person supervise a rotating cast of autonomous agents doing months of engineering.  If this pattern generalizes, what happens to the apprenticeship pipeline: the junior roles where human engineers traditionally learned judgment by doing the small tasks agents now do?  Who writes the charters in twenty years, and where did they learn how?
 
+# Part VI: Human in the Loop
+
+Moved here from *Critique, Consensus, and the LLM Judge* so the deck stays short.
+
+Optional, and not assumed by the parts above.  The harder design question is where a *person* goes in the loop: what gets escalated, who approves what, and how much autonomy fits a given blast radius.  Your final project answers this in the human oversight section of its governance one-pager, so read this before your team drafts that section.
+
+## Key Concepts
+
+| Term | Plain-English Definition | Example |
+|------|--------------------------|---------|
+| **Human-in-the-Loop (HITL)** | A human must review and approve specific actions before they execute | An agent pauses before sending an email to 847 customers |
+| **Human-on-the-Loop** | The agent acts immediately but a human monitors and can intervene | An agent files tickets while a supervisor watches a dashboard |
+| **Escalation trigger** | A condition that makes the agent pause and ask | "If the estimated cost exceeds $50, always ask" |
+| **Approval fatigue** | Too many prompts train a reviewer to click "approve" without reading | A human approves 200 checkpoints a day in 1.5 seconds each |
+| **Minimal footprint** | Prefer the smallest scope, fewest side effects, highest reversibility | Move duplicates to an archive folder rather than delete them |
+| **Trust calibration** | Adjust autonomy from measured error rate: more as it proves reliable, less if errors rise | Tighten the escalation threshold after three wrong classifications in a row |
+
+### The Autonomy Spectrum and Checkpoint Criteria
+
+Deployment runs from fully manual to fully autonomous, with two modes between: human-on-the-loop (act now, monitor, intervene) for low-stakes reversible work, and human-in-the-loop (pause before acting) for high-stakes, irreversible, or ambiguous situations.  Five triggers promote an action to human review:
+
+1.  **Irreversibility**: deletion, sent email, transaction, published post.
+2.  **High stakes**: production deployment, external communication to many people, legally binding document.
+3.  **Low confidence**: the agent's uncertainty is above a threshold.
+4.  **Novelty**: the situation matches no prior successful pattern.
+5.  **Ambiguity**: several reasonable readings lead to different actions.
+
+Escalate *before* large actions, not after.  Prefer the option with the smallest footprint, and rank "clean up this folder" options from move-to-archive (smallest) to delete (largest).
+
+### The Escalation Protocol
+
+When a trigger fires, the agent pauses, preserves state, tells the human why in a format that supports a real decision, and resumes or aborts later.  A production implementation suspends asynchronously rather than blocking.
+
+```python
+def execute_action(action, context, confidence):
+    reasons = []
+    if action.is_irreversible():
+        reasons.append(f"irreversible: {action.describe_side_effects()}")
+    if action.estimated_cost > COST_THRESHOLD:
+        reasons.append(f"cost exceeds threshold: ${action.estimated_cost:.2f}")
+    if confidence < CONFIDENCE_THRESHOLD:
+        reasons.append(f"confidence below threshold: {confidence:.2f}")
+    if action.category in HIGH_STAKES_CATEGORIES:
+        reasons.append(f"action category requires approval: {action.category}")
+
+    if reasons:
+        checkpoint = Checkpoint(
+            task_id=context.task_id,
+            action=action,
+            reasons=reasons,
+            state_snapshot=context.serialize())
+        checkpoint.save()
+        notify_human(checkpoint)
+        raise EscalationPending(checkpoint.id)
+
+    return sandbox.execute(action, context)
+```
+
+The snapshot must contain the task description, what the agent has done, the action it wants to take, the files it changed, and the tool-call history.  Tie the human's response to the specific checkpoint, not to "the last thing," so an old approval cannot be replayed.  Keep the HTTP connection question in mind: synchronous long-polls time out, so return a task id and let the client poll or use a WebSocket.
+
+> **Common Misconception:** "Human-in-the-loop" does not mean a human watches every action.  That is not scalable and produces worse oversight: humans who approve hundreds of actions a day stop reading.  Good HITL is selective.  The goal is quality of oversight, not quantity of approvals.
+
+### Approval Fatigue and Trust Calibration
+
+When the approval rate nears 100 percent and average review time drops under two seconds, the human is providing a rubber stamp, not oversight.  Compare two designs for 50 tickets a day:
+
+| Metric | Checkpoint-heavy | Trigger-based |
+|--------|----------|----------|
+| Approvals per day | ~200 | ~8 |
+| Review time | 1.5 seconds, skimming | 45 seconds, engaged |
+| Catches a real error | Low | High |
+| Agent latency | High | Low |
+
+**Trust calibration** periodically reviews autonomous decisions in shadow mode, where the agent acts but a human also reviews the same cases after the fact, and adjusts thresholds: fewer checkpoints as the agent proves reliable, tighter ones when errors climb.  Keep a minimum checkpoint frequency and a category of actions that always require review, no matter how well calibrated the agent becomes.
+
+#### Questions to Work Through
+
+1.  Creating a calendar event is reversible, so the table marks it "no escalation."  Describe a realistic scenario where creating one *should* escalate anyway, and name the property that changes the calculus.
+
+   > *Hint:* A recurring invite has a side effect delete cannot undo.
+
+2.  The agent wants to send an email to 847 customers.  Design the notification a human needs to decide in under 60 seconds, and list its fields.
+
+   > *Hint:* Why, size, git, reject case, backup, reversibility.
+
+3.  A reviewer approved 312 of 315 checkpoints last month in 2.1 seconds each.  Is oversight functioning?  Give two changes and one metric that would show whether they helped.
+
+   > *Hint:* Compare the three rejections; raise the threshold.
+
+---
+
+### Reflection Prompt
+
+*Personal:* Describe a time you clicked "approve" or "accept" without reading.  What was the designer assuming about your attention that turned out to be wrong?
+
+*Technical:* Write an escalation policy for a coding agent, a support agent, or a research agent: trigger conditions with thresholds, a trust calibration schedule, and a minimum checkpoint frequency that cannot be reduced.
+
+*Societal:* HITL has real costs: latency, limited attention, approval fatigue, humans on call.  As agents reach higher-stakes domains, is HITL sustainable, or must it evolve into something else?  What would that look like?
+
+---
+
 ## Further Reading
 
 - Anthropic engineering blog.  "How we built our multi-agent research system" (2025, online), on verification and state in long-running agents.

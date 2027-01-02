@@ -14,13 +14,13 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 Today you build the bench you will work at for the rest of the semester, and by the end of it you will have watched an AI agent write code on your own machine.
 
-The bench has four parts, and we build them in order: **the shell** (Step 0, the language you give every one of these tools their instructions in), **a model server** (Step 1), **a versioned workspace** (Step 2), and **a coding agent** (Step 3) that ties them together.  Everything runs directly on your own machine this week.  The single course container (OpenCode, Oh My Pi, and `herdr` in one box) arrives with Local AI in session 5, and Step 5 points forward to it.
+The bench has four parts, built in order: **the shell** (Step 0), **a model server** (Step 1), **a versioned workspace** (Step 2), and **a coding agent** (Step 3).  Everything runs natively this week; the course container arrives in session 5 (Step 5).
 
 Work through the steps in order.  Each practice step shows the command *and* the output you should expect.  If your machine cannot run any part of this, the *Fallbacks* section at the end covers Codespaces and lab machines.
 
 ### What each step produces for the Overview assignment
 
-Most of what the Overview assignment asks you to paste comes out of this page.  Capture the output of each proof command as you go, and you will not have to redo any of it.
+Capture the output of each proof command as you go; it is what the Overview assignment asks for.
 
 | Step | The command that proves it | The Overview item it satisfies |
 |---|---|---|
@@ -34,14 +34,7 @@ Most of what the Overview assignment asks you to paste comes out of this page.  
 
 ## Directions and Group Roles
 
-Today is a hands-on build day rather than a discussion, so the POGIL roles work a little differently.  Keep them, and rotate them at Step 3.
-
-- **Manager**: keeps the build moving and makes the call to skip ahead.  Nobody should be stuck on one step while the room moves on.
-- **Recorder**: logs every command and every error *verbatim*, including the ones that got fixed.  That log is most of what the Overview assignment asks you to submit.
-- **Presenter**: at the end, demos the team's working stack, including the coding-agent run in Step 3, and reports the one thing that took longest.
-- **Reflector**: watches for friction the rest of the team stops noticing, and notes which failures were *environment* problems versus *instruction* problems.
-
-Help each other.  This session is graded through the Overview assignment, not through who finishes first.
+Keep the POGIL roles and rotate them at Step 3.  The **Manager** keeps the build moving; the **Recorder** logs every command and error verbatim; the **Presenter** demos the working stack; the **Reflector** notes which failures were environment problems and which were instruction problems.  This session is graded through the Overview assignment.
 
 ---
 
@@ -76,9 +69,7 @@ Anything marked self-paced is for outside class, and nothing graded assumes it.
 ---
 ## Step 0: The Shell, Briefly
 
-Every step below, and every lab this semester, is typed into a **shell**.  If `cd`, `|`, and `$PATH` are already comfortable, skim the table and go to Step 1.  If they are not, this section is what makes everything after it make sense instead of feeling like incantation.
-
-A shell is not complicated.  It reads one line of text, runs the command named at the front of it, and prints what comes back.  That is the entire contract.  Everything else is vocabulary.  The full beginner's treatment, with files, pipes, redirection, environment variables, and processes, is the [Setup and Shell tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell).
+A shell reads one line, runs the command at the front, and prints the result.  The full beginner's treatment, with files, pipes, redirection, environment variables and processes, is the [Setup and Shell tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell).  The table is the vocabulary the rest of this page assumes.
 
 | Term | What it means | How you see it |
 |------|---------------|----------------|
@@ -104,11 +95,7 @@ Two more you will want the first time something hangs: **Ctrl-C** interrupts wha
 
 ### Read before you run
 
-This is a course about handing work to systems that act on your behalf, so start the habit here: **read a command before you press Enter, especially one you pasted.**  Ask three questions.
-
-1.  *What does it change?* `ls` and `grep` only read. `rm`, `mv`, and `>` destroy or overwrite.
-2.  *Where does it point?* `rm -rf build/` deletes a folder in your project. `rm -rf /` attacks your whole machine.  One character.
-3.  *Who wrote it?*  A command from these notes and a command a chatbot produced for you deserve different amounts of trust, and by Step 3 you will be running commands an agent proposed.
+**Read a command before you press Enter, especially one you pasted.**  Three questions: what does it change (`ls` reads; `rm`, `mv` and `>` destroy or overwrite); where does it point (`rm -rf build/` against `rm -rf /` is one character); and who wrote it (these notes and a chatbot's output deserve different trust).
 
 A classmate pastes you this and says it will clean up the workspace:
 
@@ -123,13 +110,13 @@ What does it actually do?
 [( )] Nothing; the space makes it invalid
 [( )] Asks for confirmation before deleting anything
 
-> **Why this answer?**  There is a space after the tilde.  That splits one path into two arguments, and the first one is your home directory.  This is not a trick question; it is a real and well documented way people have lost their work, and it is the class of mistake you are being asked to catch in a command a machine hands you.
+> **Why this answer?**  The space after the tilde splits one path into two arguments; the first is your home directory.  This is a real, documented way people lose work.
 
 ---
 
 ## Step 1: Ollama on the Host, First
 
-Everything in this course talks to a local model, so the model server comes first, **installed natively on your machine**.
+The course talks to a local model, so the model server comes first, **installed natively on your machine**.
 
 1.  Install [Ollama](https://ollama.com/download) for your operating system.
 2.  Pull the course model (about 2 GB; do this on good wifi):
@@ -146,21 +133,19 @@ ollama list
 curl http://localhost:11434/api/tags
 ```
 
-Expected: a version string, `ollama list` showing `llama3.2:latest`, then a JSON blob whose `"models"` list includes `llama3.2`.  (The Overview assignment asks you to submit a transcript of exactly this.  Capture your output as you go and you will not have to redo it.)
+Expected: a version string, `llama3.2:latest` in `ollama list`, and `llama3.2` in the `"models"` list.  The Overview assignment wants this transcript.
 
-> - `ollama: command not found`: reopen the terminal, or find the binary (`ls /usr/local/bin/ollama`) and add its directory to `PATH`.
-> - The pull stalls: rerun `ollama pull llama3.2`; it resumes rather than restarting.
-> - `Connection refused` from `curl`: the server is not running.  Start the Ollama desktop app, or run `ollama serve` in its own terminal and leave it open.
+> - `ollama: command not found`: reopen the terminal, or add the binary's directory to `PATH`.
+> - Pull stalls: rerun `ollama pull llama3.2`; it resumes.
+> - `Connection refused`: start the Ollama app, or run `ollama serve` and leave it open.
 
-Note the address you just used: `localhost:11434`.  Hold that thought.  In Step 5 you will meet a second name for the same server, and knowing why is the point of the container design.
+Remember `localhost:11434`; Step 5 introduces the container's name for the same server.
 
 ---
 
 ## Step 2: Create Your Workspace Repository on GitHub
 
-Your lab work lives in a private GitHub repository named `cs357-work`, the folder you will keep versioned and pushed all semester.
-
-**Git comes first.**  Check that it is installed:
+Your lab work lives in the private GitHub repository `cs357-work`, kept versioned and pushed all semester.  Check git first:
 
 ```bash
 git --version
@@ -174,7 +159,7 @@ If that fails, install it for your system:
 | Windows | `winget install --id Git.Git -e`, then open a new PowerShell window |
 | Ubuntu or WSL2 | `sudo apt install git` |
 
-Then set your identity once; every commit records it:
+Set your identity once; every commit records it:
 
 ```bash
 git config --global user.name "Your Name"
@@ -186,7 +171,7 @@ Expected: `git --version` prints a version such as `git version 2.43.0`, and the
 
 > - `fatal: unable to auto-detect email address` or `Please tell me who you are` at the first commit: you skipped the two `git config --global` lines.  Run them, then commit again.
 
-1.  Install the GitHub CLI (`brew install gh` on a Mac with Homebrew, `winget install --id GitHub.cli` on Windows, or the apt recipe on [cli.github.com](https://cli.github.com/) for Ubuntu or WSL2).  Confirm with `gh --version`.
+1.  Install the GitHub CLI (`brew install gh`, `winget install --id GitHub.cli`, or the apt recipe on [cli.github.com](https://cli.github.com/)).  Confirm with `gh --version`.
 2.  Sign in once.  Look for a key you already trust first:
 
 ```bash
@@ -194,7 +179,7 @@ ls -al ~/.ssh
 gh auth login
 ```
 
-Choose **GitHub.com**, **SSH**, let it generate a key if you have none, then **Login with a web browser** and paste the one-time code.  Confirm with `gh auth status`.
+Choose **GitHub.com**, **SSH**, generate a key if needed, then **Login with a web browser**.  Confirm with `gh auth status`.
 
 3.  Create the repository and clone it, in one command:
 
@@ -212,21 +197,17 @@ origin  git@github.com:YOURUSERNAME/cs357-work.git (fetch)
 origin  git@github.com:YOURUSERNAME/cs357-work.git (push)
 ```
 
-The clone is a git repository that already knows its GitHub remote, the versioned half of the environment.
+The clone already knows its GitHub remote.
 
-> - `gh: command not found`, or `'gh' is not recognized`: not installed, or the terminal predates the install.  Reopen the terminal.
-> - `gh auth status` says you are not logged in, or a `gh` command returns 401: run `gh auth login` again.  Tokens expire once or twice a semester.
+> - `gh: command not found`: reinstall, then reopen the terminal.
+> - Not logged in, or a 401: run `gh auth login` again; tokens expire once or twice a semester.
 > - `git@github.com: Permission denied (publickey)`: `ssh-add -l` lists loaded keys, `ssh-add ~/.ssh/id_ed25519` loads yours, and the public half must appear under Settings -> SSH and GPG keys.
 
 ---
 
 ## Step 3: Your First Coding Agent
 
-Everything so far has been you typing commands.  Now you hand the same bench to an agent and watch it type them instead.
-
-A **coding agent** is the agent loop from the *Agent Loop* activity, wired to your file system and your terminal instead of a calculator.  You state a goal in plain English; it reads your files, proposes edits and commands, asks permission at the gates you leave open, runs what you approve, reads the result, and loops.  Same perceive-plan-act cycle, much larger blast radius, which is why you work in a git repository from Step 2.  If it makes a mess, `git checkout .` undoes the mess.
-
-We use **OpenCode** because it speaks to any OpenAI-compatible backend, so it talks to the Ollama server already running on your machine without an account, an API key, or a bill.
+Now hand the bench to an agent and watch it type the commands.  A **coding agent** is the agent loop from *Agent Loop*, wired to your files and terminal; it reads, proposes, asks at the gates you leave open, runs what you approve, and loops.  We use **OpenCode**, which speaks to the Ollama server with no account, key or bill.  The [Agentic CLI Tools tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCLIs) compares it with the other agents you will meet.
 
 ### 3.1 Install it
 
@@ -244,13 +225,13 @@ Verify:
 opencode --version
 ```
 
-That first command pipes a script off the internet into a shell, which is the thing Step 0 told you to think twice about.  Two reasons it is defensible: the URL is the project's own documented installer, and you can read it first with `curl -fsSL https://opencode.ai/install` before piping.
+That command pipes a script off the internet into a shell.  It is the project's own documented installer, and you can read it first with `curl -fsSL https://opencode.ai/install`.
 
 > - `opencode: command not found` right after the installer succeeded: the installer puts the binary in `~/.opencode/bin`, which is not on your `PATH` yet.  Reopen the terminal (the installer adds a PATH line to your shell config), or run `export PATH="$HOME/.opencode/bin:$PATH"` for this session.
 
 ### 3.2 Point it at your own model
 
-OpenCode reads a file called `opencode.json`, and the name matters: it is not `config.json`.  If OpenCode later reports no provider or no models, this file name is the first thing to check.  Put it at the root of your `cs357-work` repository, so it applies to that project and survives every session:
+OpenCode reads `opencode.json`, not `config.json`.  Put it at the root of `cs357-work` so it applies to that project and survives every session:
 
 ```bash
 cd ~/cs357-work
@@ -267,21 +248,15 @@ cat > opencode.json <<'JSON'   # PowerShell: notepad opencode.json, paste what s
 JSON
 ```
 
-Because OpenCode runs natively this week, `localhost` is correct.  (In session 5, inside the container, the same block uses `host.docker.internal`.)  A project-level file configures that repository; a copy in `~/.config/opencode/opencode.json` configures everything you open.  The distinction starts to matter in the *MCP* session, when a configuration can attach a whole tool server to a project.
+Natively this week, `localhost` is correct; in session 5 the container uses `host.docker.internal`.  A project-level file configures that repository rather than every project you open; a copy in `~/.config/opencode/opencode.json` configures everything you open.  The distinction starts to matter in the *MCP* session, when a configuration can attach a whole tool server to a project.
 
-Verify:
+Run `opencode`, type `/models`, and confirm the Ollama provider.  **Tab** cycles `build` and `plan`; `plan` can read and propose but not edit.  Check which agent the input line names before you press Enter.
 
-```bash
-opencode
-```
-
-Then type `/models` and confirm your Ollama provider is listed.  **Tab** cycles the primary agents, `build` and `plan`; `plan` may read and propose but cannot change files.  Make a habit of reading which one the input line names before you press Enter.
-
-> - No provider listed: check the file name, then the location, then that the JSON parses with `python3 -m json.tool opencode.json`.
+> - No provider listed: check the file name, the location, and that the JSON parses with `python3 -m json.tool opencode.json`.
 
 ### 3.3 Write a first program that crosses to the model
 
-Before the agent touches anything, make one small file yourself, so you know what the starting state looks like.  PowerShell: `notepad hello_agent.py`, paste what stands between the two markers, save.
+Make one small file yourself first, so you know the starting state.  PowerShell: `notepad hello_agent.py`.
 
 ```bash
 cat > hello_agent.py <<'PYEOF'
@@ -300,9 +275,9 @@ PYEOF
 python3 hello_agent.py
 ```
 
-Expected: one short model-generated greeting.  A sentence of text means success; a `ConnectionError` means revisit Step 1.  The `requests` library may need installing first; the Overview assignment's Step 4 names two supported ways and one trap.
+Expected: one short greeting.  A `ConnectionError` means revisit Step 1; the `requests` install routes are in the Overview assignment's Step 4.
 
-Commit both files before any agent runs, so `git checkout` has something to restore and the tree is clean when the agent starts:
+Commit both files before the agent runs, so `git checkout` has something to restore:
 
 ```bash
 git status --short
@@ -328,7 +303,7 @@ Add a docstring to hello_agent.py explaining what it does, and print the
 model's reply with a "Model says: " prefix. Do not change anything else.
 ```
 
-Watch what happens, and *watch it deliberately*.  The agent shows you what it intends to change before it changes it.  Read the action log.  Approve it.  Then, back at the shell:
+The agent shows what it intends to change before it changes it.  Read the action log, approve, then:
 
 ```bash
 git status --short     # which files it touched
@@ -340,7 +315,7 @@ git push
 git log --oneline
 ```
 
-Scroll back through the action log before you leave the session.  That record, every file opened and every command run, is the only account of what the agent did, and it is gone when you quit.
+The action log is the only account of what the agent did, and it is gone when you quit.
 
 > **You've succeeded when** the action log names a file you can then open and explain line by line, and the script still runs.  If the agent broke it, that is a perfectly good outcome for today: `git checkout hello_agent.py` and try a smaller instruction.
 
@@ -383,13 +358,11 @@ git commit -m "Add standing instructions for the agent"
 git push
 ```
 
-Only `AGENTS.md` is new here; the other files are already committed.  The third rule matters for your safety.  An agent that hits an authentication failure will try to fix it, because fixing things is what you asked it to do, and every repair available to it is worse than stopping.  "Stop and tell me" is not the agent's instinct.  It is a rule you give it.
-
-That file is a **system prompt you keep in version control**.  You will refine it all semester.
+Only `AGENTS.md` is new here.  Its credential rules are yours, not the agent's instinct: an agent that cannot authenticate will try to fix it, and every repair is worse than stopping.  You will refine this system prompt all semester.
 
 ### 3.6 The reproducible Python environment
 
-Later labs install more packages.  The course standard is [uv](https://docs.astral.sh/uv/), and the Overview assignment's Part 1.5 walks through it.  In one line each: macOS with Homebrew `brew install uv`; elsewhere the standalone installer from astral.sh; Windows `winget install --id=astral-sh.uv -e`.  Then:
+The course standard is [uv](https://docs.astral.sh/uv/).  Install it with Homebrew, the standalone installer, or `winget install --id=astral-sh.uv -e`.  Then:
 
 ```bash
 cd ~/cs357-work
@@ -414,7 +387,7 @@ git push
 
 ## Step 4: Three Properties to Insist On
 
-Look back at what just happened.  You gave a program permission to change files on your computer, and it did.  The reason that was reasonable is not that you trusted the model.  It is that the bench gives you three specific properties, and they are the vocabulary for the rest of this course.
+You gave a program permission to change files, and it did.  That was reasonable because of three properties of the bench, not because you trusted the model:
 
 | Property | The question it answers | What gave it to you today | What its absence looks like |
 |---|---|---|---|
@@ -422,11 +395,7 @@ Look back at what just happened.  You gave a program permission to change files 
 | **Reversibility** | *Can I undo it?* | `git checkout .`, because you started from a clean tree and pushed to GitHub | An afternoon's work quietly overwritten with no version history to restore from |
 | **Isolation** | *What could it have reached?* | Nothing yet, honestly: this week the agent runs on your own machine.  Session 5 adds the container, whose one mount bounds what agent code can touch | An agent running with your credentials, one bad path away from your documents |
 
-Notice two things about that table.
-
-They are independent.  You can have any two without the third, and each combination fails differently.  Observability without reversibility means you get to watch the damage in detail.  Reversibility without isolation means you can restore the repository and not the credential that leaked out of it.
-
-None of them come from the model.  They are properties of the *environment* you put the model in.  That is why we spent a session on the bench before we spent one on the agent, and it is why isolation arrives deliberately in session 5 rather than being assumed now.
+They are independent: any two without the third fails differently.  Observability without reversibility lets you watch the damage; reversibility without isolation restores the repository but not a leaked credential.  None come from the model; they are properties of the *environment*, which is why isolation arrives in session 5 rather than being assumed now.
 
 A student runs a coding agent directly in their home directory, outside any repository, and carefully reads every change before approving it.  Which of the three properties do they have?
 
@@ -435,17 +404,13 @@ A student runs a coding agent directly in their home directory, outside any repo
 [( )] Observability and reversibility, since they could retype anything lost
 [( )] None; reading a change is not real observability
 
-> **Why this answer?**  Reading the action log is genuine observability and it is worth something.  The trap is believing it is worth everything.  Careful review catches a bad change you are shown; it does nothing about a file the agent touched outside the change it described, and it gives you no way back once the write has landed.
+> **Why this answer?**  Reading the log is real observability, but it catches only changes you are shown and offers no way back after a write lands.
 
 ---
 
 ## Step 5: What the Container Adds in Session 5
 
-Week 1 runs natively on purpose: fewer moving parts while you learn the shell and the agent loop.  In session 5, alongside Local AI, the course builds its single container with OpenCode, Oh My Pi, and `herdr` inside.
-
-The idea is **isolation**: the container sees exactly one folder of your machine, mounted as its workspace, and the agent inside it cannot reach the rest.  Inside that container, `localhost` means *the container*, not your machine, so your code reaches the host Ollama server at `http://host.docker.internal:11434`.  That one hostname is the whole difference between the two addresses you have seen today.
-
-When the session arrives, the [Course Container tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/CourseContainer) builds and enters it, and the [Docker tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker) explains images, ports, volumes, and isolation from first principles.  Nothing in this week assumes it.
+Week 1 runs natively on purpose.  In session 5 the course builds its single container with OpenCode, Oh My Pi and `herdr` inside.  **Isolation** means the container sees one mounted folder, and `localhost` there means the container; the host Ollama server is `http://host.docker.internal:11434`.  The [Course Container tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/CourseContainer) builds and enters it; the [Docker tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker) explains images, ports, volumes and isolation.  Nothing this week assumes it.
 
 ---
 
@@ -457,17 +422,17 @@ Look back at the session you just ran, with your team.
 
 1.  Name the four parts of the agent loop in what you just watched: where did OpenCode **perceive**, **plan**, **act**, and **remember**?  Point at specific things on your screen, not at the diagram.
 
-   > *Hint: Reading your files is one of them.  The action log is another.  Your approval sits between two of them, which is the whole point.*
+   > *Hint: Perceive reads files; the action log records acts; your approval sits between plan and act.*
 
 2.  You approved a change before it was applied.  What, precisely, would have been different if you had approved without reading?  Name a specific bad outcome that the reading step was your only defense against.
 
 3.  Why does the course have you install Ollama on your machine in Week 1 and only build the container in Session 5?  Give one reason that is about learning and one that is about safety.
 
-   > *Hint: What does the container buy you, and what does it hide?  Which of those do you want a beginner to meet first?*
+   > *Hint: What does the container buy, and what does it hide?*
 
 4.  Compare two ways of telling this agent about your project: retyping the context at the start of every session, versus committing `AGENTS.md`.  Beyond convenience, what does putting the instructions under version control let you do that retyping does not?
 
-   > *Hint: What happens when the instructions turn out to be wrong?  What can you do with a file that has a history?*
+   > *Hint: What can you do with a file that has a history?*
 
 > **Common Misconception:** "The agent ran my code, so the agent understands my project."  It does not.  It read the text of some of your files and produced text that looked like a plausible edit.  Everything that made that edit *correct* was your reading of the change and the test you ran afterward.  The review step is not a formality you will outgrow with a better model; it is the part of the loop where a human is still doing the work.
 
@@ -475,29 +440,13 @@ Look back at the session you just ran, with your team.
 
 ## Troubleshooting
 
-The entries are in step order.  Find the step you are on and work down its entries before you post in the course channel; when you do post, include the exact command and its full output.
+Most failures repeat the note beside their step. Three that do not:
 
-**Step 0: `command not found` after an install.**  The tool is installed somewhere not on your `PATH`, or the terminal predates the install.  Reopen the terminal, then check `echo $PATH` (PowerShell: `$env:Path -split ";"`).
+- `command not found` after an install: reopen the terminal so the new `PATH` applies, then check `echo $PATH`.
+- A publickey refusal: load your key with `ssh-add`, and confirm its public half is listed on your GitHub account.
+- OpenCode reports no provider or no models: the file must be named `opencode.json`, sit at the repository root, and parse with `python3 -m json.tool`.
 
-**Step 1: `ollama: command not found`.**  Reopen the terminal; if it persists, find the binary and add its directory to `PATH`.
-
-**Step 1: `Connection refused` from `curl`.**  The Ollama server is not running.  Start the desktop app, or run `ollama serve` in its own terminal and leave it open.
-
-**Step 1: the model pull stalls or fails.**  Rerun `ollama pull llama3.2`; it resumes rather than restarting.  Out of disk space partway through means clearing space and rerunning; the model is about 2 GB.
-
-**Step 2: `gh: command not found`, or `'gh' is not recognized`.**  Install it from the Step 2 rows, then open a new terminal.
-
-**Step 2: `gh auth status` says you are not logged in, or a `gh` command returns 401.**  `gh auth login` signs you back in.  Tokens do expire, so expect this once or twice a semester.
-
-**Step 2: `git@github.com: Permission denied (publickey)`.**  `ssh-add -l` lists loaded keys and `ssh-add ~/.ssh/id_ed25519` loads yours; confirm the contents of `id_ed25519.pub` appear under Settings -> SSH and GPG keys, then retest with `ssh -T git@github.com`.
-
-**Step 3.1: `opencode: command not found` right after the installer succeeded.**  The installer places the binary in `~/.opencode/bin`.  It also adds a PATH line to your shell config, so reopening the terminal usually fixes it; otherwise run `export PATH="$HOME/.opencode/bin:$PATH"`.
-
-**Step 3.2: OpenCode starts but reports no provider or no models.**  Nine times out of ten the config is named `config.json` instead of `opencode.json`.  Check the file name first, then the location, then that the JSON parses with `python3 -m json.tool opencode.json`.
-
-**Step 3.3: `ModuleNotFoundError: No module named 'requests'`.**  Install it in the Python you actually run: `python3 -m pip install requests` after activating a virtual environment, or `uv add requests` and run with `uv run`.  See the Overview assignment's Step 4 for both supported routes.
-
-**Step 3.4: the agent proposes an edit that is obviously wrong, or loops on the same failed idea.**  Expected behavior for a 3B local model.  Stop it with Ctrl-C, `git checkout .` to discard, and give a smaller, more concrete instruction.
+The full shell treatment is in the [Setup and Shell tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell); container-side errors are in the [Course Container tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/CourseContainer).
 
 ---
 
@@ -522,9 +471,9 @@ The entries are in step order.  Find the step you are on and work down its entri
 
 ## Fallbacks
 
-**Codespaces.** If your machine cannot run the tools, or you are on a lab machine you cannot install on, GitHub Codespaces runs the same course in a cloud development container.  Create a codespace on your `cs357-work` repository and run the same commands there.  Give the first boot ten minutes.
+**Codespaces.** If your machine cannot run the tools, create a codespace on `cs357-work` and run the same commands there; give the first boot ten minutes.
 
-**Shared GPU time.** If your laptop cannot run a local model, use Codespaces or a lab machine and tell me in the first week.  If the course gets shared GPU time, I announce it in class.
+**Shared GPU time.** If your laptop cannot run a local model, use Codespaces or a lab machine and tell me in the first week.
 
 ---
 
