@@ -831,6 +831,8 @@ additional_links:
     link: "Tutorials/MemoryAndContext#part-iii-the-vault-as-long-term-memory"
   - title: "From Requirements to Deployment with a Coding Agent"
     link: "Tutorials/FullStackWithAgents#11-wire-an-external-tool"
+  - title: "Put the Pieces Together: One Small Agent System in a Throwaway Container"
+    link: "Tutorials/AgentWorkbench"
   - title: "Offline RAG and LoRA, End to End: Build, Reopen, Fine-Tune, and Compare on Your Own Machine"
     link: "Tutorials/OfflineRAGFineTuning"
   - title: "Visual and Multimodal Agents"
