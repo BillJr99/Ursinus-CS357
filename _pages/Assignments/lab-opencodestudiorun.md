@@ -45,7 +45,7 @@ info:
       preemerging: An incomplete submission is provided
       beginning: The artifact and files are submitted, but not according to the directions in one or more ways
       progressing: The submission follows the directions with a minor omission, with at least superficial responses to the reflection prompts
-      proficient: "The submission contains every deliverable in the stated layout; the readme names the artifact route taken and lists every template section deleted with its reason; the model name and the opencode version are recorded; and every reflection answer cites a specific line from your own transcript, session log, or scored rubric rather than restating the prompt"
+      proficient: "The submission contains every deliverable in the stated layout; the readme names the artifact route taken and lists every template section you did not adopt with its reason; the model name and the opencode version are recorded; and every reflection answer cites a specific line from your own transcript, session log, or scored rubric rather than restating the prompt"
     - weight: 5
       description: "Submitted on time"
       preemerging: "Not submitted before it closes, 10 days after the due date."
@@ -80,7 +80,7 @@ tags:
 ---
 This is the second half of the OpenCode Studio lab: **OpenCode Studio 2: Run, Score, Hand Off**.  It covers Part 3, Part 4, Part 5, and Part 6.  The first half, [OpenCode Studio 1: Write the Rules First]({{ site.baseurl }}/Assignments/OpenCodeStudio), covered Part 0, Part 1, and Part 2.
 
-It needs the instruction layer from OpenCode Studio 1: `opencode.json` asking before every non-git command, `CHARTER.md`, `AGENTS.md`, `system_prompt.txt`, `spec.md`, `rubric.md`, and `rubric.json`, all committed.  If a check there failed, fix it from the feedback first; do that before you start Part 3, because the work below assumes those files are in place.  There are no solution files for either half.
+It needs the instruction layer from OpenCode Studio 1: `opencode.json` asking before every non-git command, `CHARTER.md`, `AGENTS.md`, `system_prompt.txt`, `spec.md`, `rubric.md`, and `rubric.json`, all committed.  You wrote the charter and the agent files from blank pages in that half; the course templates are an example to compare with after, not a starting point.  If a check there failed, fix it from the feedback first; do that before you start Part 3, because the work below assumes those files are in place.  There are no solution files for either half.
 
 This half adds one harness-enforced gate, the artifact the agent builds, the scored critique and one refine turn, and the proof that a fresh session can resume from the repository.  Work individually.
 
@@ -358,7 +358,7 @@ Start a new session to re-score, so the scorer is not the agent that argued for 
 
 Can somebody who is not you pick this up?  Trace one line to its decision, then hand it to a fresh session.
 
-1.  Copy `DECISION_LOG.md` into `docs/` and fill one entry: the decision, the rejected alternative, and why.  The rejected alternative stops a re-proposal.
+1.  Write `docs/DECISION_LOG.md` from a blank page with one entry: the decision, the rejected alternative, and why.  Compare it with the [course decision log template]({{ site.baseurl }}/files/agent-templates/DECISION_LOG.md) after it exists.  The rejected alternative stops a re-proposal.
 2.  Trace one line, paragraph, or step up through four links, quoting each in `traceability.md`:
 
     | Link | What you quote |
@@ -440,8 +440,8 @@ submission/
 |   |-- agent_trace_1.txt
 |   `-- agent_trace_2.txt
 |-- traceability.md                  the four-link chain, quoted, or the link that broke
-`-- readme.md                        about two pages: route taken, deleted
-                                     template sections with reasons, why the gate held, what
+`-- readme.md                        about two pages: route taken, template
+                                     sections you did not adopt with reasons, why the gate held, what
                                      the interview and the memory file showed, findings,
                                      learning log
 ```

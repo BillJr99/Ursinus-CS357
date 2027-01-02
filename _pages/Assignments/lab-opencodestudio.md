@@ -20,13 +20,13 @@ info:
       preemerging: No charter or agent contract is submitted, or the files are the course templates with the angle-bracket placeholders still in them
       beginning: A charter and an AGENTS.md exist, but the values are listed rather than ranked, the definition of success is a sentiment rather than a check, or no guardrail names an action
       progressing: The charter states a mission, five ranked values, and a definition of success, and AGENTS.md states zones as paths, but opencode.json does not ask before non-git commands, or at least one retained rule has no realistic enforcement path
-      proficient: "opencode.json asks before every command except git, names CHARTER.md and .ai/MEMORY.md in its instructions array, and defines the agent whose prompt field points at system_prompt.txt, with transcripts showing a non-git command stopping to ask and a git command not stopping; CHARTER.md states a one-sentence mission, five ranked values, a definition of success another student could check without asking you, the workspace zones as paths, and a git policy; AGENTS.md requires reading the charter and the memory file before acting; the contract and system prompt specify role, goal, tools, format, and guardrails, with at least two confirmation gates written as the specific irreversible actions of this project (named paths, named commands) rather than as categories; and every template section that was deleted is listed with a one-line reason, because a rule nobody enforces is worse than no rule"
+      proficient: "opencode.json asks before every command except git, names CHARTER.md and .ai/MEMORY.md in its instructions array, and defines the agent whose prompt field points at system_prompt.txt, with transcripts showing a non-git command stopping to ask and a git command not stopping; CHARTER.md states a one-sentence mission, five ranked values, a definition of success another student could check without asking you, the workspace zones as paths, and a git policy; AGENTS.md requires reading the charter and the memory file before acting; the contract and system prompt specify role, goal, tools, format, and guardrails, with at least two confirmation gates written as the specific irreversible actions of this project (named paths, named commands) rather than as categories; and every template section you did not adopt is listed with a one-line reason, because a rule nobody enforces is worse than no rule"
     - weight: 23
       description: Writeup, Reflection, and Submission
       preemerging: An incomplete submission is provided
       beginning: The artifact and files are submitted, but not according to the directions in one or more ways
       progressing: The submission follows the directions with a minor omission, with at least superficial responses to the reflection prompts
-      proficient: "The submission contains every deliverable in the stated layout; the readme names the artifact route taken and lists every template section deleted with its reason; the model name and the opencode version are recorded; and every reflection answer cites a specific line from your own transcript, session log, or scored rubric rather than restating the prompt"
+      proficient: "The submission contains every deliverable in the stated layout; the readme names the artifact route taken and lists every template section you did not adopt with its reason; the model name and the opencode version are recorded; and every reflection answer cites a specific line from your own transcript, session log, or scored rubric rather than restating the prompt"
     - weight: 5
       description: "Submitted on time"
       preemerging: "Not submitted before it closes, 10 days after the due date."
@@ -178,51 +178,19 @@ Reverse rules 2 and 3 and every `git status` asks.  `instructions` names files o
 python3 -m json.tool opencode.json
 ```
 
-### Write `CHARTER.md`, and have `AGENTS.md` require it
+### Write `CHARTER.md` from a blank page
 
-Copy the [charter template]({{ site.baseurl }}/files/agent-templates/CHARTER.md) to `./CHARTER.md`; leave the placeholders for Part 1.  Write `AGENTS.md` at the root:
+`CHARTER.md` is the constitution: what the project is for, and the rules that outrank each other when two conflict.  Write it yourself; the [course charter template]({{ site.baseurl }}/files/agent-templates/CHARTER.md) is an example to compare with after, not a starting point.
 
-```markdown
-# Agent Contract
+Start with the two sections you can settle now: **repository layout** (which folders may the agent edit, which are read-only, which hold append-only evidence; name them as paths) and **git policy** (what a commit is for, and what the agent must never do to history).
 
-## Read first, every session
-Before doing anything else, read `CHARTER.md` and `.ai/MEMORY.md`.
-State the project mission in one sentence before you propose any action.
-When this file and the charter disagree, the charter wins.
+### Write `AGENTS.md` from a blank page
 
-## Zones
-- Workspace, you may edit: `artifact/`
-- Read-only, ask before editing: `CHARTER.md`, `AGENTS.md`, `spec.md`, `.ai/`, `docs/`
-- Append-only evidence: `transcripts/`. Create a new file or append to one
-  only when I ask you to save a transcript. Never rewrite or delete an
-  existing transcript.
+`AGENTS.md` is the contract an agent reads before it acts.  Write it yourself.  Answer these:
 
-## Durable memory
-When you learn something about this project that would be useful to a session
-that has never seen it, append it to `.ai/MEMORY.md` under a dated heading.
-Append only. Never rewrite or delete an existing entry.
-
-## GitHub: try gh, fall back to git, then ask
-1. Reach for `gh` first for anything GitHub-side: creating and cloning
-   repositories, issues, pull requests, reviews. Confirm once per session
-   with `gh auth status`.
-2. Fall back to `git` for what it does on its own: pull, add, commit, push,
-   log, change. Say in your next message that you fell back, and why.
-3. If both fail, stop and ask me. A push that prompts for a password, or a
-   401 or 403 from either tool, means there is no working credential here.
-   Tell me which command failed and quote what it said. Do not switch the
-   remote between HTTPS and SSH, do not ask me to paste a token into a
-   file, and do not retry in a loop.
-
-## Credentials
-Never ask me to paste a token, key, or password into this conversation, and
-never print one into your output. If a task needs a secret, stop and tell me
-which environment variable should hold it, then assume it is set. If you find
-a credential in a file, do not repeat it back to me: say where it is and that
-it should be moved and rotated.
-```
-
-The array and the first rule are both needed: one loads the charter, the other acts on it.
+1.  What must every session read first, and which folders may the agent edit versus read-only?  Name `CHARTER.md` and `.ai/MEMORY.md`, and keep the zones identical to the charter.
+2.  What are two actions the agent must stop and ask about first, and what must it never do with a token, key, or password?  Name real commands or paths, not categories.
+3.  When `AGENTS.md` and `CHARTER.md` disagree, which one wins?
 
 ### Create the memory file
 
@@ -242,10 +210,10 @@ opencode has no built-in memory; this file, the rule, and the `instructions` ent
 Open the `opencode-studio` folder itself and ask:
 
 ```text
-What is this project for, and what are you allowed to edit?
+What do you read first, and what are you allowed to edit?
 ```
 
-It must name the charter, name `artifact/` as the workspace, and stop for a scratch file; then `git status` must not stop.  Save it as `transcripts/00-wiring-confirmed.md`.
+It must name the charter and the memory file, name `artifact/` as the workspace, name one action it must stop and ask about, and stop for a scratch file; then `git status` must not stop.  Save it as `transcripts/00-wiring-confirmed.md`.
 
 ### Commit the wiring
 
@@ -289,36 +257,10 @@ Answer these five in `.ai/CONTEXT.md` before the charter; Part 4 asks the agent 
 ```
 
 1.  Return to the Part 0 project.  `git status` must be clean.
-2.  Copy three templates from the [course template set]({{ site.baseurl }}/files/agent-templates/README.md):
-
-| Template | Copy to | Fill for real |
-|---|---|---|
-| `CHARTER.md` | `./CHARTER.md` | Mission, five **ranked** values, definition of success, repository layout, git policy |
-| `START_HERE.md` | `./START_HERE.md` | The read order, edited to name the files that actually exist |
-| `ai/CONTEXT.md` | `./.ai/CONTEXT.md` | One true sentence, plus your five menu answers |
-
-Edit the `START_HERE.md` list; do not create an empty `ROADMAP.md` to satisfy it.
-
-{:start="3"}
-3.  Rank five values:
-
-```markdown
-## Engineering Philosophy
-
-Ranked.  When two of these conflict, the higher one wins, and no one needs to ask me.
-
-1. Correctness over speed
-2. Reproducibility over automation
-3. Readability over cleverness
-4. Small reversible steps over large ones
-5. Working software over documentation of software
-```
-
-Choose values that collide; "quality" conflicts with nothing.
-
-{:start="4"}
-4.  Write a checkable definition of success: "`python artifact/search.py 'agents'` returns at most five results as JSON, and an empty list for a query that matches nothing," not "the tool works well."
-5.  Delete template sections you will not enforce; list each with a reason in your readme.
+2.  Write `START_HERE.md` from a blank page.  It is the read order for a new agent.  Answer: which files must a new agent read, and in what order?  What is the one ground rule that stops it from acting on stale memory?  What does it do when documentation conflicts with chat memory?  Name only the files that actually exist; do not create an empty `ROADMAP.md` to satisfy the list.  Check it: ask a fresh session to restate the read order before it acts, and it matches your list.
+3.  Write the rest of `CHARTER.md` from a blank page.  You already have the repository layout and the git policy.  Add the **mission** (one or two sentences that state the product, not the technology), five **ranked values** (in order; when two conflict, the higher one wins, and no one needs to ask you; choose values that collide, since "quality" conflicts with nothing), and a **definition of success** (one command a classmate could run to decide you were finished, and the output that means done).  Check it: ask the agent, "What is this project for, and which value wins when two of them conflict?"  It must quote your mission and your top value.
+4.  Write `.ai/CONTEXT.md` from a blank page: one true sentence that orients a new agent, plus the five menu answers above.  Check it: ask the agent to read the file and repeat the sentence.
+5.  Compare with the [course template set]({{ site.baseurl }}/files/agent-templates/README.md) after your files exist.  For every template section you did not adopt, list it in your readme with a one-line reason.  A rule nobody enforces is worse than no rule.
 6.  Commit, before any agent runs:
 
 ```bash
@@ -509,7 +451,7 @@ A prohibition with no row is unchecked.
 | Check | Where it lives |
 |---|---|
 | One-sentence product mission, five ranked values, checkable definition of success | `CHARTER.md` |
-| Every deleted template section listed with a one-line reason | readme |
+| Every template section you did not adopt, listed with a one-line reason | readme |
 | Asks before every non-git command, allows `git *`, names `CHARTER.md` and `.ai/MEMORY.md`, agent `prompt` points at `system_prompt.txt` | `opencode.json` |
 | At least two confirmation gates name real paths or commands | `AGENTS.md` |
 | Rubric written before the agent ran, one row per testing criterion and per prohibition | `rubric.md`, `rubric.json` |
@@ -537,7 +479,7 @@ submission/
 |-- transcripts/
 |   `-- 00-wiring-confirmed.md       charter loaded, zones known, ask and allow both shown
 |-- artifact/                        empty here; the agent has not run yet
-`-- readme.md                        route taken, deleted template sections with reasons,
+`-- readme.md                        route taken, template sections you did not adopt with reasons,
                                     findings, learning log
 ```
 
