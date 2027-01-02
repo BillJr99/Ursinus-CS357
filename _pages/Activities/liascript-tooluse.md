@@ -57,16 +57,14 @@ Anything marked self-paced is for outside class, and nothing graded assumes it.
 
 The regex approach from *The Agent Loop* activity breaks on real user input.  Structured function calling fixes it: the model returns a machine-readable JSON request instead of prose, and authority over execution moves into your code.
 
-In *The Agent Loop* our agent found tool calls with string patterns like `calc(3+4)`.  That works in a demo and fails in the real world: users write "calculate 3 plus 4" or "what is 3+4?", and the regex matches nothing.  Worse, a model asked to call a tool in free text might write "I will now call the calculator with the arguments 3 and 4": grammatical and useless to a regex.  Structured function calling gives a formal protocol: the model returns a JSON object your code can execute reliably, the difference between telling a colleague "please send the email" and a computer sending a formatted API request.
-
-A tool is a typed function the model may ask for.  You describe each tool with a schema: a name, a natural-language description, and typed parameters.  The description is not documentation for humans; it is *the only thing the model knows about what the tool does*, so writing it clearly is prompt engineering.  Ollama accepts a `tools` list.  When the model chooses a tool, the API returns a structured `tool_calls` field instead of prose:
+Regex parsing breaks on real input ("calculate 3 plus 4").  Structured function calling gives a formal protocol: the model returns a JSON object your code executes.  A tool is a typed function with a name, a natural-language description and typed parameters; that description is *the only thing the model knows about what the tool does*.  Ollama accepts a `tools` list and answers with a structured `tool_calls` field:
 
 ```
 request:  messages + tools=[{name, description, parameters}]
 response: message.tool_calls = [{function: {name: "get_weather", arguments: {"city": "Collegeville"}}}]
 ```
 
-Your program runs the function, appends the result as a `tool` role message, and calls the model again.  That is the perceive-plan-act loop with the parsing risk removed.  The model never executes anything; it only *asks*.  Authority lives in your code, and that is where governance will attach.
+Your program runs the function, appends the result as a `tool` message, and calls the model again.  The model never executes anything; it asks.  Authority lives in your code, and that is where governance attaches.
 
 ---
 
@@ -86,17 +84,17 @@ Two teams expose the same function with different schemas:
 
 1.  For the user question "When does the AI class meet?", which schema gives the model enough signal to (a) choose the tool and (b) construct correct arguments?  Name the failure mode Team A invites.
 
-   > *Hint: The model must decide: should I use `lookup`?  What do I pass to it?  Team A's description says nothing about what the tool does or what it expects.  The model might guess, pass the wrong thing, or not call the tool at all.  For Team B: the description says "course code like CS357"; does the user's question contain a course code?*
+   > *Hint: Team A's description says nothing about the tool or its argument; the model may guess or skip the call.*
 
 2.  The model passes `course_code="the AI class"`.  Whose bug is this (the model's or the schema's), and what one schema change reduces it?
 
-   > *Hint: The model is trying to be helpful by passing what the user said.  But the schema's parameter description should have told the model what *format* is expected.  Adding an example ("e.g., CS357 or BIO110") and a constraint ("must be a valid department abbreviation followed by a 3-digit number") gives the model the signal it needs to recognize that "the AI class" is not a valid argument.*
+   > *Hint: The schema should state the format; add an example and a constraint so "the AI class" is visibly invalid.*
 
 ---
 
 ## Model 1b: Four Ways to Ask for Structure, and What Each One Guarantees
 
-Model 1 treated the schema as an interface.  Before you trust one, you need to know what enforces it.  "I asked for JSON" and "JSON is the only thing that can come out" are different promises, and only one of them survives a bad day.
+Schema design is only half the question; the other half is what enforces the shape.  "I asked for JSON" and "only JSON can come out" are different promises.
 
 Here is one prompt handled by four mechanisms:
 
@@ -124,27 +122,25 @@ Grammar-constrained {"sentiment": "negative"}
 | **Function calling** | The API wraps the output in a call schema | The call is structurally valid and argument types match | Wrong tool chosen, required argument omitted, or right type with wrong meaning |
 | **Grammar-constrained decoding** | The sampler masks every token that would violate the grammar | Syntactic validity is guaranteed at the token level | Valid format, wrong meaning; very complex grammars can degrade answer quality |
 
-Notice the column that does not exist: none of the four guarantees that the answer is *correct*.  A grammar constraint buys you a parse, not a fact.
+None of the four guarantees correctness; a grammar buys a parse, not a fact.
 
 ### Critical Thinking Questions
 
 3.  The two-tool agent in Part II parses the model's output.  Which of these four modes does it use, and which specific line of its code would break first if the model answered in prose one time in fifty?
 
-   > *Hint: Look at where the code reaches into the response for a field.  What happens to that expression when the field is not there?*
+   > *Hint: Find the expression that reads a field; what happens when it is absent?*
 
 4.  A tool call comes back with `{"days": "seven"}` where your schema declared an integer.  Which of the four guarantees was violated, which one would have caught it, and where in your agent loop should the check live so that the model gets a chance to fix it?
 
-   > *Hint: There is a difference between rejecting the call and telling the model why you rejected it.  Only one of those lets the loop recover.*
+   > *Hint: Rejecting differs from explaining; only one lets the loop recover.*
 
-The sections below go further, into schema design and a full validation pipeline.  What you need today is the habit of asking, of any structured output, "what is enforcing this?"
+Ask of any structured output: what is enforcing this?
 
 # Part II: Native Function Calling
 
 ## 2.  A Two-Tool Agent
 
-In this part you run a working two-tool agent.  It knows today's date and can compute a deadline.  Watch the `[tool]` lines: each marks a moment where your program, not the model, ran a function and handed the result back.
-
-The code below defines two tools, `get_today` and `days_until`, in JSON Schema format, then runs a perceive-plan-act loop: receive input, decide, run a tool or answer, repeat.  The loop calls whichever tool the model requests.
+The agent knows today's date and computes a deadline.  `[tool]` lines mark moments where your program, not the model, ran a function.  The code defines `get_today` and `days_until` as JSON Schema, then loops: receive, decide, run a tool or answer, repeat.
 
 ---
 
@@ -256,11 +252,7 @@ In native function calling, the component that actually executes the function is
 
 ## 2b.  The Same Tools, Served Through OpenWebUI
 
-The agent above talks straight to Ollama on port `11434`.  In many setups, **OpenWebUI** sits in front with an OpenAI-compatible endpoint on port `3000`.  The protocol is identical; the same `TOOLS` list travels in the request.  Three things change: the URL, an `Authorization: Bearer` key, and the response shape.  OpenAI-style responses nest the reply under `choices[0].message`, and `arguments` arrives as a JSON string you must `json.loads`.
-
-Whether native tool calling works depends on the model.  A tool-capable model (`llama3.1`/`llama3.2`, `qwen2.5`, `mistral-nemo`) fills in `tool_calls`; a model without tool training answers in prose, and you fall back to the week-1 parsing.
-
-> **Which model for tool calling?**  `qwen2.5:3b` (about 1.9 GB) is the course's recommended model for tool calling.  It is the size of `llama3.2` and calls tools more reliably: `llama3.2` sometimes wrote a tool call as plain text or ignored a result.  The agent above uses `qwen2.5:3b`; `llama3.2` remains for plain chat.
+**OpenWebUI** can sit in front with an OpenAI-compatible endpoint on port `3000`.  Same `TOOLS`; only the URL, a bearer key and the response shape change (reply under `choices[0].message`, `arguments` as a JSON string).  Tool-capable models fill `tool_calls`; others answer in prose and need week-1 parsing.  Use `qwen2.5:3b` for tool calling; `llama3.2` sometimes writes a call as text.
 
 ---
 
@@ -306,13 +298,13 @@ def agent_openwebui(question, max_steps=4):
 print(agent_openwebui("How many days until Demo Day, December 16, 2026?"))
 ```
 
-The point is *portability*: you describe a function once as a schema, and the same description drives tool use against Ollama, OpenWebUI, and any other OpenAI-compatible server.  Your tools and executor loop do not change; only the transport does.
+The point is portability: one schema drives Ollama, OpenWebUI and any OpenAI-compatible server; only the transport changes.
 
 ---
 
 # Part III: What a Tool Call Costs in the Context Window
 
-Part II traced the *messages* in a tool call.  This part traces the *tokens*.  Everything the model can see shares one fixed-size buffer, the context window (see *Memory and the Small Context Window Principle*): the system prompt, the history, every tool schema, and every tool result.  Tools are not free riders in that buffer.  Knowing their token cost separates an agent that stays fast and accurate from one that slows down and picks the wrong tool.  MCP, next session, changes where schemas come from, not where they land: every tool a server advertises is one more schema.
+The system prompt, history, every tool schema and every tool result share one fixed context window.  Schemas are standing furniture: they ride along every turn, called or not.  MCP changes where schemas come from, not where they land.
 
 ## Model 3: The Token Ledger of a Tool Call
 
@@ -330,17 +322,17 @@ Return to the message sequence from Model 2 and attach an approximate token cost
 | 5 | Second `tool`-role result | Your code | ~10 | Yes |
 | 6 | Final natural-language answer | Model | ~20 | Yes |
 
-Two facts fall out of this ledger.  First, the two schemas cost about 150 tokens on every turn, used or not; they are standing furniture, like the system prompt.  Offer twenty tools and you carry twenty schemas in every request.  Second, each tool use is a **round-trip**: the request and the result both stay in the history.  A tool that returns 200 tokens of results costs 200 tokens on every later turn, because the whole history is re-sent.  This is the same accounting as the "Bloated Agent" ledger in *Memory and the Small Context Window Principle*.
+Schemas cost tokens every turn, used or not.  Each tool use is a round-trip: request and result both stay in the resent history, so a 200-token result costs 200 tokens on every later turn.
 
 ### Critical Thinking Questions
 
 8.  An agent is offered 15 tools, each with a schema costing about 80 tokens, but a typical conversation only ever uses 2 of them.  How many tokens per turn go to tool schemas, and how many of those go to tools that are never called in this conversation?
 
-   > *Hint: Every offered schema rides along every turn regardless of use. $15 \times 80$ is the standing cost; only 2 tools are used, so how many schemas' worth is pure overhead here?*
+   > *Hint: $15 \times 80$ tokens ride every turn; only 2 tools are used.*
 
 9.  A research tool returns 500 tokens of retrieved text.  The agent then has a 10-turn conversation.  Roughly how many token-turns does that one result consume, and why is that different from the cost of the *request* that triggered it?
 
-   > *Hint: A result appended to history is re-sent on every later turn.  Multiply the result size by the remaining turns.  The request is small; the result is the heavy part that lingers.*
+   > *Hint: Multiply the result size by the remaining turns; the result lingers, not the request.*
 
 You offer an agent 12 tools but a given conversation only calls 1 of them.  What is the token cost of the other 11 tool schemas?
 
@@ -351,21 +343,17 @@ You offer an agent 12 tools but a given conversation only calls 1 of them.  What
 
 ## Model 4: Fewer Tools, Cleaner Context, and Subagents
 
-Two practices follow from the ledger.
-
-Limit the tools you offer.  Beyond the token cost, a long tool list *degrades tool selection*: the more near-duplicate options crowd the list, the more often the model picks wrong or fills arguments poorly.  Offer the smallest set of well-described tools the task needs.
-
-Use subagents to keep each context focused.  When a task needs many tools or produces large intermediate results, hand a narrow sub-task to a **subagent** that runs in its *own* context window with only the tools and brief it needs, and returns only the answer.  The main context never accumulates the sub-task's schemas and scratch work.  This is the small-context-window principle (*Memory and the Small Context Window Principle*), subagents with isolated context (*Agent Frameworks*), and orchestration where each stage sees only what it needs (*Orchestration and Multi-Agent Patterns*).  The ledger above is *why* those patterns work.
+Offer the fewest well-described tools: a crowded menu also degrades selection.  Push overflow work to a **subagent** in its own context, which returns only the answer, so schemas and scratch work never enter the main history.
 
 ### Critical Thinking Questions
 
 10.  You have built 30 tools across a semester.  A new task needs 3 of them.  Give two distinct reasons (one about tokens, one about accuracy) why you should offer only those 3 rather than all 30.
 
-   > *Hint: One reason is the standing schema cost from Model 3.  The other is what a crowded menu does to the model's chance of selecting the right tool and filling its arguments correctly.*
+   > *Hint: Standing schema cost, and a crowded menu's effect on selection.*
 
 11.  A subagent runs a 12-tool research sub-task and returns a 3-sentence summary to the main agent.  What does the main agent's context *avoid* carrying, compared to doing the research inline itself?
 
-   > *Hint: Think about what stays in history when you do the work inline: the schemas, every tool request, every raw result.  What comes back from the subagent instead?*
+   > *Hint: Inline, schemas and raw results stay in history; a subagent returns only the answer.*
 
 Why does offering an agent *fewer, well-chosen* tools tend to improve tool-selection accuracy?
 
@@ -374,17 +362,17 @@ Why does offering an agent *fewer, well-chosen* tools tend to improve tool-selec
 [( )] The model can only read the first tool in any list
 [( )] Fewer tools disable the context window limit
 
-> **Common Misconception:** It feels safe to give an agent *every* tool it might need.  It is not free.  Every tool is a schema in the context on every turn (raising cost and latency) *and* one more option the model can pick by mistake.  Offer the minimal tool set and push overflow work into subagents, not a giant toolbox and a bloated prompt.
+> **Common Misconception:** Giving every tool is not free: each schema costs tokens every turn and adds a wrong choice.  Offer the minimum and push overflow to subagents.
 
 ---
 
 # Part IV: Synthesis and Practice
 
-With the protocol understood, this section has you build three tools (`get_today`, `days_until`, and `course_lookup`) and watch how the model chooses from the description field alone.
+You build a third tool, `course_lookup`, and watch the model choose from descriptions alone.
 
 ## Hands-On: Build and Call a Tool
 
-The full build (three tool definitions, the executor, and the agent loop) is practice for after class; see [Local Agent From Scratch](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch) and [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time).  Today's session covers the *protocol* and its costs.
+The full build is practice for after class: [Local Agent From Scratch](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch) and [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time).
 
 ## 3.  Exercises
 
@@ -396,389 +384,35 @@ The full build (three tool definitions, the executor, and the agent loop) is pra
 2.  *Read-write taxonomy.*  Classify ten plausible tools as read-only, reversible-write, or irreversible-write, and propose a default policy for each class.  Keep this taxonomy: it becomes part of your project governance document.
 
    - *What to do:* Choose 10 tools from this list (or your own): web search, calendar read, calendar write, file read, file delete, grade lookup, post to social media, send email, order pizza, book a flight.  Classify each by the worst-case consequence of an unintended call.
-   - *Starter hint:* Read-only: no state change.  Reversible-write: can be undone.  Irreversible-write: cannot (a sent email, a deleted account, a public post).  Say who must confirm each class and what log to keep.
-   - *You've succeeded when:* You have a table of 10 tools with class and policy, and can explain why irreversible-write needs the strongest governance.
+   - *Starter hint:* Read-only changes nothing; reversible-write can be undone; irreversible-write cannot. Name the confirmer and log per class.
+   - *You've succeeded when:* Your table has class and policy, and you can defend the strongest governance for irreversible-write.
 
 ---
 
 ## Reflection Prompt
 
-*Personal:* With tools, an agent's words become actions.  Recall an instruction that was carried out too literally and produced an unintended result.  What would "ask a clarifying question first" look like as an agent design feature, and when should it be required?
+*Personal:* Recall an instruction carried out too literally.  What would "ask a clarifying question first" look like, and when must it fire?
 
-*Technical:* The registry is a security boundary, but not the only one.  For a `send_email(to, body)` tool, list three code-level safeguards (not prompt-level) and the attack or mistake each prevents.
+*Technical:* For `send_email(to, body)`, list three code-level safeguards and the attack each prevents.
 
-*Societal:* Tool-calling agents act at machine speed: thousands of emails, purchases, or file changes in seconds.  Name one domain (medicine, law, finance, education) where this speed helps and one where it is a serious risk.  What body should set the rules for how fast agents may act?
-
----
-
-## -> Coming Up Next
-
-Your agents can now call tools reliably.  The wobble in *Why Different Answers Every Time?* (https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature) makes a tool call risky: a schema the model fills in differently on each run is one your parser must survive, which is why we pinned the temperature.  Next session, *MCP: Connecting Agents to Tools and Your Obsidian Vault* lets an agent discover tools.  The schemas you wrote feed the Tools and MCP lab.
-
-When you are ready to stop writing the loop yourself:
-
-1. *Pydantic AI From the Loop Up* (https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time): the same two tools in a framework, then permissions, approval, memory, skills, and a real MCP server.
-2. Part V of *Agent Frameworks* (https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks), which prints the context window each framework feature produces.
-
-The Pydantic extension below is core Pydantic; Pydantic AI uses the same validation for every tool argument.
+*Societal:* Agents act at machine speed.  Name one domain where that helps and one where it risks harm, and who should set the speed rules.
 
 ---
 
-## 4.  Further Reading
+## ## 4.  Further Reading
 
-- Ollama tool-calling documentation: https://github.com/ollama/ollama/blob/main/docs/api.md
-- Schick et al. "Toolformer: Language Models Can Teach Themselves to Use Tools."  *NeurIPS* (2023).
-- Mialon et al. "Augmented Language Models: A Survey."  *TMLR* (2023).
-- [Monte Carlo retirement simulation notebook](https://www.billmongan.com/Ursinus-CS357/files/notebooks/MonteCarloRetirement.ipynb), a complete tool-calling case study: the simulation is a schema-described tool, and an agent chooses its parameters, invokes it, and reads the chart.  It runs as-is with offline sample responses.
-
----
-
-# Extension: Checking Tool Calls With Pydantic (self-paced)
-
-A model hands your program text.  Your program needs data: a date it can subtract, a tool name it can look up, a boolean it can trust.  Pydantic is a small library that turns one into the other or refuses, and this extension uses it to put a check at the two places this activity's tools meet the model: the arguments of a tool call, and the shape of a structured reply.  Each cell adds one idea, and every cell runs without a model, because each one replaces the model with a few written-out replies; the cells marked "Runs on your machine" make the same calls against Ollama.  Run `pip install pydantic` once in your course container first.
-
-## Key Concepts: Pydantic
-
-| Term | Plain-English Definition | Where You'll Meet It |
-|:-----|:------------------------|:------------------------|
-| **Model (Pydantic)** | A Python class, written with type annotations, that describes the shape a piece of data must have.  It is unrelated to a language model; the word is shared by accident | Every cell: `class DaysUntilArgs(BaseModel)` |
-| **Validation** | Checking data against a model.  Valid data comes back as a typed Python object; invalid data raises `ValidationError`, which says which field failed and why | `model_validate` in Part I |
-| **JSON Schema** | A standard JSON description of a data shape.  Tool schemas and Ollama's `format` field both use it, and Pydantic generates it from a model | `model_json_schema()` in Parts I and II |
-| **Structured output** | Asking the model for a reply in a fixed shape, either by describing the shape in the prompt or by sending the schema so the server constrains what the model can produce | Part II |
-| **Semantic validity** | Whether valid data is also *correct*.  A schema can require a date; it cannot require the right date | Parts IV and VI |
-
-
-## 1.  From a Hand-Written Schema to a Model
-
-Earlier in this activity you wrote each tool's schema by hand: a name, a description, and a JSON description of its parameters.  A Pydantic model is the same information written once, as a class, so that the schema and the check come from one place.
-
-## Code Cell: The Schema
-
-```python
-# P1: one tool's arguments, written as a Pydantic model
-from datetime import date
-from pydantic import BaseModel, Field
-
-class DaysUntilArgs(BaseModel):
-    """Arguments for days_until: the number of days from today until the given ISO date."""
-    target_iso: date = Field(description="The target date in YYYY-MM-DD format")
-
-print(DaysUntilArgs.model_json_schema())
-```
-
-You should see one dictionary, the JSON Schema for the class:
-
-```text
-{'description': 'Arguments for days_until: the number of days from today until the given ISO date.', 'properties': {'target_iso': {'description': 'The target date in YYYY-MM-DD format', 'format': 'date', 'title': 'Target Iso', 'type': 'string'}}, 'required': ['target_iso'], 'title': 'DaysUntilArgs', 'type': 'object'}
-```
-
-Read the cell one line at a time.  `class DaysUntilArgs(BaseModel)` declares a shape.  `target_iso: date` says the one field must be a date, not merely a string.  `Field(description=...)` is the sentence the model will read when it decides how to fill the field, so it is part of the prompt.  `model_json_schema()` turns the class into the schema you used to type by hand.  Find `'required': ['target_iso']` and `'format': 'date'` in the output: both came from the one annotation line.
-
-## Code Cell: The Check
-
-The same class now checks a call.  The first argument is what a well-behaved model sends; the second is a string that is not a date, the kind of thing a model passes when it copies the user's words instead of converting them.
-
-```python
-# P2: validate what the model asked for, before anything runs
-import traceback
-from datetime import date, timedelta
-from pydantic import BaseModel, Field, ValidationError
-
-class DaysUntilArgs(BaseModel):
-    """Arguments for days_until: the number of days from today until the given ISO date."""
-    target_iso: date = Field(description="The target date in YYYY-MM-DD format")
-
-good = {"target_iso": (date.today() + timedelta(days=62)).isoformat()}   # what a well-behaved model sends
-bad = {"target_iso": "the last day of classes"}                          # a string, but not a date
-
-for args in (good, bad):
-    try:
-        parsed = DaysUntilArgs.model_validate(args)
-        print("OK  ", type(parsed.target_iso).__name__, (parsed.target_iso - date.today()).days, "days away")
-    except ValidationError as e:
-        print(f"[pydantic_tut:p2] {e}")
-        traceback.print_exc()
-```
-
-You should see one success and one refusal (the traceback that follows on stderr names files on your own machine):
-
-```text
-OK   date 62 days away
-[pydantic_tut:p2] 1 validation error for DaysUntilArgs
-target_iso
-  Input should be a valid date or datetime, invalid character in year [type=date_from_datetime_parsing, input_value='the last day of classes', input_type=str]
-    For further information visit https://errors.pydantic.dev/2.13/v/date_from_datetime_parsing
-```
-
-`model_validate` does two jobs at once.  The good call comes back as a real `date`, which is why the next line can subtract today from it.  The bad call never reaches any function; the error names the field, the rule, and the value that broke it.
-
-### Questions to Work Through
-
-1.  The model passed `"the last day of classes"` for `target_iso`.  Whose bug is that: the model's, the description's, or the validator's?
-
-    *Hint:* The model was trying to help by passing what the user said.  The description is the only thing that tells it the format, and the validator is the backstop when the description fails.  Which of the three can you change without retraining anything?
-
-2.  Remove `: date` from `target_iso` (leave `str`) and run the check again.  What passes now that did not before, and where would the failure show up instead?
+- Ollama tool-calling docs: https://github.com/ollama/ollama/blob/main/docs/api.md
+- Schick et al. "Toolformer" (NeurIPS 2023); Mialon et al. "Augmented Language Models" (TMLR 2023).
+- [Monte Carlo retirement notebook](https://www.billmongan.com/Ursinus-CS357/files/notebooks/MonteCarloRetirement.ipynb): a complete tool-calling case study.
 
 ---
 
-## 2.  The Registry Runs Only Checked Calls
+| Term | Plain-English Definition |
+|:-----|:------------------------|
+| **Model (Pydantic)** | A Python class, written with type annotations, that describes the shape a piece of data must have.  Unrelated to a language model; the word is shared by accident. |
+| **Validation** | Checking data against a model.  Valid data comes back as a typed object; invalid data raises `ValidationError`. |
+| **JSON Schema** | A standard JSON description of a data shape; Pydantic generates it from a model. |
+| **Structured output** | Asking for a reply in a fixed shape, described in the prompt or constrained by the server. |
+| **Semantic validity** | Whether valid data is also *correct*; a schema can require a date, not the right date. |
 
-The tool registry from Part II maps a tool name to a function, and it is a security boundary: a name that is not in it cannot run.  Here each entry also carries the argument model, the tool list the model sees is generated from those models, and every call is validated before its function runs.  The three calls are written out by hand in the shape Ollama returns them, so the cell needs no model.
-
-## Code Cell: A Validated Registry
-
-```python
-# P3: a two-tool registry in which every call is validated before it runs
-import json
-import traceback
-from datetime import date, timedelta
-from pydantic import BaseModel, Field, ValidationError
-
-class GetTodayArgs(BaseModel):
-    """Returns today's date in ISO format (YYYY-MM-DD). Call this whenever you need to know the current date before computing a duration or deadline."""
-
-class DaysUntilArgs(BaseModel):
-    """Returns the number of days from today until the given ISO date. The result is positive if the date is in the future and negative if it has passed."""
-    target_iso: date = Field(description="The target date in YYYY-MM-DD format")
-
-def get_today(args: GetTodayArgs) -> str:
-    return date.today().isoformat()
-
-def days_until(args: DaysUntilArgs) -> str:
-    return str((args.target_iso - date.today()).days)
-
-# name -> (argument model, function).  The registry is still the security boundary.
-REGISTRY = {"get_today": (GetTodayArgs, get_today),
-            "days_until": (DaysUntilArgs, days_until)}
-
-# The TOOLS list the model sees is GENERATED from the models, not typed by hand.
-TOOLS = [{"type": "function",
-          "function": {"name": name,
-                       "description": model.__doc__,
-                       "parameters": model.model_json_schema()}}
-         for name, (model, _) in REGISTRY.items()]
-
-def run_tool_call(call):
-    """Validate one tool call, run it, and return the text for the tool-role message."""
-    name = call["function"]["name"]
-    if name not in REGISTRY:
-        return f"error: unknown tool {name!r}"
-    model, fn = REGISTRY[name]
-    try:
-        args = model.model_validate(call["function"]["arguments"] or {})
-    except ValidationError as e:
-        print(f"[pydantic_tut:p3] {e}")
-        traceback.print_exc()
-        # The error goes BACK to the model as the observation, so the loop can recover.
-        return f"error: invalid arguments for {name}: {e.errors()[0]['msg']}. Send target_iso as YYYY-MM-DD."
-    return fn(args)
-
-print(json.dumps(TOOLS[1], indent=2))
-
-# Three tool calls in the shape Ollama returns them (written by hand here: no model needed).
-in_62_days = (date.today() + timedelta(days=62)).isoformat()
-calls = [
-    {"function": {"name": "days_until", "arguments": {"target_iso": in_62_days}}},
-    {"function": {"name": "days_until", "arguments": {"days": "seven"}}},
-    {"function": {"name": "send_email", "arguments": {"to": "everyone"}}},
-]
-for c in calls:
-    print("->", run_tool_call(c))
-```
-
-You should see the generated schema for `days_until`, then one result per call:
-
-```text
-{
-  "type": "function",
-  "function": {
-    "name": "days_until",
-    "description": "Returns the number of days from today until the given ISO date. The result is positive if the date is in the future and negative if it has passed.",
-    "parameters": {
-      "description": "Returns the number of days from today until the given ISO date. The result is positive if the date is in the future and negative if it has passed.",
-      "properties": {
-        "target_iso": {
-          "description": "The target date in YYYY-MM-DD format",
-          "format": "date",
-          "title": "Target Iso",
-          "type": "string"
-        }
-      },
-      "required": [
-        "target_iso"
-      ],
-      "title": "DaysUntilArgs",
-      "type": "object"
-    }
-  }
-}
--> 62
-[pydantic_tut:p3] 1 validation error for DaysUntilArgs
-target_iso
-  Field required [type=missing, input_value={'days': 'seven'}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.13/v/missing
--> error: invalid arguments for days_until: Field required. Send target_iso as YYYY-MM-DD.
--> error: unknown tool 'send_email'
-```
-
-Three calls, three outcomes.  The first runs and returns 62.  The second sends `days` instead of `target_iso` and is refused, and the line `return f"error: invalid arguments ..."` sends that refusal *back to the model* as the tool's result, which is what lets an agent loop recover on its next turn.  The third names a tool that was never registered, so it cannot run at all.  Rejecting a call and telling the model why are different things; only the second lets the loop continue.
-
-> **Runs on your machine, not here.**  This version is this activity's `agent()` with one line changed: `REGISTRY[name](**args)` becomes `run_tool_call(c)`.  It sends real requests to the Ollama server on your own laptop at `localhost:11434`, which a web page has no route to, so it is not run here and no output is shown.  Run it in your course container and read the `[tool]` lines it prints.
-
-```python
-# P3 on your machine: the tool use deck's agent() with validated dispatch (needs Ollama on localhost:11434)
-import traceback
-import requests
-from datetime import date
-from pydantic import BaseModel, Field, ValidationError
-
-class GetTodayArgs(BaseModel):
-    """Returns today's date in ISO format (YYYY-MM-DD). Call this whenever you need to know the current date before computing a duration or deadline."""
-
-class DaysUntilArgs(BaseModel):
-    """Returns the number of days from today until the given ISO date. The result is positive if the date is in the future and negative if it has passed."""
-    target_iso: date = Field(description="The target date in YYYY-MM-DD format")
-
-def get_today(args: GetTodayArgs) -> str:
-    return date.today().isoformat()
-
-def days_until(args: DaysUntilArgs) -> str:
-    return str((args.target_iso - date.today()).days)
-
-REGISTRY = {"get_today": (GetTodayArgs, get_today),
-            "days_until": (DaysUntilArgs, days_until)}
-TOOLS = [{"type": "function",
-          "function": {"name": name, "description": model.__doc__,
-                       "parameters": model.model_json_schema()}}
-         for name, (model, _) in REGISTRY.items()]
-
-def run_tool_call(call):
-    """Validate one tool call, run it, and return the text for the tool-role message."""
-    name = call["function"]["name"]
-    if name not in REGISTRY:
-        return f"error: unknown tool {name!r}"
-    model, fn = REGISTRY[name]
-    try:
-        args = model.model_validate(call["function"]["arguments"] or {})
-    except ValidationError as e:
-        print(f"[pydantic_tut:p3real] {e}")
-        traceback.print_exc()
-        return f"error: invalid arguments for {name}: {e.errors()[0]['msg']}. Send target_iso as YYYY-MM-DD."
-    return fn(args)
-
-def agent(question, max_steps=4):
-    msgs = [{"role": "user", "content": question}]
-    for _ in range(max_steps):
-        try:
-            r = requests.post("http://localhost:11434/api/chat", json={
-                "model": "qwen2.5:3b", "stream": False, "tools": TOOLS,
-                "options": {"temperature": 0.0, "seed": 42},
-                "messages": msgs}, timeout=120).json()["message"]
-        except Exception as e:
-            print(f"[pydantic_tut:p3real] {e}")
-            traceback.print_exc()
-            return ""
-        msgs.append(r)
-        calls = r.get("tool_calls") or []
-        if not calls:
-            return r["content"]
-        for c in calls:
-            result = run_tool_call(c)                 # was: REGISTRY[name](**args)
-            print(f"[tool] {c['function']['name']}({c['function']['arguments']}) -> {result}")
-            msgs.append({"role": "tool", "content": result})
-    return "step budget exceeded"
-
-if __name__ == "__main__":
-    print(agent("How many days until Demo Day, December 16, 2026?"))
-```
-
-## 3.  Structured Output: The Schema Goes Out, the Check Comes Back
-
-A tool call is one kind of structured reply.  Any reply can be structured: you can ask the model to answer in a fixed shape.  Asking in the prompt ("answer in JSON") only encourages the shape.  Sending the schema in Ollama's `format` field lets the server constrain which tokens the model may produce, so the reply fits the schema.  Either way, the same model checks the reply on the way back.
-
-## Code Cell: Prompt Only, Then `format`
-
-The stand-in server below returns the two replies you would typically get: a friendly sentence before the JSON when you only asked, and bare JSON when you sent the schema.
-
-```python
-# P4: structured output.  The schema goes TO the model; the reply comes BACK through the same model.
-import traceback
-from typing import Literal
-from pydantic import BaseModel, Field, ValidationError
-
-class Sentiment(BaseModel):
-    sentiment: Literal["positive", "neutral", "negative"]
-    confidence: float = Field(ge=0.0, le=1.0)
-
-schema = Sentiment.model_json_schema()      # this dict is what goes in the "format" field
-
-def fake_ollama_chat(body):
-    """A stand-in for POST /api/chat that returns two canned replies in Ollama's shape."""
-    if "format" in body:   # constrained: the server only lets schema-valid JSON out
-        content = '{"sentiment": "negative", "confidence": 0.93}'
-    else:                  # unconstrained: "please answer in JSON"
-        content = 'Sure! Here is the JSON:\n{"sentiment": "negative", "confidence": 0.93}'
-    return {"message": {"role": "assistant", "content": content}}
-
-prompt = "Classify the sentiment of: 'The product broke after one day.'"
-requests_to_try = [
-    ("prompt only  ", {"model": "llama3.2", "messages": [{"role": "user", "content": prompt + " Answer in JSON."}]}),
-    ("format=schema", {"model": "llama3.2", "messages": [{"role": "user", "content": prompt}], "format": schema}),
-]
-for label, body in requests_to_try:
-    raw = fake_ollama_chat(body)["message"]["content"]
-    try:
-        result = Sentiment.model_validate_json(raw)
-        print(label, "->", result)
-    except ValidationError as e:
-        print(f"[pydantic_tut:p4] {label.strip()}: {e.errors()[0]['type']}: {e.errors()[0]['msg']}")
-        traceback.print_exc()
-```
-
-You should see the prompt-only reply refused at its first character, and the `format` reply accepted:
-
-```text
-[pydantic_tut:p4] prompt only: json_invalid: Invalid JSON: expected value at line 1 column 1
-format=schema -> sentiment='negative' confidence=0.93
-```
-
-`Literal[...]` restricts a field to a fixed set of strings, and `Field(ge=0.0, le=1.0)` restricts a number to a range.  Neither one makes the label *right*.  A reply can fit the schema and still call a broken product positive; that is semantic validity, and no schema checks it.
-
-> **Runs on your machine, not here.**  The same request against a live Ollama, using the `ollama` package.  If your code uses `requests` instead, the only change to your payload is one key, `"format": Sentiment.model_json_schema()`, beside `"options"`.
-
-```python
-# P4 on your machine: the same request against a live Ollama (pip install ollama)
-import traceback
-from typing import Literal
-from ollama import chat
-from pydantic import BaseModel, Field, ValidationError
-
-class Sentiment(BaseModel):
-    sentiment: Literal["positive", "neutral", "negative"]
-    confidence: float = Field(ge=0.0, le=1.0)
-
-try:
-    response = chat(
-        model="llama3.2",
-        messages=[{"role": "user", "content": "Classify the sentiment of: 'The product broke after one day.'"}],
-        format=Sentiment.model_json_schema(),          # the schema travels in the request
-        options={"temperature": 0, "seed": 42},
-    )
-    result = Sentiment.model_validate_json(response.message.content)   # and is checked on return
-    print(result)
-except ValidationError as e:
-    print(f"[pydantic_tut:p4real] {e}")
-    traceback.print_exc()
-except Exception as e:
-    print(f"[pydantic_tut:p4real] {e}")
-    traceback.print_exc()
-```
-
-### Questions to Work Through
-
-3.  In the validated registry, the refused call returns a string instead of raising.  Trace what the agent loop does with that string on its next turn, and what would happen to the loop if `run_tool_call` raised instead.
-
-4.  The `format` reply passed validation.  Name one way it could still be wrong, and say what kind of check would catch it.
-
-    *Hint:* Compare the label with the sentence being classified.  Is that a question about the shape of the reply or about its meaning?
+The self-paced Pydantic extension (a model for each tool's arguments, validation before dispatch, a generated tool list, and structured output) is already built step by step in [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time): `DaysUntilArgs` as a model, `model_validate` on each call, a validated registry, and an output validator with `NativeOutput`.
