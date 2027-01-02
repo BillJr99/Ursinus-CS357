@@ -18,7 +18,7 @@ The bench has four parts, built in order: **the shell** (Step 0), **a model serv
 
 Work through the steps in order.  Each practice step shows the command *and* the output you should expect.  If your machine cannot run any part of this, the *Fallbacks* section at the end covers Codespaces and lab machines.
 
-### What each step produces for the Overview assignment
+## What each step produces for the Overview assignment
 
 Capture the output of each proof command as you go; it is what the Overview assignment asks for.
 

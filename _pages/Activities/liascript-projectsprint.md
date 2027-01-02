@@ -400,7 +400,7 @@ Reflect for 150-200 words on at least two levels.
 
 Optional, and not assumed by the parts above.  Model 4 named the risks; this extension sorts them by the property each one attacks and lays out the independent layers of control that stack against them.
 
-### The CIA Triad and Defense in Depth
+## The CIA Triad and Defense in Depth
 
 CIA: confidentiality, integrity, availability.  One malicious file in `handoff/inbox/` can attack all three.  No single control suffices; stack independent layers.
 
@@ -424,7 +424,7 @@ Optional, and not assumed by the parts above.  This extension freezes today's ru
 
 *Turn today's three artifacts and agreed levels into a golden set the repository runs, so the judge cannot drift unnoticed.*
 
-### Freeze the Run as a Regression Check
+## Freeze the Run as a Regression Check
 
 Encode the judge as a versioned eval configuration: given these inputs, it must produce these outputs.  You built the first one in the *Critique, Consensus, and the LLM Judge* no-code extension.
 
@@ -438,13 +438,13 @@ If promptfoo cannot reach Ollama, use `openai:chat:llama3.2` with `apiBaseUrl: h
 
 [[___ Pass rate on the baseline run, pass rate on the regressed run, and the commit hash ___]]
 
-### Triage
+## Triage
 
 Sort each remaining row into **fix before the gallery walk**, **disclose**, or **future work**; assign the first bucket on the spot.
 
 [[___ Your triage table here ___]]
 
-### Evaluation Readiness Check
+## Evaluation Readiness Check
 
 "Yes" requires evidence, not belief.
 
