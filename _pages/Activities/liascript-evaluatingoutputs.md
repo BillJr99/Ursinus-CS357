@@ -14,6 +14,12 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 A model that writes fluently can be fluently wrong.  In *The Karpathy Loop and the Gauntlet Loop* you scored each round of an agent's work against a rubric you wrote first.  Today you take up the case that defeats a rubric: an output whose criteria all pass and whose content is still false.  A **hallucination** is a model output that is confident and fluent but false.  This module explains why next-token prediction produces hallucinations, sorts them into three types that need three different fixes, and builds your first evaluation harness: a program that scores a model on questions with known answers.  An agent you cannot measure is an agent you cannot trust or improve.
 
+**Learning Goals:**
+- Explain why next-token prediction produces fluent hallucinations.
+- Sort hallucinations into factual, faithfulness, and reasoning errors, and name the fix each needs.
+- Build an evaluation harness with a fixed question set and automatic scoring.
+- Design a benchmark that is not saturated and that measures what you care about.
+
 ## Directions and Group Roles
 
 Work in your POGIL team with your rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Think each question through on your own first, then talk it over.  The Recorder posts your answers to the Class Activity Questions board; the Presenter reports out where you disagreed.  After class, answer the reflective prompt in your notebook.
@@ -216,28 +222,7 @@ A benchmark is released publicly with all test examples available for download. 
 
 ## Evaluation Beyond Accuracy
 
-Benchmark accuracy is one signal and rarely enough to decide a real deployment.  Real-world evaluation combines several methods.
-
-**Human evaluation** judges outputs directly, in three common formats: *pairwise preference* (which of two responses is better; more reliable than absolute ratings and used in RLHF and LMArena), *Likert scales* (rate 1 to 5 on dimensions such as helpfulness and safety), and *task completion rate* (does a human reach the goal within a set number of turns).  Humans catch tone, appropriateness, and safety edge cases that keyword filters miss; the cost is money, time, annotator bias, and drift as guidelines change.
-
-**Automatic metrics** give cheap, repeatable signals with known blind spots:
-
-| Metric | What It Measures | Key Blind Spot | When to Use It |
-|--------|-----------------|----------------|----------------|
-| BLEU | N-gram overlap with a reference | Penalizes valid paraphrases | Rough filter for translation |
-| ROUGE | Recall-oriented n-gram overlap | Surface overlap, not accuracy | Sanity check for summarization |
-| BERTScore | Semantic similarity via contextual embeddings | Can miss factual errors | Generation quality, not facts |
-| G-Eval / LLM-as-Judge | A model scores output on a rubric | Inherits the judge's biases and style preferences | Large-scale evaluation when humans are scarce |
-
-**Live production evaluation** closes the loop with real users: *canary queries* (fixed prompts inserted silently into traffic, scored automatically, catching regressions early) and *A/B testing* (route a fraction of users to a new version and compare task completion, escalation rate, and feedback).
-
-### Critical Thinking Questions
-
-6.  When is human evaluation worth the extra cost?  Describe a scenario where automatic metrics alone would give a dangerously misleading picture of agent quality.
-
-   > *Hint:* A metric can name the right drug and still miss the wrong dose.
-
----
+Benchmark accuracy is one signal and rarely enough.  Human evaluation, automatic metrics (BLEU, ROUGE, BERTScore, G-Eval), and live production evaluation each have their place and their blind spots; the methods and the table are in [Measuring Multi-Agent Patterns](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement).
 
 # Part III: Synthesis and Practice
 

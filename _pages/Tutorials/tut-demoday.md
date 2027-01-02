@@ -76,6 +76,41 @@ In the *Final Integration and Demo Rehearsal* studio, pair **across teams** for 
 - *(Audit teams)* Which finding would the operator dispute most, and what is your evidence?
 - *(Open-source teams)* A stranger files an issue saying your quickstart fails.  What do you do?
 
+
+### Final Integration and Demo Rehearsal
+
+The Final Integration and Demo Rehearsal session is a rehearsal, not a work session.  The rehearsal rule: if your system does not run end to end at the start of class, that is the thing to fix, before anything else on the backlog.  Skip the gallery walk in this second session and run the stand-up, triage, and release readiness checklist from the [Project Studio deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-projectstudio.md) in order, then repeat Exercise 3, the 90-second explainability story, until every teammate can deliver it solo.
+
+---
+
+### Release Readiness Checklist
+
+Before demo day, every team verifies each item and the Evaluator signs off on it. The project roles are defined in the [team role table]({{ site.baseurl }}/Projects/Teams#roles).  "Yes" requires evidence (a number, a transcript, a test run), not belief alone.
+
+| Item | Check | Evidence Required |
+|------|-------|-------------------|
+| 1. The end-to-end happy path runs from a fresh start in under 3 minutes | Yes / No | Time it, with a teammate watching the clock |
+| 2. The evaluation table (harness, metrics, monolith baseline comparison) is current and in the repository | Yes / No | Link to the file in the repository; confirm the date on the most recent run |
+| 3. The governance document's sections 3 through 7 match what the system actually does today | Yes / No | Read sections 3-7 aloud and check each claim against the current system |
+| 4. One failure case is rehearsed and its disclosure is worded | Yes / No | The Scribe can read the disclosure wording from the triage table |
+| 5. Every teammate can deliver the 90-second explainability story solo | Yes / No | Each teammate delivers it once to the rest of the team before leaving today |
+| 6. Reproducibility: seeds fixed, model versions pinned and listed, setup steps tested by the teammate who did not write them | Yes / No | The teammate who did not write the README has successfully set up the system from scratch |
+
+The Evaluator signs off only when all six items are Yes with evidence.  A partial checklist is not done.
+
+### Examples of Acceptable Evidence
+
+| Item | Acceptable evidence | Not acceptable |
+|------|---------------------|----------------|
+| 1. Happy path in under 3 minutes | "Fresh clone to answer: 2 min 41 s, timed by Sam on the Scribe's laptop." | "It runs pretty fast." |
+| 2. Evaluation table current | A link to `eval_results.md` in the repository, with the date of the last run (and the commit that produced it). | A table that lives only in a slide, or one last run in October. |
+| 3. Governance document matches the system | "Read sections 3 to 7 aloud; section 5 said the system logs prompts, so we checked the log file and it does." | "We wrote it carefully." |
+| 4. One failure rehearsed, disclosure worded | The disclosure sentence in the triage table, and the input that triggers the failure, which the team showed once. | A failure the team can describe but cannot reproduce. |
+| 5. Everyone can give the 90-second story | Each teammate delivered it once to the rest of the team, with a time (for example 1:22) and the Evaluator's note. | "We all know how it works." |
+| 6. Reproducible | "Priya, who did not write the README, set it up from scratch on her own laptop; the seed is 42, the model is llama3.2, and the dependencies are pinned in `requirements.txt`." | "It works on my machine." |
+
+Evaluator sign-off and notes:
+
 ### Taking It Further
 
 - Present a student poster at regional venues such as [CCSC-Eastern](https://ccscne.org/) or campus research showcases.

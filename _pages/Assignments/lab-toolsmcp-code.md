@@ -206,6 +206,6 @@ Pick one limit your server offers: read-only mode, a tool preset or allowlist, o
 
 > **You should see.**  Two tool lists, with at least one tool or capability gone from the second.  If your server offers no limit, say so and explain what a public endpoint implies; the Credentials row on the main page covers this case.
 
-**The first draft.**  Hand in a complete attempt at the whole lab: `mcp_client.py` and its full output, the tool list before and after your narrowing, and answers to the five Part C questions on the main page.  A complete attempt earns 10 points; an incomplete or late draft earns zero.  I return written feedback.
+**The first draft.**  Hand in a complete attempt at the whole lab: `mcp_client.py` and its full output, the tool list before and after your narrowing, and answers to the five Part C questions on the main page.  The first draft rubric on the main page scores it 1 to 3 in five categories, for 15 points.  I return written feedback.
 
 **Part 2.**  Revise the writeup using the draft feedback, and add a note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/ToolsMCP#self-check-before-you-submit) on the main page.

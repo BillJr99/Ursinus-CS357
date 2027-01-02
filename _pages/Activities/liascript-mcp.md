@@ -561,7 +561,7 @@ Which statement about the trust boundary is true?
 ## Further Reading
 
 - [MCP, REST, and OAuth 2.0, the background for what happens when the Tools and MCP Lab has you sign in to a server](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch#part-iii-mcp-rest-and-oauth-20)
-- [GitHub Superpowers for AI Developers: gitingest, getmcp.io, deepwiki, gdagram, and github.dev, for turning a repository into something an agent can read](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell)
+- [GitHub Superpowers for AI Developers: gitingest, getmcp.io, deepwiki, gdagram, and github.dev, for turning a repository into something an agent can read](https://www.billmongan.com/Ursinus-CS357/Tutorials/ShellLater)
 - Model Context Protocol specification and documentation: https://modelcontextprotocol.io
 - Hugging Face MCP Course (built with Anthropic), whose early units build and connect a compliant MCP server over JSON-RPC: https://huggingface.co/learn/mcp-course/
 - [Read Gmail with OpenCode or Oh My Pi](https://www.billmongan.com/Ursinus-CS357/Tutorials/FullStackWithAgents#11-wire-an-external-tool), a read-only Gmail tool three ways: the `gws` command line, a small MCP server you run yourself on `127.0.0.1:8795`, or Google's hosted Gmail MCP server

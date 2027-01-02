@@ -22,30 +22,36 @@ info:
     - To prove a handoff by resuming the work in a session that has never seen the project, using only what is written in the repository
     - To distinguish instructions an agent follows by choice from rules the tool or the operating system enforces, to say which of your own guardrails is which, and to build one gate the harness enforces on the real arguments of a tool call
   rubric:
-    - weight: 30
+    - weight: 29
       description: "The Interview and the Durable Record"
       preemerging: No interview transcript is submitted, and nothing was written to .ai/MEMORY.md
       beginning: The agent was asked to interview you but the questions were open-ended prose rather than a numbered menu with options and a stated default, or the memory file exists but is empty or was written entirely by hand
       progressing: The interview asks a bounded numbered menu and the memory file carries entries, but the answers are not written into .ai/CURRENT_TASK.md and read back, or the writeup does not say whether the answers changed what got built, or no fresh session was tested against the memory file, or no conflict is shown that the ranking actually resolved
       proficient: "The interview transcript shows at most five numbered questions in groups of three or fewer, each with lettered options and an explicit default, asked before any file was touched, with the answers written into .ai/CURRENT_TASK.md and read back; the writeup names one question the menu got wrong on its first run, quotes the wording that replaces it, and says what the answers visibly changed about what the agent then proposed; .ai/MEMORY.md carries dated append-only entries the agent wrote, verified by reading the file rather than from the agent's summary, with the one particular it got wrong quoted and corrected; and a fresh session, asked only what it already knows about the project, answers from the memory file, or the writeup names which instructions entry was missing and shows the fix; and the writeup shows one concrete conflict the ranking resolved during a real session, quoting the agent's proposed plan and naming the value that rejected it"
-    - weight: 30
+    - weight: 29
       description: "The Artifact, the Rubric Score, and the Refine Turn"
       preemerging: No artifact is submitted, or the artifact has no relationship to the charter's mission
       beginning: An artifact exists, but the agent's output was accepted without being scored and the repository history is one commit
       progressing: The artifact meets the charter's definition of success and the candidate was scored, but the rubric was written after the agent ran, or the critique is a paragraph rather than a scored table, or no acceptance line and blocking criterion are stated, or the refine turn was never run
       proficient: "The artifact satisfies the charter's own definition of success, demonstrated by running it, rendering it, or executing the documented check, with the output included; rubric.md and rubric.json were written before the agent ran and carry a row for every testing criterion and every prohibition; the first candidate was saved before it was scored; critique.md states an acceptance line, reports the weighted score against the threshold, and names exactly one blocking criterion, carries a row per criterion with its level and whether it is material, and carries a row for each system-prompt prohibition with the evidence run or 'not present in the candidate'; a follow-up prompt addresses every material failure by name; every criterion was re-scored after the refine turn rather than only the ones revised; and anything left below Meets is named with one sentence on why it was accepted or what comes next"
-    - weight: 30
+    - weight: 28
       description: "Observability, Traceability, and the Cold Handoff"
       preemerging: No session log and no transcripts are submitted
       beginning: A session log exists but was written once at the end, or the handoff was described rather than run
       progressing: Dated session entries exist and end with a next safe action, and a fresh session was started, but that session was given context beyond the repository, or the questions it had to ask were not recorded
       proficient: ".ai/SESSION.md carries at least two dated, append-only entries, each naming what was done, what was deliberately not done, and one Next Safe Action, with nothing overwriting an earlier entry; the agent wrote at least one of them in response to the AGENTS.md rule, and the writeup shows what had to be corrected in it; docs/DECISION_LOG.md holds an entry recording the alternative rejected and why; one line, paragraph, or step of the artifact is traced upward through four quoted links (the commit, the session entry, the task, and the charter goal), or the broken link is named precisely along with the document that would have kept it; a cold session, started with only the filled kickoff prompt and the repository, restates the mission, the active task, and the next safe action before acting, with every question it had to ask listed alongside the document revision that now answers it; and two gate transcripts show the same guarded operation attempted against the AGENTS.md rule alone and then against a real gate (an opencode permission block or an opencode plugin), with the tool and not the model refusing in the second, and the writeup says in one paragraph why the gate held when the rule did not"
-    - weight: 10
+    - weight: 9
       description: Writeup, Reflection, and Submission
       preemerging: An incomplete submission is provided
       beginning: The artifact and files are submitted, but not according to the directions in one or more ways
       progressing: The submission follows the directions with a minor omission, with at least superficial responses to the reflection prompts
-      proficient: "The submission contains every deliverable in the stated layout; the readme names the artifact route taken and lists every template section deleted with its reason; the model name and the opencode version are recorded; and every reflection answer cites a specific line from your own transcript, session log, or scored rubric rather than restating the prompt"
+      proficient: "The submission contains every deliverable in the stated layout; the readme names the artifact route taken and lists every template section you did not adopt with its reason; the model name and the opencode version are recorded; and every reflection answer cites a specific line from your own transcript, session log, or scored rubric rather than restating the prompt"
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log; Section 2c is the plan mode Part 4 starts in, and Part IIb is the gate Part 3 builds"
       rlink: "Activities/liascript-codingagents.md"
@@ -74,7 +80,7 @@ tags:
 ---
 This is the second half of the OpenCode Studio lab: **OpenCode Studio 2: Run, Score, Hand Off**.  It covers Part 3, Part 4, Part 5, and Part 6.  The first half, [OpenCode Studio 1: Write the Rules First]({{ site.baseurl }}/Assignments/OpenCodeStudio), covered Part 0, Part 1, and Part 2.
 
-It needs the instruction layer from OpenCode Studio 1: `opencode.json` asking before every non-git command, `CHARTER.md`, `AGENTS.md`, `system_prompt.txt`, `spec.md`, `rubric.md`, and `rubric.json`, all committed.  If a check there failed, fix it from the feedback first; do that before you start Part 3, because the work below assumes those files are in place.  There are no solution files for either half.
+It needs the instruction layer from OpenCode Studio 1: `opencode.json` asking before every non-git command, `CHARTER.md`, `AGENTS.md`, `system_prompt.txt`, `spec.md`, `rubric.md`, and `rubric.json`, all committed.  You wrote the charter and the agent files from blank pages in that half; the course templates are an example to compare with after, not a starting point.  If a check there failed, fix it from the feedback first; do that before you start Part 3, because the work below assumes those files are in place.  There are no solution files for either half.
 
 This half adds one harness-enforced gate, the artifact the agent builds, the scored critique and one refine turn, and the proof that a fresh session can resume from the repository.  Work individually.
 
@@ -352,7 +358,7 @@ Start a new session to re-score, so the scorer is not the agent that argued for 
 
 Can somebody who is not you pick this up?  Trace one line to its decision, then hand it to a fresh session.
 
-1.  Copy `DECISION_LOG.md` into `docs/` and fill one entry: the decision, the rejected alternative, and why.  The rejected alternative stops a re-proposal.
+1.  Write `docs/DECISION_LOG.md` from a blank page with one entry: the decision, the rejected alternative, and why.  Compare it with the [course decision log template]({{ site.baseurl }}/files/agent-templates/DECISION_LOG.md) after it exists.  The rejected alternative stops a re-proposal.
 2.  Trace one line, paragraph, or step up through four links, quoting each in `traceability.md`:
 
     | Link | What you quote |
@@ -434,8 +440,8 @@ submission/
 |   |-- agent_trace_1.txt
 |   `-- agent_trace_2.txt
 |-- traceability.md                  the four-link chain, quoted, or the link that broke
-`-- readme.md                        about two pages: route taken, deleted
-                                     template sections with reasons, why the gate held, what
+`-- readme.md                        about two pages: route taken, template
+                                     sections you did not adopt with reasons, why the gate held, what
                                      the interview and the memory file showed, findings,
                                      learning log
 ```

@@ -12,11 +12,24 @@ tags:
 - project-thread
 ---
 
+## Roles
+
+The project roles are **Coordinator**, **Builder**, **Evaluator** and **Scribe**.
+
+| Role | Who holds it | What they do |
+|---|---|---|
+| **Coordinator** | Rotates weekly until the midpoint review, then at each sprint boundary | Runs the meeting and owns the plan and blockers. |
+| **Builder** | Rotates the same way | Does the work. |
+| **Evaluator** | Rotates the same way | Checks it against the rubric. |
+| **Scribe** | Rotates the same way | Records decisions and action items. |
+
+Everyone takes every project role, and no one trades one away. Record the rotation in your charter and in your contribution statements.
+
+Class sessions use the four POGIL roles instead, and they rotate each session. The **Manager** keeps the task and time moving; the **Recorder** writes down the team's answers; the **Presenter** reports the team out; the **Reflector** names what worked and what to change.
+
 ## Why This Page
 
 Use steps 1 through 4 to form your team.  Follow steps 5 through 7 during the project and step 8 at the end.  Use the templates in step 9 throughout.
-
-Rotate **Manager**, **Recorder**, **Presenter** and **Reflector** within POGIL class sessions.  Record the project rotation in your charter.  Rotate **Coordinator**, **Builder**, **Evaluator** and **Scribe** weekly until the midpoint review so everyone practices every job before the final project.  From the proposal through Demo Day, rotate at each sprint boundary and record your roles in your contribution statements.  Everyone must take every role.  You cannot trade them away.
 
 Tuckman (1965) found that teams pass through forming, storming, norming, and performing. Storming is a stage, not a malfunction. Edmondson (1999) found that psychological safety, the belief that you can speak up without punishment, is what lets a team surface problems early.
 
@@ -135,7 +148,7 @@ One combined check, **ten minutes at the start of class**, for all teams, after 
 
 Before the check, every member's latest standup in the team note includes an **evidence line**: the "Since last time I" line, with a link to the commit, issue, or document that shows the work. The check also carries the private part described under the check-ins above, submitted by each member in Canvas.
 
-I mark each team **shown** or **not yet**, based on the running piece alone. The evidence lines and the private part are expected of every member, but they do not change the mark. The check carries **3 points**, all or nothing: shown earns all 3, not yet earns none. A not yet can be shown at the next class meeting, and then earns the points. What you show can be small; one piece that runs end to end is enough, but a slide about what you plan to build is not. For example:
+I mark each team **shown** or **not yet**, based on the running piece alone. The evidence lines and the private part are expected of every member, but they do not change the mark. The check carries **3 points**: shown earns all 3, not yet earns none. A not yet can be shown at the next class meeting, and then earns the points. What you show can be small; one piece that runs end to end is enough, but a slide about what you plan to build is not. For example:
 
 - **Direction A.** The monolith baseline answers one evaluation task end to end and prints a score on your drafted evaluation set.
 - **Direction B.** One cited finding from your evidence folder and one failure-mode candidate, with its source and the framework step it belongs to.

@@ -55,7 +55,7 @@ This is the **no-code route** through the [Local Agent lab]({{ site.baseurl }}/A
 
 ## Before You Start
 
-*No-code path.*  OpenWebUI, the chat interface over Ollama.  The install (Docker or pip), first login, and API key are in the optional OpenWebUI section of the [Overview assignment]({{ site.baseurl }}/Assignments/Overview).  Do that first if you skipped it.
+*No-code path.*  OpenWebUI, the chat interface over Ollama.  The install (Docker or pip) is in [Shell: Later in the Course]({{ site.baseurl }}/Tutorials/ShellLater#optional-install-openwebui-the-chat-interface-over-ollama).  Do that first if you skipped it.
 
 ---
 
@@ -64,7 +64,7 @@ This is the **no-code route** through the [Local Agent lab]({{ site.baseurl }}/A
 In the no-code path OpenWebUI runs the loop, so Part 1 is a minimal agent: a custom Model with a short system prompt, shown completing three distinct goals.  The persona, the tools, and the evaluation come in Part 2.
 
 > **Do this.**
-> 1. If OpenWebUI is not installed yet, follow the optional OpenWebUI section of the [Overview assignment]({{ site.baseurl }}/Assignments/Overview) (Docker or pip), then come back.
+> 1. If OpenWebUI is not installed yet, follow [Shell: Later in the Course]({{ site.baseurl }}/Tutorials/ShellLater#optional-install-openwebui-the-chat-interface-over-ollama) (Docker or pip), then come back.
 > 2. Log in and confirm `llama3.2:latest` appears in the **model selector at the top left** of the chat pane.  Send a test message ("Say hello in one sentence.") to confirm it answers.
 > 3. **Create a minimal custom Model.**  **Workspace**, **Models**, **+ Create a model**.  Name it, set the base model to `llama3.2:latest`, and write a two or three sentence **System Prompt** that says what the agent is for.  Under **Advanced Params**, set **temperature** to `0.2` and a fixed **seed** (for example `42`).  Record every setting in your notes file.  Save.
 > 4. **Run three distinct goals** in three new chats with your model (for example "Plan a three-step study schedule for a quiz on Friday", "Explain what a step budget is in two sentences", and "List three risks of running a local model").  Export each chat as a transcript.
@@ -152,6 +152,6 @@ This is Part 3 run through the UI: a fixed task set, a defined metric, an accura
 
 Apply one focused skill from [Matt Pocock's skills](https://github.com/mattpocock/skills) or [Poteto's Noodle skills](https://github.com/poteto/noodle/tree/main/skills) to a small change in your agent (a testing skill for the task-set checks, a review skill for the tool descriptions).  Record the skill, the change, and how you checked it.
 
-**The first draft.**  Hand in a complete attempt at the whole lab (Part 1 evidence, both exported Models, `tool-config-notes.md`, `task_set.md`, `structured-output-runs.json`, `transcripts/`, the failure excerpt, the readme).  A complete attempt earns the 10 draft points; an incomplete or late draft earns zero.  I return written feedback.
+**The first draft.**  Hand in a complete attempt at the whole lab (Part 1 evidence, both exported Models, `tool-config-notes.md`, `task_set.md`, `structured-output-runs.json`, `transcripts/`, the failure excerpt, the readme).  The first draft rubric on the main page scores it 1 to 3 in five categories, for 15 points.  I return written feedback.
 
 **Part 2.**  Revise the persona, tools, evaluation, and writeup using the draft feedback, and add a short note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/LocalAgent#self-check-before-you-submit) on the main page.

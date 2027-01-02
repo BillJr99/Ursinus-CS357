@@ -14,6 +14,12 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 In the *Welcome: What Is AI, and What Is an Agent?* activity we placed systems on an agency spectrum; today we build the machinery that moves a system along it.  This module develops the **agent loop**, the control structure that turns a reactive language model into a goal-directed system.  We move from **intuition → the sense-think-act cycle → the ReAct pattern → a working agent loop in Python** against a local Ollama model.
 
+**Learning Goals:**
+- Explain what the sense-think-act cycle adds to a bare model call: state, a goal, and actions.
+- Read and write a ReAct trace of Thought, Action, and Observation steps.
+- Trace what the model actually sees in one request, and why every token in the window is processed again.
+- Build a minimal tool-using agent with a step budget, and say what the budget protects.
+
 ---
 
 ## Directions and Group Roles
@@ -310,4 +316,5 @@ In this part, you will extend and stress-test the agent you just built (changing
 
 - Shunyu Yao et al. "ReAct: Synergizing Reasoning and Acting in Language Models."  *ICLR* (2023).  The pattern implemented today.
 - Melanie Mitchell.  *AI: A Guide for Thinking Humans*, Chapter 2.
-- [Put the Pieces Together: One Small Agent System in a Throwaway Container](https://www.billmongan.com/Ursinus-CS357-Fall2026/Tutorials/AgentWorkbench), this course's wiring tutorial.
+- [Put the Pieces Together: One Small Agent System in a Throwaway Container](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentWorkbench), this course's wiring tutorial.
+- [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks): the same perceive-plan-act loop in a framework, and what the framework takes over.

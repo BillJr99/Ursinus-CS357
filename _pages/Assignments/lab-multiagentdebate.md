@@ -9,42 +9,71 @@ info:
   tilt:
     task: "For each pattern (critique and refine, debate, and consensus), finish and run the provided code (or use the provided presets and a spreadsheet), change one setting, and record what changed.  Then run the pattern once on a task of your own choosing beside a single model call, and write one sentence on whether it helped and what it cost."
     criteria: "I assess each pattern on its Practice run, its changed setting, and its Try It comparison, plus a readme that lets me rerun what you did and shows how you used the draft feedback.  The rubric below breaks it down in full."
-  points: 90
+  points: 100
   goals:
     - To run a critique-and-refine loop, a multi-agent debate, and a sample, cluster, and synthesize consensus pipeline, and read what each one does round by round
     - To change one setting in each pattern and say what changed in its output
     - To try each pattern once on a task of your own and decide whether it beat a single call for what it cost in model calls
   rubric:
-    - weight: 28.88888888888889
+    - weight: 26
       description: "Part A: Critique and Refine"
       preemerging: "No critique-and-refine run, or the critic's issues never reach the next draft."
       beginning: "The loop runs, but no setting was changed and recorded, or the Try It run is missing.  On the no-code path: the presets exist, but the critic's issues are not pasted back to the Reviser, or the rounds are not in the spreadsheet."
       progressing: "The Practice loop runs until it prints a stopping reason (accepted or budget exhausted), and a saved transcript of at least two rounds shows a draft changing in response to a critique.  One setting was changed, with a line on what changed.  The Try It task of your choosing was run once beside a single call.  On the no-code path: the same runs through the Generator, Critic, and Reviser presets, with one spreadsheet row per round."
       proficient: "As progressing, and the Try It sentence points at the two drafts and says whether the loop helped and what it cost in model calls (two per round, against one).  Every model call in your code, including any you added, is wrapped in an exception handler that prints a located message and a traceback.  On the no-code path, the same Try It sentence earns this row on equal terms, with every preset setting (base model, system prompt, temperature, seed) and the round budget you enforced recorded in the readme in place of the exception handlers."
-    - weight: 23.333333333333332
+    - weight: 21
       description: "Part B: Debate"
       preemerging: "No debate runs, or the program fails to run."
       beginning: "A debate runs, but the agents never see each other's previous answers, or no setting was changed and recorded, or the Try It run is missing.  On the no-code path: the chats answer once and are never shown each other's answers."
       progressing: "The Practice debate runs three agents for two rounds from config.json, reads each answer from its ANSWER: line, combines the final round by both majority vote and the judge agent, and saves the full transcript.  One debate setting was changed, with a line on what changed.  The Try It question of your choosing was run once beside a single call.  On the no-code path: three Debater chats, a rebuttal round, a majority vote taken by hand, and a Debate Judge chat, with every answer in the spreadsheet."
       proficient: "As progressing, and the Try It sentence says whether the debate helped and what it cost in model calls (agents times rounds, plus one for the judge, against one).  A missing ANSWER: line shows up as a located warning instead of a silent wrong answer.  Every model call in your code, including any you added, is wrapped in an exception handler that prints a located message and a traceback.  On the no-code path, the same Try It sentence earns this row on equal terms, with a missing ANSWER: line recorded as no answer in the spreadsheet and every preset setting recorded in the readme in place of the exception handlers."
-    - weight: 23.333333333333332
+    - weight: 21
       description: "Part C: Consensus"
       preemerging: "No consensus run, or the program fails to run."
       beginning: "Drafts are sampled, but clustering or synthesis is missing, or no setting was changed and recorded, or the Try It run is missing.  On the no-code path: the samples are collected but never grouped, or the synthesizer is given every draft."
       progressing: "The Practice pipeline samples six drafts, clusters their normalized embeddings by cosine distance under the configured threshold, and synthesizes from one representative per cluster with its support count.  The saved printout shows the clusters and the synthesis.  One consensus setting was changed, with a line on what changed.  The Try It question of your choosing was run once beside a single call.  On the no-code path: six Sampler chats, a cluster label for each sample in the spreadsheet, and a Synthesizer chat given one representative per cluster with its support count."
       proficient: "As progressing, and the readme says whether the clusters match your own reading of the drafts, naming one draft you would have grouped differently or saying why you would not.  The Try It sentence says whether consensus helped and what it cost in model calls (samples plus one, against one).  Every model and embedding call in your code, including any you added, is wrapped in an exception handler that prints a located message and a traceback.  On the no-code path, the same reading of your hand clusters and the same Try It sentence earn this row on equal terms, with every preset setting recorded in the readme in place of the exception handlers."
-    - weight: 18.88888888888889
+    - weight: 17
       description: "Writeup and Reproducibility"
       preemerging: "No readme, or one that cannot be followed."
       beginning: "A readme exists, but a reader could not rerun the three Practice runs from it."
       progressing: "The readme names your path and records the model, the package versions, config.json, and the commands well enough to rerun all three Parts.  On the no-code path: the Open WebUI version, every preset, and the spreadsheet."
       proficient: "As progressing, plus the three Try It sentences side by side with their call counts, the Learning Log, a pair log with at least two timestamped role swaps if you worked in a pair, and an AI-use disclosure."
-    - weight: 5.555555555555555
+    - weight: 10
       description: "Using the Draft Feedback"
       preemerging: The final submission does not mention the draft feedback
       beginning: The feedback is named, but the final work does not show the changes it prompted
       progressing: The final work shows some of the feedback applied, with a note naming the changes
       proficient: The final submission names the draft feedback that changed the work and shows the change in the code, configuration, evaluation, or writeup
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
+  first_draft:
+    description: "A complete attempt at Parts A to C with the readme started, scored 1 to 3 in each category. I return written feedback; use it in the final."
+    rubric:
+      - description: "Part A: Critique and Refine"
+        one: "No critique-and-refine run, or the critic's issues never reach the next draft."
+        two: "The loop runs, but no setting changed or the Try It run is missing."
+        three: "The Practice loop runs to a printed stop with a draft changing in response to a critique, one setting changed, and the Try It comparison."
+      - description: "Part B: Debate"
+        one: "No debate runs, or the program fails."
+        two: "A debate runs, but agents never see each other's answers, or no setting changed or no Try It run."
+        three: "The debate runs three agents for two rounds, combines by vote and judge, changes one setting, and runs the Try It question."
+      - description: "Part C: Consensus"
+        one: "No consensus run, or the program fails."
+        two: "Drafts are sampled but clustering or synthesis is missing, or no setting changed or no Try It run."
+        three: "Six drafts are clustered and synthesized from one representative per cluster with support counts, one setting changed, and the Try It run."
+      - description: "Readme started"
+        one: "No readme."
+        two: "A readme exists but a reader could not rerun the three Practice runs."
+        three: "The readme names the path and records model, versions, config, and commands for all three Parts."
+      - description: "Submitted on time"
+        one: "Submitted two or more days late, or not at all."
+        two: "Submitted up to one day late."
+        three: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Critique, Consensus, and the LLM Judge: One Loop, Three Uses"
       rlink: "Activities/liascript-critiqueconsensusjudge.md"
@@ -73,9 +102,7 @@ A model's first draft often looks fine until you check it against a list.  You c
 - **Part B: Debate.**  Three agents answer a question alone, then each reads the others' answers and answers again.  You combine the final answers by majority vote and by a judge agent.
 - **Part C: Consensus.**  One model answers the same question six times, the answers are grouped by meaning, and a synthesizer writes one answer from the groups.
 
-Each Part has a **Practice** run on a given input and a **Try It** run on a task you choose, beside a single model call, with one sentence on whether the pattern helped and what it cost in calls.  Your task can come from another course, a club, or your team's [final project]({{ site.baseurl }}/Projects/FinalProject).
-
-I give you each Part's specification, the code the Parts call, and the rubric.  You design the pattern code, write your tests, and plan the work.  The optional [Measuring Multi-Agent Patterns]({{ site.baseurl }}/Tutorials/MultiAgentMeasurement) tutorial reuses your code.
+Each Part has a **Practice** run on a given input and a **Try It** run on a task you choose, beside a single model call, with one sentence on whether the pattern helped and what it cost in calls.  Your task can come from another course, a club, or your team's [final project]({{ site.baseurl }}/Projects/FinalProject).  The optional [Measuring Multi-Agent Patterns]({{ site.baseurl }}/Tutorials/MultiAgentMeasurement) tutorial reuses your code.
 
 **Pair policy.**  You may do this lab in pairs: driver and navigator roles, a swap at least every 30 minutes, and a swap log.  You submit the same files, name each other, and earn the same grade.  You may work alone; say so in your readme.
 
@@ -83,14 +110,14 @@ I give you each Part's specification, the code the Parts call, and the rubric.  
 
 ## Two Hand-Ins
 
-The lab is worth 100 points in two hand-ins.  The [course schedule]({{ site.baseurl }}/) lists the date of each.
+The lab is worth 115 points in two hand-ins.  The [course schedule]({{ site.baseurl }}/) lists the date of each.
 
 | Hand-in | What you hand in | Points | Rubric |
 |---|---|---|---|
-| [Draft]({{ site.baseurl }}/Assignments/Draft) | A complete attempt at Parts A to C: each Practice run saved, and the readme started with your path, your plan, and the commands | 10 | All or nothing, on the draft page |
-| Final | The finished lab, with a note on how the draft feedback changed your work | 90 | The rubric rows above |
+| First draft | A complete attempt at Parts A to C: each Practice run saved, and the readme started with your path, your plan, and the commands | 15 | The first draft rubric below |
+| Final | The finished lab, with a note on how the draft feedback changed your work | 100 | The rubric rows above |
 
-A complete draft earns 10 points and an incomplete or late one earns zero.  I return written feedback, and the final is graded partly on how you used it.
+The first draft is scored 1 to 3 in five categories for 15 points; the usual late-work policy applies, and the final is graded partly on how you used the feedback I return.
 
 ---
 
@@ -251,21 +278,15 @@ Submit one ZIP.  The readme names your path at the top.
 | `lab4.py`, `run_c.py`, `practice_c.txt`, and `tryit_c.txt` (no-code: the Sampler and Synthesizer presets, the chats, and the Part C tab with your clusters) | Six samples, their clusters, the synthesis, your reading of the clusters, your changed setting, and the Try It comparison | Part C: Consensus (21) |
 | `test_lab.py` (code path), `AGENTS.md`, `opencode.json`, one gate transcript, `kanban/`, and `reviews/` | Your tests and the workbench, as evidence for the runs above | Evidence for the Part rows and Writeup and Reproducibility (17) |
 | A readme with your path, plan, model and package versions (`pip show requests sentence-transformers scikit-learn numpy`), the commands you ran and the container command, the three changed-setting lines, the three Try It sentences side by side with their call counts, the Learning Log, a pair log if you worked in a pair, and an AI-use disclosure (no-code: the Open WebUI version and every preset setting) | A reader could rerun everything | Writeup and Reproducibility (17) |
-| A note in the readme naming the draft feedback that changed your work and where the change shows | You used the feedback | Using the Draft Feedback (5) |
+| A note in the readme naming the draft feedback that changed your work and where the change shows | You used the feedback | Using the Draft Feedback (10) |
 
 ---
 
 ## Self-Check Before You Submit
 
-- [ ] My readme names my path, and my plan.
-- [ ] **Part A:** the loop ran to a printed stop, and my transcript shows a draft changing in response to a critique.
-- [ ] **Part B:** a three-agent, two-round debate ran, combined by majority vote and by the judge.
-- [ ] **Part C:** six samples were clustered and synthesized, and I wrote whether the clusters match my reading.
-- [ ] Each Part has one changed setting and one Try It run beside a single call, with call counts.
 - [ ] Code path: every model and embedding call sits inside a located exception handler.  No-code path: every preset setting is in the readme.
-- [ ] Versions, the container command, the Learning Log, the AI-use disclosure, and any pair log are in the readme.
-- [ ] The workbench files are committed, and my readme names the draft feedback that changed my work.
 
+---
 
 ## Learning Log
 

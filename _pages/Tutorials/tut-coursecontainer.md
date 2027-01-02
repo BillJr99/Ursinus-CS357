@@ -189,6 +189,97 @@ The container mounts `~/.ssh` read-only, so your host key works there too.
 > - `gh auth setup-git` makes `git push` over HTTPS use the same token, which replaces the credential-cache line above. Inside the container, either works.
 > - Never paste a token into chat or a file you commit. Print the variable name, never its value.
 
+# Part VI: The Agent in a Box
+
+Moved here from *Running Your Own AI* so the deck stays short.
+
+Optional, and nothing above assumes it.  The obvious next step is to let something *use* your model without supervision, and that changes the question from "can it?" to "what is it allowed to touch?"
+
+A coding agent reads your files, writes new ones, and runs commands on its own judgment.  The usual answer is to watch it and approve each step, which works until you get tired.  The better answer is to change what is reachable: put the agent in a container and decide two things in advance.
+
+1.  **Which folder it can see.**  One project directory, and nothing above it.  Files never handed to the box do not exist as far as the agent is concerned.
+2.  **Which model it can talk to.**  Ollama on your laptop, on the other side of a single address.  No API key, no request leaving your machine.
+
+Then the question becomes "what is the worst thing that can happen inside this box?"  That has an actual answer, and you chose it yourself.
+
+> **Why this is different from just being careful.**  Care is a thing you keep supplying.  A boundary is a thing you set once, and it holds while you are tired, distracted, or asleep.
+
+## What it looks like to run
+
+```bash
+docker build -t course-pi-ollama .
+docker run --rm -it --user "$(id -u):$(id -g)" \
+  --add-host=host.docker.internal:host-gateway \
+  -v "$PWD:/workspace" -w /workspace \
+  -e PI_OLLAMA_MODEL=llama3.2 course-pi-ollama
+```
+
+Or ask opencode to do it, from the folder holding the Dockerfile:
+
+```text
+Build the image in this folder as course-pi-ollama, then run it with --rm, my own
+uid and gid, host.docker.internal mapped to the host gateway, this folder mounted
+at /workspace as the working directory, and PI_OLLAMA_MODEL set to llama3.2.  Show
+me the command before you run it.
+```
+
+Ask for the command before the run.  A container invocation is mostly flags, and the flags are the whole lesson.  `--rm` throws the container away when you exit; the work stays, because it is in your project folder.
+
+## One thing that will trip you up
+
+Inside a container, `localhost` means *the container*, not your laptop, so an agent that dials `localhost:11434` is calling the wrong building.  Ollama also has to accept the call:
+
+```bash
+OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_HOST=0.0.0.0 ollama serve
+```
+
+Or ask opencode:
+
+```text
+Restart Ollama so it listens on all interfaces and serves an 8192-token context:
+OLLAMA_HOST=0.0.0.0 and OLLAMA_CONTEXT_LENGTH=8192.  Tell me first whether an
+ollama process is already running, because the old one has to stop first.
+```
+
+The agent setup refuses to start if the model has less than 8192 tokens of working memory, and Ollama hands out 4096 by default.  That refusal is deliberate.
+
+## The other thing it insists on
+
+The setup also will not start without a *skill* in your project, which the next session is about.  Download it and unzip it into `.agents/skills/` at the top of whatever project you point the agent at:
+
+```bash
+mkdir -p .agents/skills
+curl -fsSL -o smo.skill https://www.billmongan.com/Ursinus-CS357/files/small-model-orchestrator.skill
+unzip -q smo.skill -d .agents/skills/ && rm smo.skill
+ls .agents/skills/small-model-orchestrator/SKILL.md
+```
+
+Or ask opencode:
+
+```text
+Create a .agents/skills folder here, download
+https://www.billmongan.com/Ursinus-CS357/files/small-model-orchestrator.skill,
+unzip it into .agents/skills, delete the archive, and then confirm that
+.agents/skills/small-model-orchestrator/SKILL.md exists.  Tell me the exact path you find.
+```
+
+Make it report the path rather than say it succeeded.  You are looking for `SKILL.md` exactly one folder deep.  Some unzip tools add an extra folder named after the archive; if yours did, move the inner folder up one level.  On Windows, download it as `smo.zip` and use `Expand-Archive -Path smo.zip -DestinationPath .agents\skills`, because `Expand-Archive` refuses any other extension.
+
+## Where to go next
+
+The full build, every flag explained, and the honest accounting of what running as root costs you:
+
+- [One Script Instead of an Image, and What That Convenience Costs](https://www.billmongan.com/Ursinus-CS357/Tutorials/Shell)
+
+The files, ready to download:
+
+- [run-pi-ollama.sh](https://www.billmongan.com/Ursinus-CS357/files/pi-ollama/run-pi-ollama.sh), for macOS, Linux, and WSL
+- [run-pi-ollama.ps1](https://www.billmongan.com/Ursinus-CS357/files/pi-ollama/run-pi-ollama.ps1), for Windows PowerShell
+- [Dockerfile](https://www.billmongan.com/Ursinus-CS357/files/pi-ollama/Dockerfile), the version that never runs as root
+- [README.md](https://www.billmongan.com/Ursinus-CS357/files/pi-ollama/README.md), the quickstart with a troubleshooting table
+
+---
+
 ## Appendix: Updating Your Container
 
 When a newer course image is announced:

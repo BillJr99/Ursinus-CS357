@@ -202,6 +202,74 @@ The practice exercises and reflections here are optional.  You do not submit the
 
 *Societal:* The responsibility map you drew for your project has clear gaps: parties who bear some moral responsibility but no formal legal accountability.  Is this a feature or a bug of the way AI is regulated today?  What governance change would close the most important gap?
 
+# Part VI: Governance Frameworks and the Drafting Workshop
+
+Moved here from *Training Data, Bias, IP, Privacy, Governance, and the Cost of Inference* so the deck stays short.
+
+Optional, and not assumed by the parts above.  Part VI gave you the third-party test and the eight sections; this Extension names the control mechanisms a policy can point to and ends with the drafting exercises that produce two sections of your one-pager.
+
+## Alignment and Safety Controls in One Page
+
+Training gives you the model's intent, not its enforcement.  Enforcement comes from controls you add around the model, and they stack, like physical security at a building.
+
+| Control | Implementation cost | Bypass difficulty | What it covers |
+|---|---|---|---|
+| **System prompt constraints** | Very low | Low: prompt injection can bypass it | Broad but weak; sets intent without enforcing it |
+| **Output filtering** | Low | Medium: misses novel attacks | Specific patterns, such as PII or profanity |
+| **Input filtering** | Low-medium | Medium: novel attacks slip through | Known attack patterns |
+| **Sandboxed execution** | High | High: the agent cannot affect anything outside | Code and tool misuse |
+| **Human review queue** | Very high | Near-impossible: a human sees the output first | All high-risk outputs |
+
+A clause that relies only on a system-prompt sentence fails the third-party test, because nothing checks it.  Name the control that does.
+
+## Code Cell: Price a Tutoring Agent
+
+A cost section needs a number.  This script prices a hypothetical Ursinus College tutoring agent at 200 queries per day against a GPU rented by the hour.  Before you run it, predict which monthly figure is larger.  Then change `queries_per_day` until the two lines cross, and explain why the crossover depends on how fully the GPU is used.
+
+<!-- run: id=cs357-liascript-biasdata-2 viz=env -->
+```python
+# Cost model for Ursinus tutoring agent
+queries_per_day = 200
+system_prompt_tokens = 300   # input
+question_tokens = 100        # input
+answer_tokens = 250          # output
+
+price_input_per_million = 15.00   # GPT-4 class
+price_output_per_million = 60.00  # GPT-4 class (4x input)
+
+input_per_query = system_prompt_tokens + question_tokens
+output_per_query = answer_tokens
+
+cost_per_query = (
+    (input_per_query / 1_000_000) * price_input_per_million +
+    (output_per_query / 1_000_000) * price_output_per_million
+)
+
+daily_cost = queries_per_day * cost_per_query
+monthly_cost = daily_cost * 30
+print(f"Monthly API cost: ${monthly_cost:.2f}")
+
+# Local model: GPU runs 24/7 regardless of query volume
+gpu_cost_per_hour = 0.50
+monthly_gpu_cost = gpu_cost_per_hour * 24 * 30
+print(f"Monthly local GPU cost: ${monthly_gpu_cost:.2f}")
+```
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-biasdata-2) <!-- code-viz link -->
+
+## Drafting Workshop
+
+1.  *Draft the data-handling section.*  Write section 5 in full, enforceable prose: what the system collects, where each item lives, how long it is retained, which regulated categories it touches (FERPA, IRB), who can read it, and which log proves each claim.  *You've succeeded when:* an outside auditor could read it and determine, from your logs and configuration, whether any violation occurred, without asking you what you meant.
+
+2.  *Draft the cost and routing section.*  State which model tier each stage uses and why, the default position of the thinking dial, the per-session token or dollar budget and the parameter that enforces it, what you measure (kg CO$_2$eq per 1,000 queries, dollars per day, or both), who reads that number and how often, and the guard that keeps a cheaper query from becoming more queries.  *You've succeeded when:* the section names a model, a budget, a metric, an owner, a schedule, and a guard, each checkable from a file or a log.
+
+3.  *Structured peer review.*  Exchange drafts with another team.  Apply exactly two tests to every sentence: the third-party test, and the "who, specifically" test.  Return the draft with each failing sentence flagged and a concrete suggested revision.
+
+4.  *Red-team the letter against the intent.*  For the other team's cost section, devise one use that violates the policy's *intent* while complying with its *letter*.  The drafting team must then close the gap.
+
+5.  *Incident drill.*  Write the first three steps your team executes when a user reports your agent gave a harmful answer, with owners and timestamps.  *You've succeeded when:* a new team member could execute them correctly without asking anyone.
+
+---
+
 ## Further Reading
 
 - Vallor, S. *Technology and the Virtues: A Philosophical Guide to a Future Worth Wanting.*  Oxford University Press (2016).  The most accessible book-length argument for virtue ethics as an AI ethics framework.

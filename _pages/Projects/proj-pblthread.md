@@ -15,24 +15,30 @@ info:
   - To communicate effectively with a variety of audiences (technical peers, non-technical stakeholders, and the public) through multiple modalities (Goal 14)
   - To use the Ursinus Open Questions to assess the learning process throughout the semester, describing new understandings and specific areas of growth and skill development (Goal 15)
   rubric:
-  - weight: 35
+  - weight: 34
     description: Approach (applied at every thread milestone; scored on the individual milestone pages, not here)
     preemerging: The milestone artifact shows no evidence of a deliberate approach, decisions are unexplained and the work does not build on prior thread milestones
     beginning: An approach is described but is generic; the artifact does not connect to the stakeholder, the literature, or the team's stated problem
     progressing: The approach is deliberate and mostly connected, the artifact builds on prior milestones and cites its sources, with minor gaps in how alternatives were considered (Goals 11, 12)
     proficient: The approach is deliberate, documented, and cumulative, the artifact names the alternatives that were considered and why they were rejected, grounds its claims in the Stakeholder Brief and Literature Review, and shows a multi-disciplinary understanding of the problem it addresses (Goals 11, 12)
-  - weight: 35
+  - weight: 33
     description: Professionalism and Process (applied at every thread milestone; scored on the individual milestone pages, not here)
     preemerging: There is no evidence of team process, no meeting notes, no decision log, no role rotation, and missing signatures
     beginning: Some process artifacts exist but are incomplete, the decision log has gaps, or signatures are missing from a progress report
     progressing: The Team Playbook is followed with minor lapses, standups, decision log, meeting notes, role rotation, and all-member signatures are present, but one element is thin or late (Goal 13)
-    proficient: The Team Playbook is followed consistently, standup notes and the decision log are current, POGIL roles rotate on schedule, every progress report carries every member's signature, each team document names a primary author per section, and each team document's version or commit history shows a real drafting trajectory rather than a single late paste (Goal 13)
-  - weight: 30
+    proficient: The Team Playbook is followed consistently, standup notes and the decision log are current, project roles rotate on schedule, every progress report carries every member's signature, each team document names a primary author per section, and each team document's version or commit history shows a real drafting trajectory rather than a single late paste (Goal 13)
+  - weight: 28
     description: Product (applied at every thread milestone; scored on the individual milestone pages, not here)
     preemerging: The artifact is missing or does not meet the milestone's stated requirements
     beginning: The artifact meets some requirements but would not be usable by its intended audience without significant rework
     progressing: The artifact meets the milestone requirements and is appropriate for its intended audience, with minor gaps in polish or accessibility (Goal 14)
     proficient: The artifact meets all milestone requirements and communicates effectively with its intended audience, it is complete, well-organized, honest about its limitations, and would be presentable to the stakeholder as-is (Goal 14)
+  - weight: 5
+    description: "Submitted on time"
+    preemerging: "Not submitted before it closes, 10 days after the due date."
+    beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+    progressing: "Submitted up to one day late. The 10% late penalty also applies."
+    proficient: "Submitted on or before the due date and time."
   readings:
   - rtitle: 'Kuh, G. D. (2008).  High-Impact Educational Practices: What They Are, Who Has Access to Them, and Why They Matter.  Washington, DC: Association of American Colleges and Universities.'
     rlink: https://www.aacu.org/trending-topics/high-impact
@@ -63,7 +69,7 @@ tags:
 
 **Criteria:** Every milestone is evaluated on three dimensions, approach (was the work deliberate and grounded?), professionalism and process (did the team follow its playbook?), and product (does the artifact serve its audience?); see the rubric below for the full breakdown.
 
-> **Time budget.** About two to three hours per person each week whenever a milestone is open.  The survey and the charter are under an hour each, the stakeholder brief and the proposal run several hours, and the sprints are the largest block; each milestone page carries its own budget.
+> **Time budget.** About two to three hours per person each week whenever a milestone is open.  The survey and the charter are under an hour each, the stakeholder brief and the proposal run several hours, and the sprints are the largest block; the [Final Project milestone timeline]({{ site.baseurl }}/Projects/FinalProject#milestone-timeline) carries the sprint budget.
 
 ## Assignment Goals
 
@@ -157,7 +163,7 @@ Every artifact below has its own assignment or activity page.  The table is the 
 | 17 | **Gallery walk + peer review round 3** | Walk each other's work with SQR cards at the final studio. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 | 18 | **Final submission and Demo Day** | The final project is due on the last day of class, and teams present on final exam day: a technical demo, a non-technical stakeholder-facing segment, a disseminable artifact, and the Responsible AI Report on the team's own work. Demo Day is also the team's deliberate adjourning: the final reflection, contribution statements, and your professional portfolio artifact close the thread. | [Final Project]({{ site.baseurl }}/Projects/FinalProject) |
 
-Sprint 1 runs November 5 to 12, Sprint 2 November 12 to 24 and Sprint 3 November 24 to December 1. Send a private pulse at each deadline.
+The [Final Project milestone timeline]({{ site.baseurl }}/Projects/FinalProject#milestone-timeline) carries the sprint boundaries. Send a private pulse at each deadline.
 
 ---
 
@@ -197,12 +203,12 @@ The decision log is what the approach rubric dimension reads, and it ends the la
 
 ### Meeting Agenda and Notes Discipline
 
-- Until the midpoint revisit: every meeting has a written agenda posted **before** the meeting and notes posted **after** (the POGIL Recorder owns this). Notes capture decisions, action items with owners and dates, and open questions.
+- Until the midpoint revisit: every meeting has a written agenda posted **before** the meeting and notes posted **after** (the project Scribe owns this). Notes capture decisions, action items with owners and dates, and open questions.
 - After the revisit: agendas may be a single line, but decisions and action items are still logged. Sprint retrospectives always get full notes.
 
-### POGIL Role Rotation Cadence
+### Project Role Rotation Cadence
 
-Follow the [role rotation schedule]({{ site.baseurl }}/Projects/Teams) and document your roles in your contribution statement.
+Follow the [team role table and rotation schedule]({{ site.baseurl }}/Projects/Teams#roles) and document your roles in your contribution statement.
 
 ### Private Peer Pulse at Every Sprint Boundary
 
@@ -271,6 +277,7 @@ At each milestone you will find prompts keyed to these questions on that milesto
 
 | Description | Pre-Emerging (< 50%) | Beginning (50%) | Progressing (85%) | Proficient (100%) |
 |---|---|---|---|---|
-| Approach (applied at every thread milestone; scored on the individual milestone pages, not here) (35%) | The milestone artifact shows no evidence of a deliberate approach, decisions are unexplained and the work does not build on prior thread milestones | An approach is described but is generic; the artifact does not connect to the stakeholder, the literature, or the team's stated problem | The approach is deliberate and mostly connected, the artifact builds on prior milestones and cites its sources, with minor gaps in how alternatives were considered (Goals 11, 12) | The approach is deliberate, documented, and cumulative, the artifact names the alternatives that were considered and why they were rejected, grounds its claims in the Stakeholder Brief and Literature Review, and shows a multi-disciplinary understanding of the problem it addresses (Goals 11, 12) |
-| Professionalism and Process (applied at every thread milestone; scored on the individual milestone pages, not here) (35%) | There is no evidence of team process, no meeting notes, no decision log, no role rotation, and missing signatures | Some process artifacts exist but are incomplete, the decision log has gaps, or signatures are missing from a progress report | The Team Playbook is followed with minor lapses, standups, decision log, meeting notes, role rotation, and all-member signatures are present, but one element is thin or late (Goal 13) | The Team Playbook is followed consistently, standup notes and the decision log are current, POGIL roles rotate on schedule, every progress report carries every member's signature, each team document names a primary author per section, and each team document's version or commit history shows a real drafting trajectory rather than a single late paste (Goal 13) |
-| Product (applied at every thread milestone; scored on the individual milestone pages, not here) (30%) | The artifact is missing or does not meet the milestone's stated requirements | The artifact meets some requirements but would not be usable by its intended audience without significant rework | The artifact meets the milestone requirements and is appropriate for its intended audience, with minor gaps in polish or accessibility (Goal 14) | The artifact meets all milestone requirements and communicates effectively with its intended audience, it is complete, well-organized, honest about its limitations, and would be presentable to the stakeholder as-is (Goal 14) |
+| Approach (applied at every thread milestone; scored on the individual milestone pages, not here) (34%) | The milestone artifact shows no evidence of a deliberate approach, decisions are unexplained and the work does not build on prior thread milestones | An approach is described but is generic; the artifact does not connect to the stakeholder, the literature, or the team's stated problem | The approach is deliberate and mostly connected, the artifact builds on prior milestones and cites its sources, with minor gaps in how alternatives were considered (Goals 11, 12) | The approach is deliberate, documented, and cumulative, the artifact names the alternatives that were considered and why they were rejected, grounds its claims in the Stakeholder Brief and Literature Review, and shows a multi-disciplinary understanding of the problem it addresses (Goals 11, 12) |
+| Professionalism and Process (applied at every thread milestone; scored on the individual milestone pages, not here) (33%) | There is no evidence of team process, no meeting notes, no decision log, no role rotation, and missing signatures | Some process artifacts exist but are incomplete, the decision log has gaps, or signatures are missing from a progress report | The Team Playbook is followed with minor lapses, standups, decision log, meeting notes, role rotation, and all-member signatures are present, but one element is thin or late (Goal 13) | The Team Playbook is followed consistently, standup notes and the decision log are current, project roles rotate on schedule, every progress report carries every member's signature, each team document names a primary author per section, and each team document's version or commit history shows a real drafting trajectory rather than a single late paste (Goal 13) |
+| Product (applied at every thread milestone; scored on the individual milestone pages, not here) (28%) | The artifact is missing or does not meet the milestone's stated requirements | The artifact meets some requirements but would not be usable by its intended audience without significant rework | The artifact meets the milestone requirements and is appropriate for its intended audience, with minor gaps in polish or accessibility (Goal 14) | The artifact meets all milestone requirements and communicates effectively with its intended audience, it is complete, well-organized, honest about its limitations, and would be presentable to the stakeholder as-is (Goal 14) |
+| Submitted on time (5%) | Not submitted before it closes, 10 days after the due date. | Submitted two or more days late, before it closes. The 10% per day late penalty also applies. | Submitted up to one day late. The 10% late penalty also applies. | Submitted on or before the due date and time. |

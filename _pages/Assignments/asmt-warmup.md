@@ -56,7 +56,7 @@ I gave a couple of fun facts about myself in class, but I want to get to know yo
 
 ## Web Poll for Office Hours
 
-You will not be graded on this, but I want to set up my office hours so that everyone can make at least one of them.  Please [click here]({{ page.info.officehourspoll }}) and select every block in which you could attend at least 30 minutes given your schedule.  You may use a pseudonym or post anonymously if you wish.
+You will not be graded on this, but I want to set up my office hours so that everyone can make at least one of them.  Please [fill in the office hours poll]({{ page.info.officehourspoll }}) and select every block in which you could attend at least 30 minutes given your schedule.  You may use a pseudonym or post anonymously if you wish.
 
 ## Class Notebook
 
@@ -67,10 +67,10 @@ We will use an electronic shared notebook throughout the class.  You'll be able 
 Please read [the course syllabus]({{ site.baseurl }}).  Then **please include your answers to the following questions in your Canvas submission**:
 
 1.  What is the grade reduction per day for late work?
-2.  How does the flexible submission policy work, and how can you request an extension?
+2.  When does a late assignment close, and does an accommodation move that closing date?
 3.  When and where are my office hours, and how can you sign up for a one-on-one appointment?
 4.  Where on {{ page.info.chatname }} can you go to ask questions about the course?
-5.  How many classes may you miss before it affects your grade, according to the attendance policy?
+5.  How is a first draft scored, and what do you hand in with the final version about its feedback?
 
 ### Syllabus Quiz
 

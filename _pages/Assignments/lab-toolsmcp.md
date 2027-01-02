@@ -9,36 +9,65 @@ info:
   tilt:
     task: "Pick an existing MCP server, connect to it either from a short Python client (code route) or by prompting opencode to configure it for you (no-code route), and show the client discovering the server's tools and then calling one.  Sign in, where the server needs it, outside the chat, find where the credential landed, and narrow what the server is allowed to do."
     criteria: "I assess a working discover-then-invoke round trip, a clear account of where your credential lives and how you narrowed the server's reach, and a short writeup on what MCP standardizes and what you are trusting when you run someone else's tool definitions.  The full breakdown is in the rubric below."
-  points: 55
+  points: 65
   goals:
     - To connect a client to an existing MCP server and show tool discovery followed by a successful invocation
     - To say precisely what MCP standardizes that a hand-rolled tools list does not
     - To keep credentials out of the model's reach and out of the chat, and to name the trust question raised by running someone else's tool definitions
   rubric:
-    - weight: 27.272727272727273
+    - weight: 26
       description: "Credentials and Scope"
       preemerging: "A password, key, or token appears in the chat, the configuration file, the code, or the submission."
       beginning: "No secret is exposed, but the writeup does not say where sign-in happened or where the credential is stored."
       progressing: "The writeup says where sign-in happened (browser, device code, or not at all) and where the resulting credential is stored, and shows that it is absent from the configuration and the chat."
       proficient: "As progressing, plus one deliberate narrowing of the server's reach (read-only mode, a tool preset or allowlist, or a project-level rather than global configuration) with the tool list before and after.  A server that needs no sign-in earns this row by explaining why no credential exists and what a public endpoint implies, plus the same narrowing."
-    - weight: 36.36363636363637
+    - weight: 34
       description: "Understanding"
       preemerging: "No writeup questions answered."
       beginning: "The questions are answered in general terms that could describe any API."
       progressing: "The writeup says what MCP standardizes, names the trust question, and explains why the tool fired when it did."
       proficient: "As progressing, and each answer points at something in your own transcript or configuration rather than at the protocol in the abstract."
-    - weight: 27.272727272727273
+    - weight: 25
       description: "Writeup and Reproducibility"
       preemerging: "No writeup, or one that cannot be followed."
       beginning: "A writeup exists, but a reader could not repeat the connection from it."
       progressing: "The route, the server, the client or configuration, and the commands are recorded well enough to repeat."
       proficient: "Fully reproducible, with the route named at the top and an AI-use disclosure."
-    - weight: 9.090909090909092
+    - weight: 10
       description: "Using the Draft Feedback"
       preemerging: "The final submission does not mention the draft feedback."
       beginning: "The feedback is named, but the final work does not show the changes it prompted."
       progressing: "The final work shows some of the feedback applied, with a note naming the changes."
       proficient: "The final submission names the draft feedback that changed the work and shows the change in the writeup, the configuration, or the evidence."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
+  first_draft:
+    description: "A complete attempt at the credential, narrowing, and writeup work, scored 1 to 3 in each category. I return written feedback; use it in the final."
+    rubric:
+      - description: "Credential handling"
+        one: "A password, key, or token appears in the chat, the configuration, the code, or the submission."
+        two: "No secret is exposed, but the writeup does not say where sign-in happened or where the credential lives."
+        three: "The writeup says where sign-in happened and where the credential is stored, and shows it is absent from the configuration and the chat."
+      - description: "Scope narrowing"
+        one: "No narrowing of the server's reach is attempted."
+        two: "A narrowing is named but not shown with evidence."
+        three: "One deliberate narrowing is made and the tool list before and after is shown."
+      - description: "Writeup questions"
+        one: "No writeup questions answered."
+        two: "The questions are answered in general terms that could describe any API."
+        three: "Each answer points at something in your own transcript or configuration."
+      - description: "Reproducibility"
+        one: "The route cannot be followed."
+        two: "A reader could not repeat the connection from the writeup."
+        three: "The route, server, client or configuration, and commands are recorded well enough to repeat, with an AI-use disclosure."
+      - description: "Submitted on time"
+        one: "Submitted two or more days late, or not at all."
+        two: "Submitted up to one day late."
+        three: "Submitted on or before the due date and time."
   readings:
     - rtitle: "MCP: Connecting Agents to Tools and Your Obsidian Vault"
       rlink: "Activities/liascript-mcp.md"
@@ -61,15 +90,15 @@ By the end, you'll have a working connection to a real service, a transcript tha
 
 ## Three Deliverables
 
-This lab has three hand-ins, and the lab is worth 100 points in all. The [course schedule]({{ site.baseurl }}/) lists the date of each one. Each hand-in has its own rubric: the [Part 1 rubric]({{ site.baseurl }}/Assignments/ToolsMCPPart1) (35 points), the [first draft rubric]({{ site.baseurl }}/Assignments/Draft) (10 points, all or nothing), and the rubric rows above for the Part 2 final (55 points).
+This lab has three hand-ins, and the lab is worth 115 points in all. The [course schedule]({{ site.baseurl }}/) lists the date of each one. Each hand-in has its own rubric: the [Part 1 rubric]({{ site.baseurl }}/Assignments/ToolsMCPPart1) (35 points), the first draft rubric below (15 points), and the rubric rows above for the Part 2 final (65 points).
 
 | Deliverable | What you hand in | Points | Rubric |
 |---|---|---|---|
 | [Part 1]({{ site.baseurl }}/Assignments/ToolsMCPPart1) | A working connection: the tool list, then one successful call, and a question where the tool should not fire | 35 | MCP Round Trip, on the Part 1 page |
-| First draft | A complete attempt at the rest: the credential and narrowing evidence and the five writeup questions | 10 | All or nothing, on the first draft page |
-| Part 2 final | The revised writeup, with a short note on how the draft feedback changed the work | 55 | The rubric rows above |
+| First draft | A complete attempt at the rest: the credential and narrowing evidence and the five writeup questions | 15 | The first draft rubric below |
+| Part 2 final | The revised writeup, with a short note on how the draft feedback changed the work | 65 | The rubric rows above |
 
-The first draft is graded all or nothing: a complete attempt earns the 10 points, an incomplete or late draft earns zero. I return written feedback on it, and the final is graded partly on how you used that feedback. The rules are on the [first draft page]({{ site.baseurl }}/Assignments/Draft). Part 1 is the connection checkpoint; the draft and the final cover the rest of the lab.
+The first draft is scored 1 to 3 in five categories, for 15 points, and the usual late-work policy applies to it as to all work. I return written feedback on it, and the final is graded partly on how you used that feedback. Part 1 is the connection checkpoint; the draft and the final cover the rest of the lab.
 
 **Project tie-in.** Choose a server, and one tool it offers, that your team's outside partner or project track could use, and say in the writeup how connecting to it would help them. The connection is a first step toward the project, not a separate exercise.
 
@@ -162,11 +191,11 @@ You should see `mcp ok`.  Run the `source` line again in each new terminal, befo
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
 | Code: `mcp_client.py` and its full output.  No-code: the reviewed `opencode.json` and the exported session | Discovery, then a successful invocation, and a question where the tool did not fire | MCP Round Trip (35, Part 1) |
-| The first draft: a complete attempt at the credential and narrowing evidence and the five writeup questions | A complete attempt at the rest of the lab, submitted on time | First Draft (10, all or nothing) |
+| The first draft: a complete attempt at the credential and narrowing evidence and the five writeup questions | A complete attempt at the rest of the lab, submitted on time | First Draft Rubric (15) |
 | How you signed in, where the credential is stored (a file listing, not its contents), and the tool list before and after your narrowing | The credential is outside the chat and the config, and the server's reach is deliberate | Credentials and Scope (15) |
 | Answers to the five Part C questions | What MCP standardizes, what you are trusting, and why the tool fired | Understanding (20) |
 | A writeup with the route and the server named at the top, the commands you ran, and an AI-use disclosure | A reader could repeat your connection | Writeup and Reproducibility (15) |
-| The draft-feedback note (final) | What the draft feedback changed in the writeup, the configuration, or the evidence | Using the Draft Feedback (5) |
+| The draft-feedback note (final) | What the draft feedback changed in the writeup, the configuration, or the evidence | Using the Draft Feedback (10) |
 
 ---
 
