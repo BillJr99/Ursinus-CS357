@@ -254,7 +254,6 @@ gpu_cost_per_hour = 0.50
 monthly_gpu_cost = gpu_cost_per_hour * 24 * 30
 print(f"Monthly local GPU cost: ${monthly_gpu_cost:.2f}")
 ```
-@Pyodide.eval
 [Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-biasdata-2) <!-- code-viz link -->
 
 ## Drafting Workshop
