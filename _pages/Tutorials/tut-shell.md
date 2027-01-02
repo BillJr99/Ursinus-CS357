@@ -24,7 +24,7 @@ tags:
 
 Week 1 needs no container. You install OpenCode directly on your own machine, learn the shell it runs in, put Python and Git in place, and make a GitHub token. The single course container (opencode, Oh My Pi and herdr together) arrives with Local AI in session 5; the [Docker tutorial]({{ site.baseurl }}/Tutorials/Docker) covers it then.
 
-**Week 1, in order:** terminal, files and pipes, Python, Git and GitHub, environment variables, the Python the labs use, and OpenCode. Everything after OpenCode works is under **Later in the course**.
+**Week 1, in order:** terminal, files and pipes, Python, Git and GitHub, environment variables, the Python the labs use, and OpenCode. Everything after OpenCode is on the [Later in the course]({{ site.baseurl }}/Tutorials/ShellLater) page.
 
 Work through the sections in order and run every code block as you meet it. Each step says what to do, what you should see, and one line per failure with its fix.
 
@@ -131,7 +131,7 @@ python run_eval.py > out.txt 2> err.txt   # stdout and stderr separately
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-shell-3) <!-- code-viz link -->
 
-Memorize four names: `grep` searches text, `wc` counts, `sort` sorts, `find` locates files (`find . -name "*.json"`). Everything else can be looked up. In PowerShell they are `Select-String`, `Measure-Object -Line`, `Sort-Object` and `Get-ChildItem -Recurse`.
+Memorize four names: `grep` searches text, `wc` counts, `sort` sorts, `find` locates files (`find . -name "*.json"`). Everything else can be looked up. In PowerShell they are `Select-String`, `Measure-Object -Line`, `Sort-Object` and `Get-ChildItem -Recurse -Filter *.json`.
 
 > - Running the same command twice loses the first output: `>` truncates the file. Use `>>` when you mean to keep it, or name files by run number.
 > - Nothing in `out.txt` after a crash: the traceback went to the error stream. Use `2>` as well.
