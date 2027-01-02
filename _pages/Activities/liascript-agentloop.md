@@ -310,3 +310,4 @@ In this part, you will extend and stress-test the agent you just built (changing
 
 - Shunyu Yao et al. "ReAct: Synergizing Reasoning and Acting in Language Models."  *ICLR* (2023).  The pattern implemented today.
 - Melanie Mitchell.  *AI: A Guide for Thinking Humans*, Chapter 2.
+- [Agent Frameworks](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks): the same perceive-plan-act loop in a framework, and what the framework takes over.
