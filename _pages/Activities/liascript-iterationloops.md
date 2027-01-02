@@ -256,21 +256,21 @@ In Model 2, which single gate, had it existed, would have prevented the most dam
 
 ## 6.  The Seven Steps
 
-The Karpathy loop assumes a check already exists; often it does not.  The Gauntlet loop supplies the check by writing it first:
+The Karpathy loop assumes a check exists; often it does not.  The Gauntlet loop writes the check first:
 
 1.  **Parse the task.**  Write the objective, constraints, output format, and what must not change.
-2.  **Clear material fog.**  List every unresolved question that could change the result, and answer each one.
-3.  **Write the rubric.**  Turn the source of truth into criteria with a stable id, a pass condition, a verification method, and a materiality judgment.
+2.  **Clear material fog.**  List every unresolved question that could change the result, and answer it.
+3.  **Write the rubric.**  Turn the source of truth into criteria with a stable id, a pass condition, a verification method, and a materiality call.
 4.  **Generate Candidate 0.**  The strongest first attempt under the rubric.
-5.  **Critique adversarially.**  Attack the candidate against the rubric; tie every finding to a criterion.
-6.  **Revise.**  Fix every material defect inside the artifact, never by moving a criterion.
-7.  **Verify and stop.**  Re-score every criterion; stop when no material defect remains, or at the round limit.
+5.  **Critique adversarially.**  Attack the candidate against the rubric; tie each finding to a criterion.
+6.  **Revise.**  Fix every material defect in the artifact, never by moving a criterion.
+7.  **Verify and stop.**  Re-score every criterion; stop when no material defect remains, or at the limit.
 
 The full qualitative and quantitative forms are in [LLM Judges and promptfoo](https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMJudges#part-v-the-gauntlet-loop).
 
 ## 7.  The Rubric, Two Ways
 
-Step 3 makes the rest work, so write it in a file.  The quantitative form, as data, is one row per criterion:
+Step 3 makes the rest work, so write it in a file.  The quantitative form is one row per criterion:
 
 | ID | Criterion | Weight | Material |
 |---|---|---:|---|
@@ -285,7 +285,7 @@ Step 3 makes the rest work, so write it in a file.  The quantitative form, as da
 | K9 | A test per testing criterion | 2 | Yes |
 | N1 | Docstrings say Returns | 1 | No |
 
-The threshold is **0.85**.  Two rules keep either form honest: a non-material criterion may fail without blocking convergence, and the weighted score is a summary, not the stopping rule, so a candidate above the threshold with a material criterion failed has not converged.  The full `rubric.md` and `rubric.json` are in the same tutorial.
+The threshold is **0.85**.  Two rules keep either form honest: a non-material criterion may fail without blocking convergence, and the weighted score is a summary, not the stopping rule, so a candidate above the threshold with a material criterion failed has not converged.  The full forms are in the same tutorial.
 
 ## Model 3: One Gauntlet Round, From Prompt to Convergence
 
@@ -438,13 +438,13 @@ The same habit scales from one function to a whole app.  [From Requirements to D
 
 A loop that removes you from the gate entirely: the agent finishes, a script restarts it, and it keeps going while you sleep.  Each iteration begins with a fresh context window, and the memory lives on disk.
 
-The four unattended patterns (Ralph, autoresearch, gnhf, firstmate) are in [Orchestration Patterns, Handoff, and Production Operations](https://www.billmongan.com/Ursinus-CS357/Tutorials/OrchestrationPatterns#unattended-loops).  The five controls that must exist before you let a loop run itself:
+The four unattended patterns (Ralph, autoresearch, gnhf, firstmate) are in [Orchestration Patterns, Handoff, and Production Operations](https://www.billmongan.com/Ursinus-CS357/Tutorials/OrchestrationPatterns#unattended-loops); the five controls that must exist first:
 
 1.  A step budget, so a stuck loop cannot run up a bill.
-2.  An acceptance check the loop cannot edit: held-out tests, a metric, or a rubric kept outside the files it may touch.
+2.  An acceptance check the loop cannot edit: held-out tests, a metric, or a rubric outside its reachable files.
 3.  Per-step rollback on a dedicated branch, so a failed iteration leaves nothing behind.
-4.  Fresh context each iteration, with the state in `.ai/` and `git` rather than in a conversation.
-5.  A human gate before merge.  The loop may commit to its branch all night; it does not merge to `main`.
+4.  Fresh context each iteration, with state in `.ai/` and `git`, not in a conversation.
+5.  A human gate before merge; the loop may commit all night, but it does not merge to `main`.
 
 ### Auto mode, and the isolation it requires
 
