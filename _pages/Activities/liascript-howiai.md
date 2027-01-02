@@ -296,7 +296,7 @@ Pick `cs357-work` or your Project Thread repo:
 
 ## Further Reading
 
-- [`files/agent-templates/`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md), the full set of course templates: charter, kickoff prompt, decision log, RFC (request for comments) skeleton, and the personal-assistant layer.
+- [`files/agent-templates/`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md), the full set of course templates: charter, kickoff prompt, decision log, RFC (request for comments) skeleton, and the personal-assistant layer.  Compare your own charter and agent files with these after you have written them; they are an example, not a starting point.
 - [Docker, Containers, and the Course Container](https://www.billmongan.com/Ursinus-CS357/Tutorials/Docker#1-images-and-containers), running an agent in a container whose mounts and network you choose, which is the boundary the read-only vault mount here relies on
 - Obsidian: [obsidian.md](https://obsidian.md).  The vault is a folder; nothing here depends on the app.
 - Andrej Karpathy, [`llm-wiki.md`](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (gist, April 2026): the "LLM wiki" pattern in the author's own words.  A curated, linked knowledge base maintained *with* a model rather than retrieved *by* one: raw sources in, entity pages out, an `index.md` you can navigate without embeddings, and ingest/query/lint as the three standing prompts.
