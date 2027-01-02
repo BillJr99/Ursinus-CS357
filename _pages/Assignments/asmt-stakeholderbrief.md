@@ -116,6 +116,8 @@ Follow these phases as a team. Check the [course schedule]({{ site.baseurl }}/) 
 | 4. Brief handout and draft | I hand out the brief September 29. Use your interview to prepare the 2-3 page brief and interview packet. Disclose any tools you used. | September 29 to October 6 |
 | 5. Peer exchange and revision | Exchange SQR cards October 6, then revise and submit. | October 6 to 15 |
 
+> **Plan ahead.** Confirm a partner by September 22 and interview them by September 29. The one-on-one course interview is separate. Write your individual problem statement before drafting as a team. Exchange drafts October 6 and revise by October 15.
+
 ---
 
 ## Key Concepts
@@ -162,7 +164,9 @@ Switch partners every four minutes. Both of you answer “What is a problem you 
 
 ## Phase 2: Identify a Real Stakeholder and Make Contact
 
-Roster partners expect your message. If none fits, choose a named office or organization outside CS with someone you can interview; any office serving real users counts. If neither list below fits, ask me for an introduction and I will arrange one within a week.
+Roster partners expect your message. If none fits, choose a named office or organization outside CS with someone you can interview. Campus options include Disability and Access Services, the library, the Office of Sustainability, the Center for Writing and Speaking, Community Engagement/UCARE and Athletics operations. Any office serving real users counts.
+
+If neither list fits, ask me for an introduction. I’ll arrange one within a week. Other possibilities include the following.
 
 - **Campus offices:** sustainability, library, registrar, accessibility services, career services, admissions, facilities, dining
 - **Local organizations:** nonprofits, community centers, historical societies, food banks, small businesses, municipal offices
@@ -228,7 +232,11 @@ Use your follow-up to check your understanding and keep in touch with your partn
 > 2. Include a two-or-three sentence summary of the problem as you understood it, and ask them to correct anything you got wrong.
 > 3. Save their confirmation (or correction) for the interview packet.
 
-> **Paste into your submission.** Attach the interview packet as an appendix: your prep questions, notes, consent record and follow-up exchange.
+> **Paste into your submission.** The interview packet, attached to the brief as an appendix:
+> - the prep questions you wrote in advance (at least six)
+> - your interview notes, showing who asked and who answered
+> - the consent record: whether the partner agreed to be named, and which quotes you may use
+> - the follow-up exchange: your thank-you and summary, and the partner's confirmation or corrections
 
 ---
 
@@ -243,9 +251,13 @@ Write 2-3 pages with the six sections below. Every section names its primary aut
 5. **Candidate track fit.** In two or three sentences each, show how all three [Final Project]({{ site.baseurl }}/Projects/FinalProject) directions could work. Consider a Custom Agent Team, a Responsible AI Audit of an existing or proposed system and an Open-Source Agent the community could adopt. Keep the choice open.
 6. **What you don't yet know.** Concrete open questions: missing facts, unverified assumptions, and things only the literature (or a second conversation) can answer. Use the review to identify which questions still need evidence.
 
-Across those sections, the brief must also explain how you checked your understanding with the partner, name one assumption you changed or verified, and record team disagreements as possible questions for section 6. Use permitted quotes and check each claim against the packet.
+Across those sections, the brief must also explain how you checked your understanding with the partner, name one assumption you changed or verified, explain what each discipline misses, and record team disagreements as possible questions for section 6. Use permitted quotes and check each claim against the packet.
 
-> **Paste into your submission.** One PDF: the brief with all six sections and primary authors, the interview packet appendix, all members' signatures and the AI-use disclosure.
+> **Paste into your submission.** One PDF containing:
+> - the 2-3 page brief with all six sections, primary author named per section
+> - the interview packet appendix (the list above)
+> - all team members' typed signatures, re-affirming your charter
+> - an AI-use disclosure: what, if anything, was AI-assisted, with what tool, and how the team verified it
 
 ---
 
@@ -274,6 +286,12 @@ Phases 1 through 4 show how you identified and researched the problem; Phase 3 d
 | All team members' typed signatures, re-affirming your charter | That every member stands behind the submission | Writeup, Process, and Submission (20) |
 | AI-use disclosure (what, if anything, was AI-assisted, with what tool, and how the team verified it) | How the team used tools and checked their output | Writeup, Process, and Submission (20) |
 | Reflection prompt answers, written individually | What changed in your understanding | Writeup, Process, and Submission (completeness) |
+
+---
+
+## Self-Check Before You Submit
+
+- [ ] We separated what the partner told us from what we inferred, and recorded the constraints they named even where they are inconvenient for the system we want to build.
 
 ---
 
