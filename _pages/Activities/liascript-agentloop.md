@@ -14,6 +14,12 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 In the *Welcome: What Is AI, and What Is an Agent?* activity we placed systems on an agency spectrum; today we build the machinery that moves a system along it.  This module develops the **agent loop**, the control structure that turns a reactive language model into a goal-directed system.  We move from **intuition → the sense-think-act cycle → the ReAct pattern → a working agent loop in Python** against a local Ollama model.
 
+**Learning Goals:**
+- Explain what the sense-think-act cycle adds to a bare model call: state, a goal, and actions.
+- Read and write a ReAct trace of Thought, Action, and Observation steps.
+- Trace what the model actually sees in one request, and why every token in the window is processed again.
+- Build a minimal tool-using agent with a step budget, and say what the budget protects.
+
 ---
 
 ## Directions and Group Roles
