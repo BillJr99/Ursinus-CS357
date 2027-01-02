@@ -1,7 +1,7 @@
 {
  "course": "cs357",
  "site": "https://billjr99.github.io/Ursinus-CS357",
- "built": "2027-01-01 14:17",
+ "built": "2027-01-02 07:58",
  "examples": [
   {
    "id": "cs357-liascript-agentloop-1",
@@ -36,24 +36,10 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-biasdata.md",
-   "line": 339,
+   "line": 321,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-biasdata.md",
    "error": null,
    "steps": 21,
-   "modes": [
-    "run",
-    "explain"
-   ]
-  },
-  {
-   "id": "cs357-liascript-biasdata-2",
-   "viz": "env",
-   "lang": "python",
-   "page": "_pages/Activities/liascript-biasdata.md",
-   "line": 452,
-   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-biasdata.md",
-   "error": null,
-   "steps": 19,
    "modes": [
     "run",
     "explain"
@@ -985,6 +971,20 @@
    "steps": 11,
    "modes": [
     "run"
+   ]
+  },
+  {
+   "id": "cs357-liascript-biasdata-2",
+   "viz": "env",
+   "lang": "python",
+   "page": "_pages/Tutorials/tut-ethicalframeworks.md",
+   "line": 230,
+   "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/EthicalFrameworks",
+   "error": null,
+   "steps": 19,
+   "modes": [
+    "run",
+    "explain"
    ]
   },
   {
