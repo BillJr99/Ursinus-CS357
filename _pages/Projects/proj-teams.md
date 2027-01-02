@@ -135,7 +135,7 @@ One combined check, **ten minutes at the start of class**, for all teams, after 
 
 Before the check, every member's latest standup in the team note includes an **evidence line**: the "Since last time I" line, with a link to the commit, issue, or document that shows the work. The check also carries the private part described under the check-ins above, submitted by each member in Canvas.
 
-I mark each team **shown** or **not yet**, based on the running piece alone. The evidence lines and the private part are expected of every member, but they do not change the mark. The check carries **3 points**, all or nothing: shown earns all 3, not yet earns none. A not yet can be shown at the next class meeting, and then earns the points. What you show can be small; one piece that runs end to end is enough, but a slide about what you plan to build is not. For example:
+I mark each team **shown** or **not yet**, based on the running piece alone. The evidence lines and the private part are expected of every member, but they do not change the mark. The check carries **3 points**: shown earns all 3, not yet earns none. A not yet can be shown at the next class meeting, and then earns the points. What you show can be small; one piece that runs end to end is enough, but a slide about what you plan to build is not. For example:
 
 - **Direction A.** The monolith baseline answers one evaluation task end to end and prints a score on your drafted evaluation set.
 - **Direction B.** One cited finding from your evidence folder and one failure-mode candidate, with its source and the framework step it belongs to.

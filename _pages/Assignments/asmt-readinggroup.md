@@ -19,36 +19,42 @@ info:
     - "Facilitate a class discussion that draws out multiple perspectives and reaches a synthesis conclusion"
     - "Reflect in writing on what you learned from leading the discussion and how it connects to course material"
   rubric:
-    - weight: 20
+    - weight: 19
       description: "Reading or Event Selection: relevance and quality of the chosen source"
       preemerging: "The source is tangentially related to AI or so recent it has not been analyzed in credible outlets."
       beginning: "The source is relevant to AI but does not connect clearly to course themes or is a general news summary without depth."
       progressing: "The source is directly relevant to a course theme (probabilistic computing, responsible AI, agent design, societal impact, etc.), comes from a credible outlet, and has enough substance to support a ten-minute discussion."
       proficient: "The source is timely, substantive, credibly sourced, and connects to at least two course themes. The student contextualizes it within something the class has studied."
-    - weight: 20
+    - weight: 19
       description: "Summary and Framing (roughly three-minute presentation): quality of the student-led introduction"
       preemerging: "The summary reads the source aloud or is missing key context; the class does not know why the topic matters."
       beginning: "The summary conveys the main point but does not frame a tension or open question for discussion."
       progressing: "The summary accurately conveys the source's main argument, identifies the relevant tension or question, and closes with a clear framing that sets up the discussion questions."
       proficient: "The summary is concise and engaging, draws on at least one concrete example or data point from the source, and situates the topic within the course arc in a way that makes students want to engage."
-    - weight: 20
+    - weight: 19
       description: "Discussion Questions: quality and depth of the three to five questions"
       preemerging: "Questions are yes/no, recall-only, or so broad ('Is AI good or bad?') that they cannot generate structured discussion."
       beginning: "Questions are open-ended but do not scaffold from comprehension to analysis; most require no course knowledge to answer."
       progressing: "Three to five questions progress from 'What did the source say?' through 'What does this imply?' to 'What should we do or think about it?', and at least one question requires course-specific knowledge to answer well."
       proficient: "Questions are well-sequenced, one explicitly connects to a concept from course readings or labs, and the final question invites students to take and defend a position."
-    - weight: 20
+    - weight: 19
       description: "Discussion Facilitation: effectiveness of leading the class discussion"
       preemerging: "The student reads questions aloud and waits; the discussion stalls or is dominated by one or two voices."
       beginning: "The student follows up on some responses but does not redirect tangents or synthesize across contributions."
       progressing: "The student draws out quieter participants, redirects off-topic contributions, connects two or more student responses to each other, and closes the discussion with a one-sentence synthesis."
       proficient: "The student demonstrates active listening throughout, explicitly builds on prior student contributions ('Building on what X said...'), and the closing synthesis captures real tension or insight from the discussion, not just a restatement of the source."
-    - weight: 20
+    - weight: 19
       description: "Reflection Write-Up: quality of the 300-500 word post-discussion reflection"
       preemerging: "The reflection is a plot summary of the source or missing."
       beginning: "The reflection describes what happened but does not analyze why the discussion went the way it did."
       progressing: "The reflection identifies one thing that went well, one thing to do differently, and connects the discussion's main insight to a specific concept from the course (naming the lecture, activity, or reading it connects to)."
       proficient: "The reflection is analytically sharp: it identifies a moment where the discussion revealed a real disagreement, explains what underlying assumption drove the disagreement, and states what the student now thinks about that assumption."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
 ---
 
 ## How a Session Runs

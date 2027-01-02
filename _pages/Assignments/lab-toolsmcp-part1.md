@@ -13,13 +13,19 @@ info:
   goals:
     - To connect a client to an existing MCP server and show tool discovery followed by a successful invocation
   rubric:
-    - weight: 100
+    - weight: 95
       description: "MCP Round Trip"
       preemerging: "No MCP server is connected, or the connection is configured but never used."
       beginning: "A server is connected and some output is shown, but the transcript does not show discovery and invocation as separate steps."
       progressing: "A transcript shows the client listing the server's tools and then one successful call with its result."
       proficient: "As progressing, plus one input or question that should not need the tool, with evidence that the tool was not called for it.  On the code route the evidence is the client's own output; on the no-code route it is the exported opencode session, where each tool call appears as its own entry."
 
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
 tags:
   - lab
 

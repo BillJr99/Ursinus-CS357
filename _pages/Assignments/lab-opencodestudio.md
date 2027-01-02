@@ -15,18 +15,24 @@ info:
     - To write a system prompt and agent contract that specify role, goal, tools, format, and guardrails, including confirmation gates named for the specific irreversible actions of your own project
     - To configure an opencode project so that the tool asks before every command except git, and so that it loads the charter and the project memory into every session
   rubric:
-    - weight: 75
+    - weight: 72
       description: "The Instruction Layer: Project Wiring, Charter, Contract, and System Prompt"
       preemerging: No charter or agent contract is submitted, or the files are the course templates with the angle-bracket placeholders still in them
       beginning: A charter and an AGENTS.md exist, but the values are listed rather than ranked, the definition of success is a sentiment rather than a check, or no guardrail names an action
       progressing: The charter states a mission, five ranked values, and a definition of success, and AGENTS.md states zones as paths, but opencode.json does not ask before non-git commands, or at least one retained rule has no realistic enforcement path
       proficient: "opencode.json asks before every command except git, names CHARTER.md and .ai/MEMORY.md in its instructions array, and defines the agent whose prompt field points at system_prompt.txt, with transcripts showing a non-git command stopping to ask and a git command not stopping; CHARTER.md states a one-sentence mission, five ranked values, a definition of success another student could check without asking you, the workspace zones as paths, and a git policy; AGENTS.md requires reading the charter and the memory file before acting; the contract and system prompt specify role, goal, tools, format, and guardrails, with at least two confirmation gates written as the specific irreversible actions of this project (named paths, named commands) rather than as categories; and every template section that was deleted is listed with a one-line reason, because a rule nobody enforces is worse than no rule"
-    - weight: 25
+    - weight: 23
       description: Writeup, Reflection, and Submission
       preemerging: An incomplete submission is provided
       beginning: The artifact and files are submitted, but not according to the directions in one or more ways
       progressing: The submission follows the directions with a minor omission, with at least superficial responses to the reflection prompts
       proficient: "The submission contains every deliverable in the stated layout; the readme names the artifact route taken and lists every template section deleted with its reason; the model name and the opencode version are recorded; and every reflection answer cites a specific line from your own transcript, session log, or scored rubric rather than restating the prompt"
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log; Section 2c is the plan mode Part 4 starts in, and Part IIb is the gate Part 3 builds"
       rlink: "Activities/liascript-codingagents.md"

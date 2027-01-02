@@ -26,7 +26,7 @@ info:
       beginning: An approach is described but is generic or unjustified, design decisions are asserted rather than argued, the direction's evidence of rigor is attempted but incomplete (an evaluation without a baseline, a framework applied superficially, a gap asserted without evidence), or the connection to the stakeholder problem is nominal
       progressing: The approach is deliberate and mostly sound, major design decisions are justified with reference to course patterns or evidence, the direction's rigor requirement is substantially met (baseline comparison with metrics, systematic framework application with citations, or verified gap with linked evidence), and the project builds on the Stakeholder Brief and Literature Review, with minor gaps in how alternatives were considered or in the failure analysis
       proficient: The approach is deliberate, documented, and defensible, every major decision names the alternative that was rejected and the course pattern, principle, or evidence that motivated the choice; the direction's rigor requirement is fully met (Direction A - a fixed evaluation set compared against a monolith baseline with at least three failure modes documented from transcripts and at least one mitigation re-measured; Direction B - every major framework step yields a specific, cited finding with at least three mechanistic failure modes distinguishing materialized from foreseeable risks; Direction C - an independently verifiable ecosystem gap with named alternatives, a one-sentence minimum viable scope, and at least three non-trivially specified property tests); and the work is explicitly grounded in the Stakeholder Brief, Literature Review, and the partner's stated needs (Goals 11, 12)
-    - weight: 16
+    - weight: 15
       description: Process and Professionalism, meetings, communication, project management, check-ins, charter adherence
       preemerging: There is no evidence of team process (no meeting agendas or notes, no decision log, no role rotation, and missing check-ins and signatures), and neither evidence of partner outreach nor a request for help
       beginning: Some process artifacts exist but are spotty, and the team documents partner outreach but leaves the initial problem or feedback plan unclear
@@ -56,30 +56,36 @@ info:
       beginning: Identifies only a single approach for solving the problem that does apply within a specific context.
       progressing: Identifies multiple approaches for solving the problem, only some of which apply within a specific context.
       proficient: Identifies multiple approaches for solving the problem that apply within a specific context.
-    - weight: 7
+    - weight: 6
       description: "Propose Solutions/Hypotheses (AAC&U VALUE Problem Solving); here, your proposal and its design decisions"
       preemerging: Proposes a solution/hypothesis that is difficult to evaluate because it is vague or only indirectly addresses the problem statement.
       beginning: Proposes one solution/hypothesis that is "off the shelf" rather than individually designed to address the specific contextual factors of the problem.
       progressing: "Proposes one or more solutions/hypotheses that indicates comprehension of the problem. Solutions/hypotheses are sensitive to contextual factors as well as the one of the following: ethical, logical, or cultural dimensions of the problem."
       proficient: "Proposes one or more solutions/hypotheses that indicates a deep comprehension of the problem. Solution/hypotheses are sensitive to contextual factors as well as all of the following: ethical, logical, and cultural dimensions of the problem."
-    - weight: 7
+    - weight: 6
       description: "Evaluate Potential Solutions (AAC&U VALUE Problem Solving); here, your pre-mortem, decision log, and rejected alternatives"
       preemerging: "Evaluation of solutions is superficial (for example, contains cursory, surface level explanation) and includes the following: considers history of problem, reviews logic/reasoning, examines feasibility of solution, and weighs impacts of solution."
       beginning: "Evaluation of solutions is brief (for example, explanation lacks depth) and includes the following: considers history of problem, reviews logic/reasoning, examines feasibility of solution, and weighs impacts of solution."
       progressing: "Evaluation of solutions is adequate (for example, contains thorough explanation) and includes the following: considers history of problem, reviews logic/reasoning, examines feasibility of solution, and weighs impacts of solution."
       proficient: "Evaluation of solutions is deep and elegant (for example, contains thorough and insightful explanation) and includes, deeply and thoroughly, all of the following: considers history of problem, reviews logic/reasoning, examines feasibility of solution, and weighs impacts of solution."
-    - weight: 6
+    - weight: 5
       description: "Implement Solution (AAC&U VALUE Problem Solving); here, the sprints and the artifact they produced"
       preemerging: Implements the solution in a manner that does not directly address the problem statement.
       beginning: Implements the solution in a manner that addresses the problem statement but ignores relevant contextual factors.
       progressing: Implements the solution in a manner that addresses multiple contextual factors of the problem in a surface manner.
       proficient: Implements the solution in a manner that addresses thoroughly and deeply multiple contextual factors of the problem.
-    - weight: 6
+    - weight: 5
       description: "Evaluate Outcomes (AAC&U VALUE Problem Solving); here, your evaluation, limitations, and what you would do next"
       preemerging: Reviews results superficially in terms of the problem defined with no consideration of need for further work.
       beginning: Reviews results in terms of the problem defined with little, if any, consideration of need for further work.
       progressing: Reviews results relative to the problem defined with some consideration of need for further work.
       proficient: Reviews results relative to the problem defined with thorough, specific considerations of need for further work.
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
   readings:
     - rtitle: "Agent Teams"
       rlink: "../Tutorials/AgentTeams"
@@ -135,7 +141,7 @@ The milestones run in the sequence below, and the [course schedule]({{ site.base
 | Intra-team check-in 2 | A private check-in to me, due at the *Project Groups* session, before the proposal | - |
 | Proposal | The proposal, with direction declared, stakeholder grounding, and an AI-use disclosure | **25 / 100** |
 | Sprints 1, 2, and 3 | Rotating roles, a runnable increment (or evidenced stage checkpoint) at every sprint boundary, and a **partner feedback pass at every boundary**. At each boundary, send the partner one result they can inspect and ask what they would change; record the response, your decision, and the owner. Keep the private peer pulse separate. | 10 each |
-| Sprint check | One combined ten-minute check at the start of class at the *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* session: a member I pick at random shows one thing running (Direction B: one cited finding), and the Coordinator says what is next and what is blocking.  Marked shown or not yet.  See [Sprint Check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) | 3 points, all or nothing, within Final Project and Project Thread Milestones |
+| Sprint check | One combined ten-minute check at the start of class at the *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* session: a member I pick at random shows one thing running (Direction B: one cited finding), and the Coordinator says what is next and what is blocking.  Marked shown or not yet.  See [Sprint Check]({{ site.baseurl }}/Projects/Teams#7-sprint-check) | 3 points, shown earns all 3 and not yet earns none, within Final Project and Project Thread Milestones |
 | Cross-team proposal critique | Exchange proposals at the Project Sprint session. | - |
 | Gallery walk and peer review (SQR cards) | The gallery walk at *Project Studio and Gallery Walk* | - |
 | Partner final review | **December 1.** Share a working demonstration or accessible walkthrough with your partner for review on December 1. Ask whether the result meets the initial success criterion and what remains unresolved. | - |
@@ -158,7 +164,7 @@ Start from the work you already have.  Bring the stakeholder's problem to each s
 
 I grade your process as much as your product.  Keep evidence of your meetings, decisions, check-ins and partner feedback, including what failed.  Your grade has three parts. I assess team output, individual contribution and individual understanding.
 
-- **Team output** combines the proposal (2.5 for the draft and 22.5 for the revision), three sprint checkpoints (10 each) and the final submission with Demo Day (45). The rubric below applies to those final 45 points.  The rubric has two halves: four **course families** (Approach, Process and Professionalism, Product, and the [Responsible AI Report](#the-responsible-ai-report-required-in-every-direction)) worth 60% of it, and six **problem-solving criteria** worth 40% of it, described next.
+- **Team output** combines the proposal (15 for the draft and 25 for the revision), three sprint checkpoints (10 each) and the final submission with Demo Day (45). The rubric below applies to those final 45 points.  It holds four **course families** (Approach, Process and Professionalism, Product, and the [Responsible AI Report](#the-responsible-ai-report-required-in-every-direction)) worth 59% of it, six **problem-solving criteria** worth 36% of it, described next, and a **Submitted on time** row worth 5%.
 - **Individual contribution**: every student must be **primary author of at least one section or component** of every team deliverable, named in the document, and editable by teammates.  Your primary-author sections, check-in record, and role-rotation history are your contribution evidence.  Riding along is not a strategy, and neither is doing everything yourself.
 - **Individual understanding** is assessed through the **Demo Day question-and-answer** and your **individual reflection**: can you explain and defend any part of the work, including parts you did not primarily author?
 

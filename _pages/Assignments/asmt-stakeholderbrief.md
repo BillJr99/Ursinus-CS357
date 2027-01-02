@@ -9,37 +9,72 @@ info:
   tilt:
     task: "Anchor your team in the outside partner confirmed in your charter: interview them, then write a 2-3 page brief with six required sections that frames the problem in the partner's own terms."
     criteria: "I grade this on the issue in the partner's own terms, at least two disciplinary perspectives that actually interact, a documented partner interview, and an account of what you do not yet know.  See the rubric below for the full breakdown."
-  points: 90
+  points: 100
   goals:
     - To identify and research an issue, question, or practical problem through the team's outside partner, learning their problem in their own terms (Goal 11)
     - To develop a multi-disciplinary understanding of the problem, naming the disciplinary perspectives involved and how each frames what a solution would mean (Goal 12)
     - To conduct a professional, well-prepared, listen-and-learn partner interview with appropriate consent and follow-up etiquette
     - To translate a stakeholder's account into a problem statement that an agent system could address, honestly scoped by what the team does not yet know
   rubric:
-    - weight: 30
+    - weight: 26
       description: Problem Identification and Research Grounding (Goal 11)
       preemerging: No outside partner is identified or interviewed, or the problem is the team's own idea with no partner behind it
       beginning: An outside partner is named but the issue is described in the team's words rather than the partner's, or the brief shows no preparation research about the partner's context
       progressing: The outside partner was interviewed and the issue is presented in their terms with supporting context, but the problem statement stops at the first framing rather than the problem behind it, drifts from the interview, or is too broad to act on
       proficient: The brief presents a real, named-with-consent outside partner, grounded in research about their context; the issue appears in the partner's own terms (at least two direct quotes or close paraphrases from the interview); the problem statement reaches the problem behind the stated problem, is specific, traceable to the interview, and framed as something an agent system could plausibly address; the "what we don't yet know" section names concrete open questions (Goal 11)
-    - weight: 30
+    - weight: 25
       description: Multi-Disciplinary Understanding (Goal 12)
       preemerging: The brief treats the problem as purely technical, with no disciplinary perspective beyond CS
       beginning: One non-CS perspective is name-checked ("this is also an education problem") without any account of how that discipline sees the issue
       progressing: At least two disciplinary perspectives are identified with a plausible account of each, but the brief does not connect them, the perspectives sit in separate paragraphs without interaction
       proficient: The brief names at least two disciplinary perspectives beyond CS involved in the problem, explains what each discipline notices that the others miss (including what would count as evidence or success in that discipline), and identifies at least one point where the perspectives are in tension, a place where the eventual project will have to choose (Goal 12)
-    - weight: 20
+    - weight: 17
       description: Interview Quality
       preemerging: No partner interview is documented
       beginning: An interview took place but was unprepared or is missing its consent record
       progressing: The interview followed the protocol with a minor gap such as a missing follow-up thank-you
       proficient: "The packet shows researched prep questions written in advance, a listen-and-learn record in which the partner talks more than the interviewers, explicit consent to be named (or anonymization), and a follow-up message with the partner's confirmation or corrections"
-    - weight: 20
+    - weight: 17
       description: Writeup, Process, and Submission
       preemerging: An incomplete submission is provided
       beginning: The brief is submitted but misses the length or required sections, or lacks per-section primary authors or signatures
       progressing: The brief is complete and well-organized with all Project Thread process elements present, with a minor omission such as a thin track-fit section covering fewer than all three final-project tracks
       proficient: The 2-3 page brief contains all required sections including a candidate track fit that works for all three final-project tracks; every section names its primary author and every member is primary author of at least one section; the submission carries all members' signatures (Goals 13, 14)
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
+  first_draft:
+    description: "A complete attempt at the brief and interview packet, scored 1 to 3 in each category. I return written feedback; use it in the revision."
+    rubric:
+      - description: "Partner interview"
+        one: "No partner is named or interviewed."
+        two: "A partner is named but the interview is undocumented or unprepared."
+        three: "The packet shows prepared questions, a listen-and-learn record, consent, and a follow-up."
+      - description: "Problem in the partner's terms"
+        one: "The issue is the team's own framing."
+        two: "The partner is quoted or paraphrased, but the problem statement stops at the first framing."
+        three: "At least two direct quotes or close paraphrases carry the issue in the partner's terms, and the statement reaches the problem behind it."
+      - description: "Disciplinary perspectives"
+        one: "Only computer science is considered."
+        two: "A second discipline is named but not engaged."
+        three: "At least two disciplines beyond computer science are explained, including what each counts as evidence or success, and one point of tension."
+      - description: "Open questions"
+        one: "Nothing says what the team does not know."
+        two: "Open questions are named but generic."
+        three: "Concrete open questions and the weakest evidence are named, scoped by what the team does not yet know."
+      - description: "Submitted on time"
+        one: "Submitted two or more days late, or not at all."
+        two: "Submitted up to one day late."
+        three: "Submitted on or before the due date and time."
   readings:
     - rtitle: "The Project Thread (semester map, team playbook, and assessment philosophy)"
       rlink: "../Projects/PBLThread"
@@ -55,7 +90,7 @@ tags:
 
 ---
 
-**First draft, September 29 to October 6.** Submit the full brief and interview packet. A [complete attempt]({{ site.baseurl }}/Assignments/Draft) earns 10 points. An incomplete or missing draft earns zero. I will return written feedback. The revision opens when the draft is due and closes October 15 for 90 points. Include a short note explaining what you changed and why. The ten-day late window does not extend the revision deadline.
+**First draft, September 29 to October 6.** Submit the full brief and interview packet. The first draft rubric below scores it 1 to 3 in five categories, for 15 points. I will return written feedback. The revision opens when the draft is due and closes October 15 for 100 points. Include a short note explaining what you changed and why. The ten-day late window does not extend the revision deadline.
 
 In this Project Thread milestone, your team interviews its outside partner, learns their problem, and writes a 2-3 page Stakeholder Brief that states it in the partner's own words.  Your team names that partner in its charter; every team works with a real outside partner.
 

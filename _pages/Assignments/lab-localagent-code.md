@@ -561,6 +561,6 @@ after accuracy.
 
 Keep it to one change: an agent asked to fix a failure will improve the prompt, harden the parser, and raise the budget at once.
 
-**The first draft.**  Hand in a complete attempt at the whole lab (`part0/`, `agent.py`, `config.json`, `task_set.py`, `evaluate.py`, `results.csv`, the failure transcript, the readme).  A complete attempt earns 10 points; an incomplete or late draft earns zero.  I return written feedback.
+**The first draft.**  Hand in a complete attempt at the whole lab (`part0/`, `agent.py`, `config.json`, `task_set.py`, `evaluate.py`, `results.csv`, the failure transcript, the readme).  The first draft rubric on the main page scores it 1 to 3 in five categories, for 15 points.  I return written feedback.
 
 **Part 2.**  Revise the persona, evaluation, and writeup using the draft feedback, and add a note naming the feedback that changed the work.  Then go to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/LocalAgent#self-check-before-you-submit) on the main page.

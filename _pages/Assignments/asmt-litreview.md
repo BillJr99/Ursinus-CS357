@@ -9,37 +9,72 @@ info:
   tilt:
     task: "Annotate two or three sources individually. Compare findings across disciplines in a five-page scholarly literature review, then revise it using feedback."
     criteria: "I grade this on faithful summaries in your own words, specific credibility assessments, relevance tied to the problem statement, a required span of at least two disciplinary perspectives, a gap that follows from the sources, and an honest account of what the evidence changes about your proposed plan.  The rubric below has the details."
-  points: 90
+  points: 100
   goals:
     - To research the team's stakeholder problem through published sources, assessing each source's credibility and relevance to the problem statement (Goal 11)
     - To build a multi-disciplinary understanding of the problem by drawing sources from at least two disciplinary perspectives, including the stakeholder's own discipline (Goal 12)
     - To synthesize individually gathered sources into a team-level account of what is known and the specific gap the project addresses, and to carry that account back into the project plan as a stated confirmation, revision, or risk
     - To practice information literacy, finding, reading, and critically evaluating scholarly and technical sources
   rubric:
-    - weight: 40
+    - weight: 34
       description: Individual Annotations, Summary, Credibility, and Relevance (Goal 11)
       preemerging: Annotations are missing, or are copied abstracts rather than the student's own account
       beginning: Two to three sources are listed but annotations summarize only, with no credibility assessment or no connection to the team's problem statement, or the required source types (at least one scholarly; at least one from the stakeholder's discipline across the set) are not met
       progressing: Each annotation contains a summary, a credibility assessment, and a relevance statement, but at least one element is thin, a credibility assessment that says "peer-reviewed, so credible" or a relevance claim that does not mention the stakeholder's problem
       proficient: Each of the student's 2-3 annotations contains a faithful summary in the student's own words, a specific credibility assessment (venue, method, funding or incentive, recency, and what the source can and cannot support), and a relevance statement that ties the source to a named element of the team's problem statement; at least one source is scholarly and technical documentation is used appropriately where included (Goal 11)
-    - weight: 20
+    - weight: 17
       description: Disciplinary Breadth (Goal 12)
       preemerging: All sources are from a single perspective, or the stakeholder's discipline is absent from the team's combined review
       beginning: A second discipline appears in the source list but the annotations do not engage with how that discipline frames the problem
       progressing: The combined review spans two disciplinary perspectives including the stakeholder's discipline, and annotations engage each field's framing, but the perspectives never meet, no annotation or synthesis paragraph notes where the fields agree, disagree, or measure differently
       proficient: The team's combined review spans at least two disciplinary perspectives, at least one source comes from the stakeholder's discipline, and the writing shows the perspectives interacting, at least one explicit observation of where the disciplines converge, conflict, or define success differently, and what that means for the project (Goal 12)
-    - weight: 25
+    - weight: 22
       description: Team Synthesis and Gap Identification (Goals 11, 12)
       preemerging: No synthesis is submitted, or it is a list of the annotations restated
       beginning: The synthesis connects some sources to each other but not to the problem statement, or names no gap
       progressing: The five-page literature review connects the sources to the problem statement and proposes a gap, but the gap is generic ("more work is needed") or is not actually supported by the reviewed sources, or the account of what the evidence changes about the proposed plan is present but perfunctory
       proficient: The five-page literature review, with a named primary author, weaves the team's sources into a coherent account of what is known about the stakeholder's problem, states the specific gap the project addresses, shows that the gap follows from the reviewed sources (what exists, what is missing, why it matters to the stakeholder), states explicitly what the evidence confirms, complicates, or changes about the plan the team proposed (naming the affected element of the planned proposal, and where nothing changed, saying why the sources leave the plan standing), and honestly notes where the team's sources are weakest (Goals 11, 12)
-    - weight: 15
+    - weight: 12
       description: Information Literacy, Process, and Submission
       preemerging: An incomplete submission is provided
       beginning: Citations are incomplete or unformatted, search strategies are undocumented, or the Project Thread signatures are missing
       progressing: Citations are complete and consistent and the submission includes all process elements, with a minor gap such as an undocumented search strategy for one source
       proficient: Every source has a complete, consistently formatted citation; each annotation notes how the source was found (database, search terms, or citation chain); the submission carries all members' signatures and names the synthesis's primary author; every citation was verified against the actual source
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
+  first_draft:
+    description: "A complete attempt at the team literature review draft, scored 1 to 3 in each category. I return written feedback; use it in the revision."
+    rubric:
+      - description: "Sources and citations"
+        one: "Fewer than two sources, or citations are missing."
+        two: "Two or three sources are cited, but a citation is incomplete or a link does not resolve."
+        three: "Every source has a complete, consistent citation and a working link or DOI."
+      - description: "Summary and credibility"
+        one: "Sources are listed without a summary or a credibility assessment."
+        two: "Each source is summarized, but the credibility assessment is thin or restates the abstract."
+        three: "Each annotation summarizes the source in the student's own words and assesses venue, method, funding or incentive, recency, and limits."
+      - description: "Relevance and breadth"
+        one: "Sources are not tied to the team's problem or come from one discipline."
+        two: "Sources are tied to the problem, but the set spans one discipline or the stakeholder's field is missing."
+        three: "Annotations tie each source to the problem statement, and the team set spans at least two disciplines including the stakeholder's."
+      - description: "Synthesis and gap"
+        one: "No synthesis or gap is drafted."
+        two: "A synthesis is drafted, but it restates the annotations or names no gap."
+        three: "The draft weaves the sources into an account of what is known and names a specific gap for the project."
+      - description: "Submitted on time"
+        one: "Submitted two or more days late, or not at all."
+        two: "Submitted up to one day late."
+        three: "Submitted on or before the due date and time."
   readings:
     - rtitle: "The Project Thread (semester map, team playbook, and assessment philosophy)"
       rlink: "../Projects/PBLThread"
@@ -56,7 +91,7 @@ tags:
 
 ---
 
-**First draft, September 15 to 22.** Submit a five-page scholarly literature review with citations and a bibliography. A [complete attempt]({{ site.baseurl }}/Assignments/Draft) earns 10 points. An incomplete or missing draft earns zero. I will return written feedback. The revision opens when the draft is due and closes September 29 for 90 points. Include a short note explaining what you changed and why. The ten-day late window does not extend the revision deadline.
+**First draft, September 15 to 22.** Submit a five-page scholarly literature review with citations and a bibliography. The first draft rubric below scores it 1 to 3 in five categories, for 15 points. I will return written feedback. The revision opens when the draft is due and closes September 29 for 100 points. Include a short note explaining what you changed and why. The ten-day late window does not extend the revision deadline.
 
 Choose a question in your team’s proposed domain on September 8. Have each member annotate two or three credible sources by September 15. Use the question to guide the team draft. Check your assumptions with the partner when you confirm the match on September 22.
 
@@ -69,7 +104,7 @@ Survey the published evidence. Explain what researchers know, what they missed a
 | **Phase 1: Individual Annotated Bibliography** | Each member, individually, via the LMS | 2-3 annotated sources, with how you found each one and a complete citation | A small completion rubric, so that you get feedback before the synthesis |
 | **Phase 2: Team Synthesis** | One PDF per team | Five-page literature review, plan-impact section, combined bibliography, each member's reflection, signatures, AI-use disclosure | The full rubric below, including your individual annotations |
 
-The bibliography is a separate three-point completion check. The team draft and revision together earn up to 100 points.
+The bibliography is a separate three-point completion check. The team draft and revision together earn up to 115 points.
 
 > You may use AI to find sources or explain difficult passages. Open every source and supply a working link or DOI (digital object identifier). Write your own annotations. Verify every quote and claim against the source. Disclose your tools and checks. A fabricated citation violates academic integrity.
 
