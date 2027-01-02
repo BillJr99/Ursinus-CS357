@@ -192,7 +192,7 @@ An agent at step 31 carries 4,840 tokens: system prompt (300), 30 thought-action
 
 Agents communicate via **message passing** (addressed to a recipient) or a **shared blackboard** (common state everyone reads and writes).  A GitHub issue is both: comments are messages; labels, assignees, and state are the blackboard.  Any shared state invites **race conditions** (two agents claim the same item) and **stale claims** (an agent dies holding a claim).
 
-> **Common Misconception:** Separate context windows do not prevent interference; the conflict lives in the shared resource both agents touch.
+> **Common Misconception:** "Separate context windows prevent interference." The conflict lives in the shared resource both agents touch, so the windows do not keep the agents apart.
 
 ## Model 2: A GitHub Issue Thread Between Two Agents (self-paced)
 
@@ -603,16 +603,14 @@ description: >
 
 ## Further Reading
 
-- [Handoff Protocols](https://www.billmongan.com/Ursinus-CS357/Tutorials/OrchestrationPatterns#part-ii-handoff-through-a-durable-medium), the claim protocol and the handoff skill from Part II, written for a repository you choose.
+- [Handoff Protocols](https://www.billmongan.com/Ursinus-CS357/Tutorials/OrchestrationPatterns#part-ii-handoff-through-a-durable-medium), the claim protocol and handoff skill from Part II.
 - Liu et al.  "Lost in the Middle: How Language Models Use Long Contexts."  *TACL* (2024).  The attention-quality force from Part I.
-- OpenTelemetry Documentation: https://opentelemetry.io/docs/ and the OpenTelemetry Semantic Conventions for LLMs (GenAI): https://opentelemetry.io/docs/specs/semconv/gen-ai/.  The vendor-neutral standard for the spans in Section 3.
+- [OpenTelemetry Documentation](https://opentelemetry.io/docs/) and the [OpenTelemetry Semantic Conventions for LLMs (GenAI)](https://opentelemetry.io/docs/specs/semconv/gen-ai/), the vendor-neutral standard for the spans in Section 3.
 - Charity Majors, Liz Fong-Jones, and George Miranda.  *Observability Engineering.*  O'Reilly Media, 2022.
-- Charity Majors.  "Observability is a Many-Splendored Thing." https://charity.wtf/2020/03/03/observability-is-a-many-splendored-thing/
-- Jaeger Distributed Tracing: https://www.jaegertracing.io/
+- Charity Majors.  ["Observability is a Many-Splendored Thing."](https://charity.wtf/2020/03/03/observability-is-a-many-splendored-thing/)
+- [Jaeger Distributed Tracing](https://www.jaegertracing.io/).
 - Anthropic engineering blog.  "How we built our multi-agent research system" (2025, online), on verification and state in long-running agents.
-- This course: [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement#token-accounting-counting-what-every-call-spends), the full three-pillars tutorial with the OpenTelemetry example and the token accounting code for OpenCode and Ollama; [Governing Coding Agents](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCaseStudies), the case study the `.ai/` directory comes from; and the [agent templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md), including [`AGENT_HANDOFF_KICKOFF.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/AGENT_HANDOFF_KICKOFF.md) and [`SESSION.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/SESSION.md).
-- This course: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills), whose claim-protocol section is the handoff skill that exercise 4 borrows from; [Memory, Context, and the Vault](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#part-iii-the-vault-as-long-term-memory) and [The Vault as Long-Term Memory](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#part-iii-the-vault-as-long-term-memory), for the vault as a shared-folder channel.
-- This course: [How I AI](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-howiai.md), where the handoff entry was first read, and [Memory and the Small Context Window Principle](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext), where the arithmetic in Model 1 comes from.
+- This course: [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement#token-accounting-counting-what-every-call-spends), with the OpenTelemetry example and the token accounting; [Governing Coding Agents](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCaseStudies); the [agent templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md); [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills); [Memory, Context, and the Vault](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext); and [How I AI](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-howiai.md).
 
 ---
 
