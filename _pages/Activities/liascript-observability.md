@@ -192,7 +192,7 @@ An agent at step 31 carries 4,840 tokens: system prompt (300), 30 thought-action
 
 Agents communicate via **message passing** (addressed to a recipient) or a **shared blackboard** (common state everyone reads and writes).  A GitHub issue is both: comments are messages; labels, assignees, and state are the blackboard.  Any shared state invites **race conditions** (two agents claim the same item) and **stale claims** (an agent dies holding a claim).
 
-> **Common Misconception:** Separate context windows do not prevent interference; the conflict lives in the shared resource both agents touch.
+> **Common Misconception:** "Separate context windows prevent interference." The conflict lives in the shared resource both agents touch, so the windows do not keep the agents apart.
 
 ## Model 2: A GitHub Issue Thread Between Two Agents (self-paced)
 
@@ -603,69 +603,10 @@ description: >
 
 ## Further Reading
 
-- [Handoff Protocols](https://www.billmongan.com/Ursinus-CS357/Tutorials/OrchestrationPatterns#part-ii-handoff-through-a-durable-medium), the claim protocol and the handoff skill from Part II, written for a repository you choose.
+- [Handoff Protocols](https://www.billmongan.com/Ursinus-CS357/Tutorials/OrchestrationPatterns#part-ii-handoff-through-a-durable-medium), the claim protocol and handoff skill from Part II.
 - Liu et al.  "Lost in the Middle: How Language Models Use Long Contexts."  *TACL* (2024).  The attention-quality force from Part I.
-- OpenTelemetry Documentation: https://opentelemetry.io/docs/ and the OpenTelemetry Semantic Conventions for LLMs (GenAI): https://opentelemetry.io/docs/specs/semconv/gen-ai/.  The vendor-neutral standard for the spans in Section 3.
+- OpenTelemetry Documentation and the GenAI semantic conventions, the vendor-neutral standard for the spans in Section 3.
 - Charity Majors, Liz Fong-Jones, and George Miranda.  *Observability Engineering.*  O'Reilly Media, 2022.
-- Charity Majors.  "Observability is a Many-Splendored Thing." https://charity.wtf/2020/03/03/observability-is-a-many-splendored-thing/
-- Jaeger Distributed Tracing: https://www.jaegertracing.io/
-- Anthropic engineering blog.  "How we built our multi-agent research system" (2025, online), on verification and state in long-running agents.
-- This course: [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement#token-accounting-counting-what-every-call-spends), the full three-pillars tutorial with the OpenTelemetry example and the token accounting code for OpenCode and Ollama; [Governing Coding Agents](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCaseStudies), the case study the `.ai/` directory comes from; and the [agent templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md), including [`AGENT_HANDOFF_KICKOFF.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/AGENT_HANDOFF_KICKOFF.md) and [`SESSION.md`](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/ai/SESSION.md).
-- This course: [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills), whose claim-protocol section is the handoff skill that exercise 4 borrows from; [Memory, Context, and the Vault](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#part-iii-the-vault-as-long-term-memory) and [The Vault as Long-Term Memory](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#part-iii-the-vault-as-long-term-memory), for the vault as a shared-folder channel.
-- This course: [How I AI](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-howiai.md), where the handoff entry was first read, and [Memory and the Small Context Window Principle](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext), where the arithmetic in Model 1 comes from.
-
----
-
-# Extension: Counting Tokens, the Number Under Every Cost (self-paced)
-
-Every `prompt_tokens` and `completion_tokens` in Model 4 comes straight from the model server (OpenCode sidebar `ctrl+x b`, `opencode stats --days 1 --project ""`, or Ollama's `prompt_eval_count` / `eval_count` and nanosecond durations).  The Responsible AI Report requires these measured counts on every evaluation run.
-
-<!-- run: id=cs357-liascript-observability-4 viz=agent record -->
-```python
-# The Ollama response behind Model 4, step 1 (durations are in nanoseconds)
-resp = {"model": "hermes-3", "done": True, "done_reason": "stop",
-        "total_duration": 2_773_000_000, "load_duration": 12_000_000,
-        "prompt_eval_count": 412, "prompt_eval_duration": 610_000_000,
-        "eval_count": 41, "eval_duration": 2_100_000_000}
-
-NS = 1e9
-in_tok, out_tok = resp["prompt_eval_count"], resp["eval_count"]
-read_s = resp["prompt_eval_duration"] / NS
-write_s = resp["eval_duration"] / NS
-total_s = resp["total_duration"] / NS
-
-print(f"read  {in_tok:>4} input tokens  in {read_s:.2f} s  ({in_tok / read_s:.0f} tokens/s)")
-print(f"wrote {out_tok:>4} output tokens in {write_s:.2f} s  ({out_tok / write_s:.1f} tokens/s)")
-print(f"total {total_s:.2f} s, and writing was {write_s / total_s:.0%} of it")
-
-# The trace line, built from measured numbers rather than estimates
-print({"trace_id": "t-77b0", "step": 1, "phase": "plan",
-       "prompt_tokens": in_tok, "completion_tokens": out_tok,
-       "latency_ms": int(total_s * 1000), "finish_reason": resp["done_reason"]})
-```
-@Pyodide.eval
-[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-observability-4) <!-- code-viz link -->
-
-Input reading is one parallel pass; output generation is one pass per token.  Use the cell's two speeds to predict step 2's runtime (3,690 input, 512 output) and compare against Model 4's 8,422 ms.
-
-You switch your helper to `"stream": true`, and the token column fills with zeros.  Where did the counts go?
-
-[( )] Ollama does not count tokens when it streams
-[(X)] They arrive only in the last chunk, the one with `"done": true`, and the helper kept the text and dropped that chunk
-[( )] They are spread across every chunk, and the helper has to add them up
-[( )] They move to the HTTP response headers
-
-For full token logging (`token_usage.py`, `metered`, `opencode export`), see the [token accounting section of the Observability tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement#token-accounting-counting-what-every-call-spends).
-
----
-
-# Extension: Four Kinds of Memory, and Which One Survives a Stop (self-paced)
-
-| Memory type | Stores | Lives in | Survives a stop? |
-|---|---|---|---|
-| **Working** | Current conversation, prompt, tool results | Context window (GPU memory) | **No** |
-| **Episodic** | Timestamped past events and tool calls | `.ai/SESSION.md`, `trace.jsonl`, database | Yes, if written before stop |
-| **Semantic** | General facts and corpus knowledge | Model weights or RAG vector store | Yes |
-| **Procedural** | Conventions and repeatable procedures | System prompt or `SKILL.md` on disk | Yes, if saved as a file |
-
-A handoff copies what matters out of working memory into episodic memory (session log + trace) and procedural memory (`SKILL.md`) before the window closes.
+- Anthropic.  "How we built our multi-agent research system" (2025), on verification and state in long-running agents.
+- This course: [Agent Observability and Tracing](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement#token-accounting-counting-what-every-call-spends), with the OpenTelemetry example and the token accounting; [Governing Coding Agents](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCaseStudies); the [agent templates](https://www.billmongan.com/Ursinus-CS357/files/agent-templates/README.md); [Agent Skills and Plugins](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills); [Memory, Context, and the Vault](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext); and [How I AI](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-howiai.md).
+- The self-paced "Counting Tokens" extension moved to the same tutorial; the four kinds of memory are in [Memory, Context, and the Vault](https://www.billmongan.com/Ursinus-CS357/Tutorials/MemoryAndContext#four-types-of-agent-memory).

@@ -365,6 +365,50 @@ for name, status in spans:
 ```
 [Step through the code]({{ site.baseurl }}/viz/?mode=run#cs357-tut-observability-practice-viz) <!-- code-viz link -->
 
+
+### Counting Tokens, the Number Under Every Cost (self-paced)
+
+This extension comes from the [Agents That Talk, Observability, and Handoff Protocols](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-observability.md) deck; the trace example it names is there.
+
+Every `prompt_tokens` and `completion_tokens` in Model 4 comes straight from the model server (OpenCode sidebar `ctrl+x b`, `opencode stats --days 1 --project ""`, or Ollama's `prompt_eval_count` / `eval_count` and nanosecond durations).  The Responsible AI Report requires these measured counts on every evaluation run.
+
+<!-- run: id=cs357-liascript-observability-4 viz=agent record -->
+```python
+# The Ollama response behind Model 4, step 1 (durations are in nanoseconds)
+resp = {"model": "hermes-3", "done": True, "done_reason": "stop",
+        "total_duration": 2_773_000_000, "load_duration": 12_000_000,
+        "prompt_eval_count": 412, "prompt_eval_duration": 610_000_000,
+        "eval_count": 41, "eval_duration": 2_100_000_000}
+
+NS = 1e9
+in_tok, out_tok = resp["prompt_eval_count"], resp["eval_count"]
+read_s = resp["prompt_eval_duration"] / NS
+write_s = resp["eval_duration"] / NS
+total_s = resp["total_duration"] / NS
+
+print(f"read  {in_tok:>4} input tokens  in {read_s:.2f} s  ({in_tok / read_s:.0f} tokens/s)")
+print(f"wrote {out_tok:>4} output tokens in {write_s:.2f} s  ({out_tok / write_s:.1f} tokens/s)")
+print(f"total {total_s:.2f} s, and writing was {write_s / total_s:.0%} of it")
+
+# The trace line, built from measured numbers rather than estimates
+print({"trace_id": "t-77b0", "step": 1, "phase": "plan",
+       "prompt_tokens": in_tok, "completion_tokens": out_tok,
+       "latency_ms": int(total_s * 1000), "finish_reason": resp["done_reason"]})
+```
+@Pyodide.eval
+[Visualize this example](https://billjr99.github.io/Ursinus-CS357/viz/#cs357-liascript-observability-4) <!-- code-viz link -->
+
+Input reading is one parallel pass; output generation is one pass per token.  Use the cell's two speeds to predict step 2's runtime (3,690 input, 512 output) and compare against Model 4's 8,422 ms.
+
+You switch your helper to `"stream": true`, and the token column fills with zeros.  Where did the counts go?
+
+[( )] Ollama does not count tokens when it streams
+[(X)] They arrive only in the last chunk, the one with `"done": true`, and the helper kept the text and dropped that chunk
+[( )] They are spread across every chunk, and the helper has to add them up
+[( )] They move to the HTTP response headers
+
+For full token logging (`token_usage.py`, `metered`, `opencode export`), see the [token accounting section of the Observability tutorial](https://www.billmongan.com/Ursinus-CS357/Tutorials/MultiAgentMeasurement#token-accounting-counting-what-every-call-spends).
+
 ## Where This Goes Next
 
 The [LLM Judges and promptfoo]({{ site.baseurl }}/Tutorials/LLMJudges) tutorial builds the judge from a rubric as data and audits its agreement, and [Testing Agents]({{ site.baseurl }}/Tutorials/TestingAgents) runs an eval harness on every change.
