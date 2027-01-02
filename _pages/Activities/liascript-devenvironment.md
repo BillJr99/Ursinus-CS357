@@ -24,7 +24,7 @@ Work through the steps in order.  Each practice step shows the command *and* the
 - Create a versioned workspace repository on GitHub and push to it.
 - Install a coding agent, point it at your own model, and hand it one small job.
 
-### What each step produces for the Overview assignment
+## What each step produces for the Overview assignment
 
 Capture the output of each proof command as you go; it is what the Overview assignment asks for.
 

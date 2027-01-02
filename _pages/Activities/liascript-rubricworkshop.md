@@ -339,7 +339,7 @@ Any upward shift measures verbosity/tone bias.
 
 **Check first, judge second.**  An **ontology** fixes allowed classes, properties, types, and constraints so deterministic code catches invented fields or impossible facts before an LLM judge ever runs.  Explore standard vocabularies with Frank Coyle's [Onto-Explorer](https://onto-explorer.codesupreme.ai/) before inventing your own.
 
-### Checking an Output Against a Vocabulary
+## Checking an Output Against a Vocabulary
 
 ```python
 from datetime import date
@@ -371,7 +371,7 @@ print(verify(out))
 # ['Event.startDate should be date', 'Event has a term outside the vocabulary: vibe']
 ```
 
-### Classes, Properties, and Constraints on Triples
+## Classes, Properties, and Constraints on Triples
 
 ```python
 # A tiny ontology and a consistency check for triples an LLM extracted from text.
