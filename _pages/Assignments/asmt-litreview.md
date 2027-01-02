@@ -122,12 +122,7 @@ At standup, divide the search across at least two disciplines, including your pa
 
 ### Step 1.2: Search and keep a log
 
-Start with the Ursinus library databases and Google Scholar.
-
-1. Search the stakeholder's vocabulary and yours.  The education literature says "formative feedback" where computer science says "evaluation loop."
-2. Follow references to older studies and Google Scholar’s “Cited by” to newer work. This is **citation chaining**.
-3. To reach the stakeholder's discipline, ask a librarian or follow the reading list from your interview.
-4. Log your search terms as you go, because each annotation reports how you found its source.
+Start with the Ursinus library databases and Google Scholar.  Search the stakeholder's vocabulary and yours (the education literature says "formative feedback" where computer science says "evaluation loop"); follow references and Google Scholar's "Cited by" to older and newer work; and ask a librarian or follow your interview's reading list to reach the stakeholder's discipline.  Log your search terms as you go, because each annotation reports how you found its source.
 
 > **You should have.**  A short list of candidates, each with a link or DOI and the search terms (or the source you chained from) that found it.
 
@@ -139,13 +134,7 @@ At least one must be a **scholarly source**: a peer-reviewed article, conference
 
 ### Step 1.4: Read each source critically
 
-Read the abstract, the contribution at the end of the introduction, figures, tables and limitations in the conclusion. Decide whether to read further.
-
-1. What is the actual evidence (sample, method, effect size)?
-2. Who is not represented in it?
-3. What do the authors themselves say it cannot show?
-
-For technical documentation, ask instead: what version is this, is it current, and does it describe designed behavior or measured behavior?
+Read the abstract, the contribution at the end of the introduction, the figures and tables, and the limitations in the conclusion.  Ask: what is the evidence (sample, method, effect size), who is not represented, and what do the authors say it cannot show?  For technical documentation, ask instead what version this is, whether it is current, and whether it describes designed or measured behavior.
 
 ### Step 1.5: Write one annotation per source
 
@@ -289,24 +278,10 @@ Each member answers both, under their own name, in the Phase 2 PDF, keyed to the
 
 ---
 
+
 ## Self-Check Before You Submit
 
-**Individual annotated bibliography**
-
-- [ ] Every source is one I actually opened, and every link or DOI resolves.
-- [ ] Each annotation says what the source claims, how it knows, and what it means for **our** problem, rather than summarizing an abstract.
-- [ ] Each annotation includes a specific credibility assessment (venue, method, funding or incentive, recency, and what the source can and cannot support) and ties the source to a named element of our problem statement.
-- [ ] At least one of my sources is scholarly, and each annotation notes how I found the source (database, search terms, or citation chain) and gives a complete citation.
-- [ ] Across the team's combined set, the sources span at least two disciplinary perspectives, and at least one comes from the stakeholder's discipline.
-
-**Team synthesis**
-
-- [ ] The synthesis is organized by **theme or argument**, not source by source.
-- [ ] Where sources disagree, the disagreement is stated and not smoothed over, and at least one observation says where the disciplines converge, conflict, or define success differently, and what that means for the project.
-- [ ] The gap our project addresses is named, and it follows from the sources rather than being asserted before them.
-- [ ] We have said what the evidence confirms, complicates, or changes about our planned proposal, naming the element affected and the source responsible.
-- [ ] If nothing about the plan changed, we have said why the sources leave it standing rather than leaving the question unanswered.
-- [ ] Every claim traces to a citation, and every citation traces to a source someone on the team read.
+- [ ] Each annotation notes how I found the source (database, search terms, or citation chain).
 - [ ] We noted honestly where our sources are weakest.
-- [ ] AI disclosure names what was AI-assisted and how citations were verified.
-- [ ] The synthesis names its primary author, the combined bibliography is consistently formatted, and the PDF carries all members' typed signatures.
+- [ ] If nothing about the plan changed, we have said why the sources leave it standing.
+- [ ] Every claim traces to a citation, and every citation traces to a source someone on the team read.

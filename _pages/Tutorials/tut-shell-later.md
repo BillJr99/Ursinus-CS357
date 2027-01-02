@@ -101,7 +101,7 @@ open-webui serve
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-setupbasics-9) <!-- code-viz link -->
 
-Then browse to `http://localhost:3000` (Docker) or `http://localhost:8080` (pip), create the admin account, and confirm `llama3.2` appears in the model selector.
+Then browse to `http://localhost:3000` (Docker) or `http://localhost:8080` (pip), create the admin account, and confirm `llama3.2` appears in the model selector.  To call the server from another tool, create an API key: click your initials (bottom left), then **Settings**, **Account**, **API Keys**.  The key authenticates requests to your own server and never leaves your machine.
 
 > - Empty model dropdown on the Docker route: open **Admin Panel > Settings > Connections** and set the Ollama URL to `http://host.docker.internal:11434`.
 > - `externally-managed-environment` during the pip install: the virtual environment is the fix; do not use `--break-system-packages`.
