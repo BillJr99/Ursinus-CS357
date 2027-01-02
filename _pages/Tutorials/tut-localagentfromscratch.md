@@ -446,8 +446,6 @@ print(published)
 
 The *Prompt Engineering as Agent Design* deck walks the same four steps with two isolation models.  Four calls to one model in a plain loop can write, attack, and repair a system prompt; full code and four experiments live in Part IV above.
 
-Four calls to one model in a plain loop can write, attack, and repair a system prompt.  Full code and four experiments live in [Persona Pipeline](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch#part-iv-the-persona-pipeline-code-enforced-visibility) ([persona-pipeline-starter.zip](https://www.billmongan.com/Ursinus-CS357/files/persona-pipeline-starter.zip)).
-
 ## 5f.  The Four Steps
 
 | Step | Persona | T | Skill | Sees |

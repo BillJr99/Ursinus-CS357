@@ -303,8 +303,6 @@ Put this block in the **project** `opencode.json` of the repository it serves; a
 
 Passing personas and temperatures as arguments breaks down as soon as a team needs repeatable agents with hard boundaries.  In opencode, the `agent` map in `opencode.json` declares those choices in a versioned file.  The *Prompt Engineering as Agent Design* deck introduces the idea; this is the reference.
 
-Passing personas and temperatures as arguments breaks down as soon as a team needs repeatable agents with hard boundaries.  In opencode, the `agent` map in `opencode.json` declares those choices in a versioned file.
-
 | Key | What it sets | Why it matters |
 |---|---|---|
 | `description` | One sentence on when to use this agent | Required; primary agents route subagent calls from it |

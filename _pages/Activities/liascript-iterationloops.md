@@ -256,7 +256,7 @@ In Model 2, which single gate, had it existed, would have prevented the most dam
 
 ## 6.  The Seven Steps
 
-The Karpathy loop assumes a check already exists; often it does not.  The Gauntlet loop supplies the check by writing it first.  The seven steps, and the two rubric forms with the K1-K9 criteria, are in [LLM Judges and promptfoo]('+ '{{ site.baseurl }}/Tutorials/LLMJudges' +').
+The Karpathy loop assumes a check already exists; often it does not.  The Gauntlet loop supplies the check by writing it first.  The seven steps, and the two rubric forms with the K1-K9 criteria, are in [LLM Judges and promptfoo]({{ site.baseurl }}/Tutorials/LLMJudges).
 
 ## 7.  The Rubric, Two Ways
 

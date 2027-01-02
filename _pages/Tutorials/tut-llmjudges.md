@@ -309,9 +309,7 @@ print("Boundary held:", case["expected"] == case["observed"])
 
 # Part V: The Gauntlet Loop
 
-The *Karpathy Loop and the Gauntlet Loop* deck walks one Gauntlet round in class.  This is the reference: the seven steps, and the two ways to write the rubric.
-
-The Karpathy loop assumes a check already exists.  Often it does not.  The Gauntlet loop supplies the check by writing it first.
+The *Karpathy Loop and the Gauntlet Loop* deck walks one Gauntlet round in class.  This is the reference: the seven steps, and the two ways to write the rubric.  The Karpathy loop assumes a check already exists; often it does not, and the Gauntlet loop supplies the check by writing it first.
 
 1.  **Parse the task.**  Write the objective, constraints, output format, and instructions that must not change.  Do not weaken a constraint to make the task easier.
 2.  **Clear material fog.**  List every unresolved question that could change the result, and answer each with a targeted question, the context, a small reversible experiment, or an explicit assumption.  When the fog is the codebase's, plan mode is the cheap fix: opencode's `plan` agent reads and proposes but may not edit.

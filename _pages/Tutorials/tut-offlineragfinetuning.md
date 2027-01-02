@@ -500,7 +500,7 @@ With `llama3.2:1b`, retrieval was right every time and the answers were not: ove
 
 ## Fine-Tuning, RAG, and Prompting
 
-The *RAG: Building and Measuring a Knowledge Base* deck closes with this decision.  Your project may not need retrieval at all: start with the cheapest option, and move on only when you can show that it fails.
+The *RAG: Building and Measuring a Knowledge Base* deck closes with this decision.
 
 Your project may not need retrieval at all.  Start with the cheapest option, and move on only when you can show that it fails: **prompting, then RAG, then fine-tuning**.
 
