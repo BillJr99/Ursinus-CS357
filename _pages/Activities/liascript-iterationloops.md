@@ -583,11 +583,11 @@ The `kept` line is the discard rule from Model 4, so the cell decides rather tha
 
 ## 10.  Exercises
 
-1.  *Set up and run the Karpathy loop.*  Write the `AGENTS.md` and `opencode.json` from Section 3 into `cs357-work`, then implement your `spec.md` in at least three increments, each a single prompt, one check, and one commit or restore.  Append a `SESSION.md` entry after each commit.
+1.  *Set up and run the Karpathy loop.*  Write the `AGENTS.md` and `opencode.json` from Section 3 into your `cs357-work` repository.  Implement your `spec.md` in at least three increments, each one a single prompt, one check, and one commit or restore.  After each commit, append a `SESSION.md` entry.
 
     - *You've succeeded when:* `git log --oneline` shows one commit per increment with a message naming its criterion, and at least one plan was rejected before it ran.
 
-2.  *Write both rubrics and run one gauntlet round.*  Write `rubric.md` and `rubric.json` for your own `spec.md`, with at least eight criteria covering every testing criterion and prohibition in `system_prompt.txt`.  Generate Candidate 0, critique, revise, and verify.
+2.  *Write both rubrics and run one gauntlet round.*  Write `rubric.md` and `rubric.json` for your own `spec.md`, with at least eight criteria covering every testing criterion and every prohibition in `system_prompt.txt`.  Generate Candidate 0, run the critique, revise, and verify.
 
     - *You've succeeded when:* every finding maps to a criterion by ID, the code cell prints a weighted score and a verdict for both candidates, and you can say whether the result converged.
 
@@ -609,7 +609,11 @@ The `kept` line is the discard rule from Model 4, so the cell decides rather tha
 
 # Extension: Two Loops You Can Run Yourself (self-paced)
 
-Nothing above assumes this part.  Three scripts build both loops on a laptop; they need Python and `git` and nothing else.  Every number in Model 3 and Model 4 came from them, so a row you cannot reproduce is worth asking about.
+Nothing above assumes this part.  Both loops are small enough to run end to end on a laptop, and a loop you have run once is different from a loop you have read about.
+
+## A.  The practice kit
+
+Three scripts build the whole thing.  They need Python and `git` and nothing else.
 
 ```bash
 bash setup_gauntlet_sample.sh      # spec, knowledge base, and Candidate 0, tagged candidate-0
@@ -618,12 +622,14 @@ bash ../apply_reference_fix.sh     # the refine turn from Model 3, tagged candid
 bash ../setup_autoresearch_eval.sh # the held-out metric from Model 4
 ```
 
-The three files are [setup_gauntlet_sample.sh](https://www.billmongan.com/Ursinus-CS357/files/gauntlet-sample/setup_gauntlet_sample.sh), [apply_reference_fix.sh](https://www.billmongan.com/Ursinus-CS357/files/gauntlet-sample/apply_reference_fix.sh), and [setup_autoresearch_eval.sh](https://www.billmongan.com/Ursinus-CS357/files/gauntlet-sample/setup_autoresearch_eval.sh).
+The three files are [setup_gauntlet_sample.sh](https://www.billmongan.com/Ursinus-CS357/files/gauntlet-sample/setup_gauntlet_sample.sh), [apply_reference_fix.sh](https://www.billmongan.com/Ursinus-CS357/files/gauntlet-sample/apply_reference_fix.sh), and [setup_autoresearch_eval.sh](https://www.billmongan.com/Ursinus-CS357/files/gauntlet-sample/setup_autoresearch_eval.sh).  Every number in Model 3 and Model 4 came from running exactly these, so any row you cannot reproduce is a row worth asking about.
 
 ---
 
 ## Further Reading
 
-- This course: [AI-Assisted Development and Vibe Coding](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills), the three supervision levels and spec-first development this deck builds on.
-- This course: [Governing Coding Agents: Charters, Handoffs, and Durable Memory](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCaseStudies), a production case study of the charter and the `.ai/` handoff directory.
+- This course: [AI-Assisted Development and Vibe Coding](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentSkills), the three supervision levels and the spec-first development this deck builds on.
+- This course: [Governing Coding Agents: Charters, Handoffs, and Durable Memory](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentCaseStudies), a production case study of the charter, the `.ai/` handoff directory, and a mid-session swap.
+- This course: [Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-codingagents.md), Section 2c on plan mode and Part IIb on the permission block and plugin hooks.
 - opencode permissions and CLI: https://opencode.ai/docs/permissions/ and https://opencode.ai/docs/cli/, the source for the `permission` block and the `--auto` flag.
+- Andrej Karpathy.  "[Software 2.0](https://karpathy.medium.com/software-2-0-a64152b37c35)."  *Medium* (2017).
