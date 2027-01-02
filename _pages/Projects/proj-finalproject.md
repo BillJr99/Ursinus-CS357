@@ -280,7 +280,7 @@ Read all three direction pages and revisit the brief together.  Record the alter
 
 ---
 
-## Phase 2: Proposal (25 points)
+## Phase 2: Proposal (40 points)
 
 Use the [Final Project Proposal]({{ site.baseurl }}/Projects/FinalProjectProposal) instructions and rubric.  I grade *Implement Solution* and *Evaluate Outcomes* here because a plan alone cannot demonstrate them.
 
