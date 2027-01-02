@@ -20,6 +20,12 @@ The corpus is four short files about an invented bicycle co-op; every fact is sy
 
 For the lab, you may use your team's stakeholder material (interview notes, your partner's public documents, your evidence folder).  Use only material your partner agreed to share, and leave out personal details about the people you interviewed.
 
+**Learning Goals:**
+- Build a small RAG pipeline end to end: ingest, chunk, embed, retrieve, generate, measure.
+- Write a golden set before tuning, and score recall@k and grounding.
+- Run the same corpus through the lab's code and compare the two routes.
+- Find which stage failed from the measured numbers.
+
 ---
 
 ## Directions and Group Roles
