@@ -77,11 +77,11 @@ Follow these five rubric steps. Steps 2 and 4 share a ten-minute session with a 
 
 Leading a session earns a base grade plus extra credit; being a thoughtful member of its audience is ordinary, expected participation, and it counts toward your Class Activities and Participation grade.  A student-led discussion is only as good as the room it is held in, so when a classmate presents, you have a job.
 
-**Before the session,** post a brief [reading response]({{ site.baseurl }}/Participation/ReadingResponses) to the presenter's source: one takeaway, one question, and one connection to something we have built or run.  When the source is circulated the same day, arrive with one real question ready instead.
+**Before the session,** post on the leader's thread in the board of that week when there is one, using the [reading response]({{ site.baseurl }}/Participation/ReadingResponses) moves: one takeaway, one question, and one connection to something we have built or run.  When there is no board that week, post a brief response to the presenter's source, and when the source is circulated the same day, arrive with one real question ready instead.
 
 **During discussion,** challenge a claim, build on the framing or connect it to a course system.
 
-The [Reading Responses]({{ site.baseurl }}/Participation/ReadingResponses) guide explains the format, and audience engagement is assessed within the Class Activities and Participation component described on the [syllabus]({{ site.baseurl }}/).  This is what makes the student-led sessions worth holding, and it means everyone, not only the presenter, has a stake in them.
+The [Reading Responses]({{ site.baseurl }}/Participation/ReadingResponses) guide explains the moves, and audience engagement is assessed within the Class Activities and Participation component described on the [syllabus]({{ site.baseurl }}/).  This is what makes the student-led sessions worth holding, and it means everyone, not only the presenter, has a stake in them.
 
 ---
 

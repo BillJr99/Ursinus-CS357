@@ -297,11 +297,10 @@ schedule:
     points: "10"
     rubricpath: "_pages/Assignments/asmt-readinggroup.md"
     module: overarching
-  - dtitle: "Participation: Reading Responses Handed Out"
-    dlink: "Participation/ReadingResponses"
+  - dtitle: "Participation: Discussion Board: Coding Agents Handed Out"
+    dlink: "Participation/CodingAgents"
     points: "10"
-    rubricpath: "_pages/Participation/reading-responses.md"
-    module: overarching
+    submission_types: "written"
   readings:
   - rtitle: "Mitchell, Chapter 2"
   - rtitle: "The Token Prediction Playground"
@@ -332,13 +331,25 @@ schedule:
     dlink: "Assignments/SkillDesignStudy"
     points: "100"
     rubricpath: "_pages/Assignments/asmt-skilldesignstudy.md"
+  - dtitle: "Participation: Discussion Board: Running Your Own AI Handed Out"
+    dlink: "Participation/LocalModels"
+    points: "10"
+    submission_types: "written"
 - week: "1"
   date: "1"
   title: "Coding Agents: OpenCode, Spec-First Development, Hooks, and Reading the Log"
   link: "Activities/liascript-codingagents.md"
   liapage: true
+  deliverables:
+  - dtitle: "Participation: Discussion Board: Coding Agents Due"
+    dlink: "Participation/CodingAgents"
+    points: "10"
+    discussionboard: true
+    discussionpath: "_pages/Participation/participation-coding-agents.md"
+    rubricpath: "_pages/Participation/participation-coding-agents.md"
   readings:
-  - rtitle: "Reading Response: Describe one time you accepted AI-generated code or text without really reading it, and what would have caught what you missed."
+  - rtitle: "Lilian Weng, \"LLM Powered Autonomous Agents\" (2023), tool use section"
+    rlink: "https://lilianweng.github.io/posts/2023-06-23-agent/"
 - week: "2"
   date: "0"
   title: "Running Your Own AI: Ollama, OpenWebUI, and Private Local Models"
@@ -365,9 +376,16 @@ schedule:
     dlink: "Assignments/LitReview"
     points: "3"
     rubricpath: "_pages/Assignments/asmt-litreview-phase1.md"
+  - dtitle: "Participation: Discussion Board: Running Your Own AI Due"
+    dlink: "Participation/LocalModels"
+    points: "10"
+    discussionboard: true
+    discussionpath: "_pages/Participation/participation-local-models.md"
+    rubricpath: "_pages/Participation/participation-local-models.md"
   readings:
   - rtitle: "Mitchell, Chapter 3, part 1 of 4"
-  - rtitle: "Reading Response: What changed once the model ran on your own machine?"
+  - rtitle: "Running Models Locally: Families, Quantization, and Hardware (CS357 tutorial)"
+    rlink: "Tutorials/LocalModels"
   - rtitle: "AI in the Software Development Lifecycle"
     rlink: "Tutorials/TestingAgents#part-i-ai-in-the-software-development-lifecycle"
 - week: "2"
@@ -404,6 +422,10 @@ schedule:
     dlink: "Assignments/LitReview"
     points: "3"
     rubricpath: "_pages/Assignments/asmt-litreview-phase1.md"
+  - dtitle: "Participation: Discussion Board: Evaluating Agent Outputs Handed Out"
+    dlink: "Participation/EvaluatingOutputs"
+    points: "10"
+    submission_types: "written"
   readings:
   - rtitle: "Mitchell, Chapter 3, part 3 of 4"
   - rtitle: "Chalmers, \"What We Talk to When We Talk to Language Models\""
@@ -438,9 +460,16 @@ schedule:
     dlink: "Assignments/LitReview"
     points: "100"
     rubricpath: "_pages/Assignments/asmt-litreview.md"
+  - dtitle: "Participation: Discussion Board: Evaluating Agent Outputs Due"
+    dlink: "Participation/EvaluatingOutputs"
+    points: "10"
+    discussionboard: true
+    discussionpath: "_pages/Participation/participation-evaluating-outputs.md"
+    rubricpath: "_pages/Participation/participation-evaluating-outputs.md"
   readings:
   - rtitle: "Mitchell, Chapter 3, part 4 of 4"
-  - rtitle: "Reading Response: Bring three prompts where a model gave you a confidently wrong answer."
+  - rtitle: "Liu et al., \"G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment\" (2023)"
+    rlink: "https://arxiv.org/abs/2303.16634"
 - week: "4"
   date: "1"
   title: "Tool Use and Function Calling"
@@ -450,6 +479,10 @@ schedule:
   - dtitle: "Participation: One-on-One Interview"
     dlink: "Assignments/Interview"
     points: 0
+  - dtitle: "Participation: Discussion Board: RAG Knowledge Base Handed Out"
+    dlink: "Participation/RAG"
+    points: "10"
+    submission_types: "written"
   readings:
   - rtitle: "Ollama Structured Outputs"
     rlink: "https://docs.ollama.com/capabilities/structured-outputs"
@@ -493,9 +526,17 @@ schedule:
   title: "RAG Knowledge Base: Parts I and II"
   link: "Activities/liascript-rag.md"
   liapage: true
+  deliverables:
+  - dtitle: "Participation: Discussion Board: RAG Knowledge Base Due"
+    dlink: "Participation/RAG"
+    points: "10"
+    discussionboard: true
+    discussionpath: "_pages/Participation/participation-rag.md"
+    rubricpath: "_pages/Participation/participation-rag.md"
   readings:
   - rtitle: "Mitchell, Chapter 4"
-  - rtitle: "Reading Response: Connect RAG to a corpus of your own."
+  - rtitle: "Lewis et al., \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\" (2020)"
+    rlink: "https://arxiv.org/abs/2005.11401"
   - rtitle: "LangChain RAG from Scratch (video)"
     rlink: "https://www.youtube.com/watch?v=rz40ukZ3krQ&t=10s"
 - week: "6"
@@ -552,6 +593,10 @@ schedule:
     dlink: "Assignments/StakeholderBrief"
     points: "100"
     rubricpath: "_pages/Assignments/asmt-stakeholderbrief.md"
+  - dtitle: "Participation: Discussion Board: Multi-Agent Patterns Handed Out"
+    dlink: "Participation/MultiAgentPatterns"
+    points: "10"
+    submission_types: "written"
 - week: "8"
   date: "0"
   title: "Design First: Plan Your Agent System Before You Build It"
@@ -581,8 +626,15 @@ schedule:
     points: "15"
     rubricpath: "_pages/Assignments/lab-toolsmcp.md"
     rubricsection: first_draft
+  - dtitle: "Participation: Discussion Board: Multi-Agent Patterns Due"
+    dlink: "Participation/MultiAgentPatterns"
+    points: "10"
+    discussionboard: true
+    discussionpath: "_pages/Participation/participation-multi-agent-patterns.md"
+    rubricpath: "_pages/Participation/participation-multi-agent-patterns.md"
   readings:
-  - rtitle: "Reading Response: When does a multi-agent design help, and when does it just cost tokens?"
+  - rtitle: "Measuring Multi-Agent Patterns (CS357 tutorial), Part III and token accounting"
+    rlink: "Tutorials/MultiAgentMeasurement"
   - rtitle: "Agent Frameworks"
     rlink: "Tutorials/AgentFrameworks"
 - week: "9"
@@ -655,6 +707,10 @@ schedule:
     dlink: "Projects/FinalProject#sprint-checkpoints"
     points: "10"
     rubricpath: "_pages/Projects/proj-sprint.md"
+  - dtitle: "Participation: Discussion Board: Observability and Handoff Handed Out"
+    dlink: "Participation/Observability"
+    points: "10"
+    submission_types: "written"
   readings:
   - rtitle: "Introduction to RAG: Chunk, Embed, Retrieve, Ground, and Measure"
     rlink: "Tutorials/LocalAgentFromScratch#part-ii-introduction-to-rag-chunk-embed-retrieve-ground-measure"
@@ -689,8 +745,15 @@ schedule:
     dlink: "Projects/FinalProject#sprint-checkpoints"
     points: "10"
     rubricpath: "_pages/Projects/proj-sprint.md"
+  - dtitle: "Participation: Discussion Board: Observability and Handoff Due"
+    dlink: "Participation/Observability"
+    points: "10"
+    discussionboard: true
+    discussionpath: "_pages/Participation/participation-observability.md"
+    rubricpath: "_pages/Participation/participation-observability.md"
   readings:
-  - rtitle: "Reading Response: What is the longest-running piece of work you have done with an AI tool, and where did it start losing the thread?"
+  - rtitle: "Charity Majors, \"Observability is a Many-Splendored Thing\" (2020)"
+    rlink: "https://charity.wtf/2020/03/03/observability-is-a-many-splendored-thing/"
   - rtitle: "Orchestration Patterns, Handoff, and Production Operations: Handoff Protocols"
     rlink: "Tutorials/OrchestrationPatterns#part-ii-handoff-through-a-durable-medium"
 - week: "12"
@@ -698,6 +761,11 @@ schedule:
   title: "Judge Pipeline Workshop: Build and Audit a Judge"
   link: "Activities/liascript-rubricworkshop.md"
   liapage: true
+  deliverables:
+  - dtitle: "Participation: Discussion Board: Cost, Privacy, and Governance Handed Out"
+    dlink: "Participation/CostAndGovernance"
+    points: "10"
+    submission_types: "written"
   readings:
   - rtitle: "promptfoo"
     rlink: "https://www.promptfoo.dev/docs/intro/"
@@ -743,8 +811,17 @@ schedule:
     dlink: "Projects/FinalProject#sprint-checkpoints"
     points: "10"
     rubricpath: "_pages/Projects/proj-sprint.md"
+  - dtitle: "Participation: Discussion Board: Deployment Design Handed Out"
+    dlink: "Participation/DeploymentDesign"
+    points: "10"
+    submission_types: "written"
+  - dtitle: "Participation: Discussion Board: Cost, Privacy, and Governance Due"
+    dlink: "Participation/CostAndGovernance"
+    points: "10"
+    discussionboard: true
+    discussionpath: "_pages/Participation/participation-cost-and-governance.md"
+    rubricpath: "_pages/Participation/participation-cost-and-governance.md"
   readings:
-  - rtitle: "Reading Response: What is the carbon and water cost of a deployment you would run?"
   - rtitle: "Carr, The Glass Cage, Chapters 2-3"
   - rtitle: "Crawford, Atlas of AI, Chapter 1, Earth"
   - rtitle: "Crawford, Atlas of AI, Chapter 6, Affect"
@@ -782,8 +859,13 @@ schedule:
     dlink: "Projects/FinalProject"
     points: "45"
     rubricpath: "_pages/Projects/proj-finalproject.md"
+  - dtitle: "Participation: Discussion Board: Deployment Design Due"
+    dlink: "Participation/DeploymentDesign"
+    points: "10"
+    discussionboard: true
+    discussionpath: "_pages/Participation/participation-deployment-design.md"
+    rubricpath: "_pages/Participation/participation-deployment-design.md"
   readings:
-  - rtitle: "Reading Response: Name one design choice you would make differently in a system you deploy."
   - rtitle: "From Requirements to Deployment with a Coding Agent"
     rlink: "Tutorials/FullStackWithAgents"
   - rtitle: "Gandalf (Lakera)"
@@ -803,10 +885,6 @@ schedule:
     dlink: "Assignments/MultiAgentDebate"
     points: "100"
     rubricpath: "_pages/Assignments/lab-multiagentdebate.md"
-  - dtitle: "Participation: Reading Responses Due"
-    dlink: "Participation/ReadingResponses"
-    points: "10"
-    rubricpath: "_pages/Participation/reading-responses.md"
   - dtitle: "Participation: Reading Group Due"
     dlink: "Assignments/ReadingGroup"
     points: "10"
@@ -935,15 +1013,15 @@ Please read the Purpose first.  It tells you what the assignment is for, and tha
 
 ## Class Activities and Participation (10%)
 
-Our meetings are hands-on POGIL sessions.  You work in your team through activities that build the concepts and run the systems, rather than sitting through lectures.  Class works best when you arrive ready, having worked through the activity, attempted the reading response, and brought a question or something you got stuck on, often something you tried to run on your own machine that did not behave.  Bringing that is how I know the preparation happened, and it is usually where the best discussion starts.
+Our meetings are hands-on POGIL sessions.  You work in your team through activities that build the concepts and run the systems, rather than sitting through lectures.  Class works best when you arrive ready, having worked through the activity, posted your discussion response, and brought a question or something you got stuck on, often something you tried to run on your own machine that did not behave.  Bringing that is how I know the preparation happened, and it is usually where the best discussion starts.
 
 This is a course you do rather than one you watch.  This component values the daily work of showing up prepared, contributing to the shared build, and engaging seriously with your classmates' work.  I assess it across four dimensions: **preparation, contribution, collaboration, and reflection.**  It takes several forms on purpose:
 
 - **In-class activities.**  Your team rotates the POGIL roles (**Manager, Recorder, Presenter, and Reflector**) so that on different days you facilitate, capture the group's thinking, report out, or synthesize.  Posting your team's answers to the class discussion board is participation the whole class learns from.
-- **Reading responses and discussion.**  From time to time the agenda sets aside time to discuss a reading or a result, prepared by a short **[reading response](Participation/ReadingResponses)** you write beforehand.  These are marked on the schedule.
-- **The student-led Reading Group.**  When a classmate leads a [Reading Group]({{ site.baseurl }}/Assignments/ReadingGroup) discussion, the *audience* has a job too: engaging with the presenter's source and question is part of your participation grade, and the [reading response](Participation/ReadingResponses) guide explains the brief pre-read note or in-session question that earns it.  (Leading a session remains separately available for extra credit.)
+- **Graded discussion boards.**  Eight sessions carry a graded discussion board, worth 10 points each, built from that day's source.  The first post is due before class and the reply by 11:59 PM the same day, and the **[reading responses](Participation/ReadingResponses)** guide explains the three moves the post uses.  They are marked on the schedule.
+- **The student-led Reading Group.**  When a classmate leads a [Reading Group]({{ site.baseurl }}/Assignments/ReadingGroup) discussion, the *audience* has a job too: engaging with the presenter's source and question is part of your participation grade: post on the leader's thread in the board of that week when there is one, and the [reading responses](Participation/ReadingResponses) guide explains the moves.  (Leading a session remains separately available for extra credit.)
 - **Project-Thread peer review.**  The structured **SQR** peer reviews (one concrete Strength with evidence, one genuine Question, one Risk with a suggested mitigation) that you give other teams at the stakeholder-brief, proposal, and gallery-walk stages are participation of the most professional kind, and they count here.
 
 The first-week onboarding assignments (the **Overview**, the **Warmup**, and the **Team Formation Survey**) are assessed within this Class Activities and Participation category.
 
-Participation takes more than one form on purpose.  If the spoken room is hard for you, the written channels (the discussion board, reading responses, and SQR cards) are real ways to earn this component.  Being confused is part of learning this material, so please talk with me early and we'll find the path that fits.
+Participation takes more than one form on purpose.  If the spoken room is hard for you, the written channels (the discussion boards and SQR cards) are real ways to earn this component.  Being confused is part of learning this material, so please talk with me early and we'll find the path that fits.

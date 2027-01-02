@@ -6,50 +6,17 @@ title: "CS357: Foundations of Artificial Intelligence - Reading Responses and Di
 info:
   purpose: "Connect the reading to a system you have tried and bring a question to the class discussion."
   coursenum: CS357
-  points: 10
-  submission: "Post brief responses to the class discussion board before the marked sessions.  These are low-stakes preparation, assessed as part of the 10% Class Activities and Participation component."
   goals:
     - To engage each reading or result actively before class, connecting it to systems you run yourself
     - To arrive at discussion days and student-led Reading Group sessions ready to contribute
     - To give presenters an engaged audience and earn participation as a member of it
-  rubric:
-    - weight: 29
-      description: "Takeaway: the single most important claim or result, in your own words"
-      preemerging: "No takeaway, or the response only restates the title or a whole-thing summary."
-      beginning: "A takeaway is present but is a broad summary rather than the one claim that matters, or is copied wording."
-      progressing: "Identifies the single most important claim or result in your own words, accurately."
-      proficient: "Identifies the key claim precisely and in your own words, and signals why it is the one that matters over the others."
-    - weight: 24
-      description: "Question: a real, answerable question the reading raised"
-      preemerging: "No question, or a question answered directly by the text (recall only)."
-      beginning: "An open question, but generic; it could be asked of almost any reading."
-      progressing: "A genuine question specific to this reading: something you doubt, something unresolved, or something you would test."
-      proficient: "A sharp question that names the assumption or evidence in doubt and suggests how it could be resolved or tested."
-    - weight: 28
-      description: "Connection to your own system: tie the reading to something you run or could run"
-      preemerging: "No connection to a system you operate."
-      beginning: "A vague gesture at relevance with no specific system, configuration, or decision named."
-      progressing: "Ties the reading to a concrete system you run or could run (local model, RAG corpus, MCP server, agent eval) and names one thing it would change."
-      proficient: "Names the specific change and its consequence: how you would reconfigure, chunk, scope, or evaluate differently, and what it would cost or risk."
-    - weight: 14
-      description: "Prepared for the marked session: posted before it, ready to contribute"
-      preemerging: "Not posted, or posted after the session."
-      beginning: "Posted, but so late or thin that it does not prepare you to contribute."
-      progressing: "Posted before the session in the three-sentence form, ready to bring to discussion."
-      proficient: "Posted before the session and framed so a presenter or peer could build on it directly in the room."
-    - weight: 5
-      description: "Submitted on time"
-      preemerging: "Not submitted before it closes, 10 days after the due date."
-      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
-      progressing: "Submitted up to one day late. The 10% late penalty also applies."
-      proficient: "Submitted on or before the due date and time."
 tags:
   - resource
   - exercises
 
 ---
 
-You cannot debug an agent you have only read about, and you cannot discuss a paper you have only skimmed.  A reading response is a short note, three sentences, that you write *before* a discussion day or a classmate's Reading Group session.  It means you arrive with something to say, and the conversation starts from real engagement instead of a cold open.  This page explains how to write one, how they earn participation, and gives a bank of reading-linked prompts for each unit.
+You cannot debug an agent you have only read about, and you cannot discuss a paper you have only skimmed.  A reading response is a short note that follows three moves, which you write *before* a discussion day or a classmate's Reading Group session.  It means you arrive with something to say, and the conversation starts from real engagement instead of a cold open.  The three moves are the skeleton, not the length: a graded board post written from them runs 150 to 250 words.  This page explains how to write one and gives a bank of reading-linked prompts for each unit.
 
 > **Time budget.** About two to three hours across the term: fifteen to twenty minutes for each of the eight marked responses.
 
@@ -59,11 +26,11 @@ Reading responses do two things.  They make you an active reader (turning a pass
 
 ## Before You Start
 
-**Keep it short**, and please keep it that way.  A reading response is not an essay.  It is evidence that you arrived with something to say.  If yours regularly takes an hour, you are writing the wrong thing.
+Keep the three moves in that order; they are the skeleton, not the length.  A graded board post written from them runs 150 to 250 words, enough to carry the example and the evidence.  A response is not an essay, but it is also not three bare sentences: it is evidence that you arrived with something to say.
 
-**When they are due:** the syllabus schedule marks each session with a reading response and its due date, and the timing is load-bearing: several sessions start from the positions people staked out beforehand, so a response posted afterwards cannot do its job.
+**When they are due:** the syllabus schedule marks eight sessions with a graded discussion board and its due date, and the timing is load-bearing: several sessions start from the positions people staked out beforehand, so a post made afterwards cannot do its job.
 
-**How many, and how they count:** the schedule marks eight responses.  I score each one on the rubric below, and your 10 points are the average of those eight scores.
+**Where they are graded:** eight sessions carry a graded discussion board worth 10 points, marked on the schedule.  Your first post on that board is the response described below; the reply to a classmate is due by 11:59 PM the same day, and it also earns participation.
 
 **What earns credit:** engagement rather than agreement, and specificity rather than length.  A response that says "I did not follow the argument on page 40, and here is where I lost it" is worth more than one that summarizes the whole chapter competently.
 
@@ -73,7 +40,7 @@ Reading responses do two things.  They make you an active reader (turning a pass
 
 ## How to Write a Reading Response
 
-Keep it to three sentences, one for each move, posted to the discussion board before the marked session.  A strong response has three moves:
+Keep the three moves in order. They are the skeleton of a longer post, posted to the discussion board before the marked session.  A strong response has three moves:
 
 1.  **One takeaway.**  The single most important claim or result, in your own words, not a summary of the whole thing.
 2.  **One question.**  A real question the reading raised for you: something you doubt, something unresolved, or something you would test.
@@ -83,11 +50,11 @@ Keep it to three sentences, one for each move, posted to the discussion board be
 
 ## Reading Responses for Student-Led Reading Group Sessions
 
-When a classmate leads a [Reading Group]({{ site.baseurl }}/Assignments/ReadingGroup) discussion, the audience has a defined job, and doing it earns participation.  Before the session, post a brief response to the presenter's source (or, if it is circulated same-day, come with one real question ready).  During the session, engage: build on the presenter's framing, offer a counter-view, or connect their source to something we have built.  Leading a session is graded separately, with a 10-point base grade plus an early-slot extra-credit bonus; being a strong audience member is ordinary, expected participation, and it is what makes the student-led sessions worth holding.
+When a classmate leads a [Reading Group]({{ site.baseurl }}/Assignments/ReadingGroup) discussion, the audience has a defined job, and doing it earns participation.  Post on the leader's thread in the board of that week when there is one; otherwise post a brief response to the presenter's source (or, if it is circulated same-day, come with one real question ready).  During the session, engage: build on the presenter's framing, offer a counter-view, or connect their source to something we have built.  Leading a session is graded separately, with a 10-point base grade plus an early-slot extra-credit bonus; being a strong audience member is ordinary, expected participation, and it is what makes the student-led sessions worth holding.
 
 ## Reading-Linked Prompts, by Unit
 
-Use these when a reading response is due, or any time you want to prepare a unit actively.  Each ties the reading to a system you operate.
+Use these when a discussion board post is due, or any time you want to prepare a unit actively.  Each ties the reading to a system you operate.
 
 ### The Agent Loop and Local Models
 
