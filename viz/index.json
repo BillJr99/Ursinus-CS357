@@ -1,7 +1,7 @@
 {
  "course": "cs357",
  "site": "https://billjr99.github.io/Ursinus-CS357",
- "built": "2027-01-02 07:58",
+ "built": "2027-01-02 09:03",
  "examples": [
   {
    "id": "cs357-liascript-agentloop-1",
@@ -566,7 +566,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-agentskills.md",
-   "line": 217,
+   "line": 302,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/AgentSkills",
    "error": null,
    "steps": 9,
@@ -873,7 +873,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Tutorials/tut-demoday.md",
-   "line": 85,
+   "line": 120,
    "page_url": "https://billjr99.github.io/Ursinus-CS357/Tutorials/DemoDay",
    "error": null,
    "steps": 9,
