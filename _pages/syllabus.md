@@ -338,7 +338,7 @@ schedule:
   link: "Activities/liascript-codingagents.md"
   liapage: true
   readings:
-  - rtitle: "Reading Response: Describe one time you accepted AI-generated code or text without really reading it, and what would have caught what you missed."
+  - rtitle: "Reading Response: When did you accept AI output without reading it, and what would have caught the miss?"
 - week: "2"
   date: "0"
   title: "Running Your Own AI: Ollama, OpenWebUI, and Private Local Models"
@@ -690,7 +690,7 @@ schedule:
     points: "10"
     rubricpath: "_pages/Projects/proj-sprint.md"
   readings:
-  - rtitle: "Reading Response: What is the longest-running piece of work you have done with an AI tool, and where did it start losing the thread?"
+  - rtitle: "Reading Response: What is the longest you have worked with an AI tool, and where did it lose the thread?"
   - rtitle: "Orchestration Patterns, Handoff, and Production Operations: Handoff Protocols"
     rlink: "Tutorials/OrchestrationPatterns#part-ii-handoff-through-a-durable-medium"
 - week: "12"
