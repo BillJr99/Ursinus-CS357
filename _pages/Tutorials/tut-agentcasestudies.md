@@ -296,8 +296,6 @@ When the approval rate nears 100 percent and average review time drops under two
 
 ---
 
----
-
 ## Further Reading
 
 - Anthropic engineering blog.  "How we built our multi-agent research system" (2025, online), on verification and state in long-running agents.

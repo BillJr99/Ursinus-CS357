@@ -379,6 +379,8 @@ The two figures disagree by more than an order of magnitude: one is measured tim
 
 *Reflection Question:* What is the carbon and water cost of a deployment you would run?
 
+-> Coming Up Next: *Project Sprint: Run Your Rubric Against Your Project, and Threat Model It* takes section 6 of your one-pager and makes it real.  Have your data-flow diagram, your Question 12 disclosure, and your Question 19 cost clause ready.
+
 ## Further Reading
 
 - [Tokens, Energy, and Cost](https://www.billmongan.com/Ursinus-CS357/Tutorials/TokensEnergyCost) and [Bias Probes](https://www.billmongan.com/Ursinus-CS357/Tutorials/BiasProbes), Areas 1 and 4 of the Responsible AI Report.

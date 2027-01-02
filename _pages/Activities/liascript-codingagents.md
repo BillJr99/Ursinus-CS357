@@ -290,6 +290,7 @@ Good. Implement it. Do not modify the tests. Do not modify CORPUS.
 
 2.  The spec says the function must "raise a clear error rather than silently failing."  Describe what a *silently failing* implementation would do instead, and why that is more dangerous than a crash in a system other code depends on.
 
+> **Common Misconception:** "TDD means writing tests after the code to check that it works."  The tests come first and must *fail* first: the red phase confirms the test measures something.  An agent that can see the tests but not the intent will satisfy them, so the tests must encode the intent.
 
 In the TDD cycle, what does "red" mean?
 
@@ -408,6 +409,7 @@ def search_memory(query, k):
 
    > *Hint: Count the network calls before the slice.*
 
+> **Common Misconception:** "If all the tests pass, the code is correct."  Tests verify the behaviors you thought to test; a function can pass a hundred tests and still hold a security hole or a resource leak.  Passing tests are necessary, not sufficient, which is why log review sits alongside testing.
 
 A coding agent produces an implementation that passes all five acceptance-criterion tests.  A reviewer then spots `eval(query)` in the first line.  What does that demonstrate?
 
@@ -466,6 +468,7 @@ The same loop works when the "files" are a spreadsheet, a slide deck, and a brow
 
 ---
 
+-> Coming Up Next: Next session, *Running Your Own AI: Ollama, OpenWebUI, and Private Local Models*, puts the model on your own hardware.  The session after it, *Skills: Design One, Then Measure It*, works on the instructions the agent reads.  Keep `spec_search_memory.py`: writing the check before the work is the through-line of the next several weeks.
 
 ---
 

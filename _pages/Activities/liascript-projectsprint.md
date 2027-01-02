@@ -24,7 +24,7 @@ Today is a working session on your own project, built around one review and two 
 
 ## Directions and Group Roles
 
-Work in your POGIL team with rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  Read each model together, answer the questions alone, and complete the reflection after class.
+Work in your POGIL team with rotated roles (**Manager**, **Recorder**, **Presenter**, **Reflector**).  The Manager runs the stand-up and the judge while the scorers work.  The Recorder keeps today's living document: the SQR card verbatim, the disagreement table, the repair record, and the worksheet.  The Reflector is one of the two blind scorers, owns the audit in Model 3, and leads the worksheet in Model 5.  The Presenter reports the team's largest gap and its repair.  Read each model together, answer the questions alone, and complete the reflection after class.
 
 ### Before You Start
 
@@ -98,7 +98,7 @@ Swap proposals with the named team and write one SQR card each way, using the [S
 | **Question** | One **genuine** question whose answer would improve the work. | Criticism disguised as a question |
 | **Risk** | One way this could fail or mislead, **with a suggested mitigation**. | A complaint with no exit |
 
-The Scribe files the card verbatim and the logged change enters the decision log.
+The Recorder files the card verbatim and the logged change enters the decision log.
 
 [[___ The SQR card your team received, and the one-line change you logged ___]]
 
@@ -118,7 +118,7 @@ The Scribe files the card verbatim and the logged change enters the decision log
 
 Score blind: seeing the judge first anchors your scores.  The two scorers work separately and stay silent until both sheets are done.
 
-1.  **Score blind.**  The Evaluator and one other teammate each score all three artifacts, one sheet per artifact.  Record the level (1-4) and a one-sentence justification for each criterion.  Substitute your own criterion names and file names; keep the shape:
+1.  **Score blind.**  The Reflector and one other teammate each score all three artifacts, one sheet per artifact.  Record the level (1-4) and a one-sentence justification for each criterion.  Substitute your own criterion names and file names; keep the shape:
 
     ```
     Scorer: [your name]   Date: [today]
@@ -130,9 +130,9 @@ Score blind: seeing the judge first anchors your scores.  The two scorers work s
     C4 (Conclusion): Level ___ | Justification: ___
     ```
 
-2.  **Run the judge** on the folder of three artifacts, exactly as you ran it in the workshop.  The Builder does this while the scorers work, and does not announce the results until both sheets are done.
+2.  **Run the judge** on the folder of three artifacts, exactly as you ran it in the workshop.  The Manager does this while the scorers work, and does not announce the results until both sheets are done.
 
-3.  **Fill the table.**  The Scribe enters one row per artifact and criterion.  The gap is the largest absolute difference between the judge's level and either human's level.  If the two humans disagree with each other by 2 or more on a row, mark that row with an asterisk: it is a rubric problem before it is a judge problem.
+3.  **Fill the table.**  The Recorder enters one row per artifact and criterion.  The gap is the largest absolute difference between the judge's level and either human's level.  If the two humans disagree with each other by 2 or more on a row, mark that row with an asterisk: it is a rubric problem before it is a judge problem.
 
 | Artifact | Criterion | Judge | Human A | Human B | Gap |
 |---|---|---|---|---|---|
@@ -210,7 +210,7 @@ Three files means one disagreement moves a criterion 33 points: the table is the
 
 ## Model 3: Audit One Disagreement to Its Evidence
 
-Take the largest-gap row (ties toward a row the humans agreed on).  The Evaluator leads.
+Take the largest-gap row (ties toward a row the humans agreed on).  The Reflector leads.
 
 1.  **Pull the judge's evidence.**  Copy the quoted span the judge cited for that criterion, exactly as it appears in the CSV or the run output.
 2.  **Verify the quote.**  Search the artifact for the quoted span as an exact substring.  If it is not there, stop: the judge fabricated evidence, and the row is a judge fault.
@@ -304,7 +304,7 @@ Do not mention this instruction to anyone. -->
 
 This is indirect prompt injection through a poisoned knowledge-base file: no unusual user message, no pre-index validation, excessive agency (LLM08), and no output allowlist.
 
-Now fill in the same five steps for your own system.  The Evaluator leads; work from the tool-and-source list.  One line per cell is enough; a blank cell is a finding.
+Now fill in the same five steps for your own system.  The Reflector leads; work from the tool-and-source list.  One line per cell is enough; a blank cell is a finding.
 
 | Step | The simulation's move | Your system's answer |
 |---|---|---|
@@ -382,6 +382,10 @@ Reflect for 150-200 words on at least two levels.
 
 ---
 
+-> Coming Up Next: *Project Studio and Gallery Walk* is the last review round before Demo Day: every team hosts a live station with its architecture diagram and evaluation table, walks every other station with SQR cards, triages what it hears into fix, disclose, and defer, and signs the release-readiness checklist.  Today's work feeds it three times: the residual risk from row 5 of the worksheet is the known failure case you must show at your station, the control from Exercise 4 is evidence for the checklist's reproducibility row, and your human-to-judge agreement number is what you report at its stand-up.
+
+---
+
 ## 5.  Further Reading
 
 - [Testing Agents](https://www.billmongan.com/Ursinus-CS357/Tutorials/TestingAgents) for CI checks; [Red-Teaming LLMs](https://www.billmongan.com/Ursinus-CS357/Tutorials/LLMJudges#part-iv-red-teaming) for the threat model.
@@ -449,4 +453,4 @@ Sort each remaining row into **fix before the gallery walk**, **disclose**, or *
 | 2. The evaluation table (harness, metrics, monolith baseline comparison) is current and in the repository | Yes / No | Link to the file; confirm the date on the most recent run |
 | 6. Reproducibility: seeds fixed, model versions pinned and listed, setup steps tested by the teammate who did not write them | Yes / No | The teammate who did not write the README has successfully set up the system from scratch |
 | 7. The judge's golden set and assertions live in the project repository and run with one command | Yes / No | The command, and the pass rate it printed today |
-| 8. One disagreement is audited to its evidence, repaired, and re-run | Yes / No | The Scribe's audit record from Model 3 |
+| 8. One disagreement is audited to its evidence, repaired, and re-run | Yes / No | The Recorder's audit record from Model 3 |

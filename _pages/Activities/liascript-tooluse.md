@@ -399,7 +399,11 @@ The full build is practice for after class: [Local Agent From Scratch](https://w
 
 ---
 
-## ## 4.  Further Reading
+## -> Coming Up Next
+
+Your agents can now call tools reliably.  The wobble in *Why Different Answers Every Time?* (https://www.billmongan.com/Ursinus-CS357/Tutorials/SamplingAndTemperature) makes a tool call risky: a schema the model fills in differently on each run is one your parser must survive, which is why we pinned the temperature.  Next session, *MCP: Connecting Agents to Tools and Your Obsidian Vault* lets an agent discover tools.  The schemas you wrote feed the Tools and MCP lab.
+
+## 4.  Further Reading
 
 - Ollama tool-calling docs: https://github.com/ollama/ollama/blob/main/docs/api.md
 - Schick et al. "Toolformer" (NeurIPS 2023); Mialon et al. "Augmented Language Models" (TMLR 2023).
@@ -415,4 +419,4 @@ The full build is practice for after class: [Local Agent From Scratch](https://w
 | **Structured output** | Asking for a reply in a fixed shape, described in the prompt or constrained by the server. |
 | **Semantic validity** | Whether valid data is also *correct*; a schema can require a date, not the right date. |
 
-The self-paced Pydantic extension (a model for each tool's arguments, validation before dispatch, a generated tool list, and structured output) is already built step by step in [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time): `DaysUntilArgs` as a model, `model_validate` on each call, a validated registry, and an output validator with `NativeOutput`.
+The self-paced Pydantic extension (a model for each tool's arguments, validation before dispatch, a generated tool list, and structured output) is already built step by step in [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time): `Deadline` as a model, `Field` for its description, and an output validator with `NativeOutput`.

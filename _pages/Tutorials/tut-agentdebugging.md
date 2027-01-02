@@ -255,17 +255,6 @@ The harness refused that command. If build/cache should go, run `rm -rf build/ca
 
 The requested command was the same both times.  In Run A, the rule lost to a more specific sentence in a file.  In Run B, the gate looked only at the command, so nothing in that file could change its answer.
 
-The hook in Part IIb blocks one shape of command.  The same mechanism covers the other rules a charter asks for:
-
-| Scenario | The gate |
-|---|---|
-| Files the agent must not read or edit | A `Read`/`Edit` deny rule for `.env`, `*.pem`, `secrets/**`, plus a Bash hook for `cat .env` |
-| A secret pasted into the prompt | A `UserPromptSubmit` hook that rejects token-shaped text |
-| A tool result that needs scrubbing | A `PostToolUse` hook that rewrites an MCP tool's result before the model reads it |
-| Tests that must pass before the agent stops | A `Stop` hook that runs the suite and exits 2 while it is red |
-
-Every one of these has an edge.  A scrubber catches what has a pattern and misses a person's name in running text.  A `Stop` hook cannot tell a needed delete from a harmful one.  The [AI Coding Agent Security](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentDebugging#part-i-why-agent-debugging-is-hard) tutorial works through the threat model.
-
 ---
 
 ### Three agents, three safety models
@@ -280,7 +269,7 @@ The safety model decides how much damage a wrong decision can cause.  OpenCode s
 
 ### Hook recipes for other scenarios
 
-The hook in Part IIb blocks one shape of command.  The same mechanism covers the other rules a charter asks for:
+The hook in Part V blocks one shape of command.  The same mechanism covers the other rules a charter asks for:
 
 | Scenario | The gate |
 |---|---|
