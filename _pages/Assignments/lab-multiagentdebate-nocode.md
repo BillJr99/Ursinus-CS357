@@ -114,4 +114,4 @@ Choose a representative draft for each cluster by a rule you can state in one se
 
 Stuck?  Reread the matching deck on the main page, then come to office hours.
 
-Then go on to the [Self-Check Before You Submit]({{ site.baseurl }}/Assignments/MultiAgentDebate#self-check-before-you-submit) on the main page.
+Then go on to the [Deliverables]({{ site.baseurl }}/Assignments/MultiAgentDebate#deliverables) on the main page.

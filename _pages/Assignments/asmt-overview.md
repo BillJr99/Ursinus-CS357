@@ -110,7 +110,7 @@ Part 1A stands up the local model stack (Steps 1-4); Part 1B stands up the codin
 
 ### Step 0. Open a terminal and confirm Python
 
-Open a terminal; the [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell) has the opening table for macOS, Windows, WSL2, and Linux.  Run:
+Open a terminal; the [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell#opening-a-terminal-moving-around-and-saving-a-file) has the opening table for macOS, Windows, WSL2, and Linux.  Run:
 
 ```bash
 pwd
@@ -127,7 +127,7 @@ On Windows PowerShell the Python command is `python --version`; in WSL2 and Linu
 
 ### Step 1. Install Ollama, pull a small model, and confirm both
 
-Install [Ollama](https://ollama.com/download) for your operating system; the [Local Models tutorial]({{ site.baseurl }}/Tutorials/LocalModels) walks the install and the model choice.  Then open a new terminal and run:
+Install [Ollama](https://ollama.com/download) for your operating system; the [Local Models tutorial]({{ site.baseurl }}/Tutorials/LocalModels#hardware-what-fits-and-what-is-fast) walks the install and the model choice.  Then open a new terminal and run:
 
 ```bash
 ollama --version
@@ -173,7 +173,7 @@ You should see a JSON object that begins `{"models":[{"name":"llama3.2:latest", 
 
 ### Step 4. Call the model from Python
 
-The script imports `requests`, a library that is not part of Python.  Install it with uv, the course standard; the [uv tutorial]({{ site.baseurl }}/Tutorials/Uv) has the install table and the commands.  Then make a working folder and save the script there:
+The script imports `requests`, a library that is not part of Python.  Install it with uv, the course standard; the [uv tutorial]({{ site.baseurl }}/Tutorials/Uv#install-uv) has the install table and the commands.  Then make a working folder and save the script there:
 
 ```bash
 mkdir -p ~/cs357 && cd ~/cs357
@@ -213,13 +213,13 @@ On Windows in PowerShell the command is `python ollama_check.py`; if you used uv
 
 ### Optional: Install OpenWebUI, the chat interface over Ollama
 
-OpenWebUI gives you a browser chat over the same model, and the no-code paths in later labs use it.  Nothing in this assignment depends on it; the install routes are in the [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell#optional-install-openwebui-the-chat-interface-over-ollama).
+OpenWebUI gives you a browser chat over the same model, and the no-code paths in later labs use it.  Nothing in this assignment depends on it; the install routes are in [Shell: Later in the Course]({{ site.baseurl }}/Tutorials/ShellLater#optional-install-openwebui-the-chat-interface-over-ollama).
 
 ---
 
 ### Step 5. Install the coding agent and point it at your local model
 
-The agent is **OpenCode**.  Install it with the [Agent CLIs tutorial]({{ site.baseurl }}/Tutorials/AgentCLIs) or the [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell); the Week 2 lab depends on this step.  Install the command-line version, not only the beta desktop app, because this assignment and every lab ask for terminal output.
+The agent is **OpenCode**.  Install it with the [Agent CLIs tutorial]({{ site.baseurl }}/Tutorials/AgentCLIs#5-install-opencode-and-create-opencodejson) or the [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell#7-opencode-installed-directly); the Week 2 lab depends on this step.  Install the command-line version, not only the beta desktop app, because this assignment and every lab ask for terminal output.
 
 **Point it at your model.**  OpenCode reads `opencode.json`, never `config.json`; a wrong name is silently ignored.  Save it at a project root for that project, or in your home directory for everything.  Because OpenCode runs natively here, `localhost` is correct:
 
@@ -249,7 +249,7 @@ Then start `opencode`, type `/models`, and confirm your Ollama provider is liste
 
 ## Part 1.5: Command-Line and Git Checkpoint
 
-Every lab this semester runs from a terminal, lives in a git repository, and depends on a reproducible Python environment.  The [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell) explains every command in this part; capture the output of each step.
+Every lab this semester runs from a terminal, lives in a git repository, and depends on a reproducible Python environment.  The [Setup and Shell tutorial]({{ site.baseurl }}/Tutorials/Shell#4-git-and-github) explains every command in this part; capture the output of each step.
 
 ### Step 1. Navigate and search
 
@@ -303,7 +303,7 @@ git log --oneline
 
 ### Step 3. Reproducible Python with uv
 
-Install uv and create the environment; the [uv tutorial]({{ site.baseurl }}/Tutorials/Uv) has the install table and the `venv` fallback.  Then, in `~/cs357`:
+Install uv and create the environment; the [uv tutorial]({{ site.baseurl }}/Tutorials/Uv#create-the-environment) has the install table and the `venv` fallback.  Then, in `~/cs357`:
 
 ```bash
 cd ~/cs357

@@ -484,7 +484,7 @@ The script automates what a machine can check: whether the agent searched, wheth
 
 ## Exercise: A Golden Set for Your Own Corpus (self-paced)
 
-- *What to do*: Choose the five to twenty files you will index for the lab, and before you index them, write a golden set of six questions in the Part I format: four your notes answer (worded differently), one they do not, and one you expect to be hard.  Then index the corpus on your route and fill in one row of the Checkpoint 4 table.
+- *What to do*: Choose the five to twenty files you will index for the lab, and before you index them, write a golden set of six questions in the Part I format: four your notes answer (worded differently from the notes), one they do not, and one you expect to be hard because the wording differs.  Then index the corpus on your route and fill in one row of the Checkpoint 4 table for it.
 - *Starter hint*: Choose evidence phrases of three to five words that appear in exactly one passage.  Search your files for each phrase before you commit to it; a phrase that appears twice will mark the wrong passage as found.
 - *You've succeeded when*: You have a golden set written before indexing, a recall@3 for your own corpus, and one sentence naming the question that failed and which component (chunker, retriever, or generator) owned the failure.
 
@@ -502,12 +502,14 @@ This exercise does the lab's Step 1 and Step 4 in the right order.  Three of you
 
 # Proposal Clinic
 
-Use this time to settle what is still open in your team's [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProjectProposal) while I am in the room.  Fill in one card per team, four lines:
+Use this time to settle what is still open in your team's [Final Project Proposal](https://www.billmongan.com/Ursinus-CS357/Projects/FinalProjectProposal) while I am in the room to help.  Fill in one card per team, with four lines:
 
-1.  The direction you are choosing, and the one you nearly chose.
-2.  The one open question blocking the proposal.
-3.  The primary author of each section.
-4.  Your weekly meeting day and time, and who owns the first agenda.  This starts your [weekly team note](https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread#one-weekly-team-note), where every [Team Playbook](https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread#the-team-playbook) practice lives.  Put the card in your team note as its first entry.
+1.  **Direction.**  The direction you are choosing, and the one you nearly chose instead.
+2.  **Blocker.**  The one open question that is blocking your proposal.
+3.  **Authors.**  The primary author of each proposal section.
+4.  **Weekly meeting.**  Your team's meeting day and time, and who owns the first agenda.  This starts your [weekly team note](https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread#one-weekly-team-note), where every [Team Playbook](https://www.billmongan.com/Ursinus-CS357/Projects/PBLThread#the-team-playbook) practice lives.
+
+While you write, I circulate and answer line 2 on the spot.  Before you leave, put the card in your team note as its first entry.
 
 ---
 
@@ -515,6 +517,9 @@ Use this time to settle what is still open in your team's [Final Project Proposa
 
 ## Further Reading
 
-- [Offline RAG and LoRA, End to End](https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning): the measurement steps today's worked example uses, and the comparison of RAG and fine-tuning.
-- [Introduction to RAG](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch#part-ii-introduction-to-rag-chunk-embed-retrieve-ground-measure): each step of today's pipeline on its own, in Python and in Langflow.
+- [Offline RAG and LoRA, End to End: Sections D to F train a LoRA adapter on a CPU and compare a base model, RAG, LoRA, and both on held-out questions.  The comparison is optional; the measurement steps are the ones today's worked example uses](https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning)
+- [Introduction to RAG](https://www.billmongan.com/Ursinus-CS357/Tutorials/LocalAgentFromScratch#part-ii-introduction-to-rag-chunk-embed-retrieve-ground-measure), each step of today's pipeline on its own, in Python and in Langflow, with a retrieval-off comparison.
 - The [RAG Knowledge Base lab](https://www.billmongan.com/Ursinus-CS357/Assignments/RAGKnowledgeBase), whose steps this session followed in order.
+- *Offline RAG and LoRA, End to End*, Section B: the same ingest-and-ask pipeline with a persistent index, stable chunk IDs, content hashes that make re-ingesting safe, and a distance cutoff, plus a worked case of a retrieval success and a generation failure on the same question: https://www.billmongan.com/Ursinus-CS357/Tutorials/OfflineRAGFineTuning
+- [Pydantic AI From the Loop Up](https://www.billmongan.com/Ursinus-CS357/Tutorials/AgentFrameworks#part-ii-pydantic-ai-one-responsibility-at-a-time), for the agent and tool calls in `rag_agent.py`, and [Visual Agents](https://www.billmongan.com/Ursinus-CS357/Tutorials/VisualAgents), for the Langflow wiring.
+- [RAG: Building and Measuring a Knowledge Base](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS357/gh-pages/_pages/Activities/liascript-rag.md), for chunking strategies, recall@k, and rerankers.
