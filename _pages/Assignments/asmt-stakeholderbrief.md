@@ -92,11 +92,9 @@ tags:
 
 **First draft, September 29 to October 6.** Submit the full brief and interview packet. The first draft rubric below scores it 1 to 3 in five categories, for 15 points. I will return written feedback. The revision opens when the draft is due and closes October 15 for 100 points. Include a short note explaining what you changed and why. The ten-day late window does not extend the revision deadline.
 
-In this Project Thread milestone, your team interviews its outside partner, learns their problem, and writes a 2-3 page Stakeholder Brief that states it in the partner's own words.  Your team names that partner in its charter; every team works with a real outside partner.
+In this Project Thread milestone, your team interviews its outside partner, learns their problem, and writes a 2-3 page Stakeholder Brief that states it in the partner's own words.
 
 A **stakeholder** (your outside partner) is the person or office that owns the problem: they experience it and can tell you when you have misunderstood it. A **discipline** is a field such as education or public health, with its own standards for evidence and for deciding when a problem is solved.
-
-I share the partner roster in class before kickoff. Each team interviews a real outside partner.
 
 Compare the partner’s answers with the literature review. Explain how that comparison shapes the problem you will address in your proposal.
 
@@ -116,7 +114,7 @@ Follow these phases as a team. Check the [course schedule]({{ site.baseurl }}/) 
 | 4. Brief handout and draft | I hand out the brief September 29. Use your interview to prepare the 2-3 page brief and interview packet. Disclose any tools you used. | September 29 to October 6 |
 | 5. Peer exchange and revision | Exchange SQR cards October 6, then revise and submit. | October 6 to 15 |
 
-> **Plan ahead.** Confirm a partner by September 22 and interview them by September 29. The one-on-one course interview is separate. Write your individual problem statement before drafting as a team. Exchange drafts October 6 and revise by October 15.
+> **Plan ahead.** Write your individual problem statement before drafting as a team. The one-on-one course interview is separate from the partner interview.
 
 ---
 
@@ -138,10 +136,9 @@ Follow these phases as a team. Check the [course schedule]({{ site.baseurl }}/) 
 
 - At the September 8 kickoff, start the [team charter]({{ site.baseurl }}/Projects/Teams). Have your Scribe record your liaison and invitation. Your first team meeting is for teammates. Interview the partner separately after confirmation.
 - Use the roster I distribute in class. It stays off the website.
-- Message me on Teams to confirm a choice or request an introduction.
 - Read [Structured Peer Review]({{ site.baseurl }}/Tutorials/DemoDay#part-i-structured-peer-review-sqr-cards-and-check-ins) before exchanging drafts.
 
-Start contacting partners on September 8; ask for an introduction on September 15 if you still need one. You may use AI for the team brief and peer exchange with disclosure, and trace each claim to your interview packet.
+You may use AI for the team brief and peer exchange with disclosure, and trace each claim to your interview packet.
 
 ---
 
@@ -164,11 +161,11 @@ Switch partners every four minutes. Both of you answer “What is a problem you 
 
 ## Phase 2: Identify a Real Stakeholder and Make Contact
 
-Roster partners expect your message. If none fits, choose a named office or organization outside CS with someone you can interview. Campus options include Disability and Access Services, the library, the Office of Sustainability, the Center for Writing and Speaking, Community Engagement/UCARE and Athletics operations. Any office serving real users counts.
+Roster partners expect your message. If none fits, choose a named office or organization outside CS with someone you can interview. Any office serving real users counts.
 
-If neither list fits, ask me for an introduction. I’ll arrange one within a week. Other possibilities include the following.
+If neither list fits, ask me for an introduction; I’ll arrange one within a week.
 
-- **Campus offices:** sustainability, library, registrar, accessibility services, career services, admissions, facilities, dining
+- **Campus offices:** sustainability, library, registrar, accessibility services, career services, admissions, facilities, dining, the Center for Writing and Speaking, Community Engagement/UCARE, Athletics operations
 - **Local organizations:** nonprofits, community centers, historical societies, food banks, small businesses, municipal offices
 - **Other disciplines** include biology, education, environmental studies, economics, art and health sciences. Ask about research or operational problems.
 
@@ -251,7 +248,7 @@ Write 2-3 pages with the six sections below. Every section names its primary aut
 5. **Candidate track fit.** In two or three sentences each, show how all three [Final Project]({{ site.baseurl }}/Projects/FinalProject) directions could work. Consider a Custom Agent Team, a Responsible AI Audit of an existing or proposed system and an Open-Source Agent the community could adopt. Keep the choice open.
 6. **What you don't yet know.** Concrete open questions: missing facts, unverified assumptions, and things only the literature (or a second conversation) can answer. Use the review to identify which questions still need evidence.
 
-Across those sections, the brief must also explain how you checked your understanding with the partner, name one assumption you changed or verified, explain what each discipline misses, and record team disagreements as possible questions for section 6. Use permitted quotes and check each claim against the packet.
+Across those sections, the brief must also explain how you checked your understanding with the partner, name one assumption you changed or verified, and record team disagreements as possible questions for section 6. Use permitted quotes and check each claim against the packet.
 
 > **Paste into your submission.** One PDF containing:
 > - the 2-3 page brief with all six sections, primary author named per section
@@ -276,8 +273,6 @@ Exchange drafts in class October 6 using [Structured Peer Review]({{ site.baseur
 ---
 
 ## Deliverables
-
-Phases 1 through 4 show how you identified and researched the problem; Phase 3 documents interview quality and Phase 4, section 3 compares disciplines.
 
 | File or artifact | What it shows | Rubric row |
 |------------------|---------------|------------|
