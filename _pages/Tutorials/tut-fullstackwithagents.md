@@ -184,7 +184,110 @@ Start the agent with the one-line idea and hand it to the interview. It asks num
 
 ## 6.  Red, Then Green
 
-The scaffold is configuration, not behavior: `package.json` pins Wrangler, Vitest, and the Cloudflare test plugin; `wrangler.jsonc` binds the Worker to a D1 database and serves `public/` as static assets; `migrations/0001_create_questions.sql` creates the table with the length rule in the database too. Then the agent builds behavior, one slice at a time.
+The scaffold is configuration, not behavior. Ask the agent for these files, or save them yourself.
+
+`package.json` pins every tool, so the box, your laptop, and CI run the same versions:
+
+<!-- run: id=cs357-tut-fullstackwithagents-9 viz=show -->
+```json
+{
+  "name": "questions-board",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "vitest run",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:remote": "wrangler d1 migrations apply DB --remote",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  }
+}
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-9) <!-- code-viz link -->
+
+`wrangler.jsonc` describes the Worker, the page, and the database binding:
+
+<!-- run: id=cs357-tut-fullstackwithagents-10 viz=show -->
+```jsonc
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "questions-board",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  // The page in public/ is served as static files; only /api/* reaches the Worker code.
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "questions-board",
+      // Replaced by the cloudflare-deploy skill with the id that `wrangler d1 create` prints.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-10) <!-- code-viz link -->
+
+`migrations/0001_create_questions.sql` is the schema, with the length rule enforced by the database too:
+
+```sql
+CREATE TABLE questions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  text TEXT NOT NULL CHECK (length(text) BETWEEN 1 AND 280),
+  votes INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+```
+
+`vitest.config.js` and `test/apply-migrations.js` run the tests inside the real Workers runtime, with a fresh local D1 that has the same migrations applied. (Cloudflare renamed this test package in 2026: it is now `@cloudflare/vitest-plugin`, and older guides still say `@cloudflare/vitest-pool-workers`.)
+
+<!-- run: id=cs357-tut-fullstackwithagents-11 viz=show -->
+```js
+import path from "node:path";
+import { cloudflareTest, readD1Migrations } from "@cloudflare/vitest-plugin";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig(async () => {
+  // The same migrations the deploy applies, so tests run against the real schema.
+  const migrations = await readD1Migrations(path.join(import.meta.dirname, "migrations"));
+  return {
+    plugins: [
+      cloudflareTest({
+        wrangler: { configPath: "./wrangler.jsonc" },
+        miniflare: { bindings: { TEST_MIGRATIONS: migrations } },
+      }),
+    ],
+    test: { setupFiles: ["./test/apply-migrations.js"] },
+  };
+});
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-11) <!-- code-viz link -->
+
+<!-- run: id=cs357-tut-fullstackwithagents-12 viz=show -->
+```js
+import { applyD1Migrations } from "cloudflare:test";
+import { env } from "cloudflare:workers";
+
+// Safe to run more than once: only migrations not yet applied are run.
+await applyD1Migrations(env.DB, env.TEST_MIGRATIONS);
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-12) <!-- code-viz link -->
+
+`.gitignore` keeps the installed tools, the local database, and any secrets out of git:
+
+```text
+node_modules/
+.wrangler/
+.dev.vars
+```
+
+`npm install` writes `package-lock.json`; commit it with the scaffold so every machine runs the same dependency tree.
 
 The `tdd` skill sets the rhythm: propose the seams, wait for a yes, write one failing test, show it failing, write the least code that passes, run the whole suite, stop. Here is the test file after five slices:
 
@@ -306,7 +409,99 @@ export default {
 ```
 [Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-14) <!-- code-viz link -->
 
-The page is one static file that calls the API. It shows every question with `textContent`, never `innerHTML`, so a student who types `<img src=x onerror=...>` into the box cannot run script on someone else's browser.
+The page is one static file that calls the API. Save it as `public/index.html`:
+
+<!-- run: id=cs357-tut-fullstackwithagents-15 viz=show -->
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Questions Board</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    form { display: flex; gap: .5rem; } input { flex: 1; padding: .5rem; } button { padding: .5rem .8rem; }
+    li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h1>Questions Board</h1>
+  <form id="ask">
+    <input id="text" maxlength="280" placeholder="Ask a question" required>
+    <button>Ask</button>
+  </form>
+  <p id="problem" role="alert"></p>
+  <ul id="list"></ul>
+  <script>
+    const list = document.getElementById("list");
+    const problem = document.getElementById("problem");
+    async function load() {
+      const questions = await (await fetch("/api/questions")).json();
+      list.replaceChildren(...questions.map((q) => {
+        const li = document.createElement("li");
+        const text = document.createElement("span");
+        text.textContent = q.text;
+        const vote = document.createElement("button");
+        vote.textContent = "▲ " + q.votes;
+        vote.onclick = async () => { await fetch(`/api/questions/${q.id}/upvote`, { method: "POST" }); load(); };
+        li.append(text, vote);
+        return li;
+      }));
+    }
+    document.getElementById("ask").onsubmit = async (e) => {
+      e.preventDefault();
+      const box = document.getElementById("text");
+      const r = await fetch("/api/questions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: box.value }) });
+      problem.textContent = r.ok ? "" : (await r.json()).error;
+      if (r.ok) { box.value = ""; load(); }
+    };
+    load();
+  </script>
+</body>
+</html>
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-15) <!-- code-viz link -->
+
+**Why does the page use `textContent` and never `innerHTML`?** A student who types `<img src=x onerror=...>` into the box cannot run script in someone else's browser. The input's `maxlength="280"` enforces the spec's length rule in the browser too.
+
+### Run It Yourself
+
+Inside the box, apply the migration to a local database and start the Worker:
+
+```bash
+npm run db:local
+npx wrangler dev --ip 0.0.0.0
+```
+
+`devbox.sh` forwards port 8787 to your machine's `localhost`. Open `http://localhost:8787` in a browser, or try the API from a second terminal:
+
+<!-- run: id=cs357-tut-fullstackwithagents-16 viz=show -->
+```bash
+curl -s localhost:8787/api/questions
+curl -s -X POST -H 'content-type: application/json' -d '{"text":"How does D1 run locally?"}' localhost:8787/api/questions
+curl -s -X POST localhost:8787/api/questions/1/upvote
+curl -s -X POST -H 'content-type: application/json' -d '{"text":"   "}' localhost:8787/api/questions
+curl -s localhost:8787/api/nope
+```
+[Explain this example](https://billjr99.github.io/Ursinus-CS357/viz/?mode=explain#cs357-tut-fullstackwithagents-16) <!-- code-viz link -->
+
+A real run in the course container (`node:22-bookworm`) printed:
+
+```text
+$ curl -s localhost:8787/api/questions
+[]
+$ curl -s -X POST -H 'content-type: application/json' -d '{"text":"How does D1 run locally?"}' localhost:8787/api/questions
+{"id":1,"text":"How does D1 run locally?","votes":0,"created_at":"2027-01-02 14:02:16"}
+$ curl -s -X POST localhost:8787/api/questions/1/upvote
+{"id":1,"text":"How does D1 run locally?","votes":1,"created_at":"2027-01-02 14:02:16"}
+$ curl -s -X POST -H 'content-type: application/json' -d '{"text":"   "}' localhost:8787/api/questions
+{"error":"text must be 1 to 280 characters"}
+$ curl -s localhost:8787/api/nope
+{"error":"not found"}
+```
+
+The timestamps are real; yours will differ. The page itself is served at `/`, and the suite still reports `Tests 5 passed (5)`. Passing tests and a working app are different claims.
 
 ## 7.  Review, Then Refactor
 
